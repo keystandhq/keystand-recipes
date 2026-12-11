@@ -1,0 +1,71 @@
+name: check recipes
+
+# Checks every recipe with the Keystand linter: lint, the generated v2/ files are up to date, the schema, and no
+# emails or key-like strings. The checks live in indraneelk/keystand, checked out at the pinned commit below.
+# Bump KEYSTAND_REF when the linter in indraneelk/keystand changes.
+#
+# Secret (only while indraneelk/keystand is private):
+#   KEYSTAND_REPO_TOKEN   a fine-grained token with read-only "Contents" on indraneelk/keystand
+# Without it, and while indraneelk/keystand is private, the job is skipped with a notice.
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  KEYSTAND_REF: dc6dfa40d89007f2b27f09e514862cd80ea8876e
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Can we read indraneelk/keystand?
+        id: gate
+        env:
+          TOKEN: ${{ secrets.KEYSTAND_REPO_TOKEN }}
+        run: |
+          if [ -n "$TOKEN" ]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          elif git ls-remote https://github.com/indraneelk/keystand.git HEAD > /dev/null 2>&1; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::Skipped: indraneelk/keystand is private and the KEYSTAND_REPO_TOKEN secret is not set."
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          path: recipes
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+        with:
+          repository: indraneelk/keystand
+          ref: ${{ env.KEYSTAND_REF }}
+          token: ${{ secrets.KEYSTAND_REPO_TOKEN || github.token }}
+          path: keystand
+          persist-credentials: false
+
+      - uses: denoland/setup-deno@v2
+        if: steps.gate.outputs.run == 'true'
+        with:
+          deno-version: v2.9.8
+
+      - name: Lint, v2 up to date, schema, no personal data
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          set -eu
+          cli="deno run --no-prompt --allow-read --allow-write --allow-env keystand/src/cli/main.ts"
+          $cli recipe lint recipes/*.json
+          $cli recipe lint recipes/v2/*.json
+          out="$RUNNER_TEMP/v2"
+          mkdir -p "$out"
+          $cli recipe convert --out "$out" recipes/*.json > /dev/null
+          diff -r "$out" recipes/v2 || { echo "::error::v2/ is out of date: run 'keystand recipe convert' and commit"; exit 1; }
+          deno run --no-prompt --allow-read keystand/tools/schema_check.ts recipes/*.json
+          cd recipes
+          deno eval "import { main } from '../keystand/tools/pii_check.ts'; Deno.exit(await main([], Deno.cwd()))"
