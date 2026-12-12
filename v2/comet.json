@@ -8,14 +8,26 @@
     "api.comet.com"
   ],
   "envVar": "COMET_API_KEY",
-  "startUrl": "https://www.comet.com/account-settings/apiKeys",
+  "startUrl": "https://www.comet.com/login?from=llm",
   "keysPage": "https://www.comet.com/account-settings/apiKeys",
   "loginPatterns": [
-    "/signup",
     "/login",
+    "/signup",
+    "/site/",
     "accounts.google.com"
   ],
+  "signIn": {
+    "sso": ["google"],
+    "note": "The login page offers Continue with Google, GitHub and SSO; the keys page sends a signed-out visitor to the marketing page /site/, so the run starts on /login, which sends a signed-in visitor on to the app"
+  },
   "steps": [
+    {
+      "type": "navigate",
+      "url": "https://www.comet.com/account-settings/apiKeys",
+      "keystand": {
+        "note": "The keys page; a PostSignUpQuestions survey dialog may cover it (it has no close control and is never answered); the Copy click works under it"
+      }
+    },
     {
       "type": "customStep",
       "name": "keystand.mint",
@@ -24,7 +36,8 @@
           ["aria/Copy"],
           ["text/Copy"]
         ],
-        "note": "The single-per-user API key sits in a hidden input (never DOM text); the Copy button writes it to the clipboard and the clipboard hook captures it"
+        "capturePrompt": true,
+        "note": "Each user has exactly one API key and this recipe only copies it. Comet's Copy falls back to window.prompt(message, key) when the copy command is refused; the engine takes the prompt's default text (on comet.com only) and cancels it. NEVER click 'Generate new API key': it deletes the user's key"
       }
     },
     {
@@ -32,7 +45,8 @@
       "name": "keystand.readKey",
       "parameters": {
         "prefix": null,
-        "note": "readKey picks the captured clipboard value"
+        "existing": true,
+        "note": "The account's one existing key, from the Copy click's captured prompt only"
       }
     }
   ],
@@ -42,20 +56,13 @@
     "value": "{key}",
     "note": "GET /api/v2/workspace/workspaces with the raw key as the Authorization header; 200 on valid, 401 on bogus"
   },
-  "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Generate new API key",
-    "menuItem": null,
-    "nativeConfirm": null,
-    "confirmButton": "Generate new API key",
-    "note": "One key per user: 'Generate new API key' deletes the current key and creates a new one (shown in the same input) - it acts as the revoke. Automatable in a follow-up run if a second delivery is desired."
-  },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-12T00:00:00Z",
   "verified": {
     "level": "minted",
-    "at": "2026-12-12",
-    "notes": "Mint + delivery via clipboard capture pending job-run verify: Google SSO (account existed), Copy click armed, key in hidden input. Check classification verified (401 on bogus). Revoke = Generate new API key (replaces, single-key model)."
+    "at": "2026-12-13",
+    "notes": "PENDING live get on engine 10"
   },
-  "docs": ["https://www.comet.com/docs/v2/"]
+  "docs": ["https://www.comet.com/docs/v2/"],
+  "note": "One key per user. No engine revoke: 'Generate new API key' replaces the key and is never clicked; revoking is the human's, on the site."
 }

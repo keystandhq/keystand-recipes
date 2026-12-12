@@ -18,19 +18,14 @@
       "selector": null,
       "text": "Reveal",
       "mints": true,
-      "note": "The account's single default 'Secret key' already exists; Reveal toggles its input from password to text. Marked mints so the readKey pattern applies."
-    },
-    {
-      "action": "click",
-      "selector": "button[class*='copy'], div.copy-tooltip button",
-      "text": null,
-      "note": "The row's unlabeled copy button writes the key to the clipboard; the clipboard hook captures it while the run is armed"
+      "note": "The account has one 'Secret key'; Reveal only shows it (its input already holds the value). Marked mints so a failure after it is finish-by-hand. NEVER click the row's third-column button: its only menu item is 'Regenerate API key...' (a link to /account/api-keys/regenerate), which replaces the user's key; never open that path"
     },
     {
       "action": "readKey",
       "prefix": null,
-      "selector": null,
-      "note": "readKey picks the captured clipboard value"
+      "selector": "tbody tr input[type='text']",
+      "existing": true,
+      "note": "The account's one existing key, from the one text input in the Secret key row (there is no copy button)"
     }
   ],
   "check": {
@@ -39,23 +34,15 @@
     "value": "apikey {key}",
     "note": "TwelveData accepts the key via query param or Authorization: apikey header; 401 on bogus"
   },
-  "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": null,
-    "rowButtonSelector": "button",
-    "menuItem": null,
-    "nativeConfirm": null,
-    "confirmButton": null,
-    "note": "FAILS SAFE by design: the site's rows show the fixed name 'Secret key' with no label or key suffix, so the rendered rowText never matches and engine revoke refuses (human-only revoke). The trash button sits in the key row."
-  },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-12T00:00:00Z",
   "verified": {
     "level": "minted",
-    "at": "2026-12-12",
-    "notes": "Google SSO live; Reveal + copy-button capture NOT yet verified - the key never renders as DOM text/value and the copy button's class is unconfirmed, so `get` runs stop after the Reveal click (needs-human, finish by hand). Check verified (401 on bogus). Revoke fails safe on unlabeled rows. Candidate follow-up: capture the copy button's selector from a live page."
+    "at": "2026-12-13",
+    "notes": "PENDING live get on engine 10"
   },
   "docs": [
     "https://twelvedata.com/docs"
-  ]
+  ],
+  "note": "One key per account ('Secret key', no name or suffix on the row). No engine revoke: the only control is Regenerate, which is never clicked; revoking is the human's, on the site."
 }
