@@ -29,13 +29,13 @@
   ],
   "check": {
     "url": "https://gnews.io/api/v4/search?q=example&apikey={key}",
-    "header": null,
-    "value": null,
+    "header": "Authorization",
+    "value": "{key}",
     "note": "Query-param key; 401 on well-formed-but-unknown key, 400 on malformed"
   },
   "revoke": {
     "rowText": "{label} ({last4})",
-    "rowButton": null,
+    "rowButton": "Delete",
     "rowButtonSelector": null,
     "menuItem": null,
     "nativeConfirm": null,
