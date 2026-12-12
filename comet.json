@@ -37,7 +37,7 @@
   },
   "revoke": {
     "rowText": "{label} ({last4})",
-    "rowButton": null,
+    "rowButton": "Generate new API key",
     "rowButtonSelector": null,
     "menuItem": null,
     "nativeConfirm": null,
