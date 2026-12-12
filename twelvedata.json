@@ -22,9 +22,11 @@
     },
     {
       "action": "readKey",
-      "prefix": null,
-      "selector": "input",
-      "note": "The key value sits in the row's input element (value attribute, not text) - readKey reads it via the selector, not the text scan"
+      "note": "The key never renders as DOM text or input value; the row's copy button writes it to the clipboard - the clipboard reveal captures it (upstage pattern)",
+      "reveal": {
+        "scope": "dialog",
+        "selector": "button[class*='copy'], div.copy-tooltip button"
+      }
     }
   ],
   "check": {
@@ -47,7 +49,7 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-12",
-    "notes": "Mint + delivery live via get: Google SSO, Reveal click, key read from the input value by selector, delivered to Keychain and .env, check verified (401 on bogus). Revoke shape to be confirmed at lifecycle time."
+    "notes": "Mint + delivery pending verify: Google SSO, Reveal click, copy-button clipboard reveal. Check verified (401 on bogus). Revoke fails safe on unlabeled rows."
   },
   "docs": [
     "https://twelvedata.com/docs"
