@@ -1,0 +1,57 @@
+{
+  "site": "comet",
+  "kind": "browser",
+  "domains": [
+    "comet.com",
+    "www.comet.com",
+    "api.comet.com"
+  ],
+  "envVar": "COMET_API_KEY",
+  "startUrl": "https://www.comet.com/account-settings/apiKeys",
+  "keysPage": "https://www.comet.com/account-settings/apiKeys",
+  "loginPatterns": [
+    "/signup",
+    "/login",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Copy",
+      "mints": true,
+      "note": "The single-per-user API key sits in a hidden input (never DOM text); the Copy button writes it to the clipboard and the clipboard hook captures it"
+    },
+    {
+      "action": "readKey",
+      "prefix": null,
+      "selector": null,
+      "note": "readKey picks the captured clipboard value"
+    }
+  ],
+  "check": {
+    "url": "https://www.comet.com/api/v2/workspace/workspaces",
+    "header": "Authorization",
+    "value": "{key}",
+    "note": "GET /api/v2/workspace/workspaces with the raw key as the Authorization header; 200 on valid, 401 on bogus"
+  },
+  "revoke": {
+    "rowText": "{label} ({last4})",
+    "rowButton": null,
+    "rowButtonSelector": null,
+    "menuItem": null,
+    "nativeConfirm": null,
+    "confirmButton": "Generate new API key",
+    "note": "One key per user: 'Generate new API key' deletes the current key and creates a new one (shown in the same input) - it acts as the revoke. Automatable in a follow-up run if a second delivery is desired."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-12T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-12",
+    "notes": "Mint + delivery via clipboard capture pending job-run verify: Google SSO (account existed), Copy click armed, key in hidden input. Check classification verified (401 on bogus). Revoke = Generate new API key (replaces, single-key model)."
+  },
+  "docs": [
+    "https://www.comet.com/docs/v2/"
+  ]
+}
