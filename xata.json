@@ -21,7 +21,7 @@
     },
     {
       "action": "fill",
-      "selector": "input",
+      "selector": "input:not([type='hidden'])",
       "value": "{label}",
       "note": "Key name"
     },

@@ -29,7 +29,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input"]
+          ["input:not([type='hidden'])"]
         ],
         "value": "{label}",
         "note": "Key name"

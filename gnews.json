@@ -28,10 +28,10 @@
     }
   ],
   "check": {
-    "url": "https://gnews.io/api/v4/search?q=example&apikey={key}",
-    "header": "Authorization",
+    "url": "https://gnews.io/api/v4/search?q=example",
+    "header": "X-Api-Key",
     "value": "{key}",
-    "note": "Query-param key; 401 on well-formed-but-unknown key, 400 on malformed"
+    "note": "Key sent in the X-Api-Key header, never in the URL; 401 on a well-formed unknown key, 400 when no key is sent"
   },
   "revoke": {
     "rowText": "{label} ({last4})",
