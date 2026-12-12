@@ -1,0 +1,69 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "twelvedata",
+  "kind": "browser",
+  "domains": [
+    "twelvedata.com",
+    "api.twelvedata.com"
+  ],
+  "envVar": "TWELVEDATA_API_KEY",
+  "startUrl": "https://twelvedata.com/account/api-keys",
+  "keysPage": "https://twelvedata.com/account/api-keys",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Reveal"],
+          ["text/Reveal"]
+        ],
+        "note": "The account's single default 'Secret key' already exists; Reveal toggles its input from password to text. Marked mints so the readKey pattern applies."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["button[class*='copy'], div.copy-tooltip button"]
+      ],
+      "keystand": {
+        "note": "The row's unlabeled copy button writes the key to the clipboard; the clipboard hook captures it while the run is armed"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": null,
+        "note": "readKey picks the captured clipboard value"
+      }
+    }
+  ],
+  "check": {
+    "url": "https://api.twelvedata.com/price?symbol=AAPL",
+    "header": "Authorization",
+    "value": "apikey {key}",
+    "note": "TwelveData accepts the key via query param or Authorization: apikey header; 401 on bogus"
+  },
+  "revoke": {
+    "rowText": "{label} ({last4})",
+    "rowButton": null,
+    "rowButtonSelector": "button",
+    "menuItem": null,
+    "nativeConfirm": null,
+    "confirmButton": null,
+    "note": "FAILS SAFE by design: the site's rows show the fixed name 'Secret key' with no label or key suffix, so the rendered rowText never matches and engine revoke refuses (human-only revoke). The trash button sits in the key row."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-12T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-12",
+    "notes": "Google SSO live; Reveal + copy-button capture NOT yet verified - the key never renders as DOM text/value and the copy button's class is unconfirmed, so `get` runs stop after the Reveal click (needs-human, finish by hand). Check verified (401 on bogus). Revoke fails safe on unlabeled rows. Candidate follow-up: capture the copy button's selector from a live page."
+  },
+  "docs": ["https://twelvedata.com/docs"]
+}
