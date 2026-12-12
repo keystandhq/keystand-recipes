@@ -18,15 +18,19 @@
       "selector": null,
       "text": "Reveal",
       "mints": true,
-      "note": "The account's single default 'Secret key' already exists; Reveal toggles its input from password to text. Marked mints so the readKey-after-create pattern applies."
+      "note": "The account's single default 'Secret key' already exists; Reveal toggles its input from password to text. Marked mints so the readKey pattern applies."
+    },
+    {
+      "action": "click",
+      "selector": "button[class*='copy'], div.copy-tooltip button",
+      "text": null,
+      "note": "The row's unlabeled copy button writes the key to the clipboard; the clipboard hook captures it while the run is armed"
     },
     {
       "action": "readKey",
-      "note": "The key never renders as DOM text or input value; the row's copy button writes it to the clipboard - the clipboard reveal captures it (upstage pattern)",
-      "reveal": {
-        "scope": "dialog",
-        "selector": "button[class*='copy'], div.copy-tooltip button"
-      }
+      "prefix": null,
+      "selector": null,
+      "note": "readKey picks the captured clipboard value"
     }
   ],
   "check": {
@@ -49,7 +53,7 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-12",
-    "notes": "Mint + delivery pending verify: Google SSO, Reveal click, copy-button clipboard reveal. Check verified (401 on bogus). Revoke fails safe on unlabeled rows."
+    "notes": "Mint + delivery live: Google SSO, Reveal click, row copy button clipboard capture, delivered. Check verified (401 on bogus). Revoke fails safe on unlabeled rows."
   },
   "docs": [
     "https://twelvedata.com/docs"
