@@ -53,7 +53,7 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-12",
-    "notes": "Mint + delivery live: Google SSO, Reveal click, row copy button clipboard capture, delivered. Check verified (401 on bogus). Revoke fails safe on unlabeled rows."
+    "notes": "Google SSO live; Reveal + copy-button capture NOT yet verified - the key never renders as DOM text/value and the copy button's class is unconfirmed, so `get` runs stop after the Reveal click (needs-human, finish by hand). Check verified (401 on bogus). Revoke fails safe on unlabeled rows. Candidate follow-up: capture the copy button's selector from a live page."
   },
   "docs": [
     "https://twelvedata.com/docs"
