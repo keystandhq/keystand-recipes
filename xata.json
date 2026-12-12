@@ -1,0 +1,67 @@
+{
+  "site": "xata",
+  "kind": "browser",
+  "domains": [
+    "xata.io",
+    "console.xata.io"
+  ],
+  "envVar": "XATA_API_KEY",
+  "startUrl": "https://console.xata.io/account/api-keys",
+  "keysPage": "https://console.xata.io/account/api-keys",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create key",
+      "note": "Opens the Create API key dialog (account menu > API keys)"
+    },
+    {
+      "action": "fill",
+      "selector": "input",
+      "value": "{label}",
+      "note": "Key name"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "mints": true,
+      "note": "Creates the key; the dialog shows the xau_ value once"
+    },
+    {
+      "action": "readKey",
+      "prefix": "xau_",
+      "selector": null,
+      "note": "Capture xau_ from the dialog"
+    }
+  ],
+  "check": {
+    "url": "https://api.xata.io/workspaces",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "PENDING: api.xata.io no longer resolves after the platform pivot - no live check endpoint. Restore when Xata ships a public API base."
+  },
+  "revoke": {
+    "rowText": "{label} ({last4})",
+    "rowButton": "Open menu",
+    "rowButtonSelector": "button",
+    "menuItem": "Delete",
+    "nativeConfirm": null,
+    "confirmButton": "Delete",
+    "note": "Row menu > Delete > confirm Delete. Verified gone 2026-12-12."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-12T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-12",
+    "notes": "Mint + delivery live: Google SSO (account menu > API keys), xau_ captured from the dialog, delivered to Keychain and .env, revoked and row confirmed gone. No live check endpoint (api.xata.io gone after the pivot)."
+  },
+  "docs": [
+    "https://xata.io/docs"
+  ]
+}
