@@ -1,0 +1,55 @@
+{
+  "site": "gnews",
+  "kind": "browser",
+  "domains": [
+    "gnews.io",
+    "www.gnews.io"
+  ],
+  "envVar": "GNEWS_API_KEY",
+  "startUrl": "https://gnews.io/dashboard",
+  "keysPage": "https://gnews.io/dashboard",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Show the API key",
+      "mints": true,
+      "note": "Reveals the account's single API key (32 hex chars) in the page text"
+    },
+    {
+      "action": "readKey",
+      "prefix": null,
+      "selector": null,
+      "note": "Generic scan finds the 32-hex key"
+    }
+  ],
+  "check": {
+    "url": "https://gnews.io/api/v4/search?q=example&apikey={key}",
+    "header": null,
+    "value": null,
+    "note": "Query-param key; 401 on well-formed-but-unknown key, 400 on malformed"
+  },
+  "revoke": {
+    "rowText": "{label} ({last4})",
+    "rowButton": null,
+    "rowButtonSelector": null,
+    "menuItem": null,
+    "nativeConfirm": null,
+    "confirmButton": null,
+    "note": "FAILS SAFE: one key per account, no per-key delete UI - revoke means account deletion (human-only)."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-12T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-12",
+    "notes": "Google SSO live; the account's single key reveals on click; check verified (401 well-formed-unknown / 400 malformed). Revoke human-only (account-level)."
+  },
+  "docs": [
+    "https://gnews.io/docs/v4"
+  ]
+}
