@@ -1,0 +1,55 @@
+{
+  "site": "twelvedata",
+  "kind": "browser",
+  "domains": [
+    "twelvedata.com",
+    "api.twelvedata.com"
+  ],
+  "envVar": "TWELVEDATA_API_KEY",
+  "startUrl": "https://twelvedata.com/account/api-keys",
+  "keysPage": "https://twelvedata.com/account/api-keys",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Reveal",
+      "mints": true,
+      "note": "The account's single default 'Secret key' already exists; Reveal toggles its input from password to text. Marked mints so the readKey-after-create pattern applies."
+    },
+    {
+      "action": "readKey",
+      "prefix": null,
+      "selector": "input",
+      "note": "The key value sits in the row's input element (value attribute, not text) - readKey reads it via the selector, not the text scan"
+    }
+  ],
+  "check": {
+    "url": "https://api.twelvedata.com/price?symbol=AAPL",
+    "header": "Authorization",
+    "value": "apikey {key}",
+    "note": "TwelveData accepts the key via query param or Authorization: apikey header; 401 on bogus"
+  },
+  "revoke": {
+    "rowText": "{label} ({last4})",
+    "rowButton": null,
+    "rowButtonSelector": "button",
+    "menuItem": null,
+    "nativeConfirm": null,
+    "confirmButton": null,
+    "note": "FAILS SAFE by design: the site's rows show the fixed name 'Secret key' with no label or key suffix, so the rendered rowText never matches and engine revoke refuses (human-only revoke). The trash button sits in the key row."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-12T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-12",
+    "notes": "Mint + delivery live via get: Google SSO, Reveal click, key read from the input value by selector, delivered to Keychain and .env, check verified (401 on bogus). Revoke shape to be confirmed at lifecycle time."
+  },
+  "docs": [
+    "https://twelvedata.com/docs"
+  ]
+}
