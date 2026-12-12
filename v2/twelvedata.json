@@ -49,7 +49,7 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-13",
-    "notes": "PENDING live get on engine 10"
+    "notes": "keystand get (engine 10), signed-in profile: Reveal, readKey existing from the Secret key input, the account's one key delivered to .env; keystand check valid (200 with a price)."
   },
   "docs": ["https://twelvedata.com/docs"],
   "note": "One key per account ('Secret key', no name or suffix on the row). No engine revoke: the only control is Regenerate, which is never clicked; revoking is the human's, on the site."

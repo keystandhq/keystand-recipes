@@ -44,17 +44,17 @@
     }
   ],
   "check": {
-    "url": "https://www.comet.com/api/v2/workspace/workspaces",
+    "url": "https://www.comet.com/api/rest/v2/workspaces",
     "header": "Authorization",
     "value": "{key}",
-    "note": "GET /api/v2/workspace/workspaces with the raw key as the Authorization header; 200 on valid, 401 on bogus"
+    "note": "GET /api/rest/v2/workspaces with the raw key as the Authorization header: 200 valid, 401 bogus (2026-12-13; the old /api/v2/workspace/workspaces answers 404 to every key)"
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-12T00:00:00Z",
   "verified": {
     "level": "minted",
     "at": "2026-12-13",
-    "notes": "PENDING live get on engine 10"
+    "notes": "keystand get (engine 10), signed-in profile: Copy's window.prompt captured on comet.com, the account's one key delivered to .env; the check endpoint answered 200 for it and 401 for a bogus key. The signed-out start (/login, Google SSO) was not re-run with this recipe."
   },
   "docs": [
     "https://www.comet.com/docs/v2/"
