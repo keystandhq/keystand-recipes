@@ -21,7 +21,7 @@
     },
     {
       "action": "fill",
-      "selector": "input:not([type='hidden'])",
+      "selector": "input:not([type='checkbox'])",
       "value": "{label}",
       "note": "Key name"
     },
