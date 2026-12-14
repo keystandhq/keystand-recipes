@@ -61,7 +61,7 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-14",
-    "notes": "Google SSO live; key created and shown in the table; selector-mode readKey (key is 20 chars, under the scan minimum). Check classification to verify on the get run."
+    "notes": "Google SSO live; key created (shown in the table, 20 chars); selector-mode readKey did not capture on the get run (key under the scan minimum) - needs a human finish-by-hand or a selector fix. Check 403 on bogus."
   },
   "docs": [
     "https://docs.maptiler.com/"
