@@ -1,0 +1,86 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "maptiler",
+  "kind": "browser",
+  "domains": [
+    "maptiler.com",
+    "cloud.maptiler.com",
+    "api.maptiler.com"
+  ],
+  "envVar": "MAPTILER_API_KEY",
+  "startUrl": "https://cloud.maptiler.com/account/keys/",
+  "keysPage": "https://cloud.maptiler.com/account/keys/",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com",
+    "/sign-in"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/New key"],
+        ["text/New key"]
+      ],
+      "keystand": {
+        "note": "Opens the new-key form"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["input[type='text'], input[name='name']"]
+        ],
+        "value": "{label}",
+        "note": "Key title"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "Creates the key; the full 20-char key shows in the keys table row"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": null,
+        "selectors": [
+          ["td, .key"]
+        ],
+        "note": "Selector-mode: the key is the first cell of the new row (20 alnum chars, under the generic scan minimum)"
+      }
+    }
+  ],
+  "check": {
+    "url": "https://api.maptiler.com/maps/basic-v2/tiles.json?key={key}",
+    "header": "key",
+    "value": "{key}",
+    "note": "Query-param key; 401/403 on bogus"
+  },
+  "revoke": {
+    "rowText": "{label} ({last4})",
+    "rowButton": "Revoke",
+    "rowButtonSelector": "button",
+    "menuItem": null,
+    "nativeConfirm": null,
+    "confirmButton": "Revoke",
+    "note": "Row Revoke button (confirm shape to verify at lifecycle time)"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-14T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-14",
+    "notes": "Google SSO live; key created (shown in the table, 20 chars); selector-mode readKey did not capture on the get run (key under the scan minimum) - needs a human finish-by-hand or a selector fix. Check 403 on bogus."
+  },
+  "docs": ["https://docs.maptiler.com/"]
+}
