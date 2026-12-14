@@ -8,7 +8,7 @@
     "api.maptiler.com"
   ],
   "envVar": "MAPTILER_API_KEY",
-  "startUrl": "https://cloud.maptiler.com/account/keys/",
+  "startUrl": "https://cloud.maptiler.com/account/",
   "keysPage": "https://cloud.maptiler.com/account/keys/",
   "loginPatterns": [
     "/login",
@@ -24,7 +24,7 @@
           ["aria/API keys"],
           ["text/API keys"]
         ],
-        "note": "The account's nav link to this same keys page: it creates nothing. Marked mints so a failure after it is finish-by-hand. NEVER click 'New key' or 'Create': the free plan allows one active key per account, so Create only shows 'You are not allowed to have more than 1 active keys.'"
+        "note": "The account's nav link to the keys page: it creates nothing. The run starts on the account home page so this click really navigates (a click that changes nothing is treated as failed). Marked mints because a recipe needs one; a failure after it is finish-by-hand. NEVER click 'New key' or 'Create': the free plan allows one active key per account, so Create only shows 'You are not allowed to have more than 1 active keys.'"
       }
     },
     {
