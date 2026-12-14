@@ -43,7 +43,7 @@
   ],
   "check": {
     "url": "https://api.maptiler.com/maps/basic-v2/tiles.json?key={key}",
-    "header": null,
+    "header": "key",
     "value": "{key}",
     "note": "Query-param key; 401/403 on bogus"
   },
