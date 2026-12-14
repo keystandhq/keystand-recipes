@@ -1,0 +1,63 @@
+{
+  "site": "tomorrowio",
+  "kind": "browser",
+  "domains": [
+    "tomorrow.io",
+    "app.tomorrow.io",
+    "api.tomorrow.io"
+  ],
+  "envVar": "TOMORROWIO_API_KEY",
+  "startUrl": "https://app.tomorrow.io/home",
+  "keysPage": "https://app.tomorrow.io/home",
+  "loginPatterns": [
+    "/signin",
+    "/signup",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "With Google",
+      "note": "The sign-up page's Google button (sign in first if an account exists): account auto-created on first OAuth",
+      "mints": true
+    },
+    {
+      "action": "goto",
+      "url": "https://app.tomorrow.io/home",
+      "note": "The home page shows the account's single API key in the 'Your API Key: <key>' button"
+    },
+    {
+      "action": "readKey",
+      "prefix": null,
+      "selector": "button",
+      "existing": true,
+      "note": "One key per account, shown on home (engine 10 existing pattern); the button's accessible name carries the 32-char key; the keys page shows it masked in a disabled input"
+    }
+  ],
+  "check": {
+    "url": "https://api.tomorrow.io/v4/timelines?location=40.7,-74.0&apikey={key}",
+    "header": "key",
+    "value": "{key}",
+    "note": "Query-param key (header 'key' also accepted); 401 on bogus"
+  },
+  "revoke": {
+    "rowText": "{label} ({last4})",
+    "rowButton": "Delete",
+    "rowButtonSelector": "button",
+    "menuItem": null,
+    "nativeConfirm": null,
+    "confirmButton": "Delete",
+    "note": "The keys page row (My API Key) with its action buttons; single key per account"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-14T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-14",
+    "notes": "Google SSO signup live (account auto-created, Welcome Indraneel shown); the single API key visible on home. Capture via readKey.existing pending a get-run verify. Check 401 on bogus."
+  },
+  "docs": [
+    "https://docs.tomorrow.io/"
+  ]
+}
