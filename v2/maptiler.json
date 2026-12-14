@@ -80,7 +80,7 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-14",
-    "notes": "Google SSO live; key created (shown in the table, 20 chars); selector-mode readKey did not capture on the get run (key under the scan minimum) - needs a human finish-by-hand or a selector fix. Check 403 on bogus."
+    "notes": "Google SSO live; keys created and shown in the table (20 alnum chars). Capture pending: the engine fill now fires the execCommand pipeline and the pattern feeds keyRegex, but the create form's submit still no-ops in job runs (one diagnostic pass left); drive readkey --key-regex added. Check 403 on bogus. A human can finish-by-hand (paste box) anytime."
   },
   "docs": ["https://docs.maptiler.com/"]
 }
