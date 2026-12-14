@@ -18,7 +18,7 @@
     {
       "action": "click",
       "selector": null,
-      "text": "New API key",
+      "text": "New key",
       "note": "Opens the new-key form"
     },
     {
