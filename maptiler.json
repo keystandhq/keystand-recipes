@@ -30,15 +30,30 @@
       "note": "The account's one existing key: the link in the first cell of the keys table's one row (the full 20-character key, in plain text; patterns/maptiler.json gives its shape). The selector must match exactly one element, else nothing is read"
     }
   ],
+  "revoke": {
+    "mode": "page",
+    "rowButton": "Revoke",
+    "confirmButton": "Revoke",
+    "confirmPageText": "Are you sure you want to revoke this key\\??",
+    "note": "The keys table's row has a Revoke LINK (to /account/keys/<key id>/revoke, the key id a UUID in the path: that is the row's site key id) that opens a page asking 'Are you sure you want to revoke this key?' with one Revoke button. mode page: the engine takes the link from the matched row, opens it, checks that page and presses that one button; the row must be gone from the keys list afterwards."
+  },
+  "oneKey": true,
+  "create": {
+    "url": "https://cloud.maptiler.com/account/keys/new",
+    "nameSelector": "input[name=name]",
+    "submit": "Create",
+    "keySelector": "table tr td:first-child a",
+    "note": "Only for keystand rotate: the free plan allows one active key, so the old key is revoked first, then this form makes the new one (name = the ledger label). nameSelector and submit are the create form's name field and its one button; UNVERIFIED on the live site until the first rotate run."
+  },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-14T00:00:00Z",
   "verified": {
     "level": "minted",
     "at": "2026-12-14",
-    "notes": "Google SSO live; the keys table shows the account's key in full (20 alphanumeric characters) in the first cell's link. This one-key recipe (readKey existing from that cell) is unit-tested only: the live keystand get run with it is pending."
+    "notes": "Google SSO live; the keys table shows the account's key in full (20 alphanumeric characters) in the first cell's link. This one-key recipe (readKey existing from that cell) is unit-tested only: the live keystand get run with it is pending. The revoke (mode page) and create sections are written from the site's pages and tested against a fake site only."
   },
   "docs": [
     "https://docs.maptiler.com/"
   ],
-  "note": "One active key per account (free plan): this recipe never creates one, it only reads the account's existing key from the keys table. If the account has no key yet, the user creates one by hand at https://cloud.maptiler.com/account/keys/new and runs keystand get maptiler again. No automatic check (the API takes the key only as a URL query parameter), so a delivered key reads 'validity unknown'. No engine revoke: revoking is the human's, on the site."
+  "note": "One active key per account (free plan): get never creates one, it only reads the account's existing key from the keys table. If the account has no key yet, the user creates one by hand at https://cloud.maptiler.com/account/keys/new and runs keystand get maptiler again. No automatic check (the API takes the key only as a URL query parameter), so a delivered key reads 'validity unknown'. Revoke is row-scoped (mode page); rotate revokes the old key first and then creates the new one (oneKey + create)."
 }
