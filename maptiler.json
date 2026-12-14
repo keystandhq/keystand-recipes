@@ -1,0 +1,69 @@
+{
+  "site": "maptiler",
+  "kind": "browser",
+  "domains": [
+    "maptiler.com",
+    "cloud.maptiler.com",
+    "api.maptiler.com"
+  ],
+  "envVar": "MAPTILER_API_KEY",
+  "startUrl": "https://cloud.maptiler.com/account/keys/",
+  "keysPage": "https://cloud.maptiler.com/account/keys/",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com",
+    "/sign-in"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "New API key",
+      "note": "Opens the new-key form"
+    },
+    {
+      "action": "fill",
+      "selector": "input[type='text'], input[name='name']",
+      "value": "{label}",
+      "note": "Key title"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "Creates the key; the full 20-char key shows in the keys table row"
+    },
+    {
+      "action": "readKey",
+      "prefix": null,
+      "selector": "td, .key",
+      "note": "Selector-mode: the key is the first cell of the new row (20 alnum chars, under the generic scan minimum)"
+    }
+  ],
+  "check": {
+    "url": "https://api.maptiler.com/maps/basic-v2/tiles.json?key={key}",
+    "header": null,
+    "value": "{key}",
+    "note": "Query-param key; 401/403 on bogus"
+  },
+  "revoke": {
+    "rowText": "{label} ({last4})",
+    "rowButton": "Revoke",
+    "rowButtonSelector": "button",
+    "menuItem": null,
+    "nativeConfirm": null,
+    "confirmButton": "Revoke",
+    "note": "Row Revoke button (confirm shape to verify at lifecycle time)"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-14T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-14",
+    "notes": "Google SSO live; key created and shown in the table; selector-mode readKey (key is 20 chars, under the scan minimum). Check classification to verify on the get run."
+  },
+  "docs": [
+    "https://docs.maptiler.com/"
+  ]
+}
