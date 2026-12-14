@@ -18,52 +18,27 @@
     {
       "action": "click",
       "selector": null,
-      "text": "New key",
-      "note": "Opens the new-key form"
-    },
-    {
-      "action": "fill",
-      "selector": "input[type='text'], input[name='name']",
-      "value": "{label}",
-      "note": "Key title"
-    },
-    {
-      "action": "click",
-      "selector": null,
-      "text": "Create",
+      "text": "API keys",
       "mints": true,
-      "note": "Creates the key; the full 20-char key shows in the keys table row"
+      "note": "The account's nav link to this same keys page: it creates nothing. Marked mints so a failure after it is finish-by-hand. NEVER click 'New key' or 'Create': the free plan allows one active key per account, so Create only shows 'You are not allowed to have more than 1 active keys.'"
     },
     {
       "action": "readKey",
       "prefix": null,
-      "selector": "td, .key",
-      "note": "Selector-mode: the key is the first cell of the new row (20 alnum chars, under the generic scan minimum)"
+      "selector": "table tr td:first-child a",
+      "existing": true,
+      "note": "The account's one existing key: the link in the first cell of the keys table's one row (the full 20-character key, in plain text; patterns/maptiler.json gives its shape). The selector must match exactly one element, else nothing is read"
     }
   ],
-  "check": {
-    "url": "https://api.maptiler.com/maps/basic-v2/tiles.json?key={key}",
-    "header": "key",
-    "value": "{key}",
-    "note": "Query-param key; 401/403 on bogus"
-  },
-  "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Revoke",
-    "rowButtonSelector": "button",
-    "menuItem": null,
-    "nativeConfirm": null,
-    "confirmButton": "Revoke",
-    "note": "Row Revoke button (confirm shape to verify at lifecycle time)"
-  },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-14T00:00:00Z",
   "verified": {
     "level": "minted",
     "at": "2026-12-14",
-    "notes": "Google SSO live; keys created and shown in the table (20 alnum chars). Capture pending: the engine fill now fires the execCommand pipeline and the pattern feeds keyRegex, but the create form's submit still no-ops in job runs (one diagnostic pass left); drive readkey --key-regex added. Check 403 on bogus. A human can finish-by-hand (paste box) anytime."
+    "notes": "Google SSO live; the keys table shows the account's key in full (20 alphanumeric characters) in the first cell's link. This one-key recipe (readKey existing from that cell) is unit-tested only: the live keystand get run with it is pending."
   },
   "docs": [
     "https://docs.maptiler.com/"
-  ]
+  ],
+  "note": "One active key per account (free plan): this recipe never creates one, it only reads the account's existing key from the keys table. If the account has no key yet, the user creates one by hand at https://cloud.maptiler.com/account/keys/new and runs keystand get maptiler again. No automatic check (the API takes the key only as a URL query parameter), so a delivered key reads 'validity unknown'. No engine revoke: revoking is the human's, on the site."
 }
