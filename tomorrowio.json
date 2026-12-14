@@ -8,7 +8,7 @@
   ],
   "envVar": "TOMORROWIO_API_KEY",
   "startUrl": "https://app.tomorrow.io/home",
-  "keysPage": "https://app.tomorrow.io/home",
+  "keysPage": "https://app.tomorrow.io/development/keys",
   "loginPatterns": [
     "/signin",
     "/signup",
@@ -16,54 +16,40 @@
   ],
   "steps": [
     {
-      "action": "click",
-      "selector": null,
-      "text": "With Google",
-      "note": "The sign-up page's Google button: account auto-created on first OAuth; subsequent runs sign straight in"
-    },
-    {
       "action": "goto",
       "url": "https://app.tomorrow.io/home",
-      "note": "The home page shows the account's single API key in the 'Your API Key: <key>' button"
+      "note": "After sign-in the account can land on /development instead; this normalizes to the home page that carries the 'Manage API Keys' button"
     },
     {
       "action": "click",
       "selector": null,
-      "text": "Your API Key",
+      "text": "Manage API Keys",
       "mints": true,
-      "note": "The button whose label carries the key; marked mints so the run treats this as the key event"
+      "note": "The home page button that navigates to /development/keys. It creates nothing (the account's single key already exists); marked mints because a recipe needs one mints click, and a failure after it is finish-by-hand. NEVER click 'Your API Key': that button copies the key to the clipboard, which the engine must not read"
     },
     {
       "action": "readKey",
       "prefix": null,
-      "selector": "button",
+      "selector": "input[name=api-key]",
       "existing": true,
-      "note": "One key per account (engine 10 existing pattern); the button's accessible name carries the 32-char key"
+      "note": "The keys table's one row shows the key in a disabled password-type input named api-key (display-masked; its value is the full 32-character key). Not a sign-in field (no password autocomplete), so the engine reads its value. The selector must match exactly one element, else nothing is read"
     }
   ],
   "check": {
-    "url": "https://api.tomorrow.io/v4/timelines?location=40.7,-74.0&apikey={key}",
-    "header": "key",
+    "url": "https://api.tomorrow.io/v4/timelines?location=40.7,-74.0&fields=temperature",
+    "header": "apikey",
     "value": "{key}",
-    "note": "Query-param key (header 'key' also accepted); 401 on bogus"
-  },
-  "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Delete",
-    "rowButtonSelector": "button",
-    "menuItem": null,
-    "nativeConfirm": null,
-    "confirmButton": "Delete",
-    "note": "The keys page row (My API Key) with its action buttons; single key per account"
+    "note": "Static URL (the check template never substitutes {key} into the URL): the key rides in the apikey header; 401 on bogus, 200 with a valid one. fields is required or the endpoint 400s before auth. The apikey query param works too but is unusable here"
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-14T00:00:00Z",
   "verified": {
     "level": "minted",
     "at": "2026-12-14",
-    "notes": "Google SSO signup live (account auto-created, Welcome Indraneel shown); the single API key visible on home. Capture via readKey.existing pending a get-run verify. Check 401 on bogus."
+    "notes": "Google SSO signup live (account auto-created on first OAuth). The keys page's one row keeps the key in a disabled password-type input named api-key; readKey.existing reads its value; the check (GET /v4/timelines, apikey) proved the delivered key live. No revoke section: the row shows no delete control (an eye/copy pair and an on/off toggle only)."
   },
   "docs": [
     "https://docs.tomorrow.io/"
-  ]
+  ],
+  "note": "One key per account. get never creates: the run signs in with Google SSO if needed, lands on home, clicks 'Manage API Keys' and reads the key row's masked input. The home page's 'Your API Key: <key>' button copies the key to the clipboard and is never clicked by a run."
 }
