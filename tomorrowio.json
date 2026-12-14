@@ -19,8 +19,7 @@
       "action": "click",
       "selector": null,
       "text": "With Google",
-      "note": "The sign-up page's Google button (sign in first if an account exists): account auto-created on first OAuth",
-      "mints": true
+      "note": "The sign-up page's Google button: account auto-created on first OAuth; subsequent runs sign straight in"
     },
     {
       "action": "goto",
@@ -28,11 +27,18 @@
       "note": "The home page shows the account's single API key in the 'Your API Key: <key>' button"
     },
     {
+      "action": "click",
+      "selector": null,
+      "text": "Your API Key",
+      "mints": true,
+      "note": "The button whose label carries the key; marked mints so the run treats this as the key event"
+    },
+    {
       "action": "readKey",
       "prefix": null,
       "selector": "button",
       "existing": true,
-      "note": "One key per account, shown on home (engine 10 existing pattern); the button's accessible name carries the 32-char key; the keys page shows it masked in a disabled input"
+      "note": "One key per account (engine 10 existing pattern); the button's accessible name carries the 32-char key"
     }
   ],
   "check": {
