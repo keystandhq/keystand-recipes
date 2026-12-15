@@ -14,23 +14,6 @@
   ],
   "steps": [
     {
-      "type": "click",
-      "selectors": [
-        ["aria/Continue with Google"],
-        ["text/Continue with Google"]
-      ],
-      "keystand": {
-        "note": "Sign-in and account creation in one step (no passwords)"
-      }
-    },
-    {
-      "type": "navigate",
-      "url": "https://llm.kiwi/api-keys",
-      "keystand": {
-        "note": "Keys page (also reachable from the dashboard)"
-      }
-    },
-    {
       "type": "customStep",
       "name": "keystand.fill",
       "parameters": {
@@ -85,5 +68,8 @@
     "at": "2026-12-11",
     "notes": "Full lifecycle live: Google SSO (account auto-created), key created on the api-keys page, sk_kiwi_ captured from the shown-once dialog, delivered to Keychain and .env, check classification verified (401 invalid_api_key), revoked via card Revoke + alertdialog, card confirmed removed."
   },
-  "docs": ["https://llm.kiwi/docs"]
+  "docs": ["https://llm.kiwi/docs"],
+  "signIn": {
+    "sso": ["google"]
+  }
 }

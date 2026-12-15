@@ -13,17 +13,6 @@
   ],
   "steps": [
     {
-      "action": "click",
-      "selector": null,
-      "text": "Continue with Google",
-      "note": "Sign-in and account creation in one step (no passwords)"
-    },
-    {
-      "action": "goto",
-      "url": "https://llm.kiwi/api-keys",
-      "note": "Keys page (also reachable from the dashboard)"
-    },
-    {
       "action": "fill",
       "selector": "input[type='text'], input[placeholder*='name'], input[name*='name']",
       "value": "{label}",
@@ -69,5 +58,10 @@
   },
   "docs": [
     "https://llm.kiwi/docs"
-  ]
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  }
 }

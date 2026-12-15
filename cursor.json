@@ -2,7 +2,8 @@
   "site": "cursor",
   "domains": [
     "grok.com",
-    "cursor.com"
+    "cursor.com",
+    "accounts.x.ai"
   ],
   "envVar": "CURSOR_API_KEY",
   "startUrl": "https://grok.com/dashboard/api-keys",
@@ -85,5 +86,10 @@
   "expiry": {
     "days": 180,
     "note": "Dialog default observed live: 180 days (recommended); options per docs 30 days, 90 days, 180 days, 1 year, or never."
+  },
+  "signIn": {
+    "sso": [
+      "google"
+    ]
   }
 }

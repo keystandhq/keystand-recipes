@@ -2,7 +2,8 @@
   "site": "lumalabs",
   "domains": [
     "platform.lumalabs.ai",
-    "agents.lumalabs.ai"
+    "agents.lumalabs.ai",
+    "auth.lumalabs.ai"
   ],
   "envVar": "LUMA_AGENTS_API_KEY",
   "envAliases": [
@@ -65,5 +66,10 @@
     "header": "Authorization",
     "value": "Bearer {key}",
     "note": "Free list of uploaded files: real key 200, bogus 401. Base URL from the official luma-agents SDK (the old api.lumalabs.ai/dream-machine API rejects these keys)."
+  },
+  "signIn": {
+    "sso": [
+      "google"
+    ]
   }
 }
