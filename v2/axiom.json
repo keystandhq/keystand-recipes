@@ -7,13 +7,35 @@
     "api.axiom.co"
   ],
   "envVar": "AXIOM_API_TOKEN",
-  "startUrl": "https://app.axiom.co/",
-  "keysPage": "https://app.axiom.co/",
+  "startUrl": "https://app.axiom.co/settings/api-tokens",
+  "keysPage": "https://app.axiom.co/settings/api-tokens",
   "loginPatterns": [
     "/login",
     "accounts.google.com"
   ],
   "steps": [
+    {
+      "type": "change",
+      "selectors": [
+        ["form:has(input[name='edgeDeployment']) input[name='name']"]
+      ],
+      "value": "Personal",
+      "keystand": {
+        "optional": true,
+        "note": "a new account's 'Start here: New organization' form (name + edge deployment); skipped once the org exists"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create org"],
+        ["text/Create org"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "then Axiom asks two required survey questions (role, company size) on /<org>/onboarding: the human's, once"
+      }
+    },
     {
       "type": "click",
       "selectors": [
@@ -21,7 +43,7 @@
         ["text/New API token"]
       ],
       "keystand": {
-        "note": "Opens the New API token dialog with Name, Description, Expiration, and Permissions fields"
+        "note": "opens the full page /<org>/settings/api-tokens/new (not a dialog since 2026-12)"
       }
     },
     {
@@ -29,10 +51,9 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["[role='dialog'] input[name='name'], [role='dialog'] input"]
+          ["form input[name='name']"]
         ],
-        "value": "{label}",
-        "note": "Token name in the create dialog"
+        "value": "{label}"
       }
     },
     {
@@ -43,15 +64,25 @@
           ["aria/Create token"],
           ["text/Create token"]
         ],
-        "note": "Submits dialog; token shown once in View API token dialog"
+        "note": "the page header's Create token (Basic permissions: ingest only, the default)"
       }
     },
     {
       "type": "customStep",
       "name": "keystand.readKey",
       "parameters": {
-        "prefix": "xaat_",
-        "note": "Extracts the xaat_ prefixed token from the shown-once dialog"
+        "prefix": "xaat-",
+        "note": "tokens start xaat- (hyphen) since 2026-12; shown in the 'View API token' dialog"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the dialog and returns to the list, where the new row is pinned at creation"
       }
     }
   ],
@@ -62,20 +93,26 @@
     "note": "GET /v1/datasets with Bearer token; 200 on valid, 401 on invalid"
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Delete token",
-    "rowButtonSelector": "button[aria-label*='Delete']",
-    "menuItem": null,
+    "rowText": "{label}",
+    "rowButton": null,
+    "rowButtonSelector": "button[aria-label^='Actions for']",
+    "menuItem": [
+      "Delete token",
+      "Delete"
+    ],
     "nativeConfirm": null,
-    "confirmButton": "Delete token",
+    "confirmButton": [
+      "Delete token",
+      "Delete"
+    ],
     "note": "2026-12-10 live: row Delete token button opens confirm dialog. Proven: token revoked, row confirmed gone."
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
     "level": "lifecycle",
-    "at": "2026-12-10",
-    "notes": "Full lifecycle live: Google SSO, New API token dialog, xaat_ token created, Delete token with confirm dialog, row confirmed gone."
+    "at": "2026-12-15",
+    "notes": "Full lifecycle live on Windows 11 (engine 13): optional new-org steps skipped on an account that has its org, New API token opens /<org>/settings/api-tokens/new, Create token, xaat- token read from the View API token dialog, Done, row pinned at creation (keys-page after picture), check GET /v1/datasets valid, reuse, revoke via the row's Actions menu -> Delete, row gone. A brand-new account: org created by the optional steps, then Axiom's two required survey questions are the human's (once)."
   },
   "docs": ["https://axiom.co/docs/integrate/api-tokens"]
 }
