@@ -65,14 +65,14 @@
     "rowButton": "Delete",
     "confirmType": "{label}",
     "confirmButton": "Delete",
-    "note": "Token rows on Settings > Integrations show the name and a masked token (first4...last4); Delete opens a confirm dialog that needs the exact token name typed (revoke.confirmType, engine 7), then its Delete button"
+    "note": "Token rows on Settings > Integrations show the name and a masked token; Delete opens a confirm dialog that needs the exact token name typed (revoke.confirmType), then its Delete button"
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-08T00:00:00Z",
   "verified": {
     "level": "minted",
     "at": "2026-12-08",
-    "notes": "Live: signed up via Google SSO (drive flow), minted a 46-char token through the recorded drive steps (shown once in a dialog), delivered to .env. Revoke attempted 2026-12-09: confirm dialog requires typing exact token name (blocked by drive safety filter on digit-containing labels)."
+    "notes": "Live: signed up via Google SSO (drive flow), minted a 46-char token through the recorded drive steps (shown once in a dialog), delivered to .env. Revoke proven 2026-12-15: Delete on the row, the token's exact name typed in the confirm dialog (revoke.confirmType), Delete; row gone. A later mint ran but readKey found no key (a token was made and not read), so the mint step still needs a look."
   },
   "expiry": {
     "days": 90,
