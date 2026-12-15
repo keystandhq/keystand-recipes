@@ -80,10 +80,16 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "minted",
+    "level": "lifecycle",
     "at": "2026-12-15",
-    "notes": "Google SSO (already signed in), basic consent. Minted live through the recipe (30 days) and the key read. No revoke: rows show only the key head (am_us_xxxxxx), no tail, so Keystand cannot pin the row; delete by hand ('Delete key: NAME' on the row)."
+    "notes": "Google SSO (already signed in), basic consent. Minted live through the recipe (30 days), key read, revoked through the row's Delete key button and confirmed gone. The row is found by the key's name (the rows show only the key head), so the label must be unique on the page."
   },
   "docs": ["https://docs.agentmail.to/api-reference"],
-  "note": "AgentMail console API key, full access in the organization, 30 days."
+  "note": "AgentMail console API key, full access in the organization, 30 days.",
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete key",
+    "confirmButton": "Delete",
+    "note": "Each row has 'Delete key: NAME'; found by the name Keystand chose"
+  }
 }
