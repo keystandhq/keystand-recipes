@@ -1,7 +1,7 @@
 {
- "commit": "7c5e385335978a5fea2b2e74aa501b67e61f35d2",
+ "commit": "a91a6f5fada3b45fa39db290c6584fd1b647aeab",
  "format": 1,
- "generatedAt": "2026-12-15T12:30:00Z",
+ "generatedAt": "2026-12-15T14:09:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5368,8 +5368,8 @@
    "verified": "minted"
   },
   "supabase": {
-   "hash": "sha256:30e8a78508958c0561e7699fdce24f81004442519ad07a2d2e456df098f702ac",
-   "minEngine": 2,
+   "hash": "sha256:a9afde489962b470e82605fc0e3d173886bd3046764d54ccb3d2a89dab9aaf82",
+   "minEngine": 3,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -5393,9 +5393,6 @@
      "accounts.google.com",
      "github.com/login"
     ],
-    "perms": [
-     "read-only"
-    ],
     "revoke": {
      "confirmButton": "Delete",
      "menuItem": "Delete token",
@@ -5414,6 +5411,16 @@
       "action": "fill",
       "selector": "input[name=\"tokenName\"]",
       "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "7 days Recommended"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "textRe": "{scope:expiry|7 days}(?:\\s+Recommended)?"
      },
      {
       "action": "click",
@@ -5443,7 +5450,7 @@
      {
       "action": "click",
       "selector": null,
-      "text": "Read-only"
+      "textRe": "{scope:preset|Read-only}(?:\\s.*)?"
      },
      {
       "action": "click",
@@ -5463,7 +5470,167 @@
      }
     ],
     "verified": {
-     "at": "2026-12-05",
+     "at": "2026-12-15",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "supabase-publishable": {
+   "hash": "sha256:d36e64e77130292f673b261a28cc0037fb7df0e2e708abd6d7a456aeb633fcf3",
+   "minEngine": 7,
+   "recipe": {
+    "domains": [
+     "supabase.com"
+    ],
+    "envVar": "SUPABASE_PUBLISHABLE_KEY",
+    "keysPage": "https://supabase.com/dashboard/organizations",
+    "labelFormat": "snake",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/sign-in",
+     "/sign-up",
+     "/login",
+     "github.com/login"
+    ],
+    "revoke": {
+     "confirmButton": "Yes, irreversibly delete this API key",
+     "confirmType": "{label}",
+     "menuItem": "Delete API key",
+     "nativeConfirm": null,
+     "rowButton": "More actions",
+     "rowText": "{label}"
+    },
+    "site": "supabase-publishable",
+    "startUrl": "https://supabase.com/dashboard/organizations",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "textRe": "{scope:org}(?:\\s.*)?"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "textRe": "{scope:project}(?:\\s.*)?"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Project Settings"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "textRe": "New publishable key"
+     },
+     {
+      "action": "fill",
+      "selector": "input[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "textRe": "Create Publishable API key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "sb_publishable_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "supabase-secret": {
+   "hash": "sha256:6ef538225d251e529d0e65925d53d2fa897ea7b3d74b2ebf4d3201ef986862e7",
+   "minEngine": 9,
+   "recipe": {
+    "domains": [
+     "supabase.com"
+    ],
+    "envVar": "SUPABASE_SECRET_KEY",
+    "keysPage": "https://supabase.com/dashboard/organizations",
+    "labelFormat": "snake",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/sign-in",
+     "/sign-up",
+     "/login",
+     "github.com/login"
+    ],
+    "revoke": {
+     "confirmButton": "Yes, irreversibly delete this API key",
+     "confirmType": "{label}",
+     "menuItem": "Delete API key",
+     "nativeConfirm": null,
+     "rowButton": "More actions",
+     "rowText": "{label}"
+    },
+    "site": "supabase-secret",
+    "startUrl": "https://supabase.com/dashboard/organizations",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "textRe": "{scope:org}(?:\\s.*)?"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "textRe": "{scope:project}(?:\\s.*)?"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Project Settings"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "textRe": "New secret key"
+     },
+     {
+      "action": "fill",
+      "selector": "input[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "textRe": "Create API key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "sb_secret_",
+      "reveal": {
+       "scope": "row",
+       "text": "Reveal API key"
+      },
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
      "level": "lifecycle"
     }
    },
@@ -6586,5 +6753,5 @@
    "verified": "lifecycle"
   }
  },
- "version": 202612151230
+ "version": 202612151409
 }
