@@ -86,7 +86,6 @@
   "revoke": {
     "rowText": "{label} standard{last4}",
     "rowButton": "Actions",
-    "rowButtonSelector": null,
     "menuItem": "Delete",
     "nativeConfirm": null,
     "confirmButton": "Delete",
