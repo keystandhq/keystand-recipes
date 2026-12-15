@@ -1,0 +1,88 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "convex",
+  "kind": "browser",
+  "domains": [
+    "convex.dev",
+    "dashboard.convex.dev",
+    "auth.convex.dev",
+    "api.convex.dev"
+  ],
+  "envVar": "CONVEX_ACCESS_TOKEN",
+  "startUrl": "https://dashboard.convex.dev/team/settings/access-tokens",
+  "keysPage": "https://dashboard.convex.dev/team/settings/access-tokens",
+  "loginPatterns": [
+    "auth.convex.dev",
+    "accounts.google.com",
+    "/login"
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create Token"],
+        ["text/Create Token"]
+      ],
+      "keystand": {
+        "note": "Opens the Create Team Access Token panel (no key yet). A team access token can do what the signed-in member can do on the team"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#tokenName"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/No expiration"],
+        ["text/No expiration"]
+      ],
+      "keystand": {
+        "note": "Expiration select; options 1 hour, 24 hours, 7, 30, 90 days, 1 year"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/30 days"],
+        ["text/30 days"]
+      ]
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Save"],
+          ["text/Save"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {}
+    }
+  ],
+  "expiry": {
+    "days": 30
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Google SSO (auth.convex.dev), basic consent; a one-time Terms checkbox + Continue appears on a brand-new account (accept by hand). Minted live through the recipe (30 days expiry) and the key read. No check (api.convex.dev/v1/token_details untried) and no revoke: the token list shows only the name, so Keystand cannot pin the row; delete by hand (Delete on the row)."
+  },
+  "docs": ["https://docs.convex.dev/management-api"],
+  "note": "Convex team access token (Management API), 30 days."
+}
