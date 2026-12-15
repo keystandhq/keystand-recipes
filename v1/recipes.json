@@ -1,7 +1,7 @@
 {
- "commit": "a91a6f5fada3b45fa39db290c6584fd1b647aeab",
+ "commit": "93d67128f5d1240c33e90f5b2c3bf1405085e160",
  "format": 1,
- "generatedAt": "2026-12-15T14:34:00Z",
+ "generatedAt": "2026-12-15T14:58:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1427,7 +1427,7 @@
    "verified": "minted"
   },
   "cursor": {
-   "hash": "sha256:02c26a9b97dee7cc16198e616207d130648115a341e6b2f527e7b0e47e6d360e",
+   "hash": "sha256:655cd70a99527f52d9bd6192af978c9cb8c4eb83cea388c5dfb60f0581c27385",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -1437,7 +1437,8 @@
     },
     "domains": [
      "grok.com",
-     "cursor.com"
+     "cursor.com",
+     "accounts.x.ai"
     ],
     "envVar": "CURSOR_API_KEY",
     "expiry": {
@@ -1463,6 +1464,11 @@
      "nativeConfirm": null,
      "rowButton": "Actions",
      "rowButtonSelector": "button[data-slot=\"table-row-actions\"]"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
     },
     "site": "cursor",
     "startUrl": "https://grok.com/dashboard/api-keys",
@@ -2912,7 +2918,7 @@
    "verified": "lifecycle"
   },
   "hyperbolic": {
-   "hash": "sha256:e5f87bd55ecbbdd14f4f58553c36d7cf405fb1c7930169e3949a5e7afae0ecee",
+   "hash": "sha256:8c50cfdbe8cb727a13958f0ffbd69475361a959cea14cb12360d1c7f064237b8",
    "minEngine": 9,
    "recipe": {
     "domains": [
@@ -2938,9 +2944,19 @@
     "steps": [
      {
       "action": "click",
-      "mints": true,
       "selector": null,
       "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=dialog] input[placeholder*='CI deploys'], [role=dialog] input[type='text']",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create Key"
      },
      {
       "action": "readKey",
@@ -3396,7 +3412,7 @@
    "verified": "minted"
   },
   "llmkiwi": {
-   "hash": "sha256:672f5b8a5e250d771612a0c05c416aab5f59b9fe9dac9cbc853f6931ed3a6e23",
+   "hash": "sha256:622206ca42b1cecafcf0046cb4075f2c25e65d5aba36c37a9d749550e6e67e0e",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3426,18 +3442,14 @@
      "rowButtonSelector": "button",
      "rowText": "{label} ({last4})"
     },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
     "site": "llmkiwi",
     "startUrl": "https://llm.kiwi/api-keys",
     "steps": [
-     {
-      "action": "click",
-      "selector": null,
-      "text": "Continue with Google"
-     },
-     {
-      "action": "goto",
-      "url": "https://llm.kiwi/api-keys"
-     },
      {
       "action": "fill",
       "selector": "input[type='text'], input[placeholder*='name'], input[name*='name']",
@@ -3463,7 +3475,7 @@
    "verified": "lifecycle"
   },
   "lumalabs": {
-   "hash": "sha256:04bfb33cc2b275d7c20051173933e3ad4aff9fc9e8d0a5f0ea5e6128dce007fa",
+   "hash": "sha256:4563d298bf3b8eb8f45b35951ac9424570588d5fff549037906306f32cffb43f",
    "minEngine": 3,
    "recipe": {
     "check": {
@@ -3473,7 +3485,8 @@
     },
     "domains": [
      "platform.lumalabs.ai",
-     "agents.lumalabs.ai"
+     "agents.lumalabs.ai",
+     "auth.lumalabs.ai"
     ],
     "envAliases": [
      "LUMAAI_API_KEY",
@@ -3495,6 +3508,11 @@
      "menuItem": null,
      "nativeConfirm": null,
      "rowButton": "Revoke"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
     },
     "site": "lumalabs",
     "startUrl": "https://platform.lumalabs.ai/keys",
@@ -6753,5 +6771,9 @@
    "verified": "lifecycle"
   }
  },
- "version": 202612151434
+ "release": {
+  "cli": "1.0.4",
+  "extension": "1.0.3"
+ },
+ "version": 202612151458
 }
