@@ -1,7 +1,7 @@
 {
- "commit": "d8e0d95bc6f9080e5e7515c179697500af2d65d5",
+ "commit": "8591251f68a9455dd78da755c13d6e82995483ad",
  "format": 1,
- "generatedAt": "2026-12-15T10:26:00Z",
+ "generatedAt": "2026-12-15T11:56:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -79,14 +79,12 @@
    "verified": "lifecycle"
   },
   "agnes": {
-   "hash": "sha256:a20a18326a8093793e665687f75f8a68780e2c50c9aea946ebb9795df7691595",
+   "hash": "sha256:12340e595131fb4f3a4a6073bff93d38313f992c882c245b6400b0cf38847b47",
    "minEngine": 4,
    "recipe": {
     "check": {
-     "body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"max_tokens\":1}",
      "header": "Authorization",
-     "method": "POST",
-     "url": "https://apihub.agnes-ai.com/v1/chat/completions",
+     "url": "https://apihub.agnes-ai.com/v1/models",
      "value": "Bearer {key}"
     },
     "domains": [
@@ -108,8 +106,8 @@
      "menuItem": null,
      "nativeConfirm": null,
      "rowButton": "delete",
-     "rowButtonSelector": "button",
-     "rowText": "{label} ({last4})"
+     "rowButtonSelector": "[aria-label='delete']",
+     "rowText": "{label}"
     },
     "site": "agnes",
     "startUrl": "https://platform.agnes-ai.com/settings/apiKeys",
@@ -117,17 +115,7 @@
      {
       "action": "click",
       "selector": null,
-      "text": "Continue with Google"
-     },
-     {
-      "action": "click",
-      "selector": null,
-      "text": "API Keys"
-     },
-     {
-      "action": "click",
-      "selector": null,
-      "text": "New API Key"
+      "text": "Create new secret key"
      },
      {
       "action": "fill",
@@ -138,23 +126,28 @@
       "action": "click",
       "mints": true,
       "selector": null,
-      "text": "Create"
+      "text": "Save"
      },
      {
       "action": "readKey",
       "prefix": "sk-",
-      "selector": null
+      "selector": "[role='dialog'] input"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Confirm"
      }
     ],
     "verified": {
-     "at": "2026-12-11",
+     "at": "2026-12-15",
      "level": "lifecycle"
     }
    },
    "verified": "lifecycle"
   },
   "airtable": {
-   "hash": "sha256:7479992a94307ce2005d86513c8b00d1158c2d83ff89a0c25c0c066b1aa2f257",
+   "hash": "sha256:1389b4e7b4f76e272841f8560e9256ab707019755c262a52c75ddc26421437ab",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -179,8 +172,8 @@
      "menuItem": "Delete token",
      "nativeConfirm": null,
      "rowButton": "Open overflow menu",
-     "rowButtonSelector": "button[aria-label='Open overflow menu']",
-     "rowText": "{label} patBsS{last4}"
+     "rowButtonSelector": "[aria-label='Open overflow menu']",
+     "rowText": "{label}"
     },
     "site": "airtable",
     "startUrl": "https://airtable.com/create/tokens",
@@ -4232,7 +4225,7 @@
    "verified": "minted"
   },
   "parallel": {
-   "hash": "sha256:d2bc549dee97d59a0b25bce02680f2a6e17edc3cd074ad3c5967d62370046003",
+   "hash": "sha256:4c090317582383e082d67ecf9d7593f7892adb039378b53d24f4ffd0798b5e1f",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -4259,7 +4252,7 @@
      "nativeConfirm": null,
      "rowButton": "Open menu",
      "rowButtonSelector": "button[aria-label='Open menu']",
-     "rowText": "{label} Bm****{last4}"
+     "rowText": "{label}"
     },
     "site": "parallel",
     "startUrl": "https://platform.parallel.ai/settings?tab=api-keys",
@@ -6511,5 +6504,5 @@
    "verified": "lifecycle"
   }
  },
- "version": 202612151026
+ "version": 202612151156
 }
