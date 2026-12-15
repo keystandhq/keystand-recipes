@@ -3,7 +3,9 @@
   "kind": "browser",
   "domains": [
     "xata.io",
-    "console.xata.io"
+    "console.xata.io",
+    "api.xata.tech",
+    "xata.tech"
   ],
   "envVar": "XATA_API_KEY",
   "startUrl": "https://console.xata.io/account/api-keys",
@@ -16,14 +18,25 @@
     {
       "action": "click",
       "selector": null,
-      "text": "Create key",
-      "note": "Opens the Create API key dialog (account menu > API keys)"
+      "text": "New API Key",
+      "note": "Opens the New API key form on the page (no key yet)"
     },
     {
       "action": "fill",
-      "selector": "input:not([type='checkbox'])",
+      "selector": "#name",
       "value": "{label}",
       "note": "Key name"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "No expiration",
+      "note": "Expiration select; options No expiration, 1 day, 1 week, 1 month, 1 year, Custom (each shows its date)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "1 month"
     },
     {
       "action": "click",
@@ -40,28 +53,29 @@
     }
   ],
   "check": {
-    "url": "https://api.xata.io/workspaces",
-    "header": "x-api-key",
-    "value": "{key}",
-    "note": "PENDING: api.xata.io no longer resolves after the platform pivot - no live check endpoint. Restore when Xata ships a public API base."
+    "url": "https://api.xata.tech/organizations",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Lists the key's organizations: 200 with a valid key, 401 with a bogus one (the old api.xata.io host is gone)"
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Open menu",
-    "rowButtonSelector": "button",
+    "rowText": "{label}",
+    "rowButtonSelector": "button[aria-haspopup=menu]",
     "menuItem": "Delete",
-    "nativeConfirm": null,
     "confirmButton": "Delete",
-    "note": "Row menu > Delete > confirm Delete. Verified gone 2026-12-12."
+    "note": "Row menu (the dropdown trigger, no text) > Delete > confirm Delete; the row is found by the key's name"
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-12T00:00:00Z",
   "verified": {
-    "level": "minted",
-    "at": "2026-12-12",
-    "notes": "Mint + delivery live: Google SSO (account menu > API keys), xau_ captured from the dialog, delivered to Keychain and .env, revoked and row confirmed gone. No live check endpoint (api.xata.io gone after the pivot)."
+    "level": "lifecycle",
+    "at": "2026-12-15",
+    "notes": "Google SSO. Minted live through the recipe (1 month), key read, check valid (api.xata.tech/organizations), revoked through the row menu and confirmed gone, twice. The row is found by the key's name (the rows show only the key's last 3 characters)."
   },
   "docs": [
     "https://xata.io/docs"
-  ]
+  ],
+  "expiry": {
+    "days": 30
+  }
 }

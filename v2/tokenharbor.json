@@ -15,27 +15,6 @@
   ],
   "steps": [
     {
-      "type": "click",
-      "selectors": [
-        ["aria/18 years old"],
-        ["text/18 years old"],
-        ["[type='checkbox'], input[type='checkbox']"]
-      ],
-      "keystand": {
-        "note": "Sign-up requires the age confirmation checkbox before Continue with Google"
-      }
-    },
-    {
-      "type": "click",
-      "selectors": [
-        ["aria/Continue with Google"],
-        ["text/Continue with Google"]
-      ],
-      "keystand": {
-        "note": "Google SSO on tokenharbor.ai"
-      }
-    },
-    {
       "type": "navigate",
       "url": "https://tokenharbor.ai/dashboard/api-keys",
       "keystand": {
@@ -57,7 +36,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input[type='text'], input[name='label']"]
+          ["input[placeholder*='Cursor']"]
         ],
         "value": "{label}",
         "note": "Label field"
@@ -97,7 +76,16 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-11",
-    "notes": "Mint + revoke verified live: Google SSO (age checkbox first), thk_live_ key created via + New key inline form and shown-once dialog, delivered to Keychain and .env, revoked via card Revoke > 'Revoke this key?' dialog, card confirmed removed. NOT lifecycle yet: api.tokenharbor.ai does not resolve (2026-12-11), so no check endpoint could be verified; retry when the API goes live."
+    "notes": "Mint + revoke verified live earlier (Google SSO, thk_live_ key, card Revoke > 'Revoke this key?'). Check endpoint found 2026-12-15: GET tokenharbor.ai/v1/models answers 401 without or with a bogus key (OpenAI-compatible API; api.tokenharbor.ai never resolved). The mint replay now stops after the create click with no key read (the recipe's sign-up steps were dropped; the page may have changed), so the lifecycle is not re-proven."
   },
-  "docs": ["https://tokenharbor.ai/docs"]
+  "docs": ["https://tokenharbor.ai/docs"],
+  "check": {
+    "url": "https://tokenharbor.ai/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "OpenAI-compatible model list: 200 with a valid key, 401 without or with a bogus one"
+  },
+  "signIn": {
+    "sso": ["google"]
+  }
 }
