@@ -62,10 +62,9 @@
       "parameters": {
         "selectors": [
           ["aria/Create"],
-          ["text/Create"],
-          ["[role='dialog'] button:has-text('Create')"]
+          ["text/Create"]
         ],
-        "note": "Creates the key; the dialog shows the full sk- value once with a Copy button"
+        "note": "Creates the key; the dialog shows the full sk- value once with a Copy button 2026-12-15: the old selector used Playwright's :has-text, which is not CSS; the engine fell back to the step's text."
       }
     },
     {

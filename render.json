@@ -35,9 +35,9 @@
     },
     {
       "action": "click",
-      "selector": "[role='dialog'] button:has-text('workspace')",
-      "text": null,
-      "note": "Selects the default / current workspace"
+      "selector": null,
+      "text": "workspace",
+      "note": "Selects the default / current workspace 2026-12-15: this step's selector was Playwright syntax (not CSS), so it could not match in the engine and had no text to fall back on; rewritten without a live run: RE-VERIFY before trusting the level."
     },
     {
       "action": "click",

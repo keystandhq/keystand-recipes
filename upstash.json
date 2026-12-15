@@ -49,7 +49,7 @@
   "revoke": {
     "rowText": "{label} ({last4})",
     "rowButton": "Delete",
-    "rowButtonSelector": "button:has-text('Delete')",
+    "rowButtonSelector": null,
     "menuItem": null,
     "nativeConfirm": null,
     "confirmButton": "OK",

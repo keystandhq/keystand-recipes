@@ -50,10 +50,11 @@
     {
       "type": "click",
       "selectors": [
-        ["[role='dialog'] button:has-text('workspace')"]
+        ["aria/workspace"],
+        ["text/workspace"]
       ],
       "keystand": {
-        "note": "Selects the default / current workspace"
+        "note": "Selects the default / current workspace 2026-12-15: this step's selector was Playwright syntax (not CSS), so it could not match in the engine and had no text to fall back on; rewritten without a live run: RE-VERIFY before trusting the level."
       }
     },
     {

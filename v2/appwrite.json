@@ -60,10 +60,9 @@
       "parameters": {
         "selectors": [
           ["aria/Create API key"],
-          ["text/Create API key"],
-          ["button[type='submit'], [role='dialog'] button:has-text('Create API key')"]
+          ["text/Create API key"]
         ],
-        "note": "Submits modal form; reveals 'API key created' dialog"
+        "note": "Submits modal form; reveals 'API key created' dialog 2026-12-15: the old selector used Playwright's :has-text, which is not CSS; the engine fell back to the step's text."
       }
     },
     {
@@ -87,7 +86,7 @@
   "revoke": {
     "rowText": "{label} standard{last4}",
     "rowButton": "Actions",
-    "rowButtonSelector": "button:has-text('Actions')",
+    "rowButtonSelector": null,
     "menuItem": "Delete",
     "nativeConfirm": null,
     "confirmButton": "Delete",

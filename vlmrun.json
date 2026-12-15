@@ -28,10 +28,10 @@
     },
     {
       "action": "click",
-      "selector": "[role='dialog'] button:has-text('Create')",
+      "selector": null,
       "text": "Create",
       "mints": true,
-      "note": "Creates the key; the dialog shows the full sk- value once"
+      "note": "Creates the key; the dialog shows the full sk- value once 2026-12-15: the old selector used Playwright's :has-text, which is not CSS; the engine fell back to the step's text."
     },
     {
       "action": "readKey",
