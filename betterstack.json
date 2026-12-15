@@ -1,0 +1,76 @@
+{
+  "site": "betterstack",
+  "domains": [
+    "betterstack.com",
+    "incidents.betterstack.com",
+    "uptime.betterstack.com",
+    "telemetry.betterstack.com"
+  ],
+  "envVar": "BETTERSTACK_API_TOKEN",
+  "startUrl": "https://betterstack.com/settings/global-api-tokens",
+  "keysPage": "https://betterstack.com/settings/global-api-tokens",
+  "loginPatterns": [
+    "/users/sign-in",
+    "/users/sign-up",
+    "/users/link"
+  ],
+  "signIn": {
+    "emailCode": {
+      "from": "betterstack.com"
+    }
+  },
+  "steps": [
+    {
+      "action": "fill",
+      "selector": "input[name*='name']",
+      "value": "{label}",
+      "note": "Token name field on /settings/global-api-tokens"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "Submits the Global API tokens form and adds a new row with masked display + Copy button"
+    },
+    {
+      "action": "readKey",
+      "prefix": null,
+      "selector": null,
+      "reveal": {
+        "scope": "row",
+        "text": "Copy"
+      },
+      "note": "The row shows a masked display (3 + bullets + 3) and a Copy button; clipboard-hook captures the 24-char token."
+    }
+  ],
+  "check": {
+    "url": "https://uptime.betterstack.com/api/v2/monitors",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /api/v2/monitors with Bearer token; 200 on valid, 401 on bogus"
+  },
+  "revoke": {
+    "rowButton": null,
+    "rowButtonSelector": "div:has(> svg use[href*='ellipsis'])",
+    "menuItem": [
+      "Remove",
+      "Revoke",
+      "Delete",
+      "Destroy"
+    ],
+    "nativeConfirm": "Are you sure",
+    "confirmButton": null,
+    "note": "Row ellipsis dropdown div -> Remove/Delete -> Rails native confirm('Are you sure...')."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "lifecycle",
+    "at": "2026-12-15",
+    "notes": "Full live lifecycle proven on engine 12: magic-link sign-up via authorization.betterstack.com (Ahoy ?url= unwrapped), keystand get betterstack minted on /settings/global-api-tokens and captured the 24-char alnum token via row Copy clipboard-hook (delivered to Keychain + .env), keystand check valid (HTTP 200 on uptime.betterstack.com/api/v2/monitors & telemetry.betterstack.com/api/v1/sources vs 401 bogus), keystand revoke <id> --yes clicked ellipsis dropdown -> menu -> accepted Rails native confirm('Are you sure'), verified row gone and deleted .env + Keychain."
+  },
+  "docs": [
+    "https://betterstack.com/docs/uptime/api/getting-started-with-uptime-api/"
+  ]
+}
