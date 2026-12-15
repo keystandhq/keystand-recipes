@@ -96,7 +96,7 @@
   "revoke": {
     "rowText": "{label}",
     "rowButton": "Open overflow menu",
-    "rowButtonSelector": "button[aria-label='Open overflow menu']",
+    "rowButtonSelector": "[aria-label='Open overflow menu']",
     "menuItem": "Delete token",
     "nativeConfirm": null,
     "confirmButton": "Delete",
