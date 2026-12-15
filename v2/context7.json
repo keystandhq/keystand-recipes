@@ -1,0 +1,73 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "context7",
+  "kind": "browser",
+  "domains": ["context7.com"],
+  "envVar": "CONTEXT7_API_KEY",
+  "startUrl": "https://context7.com/dashboard?tab=settings",
+  "keysPage": "https://context7.com/dashboard?tab=settings",
+  "loginPatterns": [
+    "/sign-in",
+    "accounts.google.com"
+  ],
+  "signIn": {
+    "sso": [
+      "google",
+      "github"
+    ]
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key..."],
+        ["text/Create API Key..."]
+      ],
+      "keystand": {
+        "note": "Opens the Create API Key dialog; no key yet."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#keyName"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create API Key"],
+          ["text/Create API Key"]
+        ],
+        "note": "The dialog's button (no dots). Write access stays unticked, so the key is read-only: enough to search and fetch docs."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "ctx7sk-"
+      }
+    }
+  ],
+  "check": {
+    "url": "https://context7.com/api/v2/libs/search?libraryName=keystand&query=keystand",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Read-only search: 200 for a live key, 401 for a bad one."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-15",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Learned and run on 2026-12-15 in a signed-in Chrome profile: Settings, Create API Key, name, create. One 43-character key (ctx7sk- prefix) was read from the one-time dialog, delivered to Keychain and Doppler, and accepted by the check URL; the same key then authorised the refresh API. Not yet run: revoke (the keys table has a Revoke button per row, rows show only a masked tail) and a run from a signed-out profile."
+  },
+  "docs": ["https://context7.com/docs/api-guide"]
+}
