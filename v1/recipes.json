@@ -1,7 +1,7 @@
 {
- "commit": "8591251f68a9455dd78da755c13d6e82995483ad",
+ "commit": "7c5e385335978a5fea2b2e74aa501b67e61f35d2",
  "format": 1,
- "generatedAt": "2026-12-15T11:56:00Z",
+ "generatedAt": "2026-12-15T12:30:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -571,8 +571,8 @@
    "verified": "minted"
   },
   "axiom": {
-   "hash": "sha256:0d56b869f3ec32d8d89a8f2f00de610d8dc781acbb346c6458a26964da2ff2f7",
-   "minEngine": 4,
+   "hash": "sha256:535cb22448e50f4341bb1e984a48153c1586ba75392975bb0c9083b813df1269",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -585,7 +585,7 @@
      "api.axiom.co"
     ],
     "envVar": "AXIOM_API_TOKEN",
-    "keysPage": "https://app.axiom.co/",
+    "keysPage": "https://app.axiom.co/settings/api-tokens",
     "learnedAt": "2026-12-10T00:00:00Z",
     "learnedBy": "maintainer",
     "loginPatterns": [
@@ -593,16 +593,34 @@
      "accounts.google.com"
     ],
     "revoke": {
-     "confirmButton": "Delete token",
-     "menuItem": null,
+     "confirmButton": [
+      "Delete token",
+      "Delete"
+     ],
+     "menuItem": [
+      "Delete token",
+      "Delete"
+     ],
      "nativeConfirm": null,
-     "rowButton": "Delete token",
-     "rowButtonSelector": "button[aria-label*='Delete']",
-     "rowText": "{label} ({last4})"
+     "rowButton": null,
+     "rowButtonSelector": "button[aria-label^='Actions for']",
+     "rowText": "{label}"
     },
     "site": "axiom",
-    "startUrl": "https://app.axiom.co/",
+    "startUrl": "https://app.axiom.co/settings/api-tokens",
     "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "form:has(input[name='edgeDeployment']) input[name='name']",
+      "value": "Personal"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Create org"
+     },
      {
       "action": "click",
       "selector": null,
@@ -610,7 +628,7 @@
      },
      {
       "action": "fill",
-      "selector": "[role='dialog'] input[name='name'], [role='dialog'] input",
+      "selector": "form input[name='name']",
       "value": "{label}"
      },
      {
@@ -621,12 +639,17 @@
      },
      {
       "action": "readKey",
-      "prefix": "xaat_",
+      "prefix": "xaat-",
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
      }
     ],
     "verified": {
-     "at": "2026-12-10",
+     "at": "2026-12-15",
      "level": "lifecycle"
     }
    },
@@ -1265,6 +1288,65 @@
     ],
     "verified": {
      "at": "2026-12-13",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "context7": {
+   "hash": "sha256:485106ab9230c260caa68d62962a5c7774ccfe9a01f32dcf10a14139b4cf0c82",
+   "minEngine": 2,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://context7.com/api/v2/libs/search?libraryName=keystand&query=keystand",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "context7.com"
+    ],
+    "envVar": "CONTEXT7_API_KEY",
+    "keysPage": "https://context7.com/dashboard?tab=settings",
+    "kind": "browser",
+    "learnedAt": "2026-12-15",
+    "learnedBy": "maintainer",
+    "loginPatterns": [
+     "/sign-in",
+     "accounts.google.com"
+    ],
+    "signIn": {
+     "sso": [
+      "google",
+      "github"
+     ]
+    },
+    "site": "context7",
+    "startUrl": "https://context7.com/dashboard?tab=settings",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key..."
+     },
+     {
+      "action": "fill",
+      "selector": "#keyName",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "ctx7sk-",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
      "level": "minted"
     }
    },
@@ -6504,5 +6586,5 @@
    "verified": "lifecycle"
   }
  },
- "version": 202612151156
+ "version": 202612151230
 }
