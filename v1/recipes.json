@@ -1,9 +1,83 @@
 {
- "commit": "ef2beb4cf6a9a564a11582faa9922e4d411a6898",
+ "commit": "dae0ef990882f5ed75a28594e6900327249678ac",
  "format": 1,
- "generatedAt": "2026-12-15T01:08:00Z",
+ "generatedAt": "2026-12-15T07:42:00Z",
  "minEngine": 2,
  "recipes": {
+  "agentmail": {
+   "hash": "sha256:a7464b2e62f94377983fb825b5ab1c59960646ce9d82e46c9107581bcacff535",
+   "minEngine": 4,
+   "recipe": {
+    "domains": [
+     "agentmail.to",
+     "console.agentmail.to",
+     "api.agentmail.to"
+    ],
+    "envVar": "AGENTMAIL_API_KEY",
+    "expiry": {
+     "days": 30
+    },
+    "keysPage": "https://console.agentmail.to/dashboard/api-keys",
+    "kind": "browser",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/sign-in",
+     "/login",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "rowButton": "Delete key",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "agentmail",
+    "startUrl": "https://console.agentmail.to/dashboard/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "#api-key-name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Never"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "30 days"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": "am_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "agnes": {
    "hash": "sha256:959ec52ee21340280a461712e43c564a4e881c2fc1e9e7fec212edd032fd1c14",
    "minEngine": 4,
@@ -232,8 +306,8 @@
    "verified": "lifecycle"
   },
   "apify": {
-   "hash": "sha256:791c63e6a9ced1cca8ebab95a8f3d287b0bc17d26e55ac4961d4613b40b01b91",
-   "minEngine": 4,
+   "hash": "sha256:0c50713c86d1fe334977757cad3a6b05fbdadedbc48db642b06b1eb4ecc66727",
+   "minEngine": 7,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -257,9 +331,8 @@
      "accounts.google.com"
     ],
     "revoke": {
-     "confirmButton": null,
-     "menuItem": null,
-     "nativeConfirm": null,
+     "confirmButton": "Delete",
+     "confirmType": "{label}",
      "rowButton": "Delete",
      "rowText": "{label} apify_api_{last4}"
     },
@@ -624,6 +697,78 @@
     ],
     "verified": {
      "at": "2026-12-10",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "betterstack": {
+   "hash": "sha256:79b5843b20c7146fa771f4decd682cab0e3090b893b535526bc02dab5b0e3b14",
+   "minEngine": 9,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://uptime.betterstack.com/api/v2/monitors",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "betterstack.com",
+     "incidents.betterstack.com",
+     "uptime.betterstack.com",
+     "telemetry.betterstack.com"
+    ],
+    "envVar": "BETTERSTACK_API_TOKEN",
+    "keysPage": "https://betterstack.com/settings/global-api-tokens",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "maintainer",
+    "loginPatterns": [
+     "/users/sign-in",
+     "/users/sign-up",
+     "/users/link"
+    ],
+    "revoke": {
+     "confirmButton": null,
+     "menuItem": [
+      "Remove",
+      "Revoke",
+      "Delete",
+      "Destroy"
+     ],
+     "nativeConfirm": "Are you sure",
+     "rowButton": null,
+     "rowButtonSelector": "div:has(> svg use[href*='ellipsis'])"
+    },
+    "signIn": {
+     "emailCode": {
+      "from": "betterstack.com"
+     }
+    },
+    "site": "betterstack",
+    "startUrl": "https://betterstack.com/settings/global-api-tokens",
+    "steps": [
+     {
+      "action": "fill",
+      "selector": "input[name*='name']",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": null,
+      "reveal": {
+       "scope": "row",
+       "text": "Copy"
+      },
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
      "level": "lifecycle"
     }
    },
@@ -1133,6 +1278,80 @@
    },
    "verified": "minted"
   },
+  "convex": {
+   "hash": "sha256:6d7e137a66f28cb06e63ca711d3ad0877085951812b0c04aa14fe9b46e4167a3",
+   "minEngine": 2,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.convex.dev/v1/token_details",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "convex.dev",
+     "dashboard.convex.dev",
+     "auth.convex.dev",
+     "api.convex.dev"
+    ],
+    "envVar": "CONVEX_ACCESS_TOKEN",
+    "expiry": {
+     "days": 30
+    },
+    "keysPage": "https://dashboard.convex.dev/team/settings/access-tokens",
+    "kind": "browser",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "auth.convex.dev",
+     "accounts.google.com",
+     "/login"
+    ],
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "convex",
+    "startUrl": "https://dashboard.convex.dev/team/settings/access-tokens",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create Token"
+     },
+     {
+      "action": "fill",
+      "selector": "#tokenName",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "No expiration"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "30 days"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Save"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "cursor": {
    "hash": "sha256:02c26a9b97dee7cc16198e616207d130648115a341e6b2f527e7b0e47e6d360e",
    "minEngine": 4,
@@ -1208,6 +1427,85 @@
     ],
     "verified": {
      "at": "2026-12-06",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "daytona": {
+   "hash": "sha256:42d7ac51e6768a72a656eabe541263832ebf097306b77242fe8d35f6762cc742",
+   "minEngine": 4,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://app.daytona.io/api/sandbox",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "daytona.io",
+     "app.daytona.io",
+     "api.daytona.io",
+     "auth.daytona.io",
+     "www.daytona.io"
+    ],
+    "envVar": "DAYTONA_API_KEY",
+    "keysPage": "https://app.daytona.io/dashboard/keys",
+    "kind": "browser",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "auth.daytona.io",
+     "accounts.google.com",
+     "/login"
+    ],
+    "revoke": {
+     "confirmButton": "Revoke",
+     "menuItem": "Revoke",
+     "rowButton": "Open menu",
+     "rowText": "{label} {last3}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "daytona",
+    "startUrl": "https://app.daytona.io/dashboard/keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Sandboxes"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Show API key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "dtn_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
      "level": "lifecycle"
     }
    },
@@ -2383,6 +2681,84 @@
    },
    "verified": "lifecycle"
   },
+  "honeycomb": {
+   "hash": "sha256:03d6f8201cad1fba469c96b43a3b2f07b19a7b1340d633c0672e41fd00a2e041",
+   "minEngine": 9,
+   "recipe": {
+    "check": {
+     "header": "X-Honeycomb-Team",
+     "url": "https://api.honeycomb.io/1/auth",
+     "value": "{key}"
+    },
+    "domains": [
+     "honeycomb.io",
+     "ui.honeycomb.io",
+     "api.honeycomb.io"
+    ],
+    "envVar": "HONEYCOMB_API_KEY",
+    "keysPage": "https://ui.honeycomb.io",
+    "kind": "browser",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "accounts.google.com"
+    ],
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "honeycomb",
+    "startUrl": "https://ui.honeycomb.io",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Manage Data"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Environments"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "View API keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create Ingest API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "#input_name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": "hcaik_",
+      "reveal": {
+       "text": "Toggle Key Secret visibility"
+      },
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "huggingface": {
    "hash": "sha256:7f782e3ce11f23420412836611103528f1633bef796ed6614b8589207f770871",
    "minEngine": 2,
@@ -2934,7 +3310,7 @@
    "verified": "lifecycle"
   },
   "maptiler": {
-   "hash": "sha256:70c529c9d67409fda6619ff1ec445d44d4731c1995d037401686d2209b257b28",
+   "hash": "sha256:529b4d5de36215ca5815d3bb8b93742f3e0706e9e1ec6875b30b716871206dcd",
    "minEngine": 12,
    "recipe": {
     "create": {
@@ -2982,11 +3358,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-14",
-     "level": "minted"
+     "at": "2026-12-15",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "mistral": {
    "hash": "sha256:112bd864cb2b5fae06184b2f09ecc9df51d106ecf9aa96a69165b9d3216650a8",
@@ -3332,8 +3708,8 @@
    "verified": "minted"
   },
   "novita": {
-   "hash": "sha256:cfd94ddc0787925f793f856f2d93f454f01ad28de00c69461483c3cc2285af32",
-   "minEngine": 4,
+   "hash": "sha256:bee6ae44b5b6efce453b7afb38980d4658669067ec084c2a3e47d9138832b6ea",
+   "minEngine": 7,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -3354,11 +3730,9 @@
     ],
     "revoke": {
      "confirmButton": "Confirm",
-     "menuItem": null,
-     "nativeConfirm": null,
-     "rowButton": "Delete",
-     "rowButtonSelector": "button[aria-label*='Delete']",
-     "rowText": "{label} sk_{last4}"
+     "confirmType": "{label}",
+     "rowButtonSelector": "#main__settings__key_management__remove-key",
+     "rowText": "{label}"
     },
     "site": "novita",
     "startUrl": "https://novita.ai/settings/key-management",
@@ -3386,7 +3760,84 @@
      }
     ],
     "verified": {
-     "at": "2026-12-10",
+     "at": "2026-12-15",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "npm": {
+   "hash": "sha256:bf255eff0b0ef0dc9e1ef1f62367909c4ee88887d6418e1333dc3f8b0f15c1d7",
+   "minEngine": 2,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://registry.npmjs.org/-/whoami",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "www.npmjs.com",
+     "registry.npmjs.org"
+    ],
+    "envVar": "NPM_ACCESS_TOKEN",
+    "expiry": {
+     "days": 7
+    },
+    "keysPage": "https://www.npmjs.com/",
+    "learnedAt": "2026-12-15",
+    "learnedBy": "maintainer",
+    "site": "npm",
+    "startUrl": "https://www.npmjs.com/",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Menu"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Access Tokens"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Generate New Token"
+     },
+     {
+      "action": "fill",
+      "selector": "#create-gat_tokenName",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": "#create-gat_bypass2FA",
+      "text": "Bypass two-factor authentication (2FA)"
+     },
+     {
+      "action": "click",
+      "selector": "#create-gat_packagesAndScopesPermission_Read-and-write",
+      "text": "Read and write (publish and stage)"
+     },
+     {
+      "action": "click",
+      "selector": "#packagesAll",
+      "text": "All packages"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Generate token"
+     },
+     {
+      "action": "readKey",
+      "prefix": "npm_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
      "level": "minted"
     }
    },
@@ -3980,6 +4431,70 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "postman": {
+   "hash": "sha256:db367432bb525e3cc7654993e0fa61176007641be2501c2cd0eaa760591735ef",
+   "minEngine": 2,
+   "recipe": {
+    "check": {
+     "header": "X-API-Key",
+     "url": "https://api.getpostman.com/me",
+     "value": "{key}"
+    },
+    "domains": [
+     "postman.co",
+     "go.postman.co",
+     "identity.getpostman.com",
+     "api.getpostman.com",
+     "getpostman.com",
+     "postman.com"
+    ],
+    "envVar": "POSTMAN_API_KEY",
+    "keysPage": "https://go.postman.co/settings/me/api-keys",
+    "kind": "browser",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "identity.getpostman.com",
+     "/login",
+     "accounts.google.com"
+    ],
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "postman",
+    "startUrl": "https://go.postman.co/settings/me/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Generate API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "input[data-testid=\"aether-text-input\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Generate API Key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "PMAK-",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "qdrant": {
    "hash": "sha256:6b2fbbb7f88cd077b1454474a243056ff46f192beccb550229f74f048fd42cb6",
@@ -4580,6 +5095,59 @@
    },
    "verified": "lifecycle"
   },
+  "stability": {
+   "hash": "sha256:7b24148d6f3ad7687fdaff84ea457e514c0892486a803a80bcf503c5804e228d",
+   "minEngine": 2,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.stability.ai/v1/user/account",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "stability.ai",
+     "platform.stability.ai",
+     "api.stability.ai",
+     "auth.stability.ai",
+     "generous-milk-49.authkit.app"
+    ],
+    "envVar": "STABILITY_API_KEY",
+    "keysPage": "https://platform.stability.ai/dashboard/api-keys",
+    "kind": "browser",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "maintainer",
+    "loginPatterns": [
+     "/login",
+     "authkit.app",
+     "accounts.google.com"
+    ],
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "stability",
+    "startUrl": "https://platform.stability.ai/dashboard/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "sk-",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "supabase": {
    "hash": "sha256:30e8a78508958c0561e7699fdce24f81004442519ad07a2d2e456df098f702ac",
    "minEngine": 2,
@@ -4802,9 +5370,14 @@
    "verified": "lifecycle"
   },
   "tokenharbor": {
-   "hash": "sha256:6863e8ec897630c698d0da06f3c163e27cf1207125767a594ecff2199ea71946",
+   "hash": "sha256:a4bfe631c6e702fd4d54e16e03602e64a574bcd5debc58a7bc4c1e44f748dff2",
    "minEngine": 4,
    "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://tokenharbor.ai/v1/models",
+     "value": "Bearer {key}"
+    },
     "domains": [
      "tokenharbor.ai",
      "api.tokenharbor.ai"
@@ -4826,19 +5399,14 @@
      "rowButtonSelector": "button",
      "rowText": "{label} ({last4})"
     },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
     "site": "tokenharbor",
     "startUrl": "https://tokenharbor.ai/dashboard/api-keys",
     "steps": [
-     {
-      "action": "click",
-      "selector": "[type='checkbox'], input[type='checkbox']",
-      "text": "18 years old"
-     },
-     {
-      "action": "click",
-      "selector": null,
-      "text": "Continue with Google"
-     },
      {
       "action": "goto",
       "url": "https://tokenharbor.ai/dashboard/api-keys"
@@ -4850,7 +5418,7 @@
      },
      {
       "action": "fill",
-      "selector": "input[type='text'], input[name='label']",
+      "selector": "input[placeholder*='Cursor']",
       "value": "{label}"
      },
      {
@@ -5670,19 +6238,24 @@
    "verified": "minted"
   },
   "xata": {
-   "hash": "sha256:b6ee449e6f1cc443b2d902659bd1098a3c7ca96d8301797e3092b2e8cb027b9a",
+   "hash": "sha256:bf65bf64d2805dcd7cfb79103dcc112d648474a4a36918e23f716a8266945ba8",
    "minEngine": 4,
    "recipe": {
     "check": {
-     "header": "x-api-key",
-     "url": "https://api.xata.io/workspaces",
-     "value": "{key}"
+     "header": "Authorization",
+     "url": "https://api.xata.tech/organizations",
+     "value": "Bearer {key}"
     },
     "domains": [
      "xata.io",
-     "console.xata.io"
+     "console.xata.io",
+     "api.xata.tech",
+     "xata.tech"
     ],
     "envVar": "XATA_API_KEY",
+    "expiry": {
+     "days": 30
+    },
     "keysPage": "https://console.xata.io/account/api-keys",
     "kind": "browser",
     "learnedAt": "2026-12-12T00:00:00Z",
@@ -5694,10 +6267,8 @@
     "revoke": {
      "confirmButton": "Delete",
      "menuItem": "Delete",
-     "nativeConfirm": null,
-     "rowButton": "Open menu",
-     "rowButtonSelector": "button",
-     "rowText": "{label} ({last4})"
+     "rowButtonSelector": "button[aria-haspopup=menu]",
+     "rowText": "{label}"
     },
     "site": "xata",
     "startUrl": "https://console.xata.io/account/api-keys",
@@ -5705,12 +6276,22 @@
      {
       "action": "click",
       "selector": null,
-      "text": "Create key"
+      "text": "New API Key"
      },
      {
       "action": "fill",
-      "selector": "input:not([type='checkbox'])",
+      "selector": "#name",
       "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "No expiration"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "1 month"
      },
      {
       "action": "click",
@@ -5725,11 +6306,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-12",
-     "level": "minted"
+     "at": "2026-12-15",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "zai": {
    "hash": "sha256:fc72a99ae1d448d5e9097f891897775f0263ef6b8d731ab4968632dc28db9f37",
@@ -5791,5 +6372,5 @@
    "verified": "lifecycle"
   }
  },
- "version": 202612150108
+ "version": 202612150742
 }
