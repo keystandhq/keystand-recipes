@@ -18,31 +18,11 @@
     {
       "type": "click",
       "selectors": [
-        ["aria/Continue with Google"],
-        ["text/Continue with Google"]
+        ["aria/Create new secret key"],
+        ["text/Create new secret key"]
       ],
       "keystand": {
-        "note": "Google SSO on platform.agnes-ai.com"
-      }
-    },
-    {
-      "type": "click",
-      "selectors": [
-        ["aria/API Keys"],
-        ["text/API Keys"]
-      ],
-      "keystand": {
-        "note": "Left menu; lands on /settings/apiKeys"
-      }
-    },
-    {
-      "type": "click",
-      "selectors": [
-        ["aria/New API Key"],
-        ["text/New API Key"]
-      ],
-      "keystand": {
-        "note": "Opens the New API Key dialog"
+        "note": "the personal keys' button (the first; Enterprise Keys has a second one below)"
       }
     },
     {
@@ -52,8 +32,7 @@
         "selectors": [
           ["[role='dialog'] input[type='text'], [role='dialog'] input"]
         ],
-        "value": "{label}",
-        "note": "Key name field"
+        "value": "{label}"
       }
     },
     {
@@ -61,10 +40,9 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          ["aria/Create"],
-          ["text/Create"]
-        ],
-        "note": "Creates the key; the dialog shows the full sk- value once with a Copy button 2026-12-15: the old selector used Playwright's :has-text, which is not CSS; the engine fell back to the step's text."
+          ["aria/Save"],
+          ["text/Save"]
+        ]
       }
     },
     {
@@ -72,22 +50,32 @@
       "name": "keystand.readKey",
       "parameters": {
         "prefix": "sk-",
-        "note": "Capture the full sk- value from the dialog"
+        "selectors": [
+          ["[role='dialog'] input"]
+        ]
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Confirm"],
+        ["text/Confirm"]
+      ],
+      "keystand": {
+        "note": "closes the key dialog; only then does the new row show in the table (the creation pin needs it)"
       }
     }
   ],
   "check": {
-    "url": "https://apihub.agnes-ai.com/v1/chat/completions",
+    "url": "https://apihub.agnes-ai.com/v1/models",
     "header": "Authorization",
     "value": "Bearer {key}",
-    "method": "POST",
-    "body": "{\"model\":\"gpt-4o-mini\",\"messages\":[{\"role\":\"user\",\"content\":\"hi\"}],\"max_tokens\":1}",
-    "note": "OpenAI-compatible hub at apihub.agnes-ai.com (not api.agnes-ai.com); 401 AgnesAI_error 'Invalid token' on bogus"
+    "note": "GET /v1/models: 401 AgnesAI_error 'Invalid token' on bogus (2026-12-15; POST /v1/chat/completions now answers 404)"
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
+    "rowText": "{label}",
     "rowButton": "delete",
-    "rowButtonSelector": "button",
+    "rowButtonSelector": "[aria-label='delete']",
     "menuItem": null,
     "nativeConfirm": null,
     "confirmButton": "Remove",
@@ -97,8 +85,8 @@
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
     "level": "lifecycle",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live: Google SSO on platform.agnes-ai.com, key created via New API Key dialog (sk- shown once), delivered to Keychain and .env, check verified (401 on bogus via apihub.agnes-ai.com/v1/chat/completions), revoked via row delete + Remove dialog, row confirmed removed."
+    "at": "2026-12-15",
+    "notes": "Full lifecycle live on Windows 11 (Keystand 1.0.3, fresh account via Google SSO): Create new secret key -> name dialog -> Save -> key read from the dialog -> Confirm (the row shows only after it; pinned at creation), check GET /v1/models valid, reuse, revoke via the row's delete icon + Remove dialog, row gone."
   },
   "docs": ["https://www.agnes-ai.com/en/docs/overview"]
 }
