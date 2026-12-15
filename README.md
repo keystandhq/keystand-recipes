@@ -46,7 +46,7 @@ A made-up example for a site called `example`:
 - `verified.level`: how far we tested it. `lifecycle` means we made a key, used it and deleted it.
 
 Some recipes also have `check` (how to test that a key still works) and `revoke` (how to delete it on the site).
-The full format is in [docs/recipes.md](https://github.com/indraneelk/keystand/blob/main/docs/recipes.md).
+The full format is in [docs/recipes.md](https://github.com/keystandhq/keystand/blob/main/docs/recipes.md).
 
 ## How recipes reach you
 
@@ -59,7 +59,7 @@ Nothing sent in by someone else is signed as it is. A maintainer always tests it
 
 ## Report a broken recipe or ask for a site
 
-Open an issue at [indraneelk/keystand](https://github.com/indraneelk/keystand/issues). When a recipe fails,
+Open an issue at [keystandhq/keystand](https://github.com/keystandhq/keystand/issues). When a recipe fails,
 Keystand prints a link that fills in the details for you. It never includes your keys, emails or page contents.
 
 ## Known issues
@@ -70,4 +70,4 @@ linter warns about them. They will be learned again in a separate account.
 ## Licence
 
 The recipes are under [CC-BY-4.0](LICENSE). Keystand itself is in
-[indraneelk/keystand](https://github.com/indraneelk/keystand).
+[keystandhq/keystand](https://github.com/keystandhq/keystand).

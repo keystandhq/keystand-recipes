@@ -1,12 +1,12 @@
 name: check recipes
 
 # Checks every recipe with the Keystand linter: lint, the generated v2/ files are up to date, the schema, and no
-# emails or key-like strings. The checks live in indraneelk/keystand, checked out at the pinned commit below.
-# Bump KEYSTAND_REF when the linter in indraneelk/keystand changes.
+# emails or key-like strings. The checks live in keystandhq/keystand, checked out at the pinned commit below.
+# Bump KEYSTAND_REF when the linter in keystandhq/keystand changes.
 #
-# Secret (only while indraneelk/keystand is private):
-#   KEYSTAND_REPO_TOKEN   a fine-grained token with read-only "Contents" on indraneelk/keystand
-# Without it, and while indraneelk/keystand is private, the job is skipped with a notice.
+# Secret (only while keystandhq/keystand is private):
+#   KEYSTAND_REPO_TOKEN   a fine-grained token with read-only "Contents" on keystandhq/keystand
+# Without it, and while keystandhq/keystand is private, the job is skipped with a notice.
 on:
   push:
     branches: [main]
@@ -23,17 +23,17 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - name: Can we read indraneelk/keystand?
+      - name: Can we read keystandhq/keystand?
         id: gate
         env:
           TOKEN: ${{ secrets.KEYSTAND_REPO_TOKEN }}
         run: |
           if [ -n "$TOKEN" ]; then
             echo "run=true" >> "$GITHUB_OUTPUT"
-          elif git ls-remote https://github.com/indraneelk/keystand.git HEAD > /dev/null 2>&1; then
+          elif git ls-remote https://github.com/keystandhq/keystand.git HEAD > /dev/null 2>&1; then
             echo "run=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::notice::Skipped: indraneelk/keystand is private and the KEYSTAND_REPO_TOKEN secret is not set."
+            echo "::notice::Skipped: keystandhq/keystand is private and the KEYSTAND_REPO_TOKEN secret is not set."
           fi
 
       - uses: actions/checkout@v4
@@ -44,7 +44,7 @@ jobs:
       - uses: actions/checkout@v4
         if: steps.gate.outputs.run == 'true'
         with:
-          repository: indraneelk/keystand
+          repository: keystandhq/keystand
           ref: ${{ env.KEYSTAND_REF }}
           token: ${{ secrets.KEYSTAND_REPO_TOKEN || github.token }}
           path: keystand
