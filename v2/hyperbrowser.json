@@ -1,0 +1,76 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "hyperbrowser",
+  "kind": "browser",
+  "domains": [
+    "hyperbrowser.ai",
+    "app.hyperbrowser.ai",
+    "api.hyperbrowser.ai"
+  ],
+  "envVar": "HYPERBROWSER_API_KEY",
+  "startUrl": "https://app.hyperbrowser.ai/settings?tab=api_key",
+  "keysPage": "https://app.hyperbrowser.ai/settings?tab=api_key",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Generate key"],
+        ["text/Generate key"]
+      ],
+      "keystand": {
+        "note": "Opens the Add a new API key dialog (no key yet). A 'Welcome to Hyperbrowser' dialog can show on a new account: Close it first"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role='dialog'] input"]
+        ],
+        "value": "{label}",
+        "note": "Key name (the first field)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create key"],
+          ["text/Create key"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "hb_",
+        "note": "The 'Save your API key' dialog shows the key once, hidden until read"
+      }
+    }
+  ],
+  "check": {
+    "url": "https://api.hyperbrowser.ai/api/team/credit-info",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "401 on a bogus key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Google SSO, basic consent. Minted live through the recipe, key read, check valid (api.hyperbrowser.ai/api/team/credit-info). No revoke yet: the key list loads too slowly for the revoke's 10 second wait (match sees 0 rows); each row has a 'Delete NAME' button, found by the key's name once the wait is longer."
+  },
+  "docs": ["https://docs.hyperbrowser.ai/"],
+  "note": "Hyperbrowser API key, unrestricted, no expiry set."
+}
