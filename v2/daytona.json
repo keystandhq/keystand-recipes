@@ -95,9 +95,9 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "minted",
+    "level": "lifecycle",
     "at": "2026-12-15",
-    "notes": "Google SSO (auth.daytona.io), basic consent. Minted live through the recipe (Sandboxes scope), key read, revoked through the row menu. The check URL is untested (needs app.daytona.io in the helper's check hosts, added after this run)."
+    "notes": "Google SSO (auth.daytona.io), basic consent. Minted live through the recipe (Sandboxes scope), key read, check valid, revoked through the row menu and confirmed gone."
   },
   "docs": ["https://www.daytona.io/docs/en/api-keys/"],
   "note": "Daytona dashboard API keys. Default region dialog may appear on new orgs."

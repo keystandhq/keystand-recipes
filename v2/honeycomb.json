@@ -1,0 +1,108 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "honeycomb",
+  "kind": "browser",
+  "domains": [
+    "honeycomb.io",
+    "ui.honeycomb.io",
+    "api.honeycomb.io"
+  ],
+  "envVar": "HONEYCOMB_API_KEY",
+  "startUrl": "https://ui.honeycomb.io",
+  "keysPage": "https://ui.honeycomb.io",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Manage Data"],
+        ["text/Manage Data"]
+      ],
+      "keystand": {
+        "note": "Left navigation; opens Usage, Send Data, Environments, Datasets, Data Pulse. Skip this click if the group is already open"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Environments"],
+        ["text/Environments"]
+      ]
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/View API keys"],
+        ["text/View API keys"]
+      ],
+      "keystand": {
+        "note": "The first environment's row (a new team has one, 'test')"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create Ingest API Key"],
+        ["text/Create Ingest API Key"]
+      ],
+      "keystand": {
+        "note": "Opens the form (no key yet)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#input_name"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "hcaik_",
+        "reveal": {
+          "text": "Toggle Key Secret visibility"
+        },
+        "note": "The dialog shows a 32 char Key ID and a 64 char Key Secret; the secret field is the full key (ID plus secret), the value for X-Honeycomb-Team"
+      }
+    }
+  ],
+  "check": {
+    "url": "https://api.honeycomb.io/1/auth",
+    "header": "X-Honeycomb-Team",
+    "value": "{key}",
+    "note": "200 with the key's team and type; 401 on a bogus key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Google SSO, basic consent. Minted live through the recipe, the full 64 char key read from the Key Secret field, check valid (api.honeycomb.io/1/auth). No revoke: rows show only the 32 char Key ID, which is the first half of the key, so Keystand cannot pin the row; delete by hand ('Delete NAME' on the row)."
+  },
+  "docs": [
+    "https://docs.honeycomb.io/api/authentication",
+    "https://docs.honeycomb.io/configure/environments/manage-api-keys"
+  ],
+  "note": "Honeycomb ingest API key. The usable key is ID plus secret joined, which the dialog's Key Secret field shows whole."
+}

@@ -81,8 +81,14 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-15",
-    "notes": "Google SSO (auth.convex.dev), basic consent; a one-time Terms checkbox + Continue appears on a brand-new account (accept by hand). Minted live through the recipe (30 days expiry) and the key read. No check (api.convex.dev/v1/token_details untried) and no revoke: the token list shows only the name, so Keystand cannot pin the row; delete by hand (Delete on the row)."
+    "notes": "Google SSO (auth.convex.dev), basic consent; a one-time Terms checkbox + Continue appears on a brand-new account (accept by hand). Minted live through the recipe (30 days expiry), key read, check valid. No revoke: the token list shows only the name, so Keystand cannot pin the row; delete by hand (Delete on the row)."
   },
   "docs": ["https://docs.convex.dev/management-api"],
-  "note": "Convex team access token (Management API), 30 days."
+  "note": "Convex team access token (Management API), 30 days.",
+  "check": {
+    "url": "https://api.convex.dev/v1/token_details",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Convex Management API: 200 with the token's details; 401 on a bogus token"
+  }
 }
