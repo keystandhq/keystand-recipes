@@ -24,6 +24,28 @@
     {
       "type": "click",
       "selectors": [
+        ["aria/Accept and continue"],
+        ["text/Accept and continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "A new account first sees a 'Privacy Policy' dialog over the dashboard (the site's own terms, accept_terms). Skipped when it is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Cancel"],
+        ["text/Cancel"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "A new organization then shows 'Set Default Region' over the dashboard; Cancel it (the create dialog works without a region). Skipped when it is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
         ["aria/Create API Key"],
         ["text/Create API Key"]
       ],
@@ -80,11 +102,11 @@
     }
   ],
   "revoke": {
-    "rowText": "{label} {last3}",
+    "rowText": "{label} dtn",
     "rowButton": "Open menu",
     "menuItem": "Revoke",
     "confirmButton": "Revoke",
-    "note": "Row 'Open menu' -> Revoke; a confirm dialog may follow"
+    "note": "Row 'Open menu' -> Revoke; a confirm dialog may follow. The row reads '<name> dtn****<last 3>' (the stars sit between), so rowText is the name and the prefix."
   },
   "check": {
     "url": "https://app.daytona.io/api/sandbox",
