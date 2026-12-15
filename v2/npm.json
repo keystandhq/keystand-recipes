@@ -1,0 +1,119 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "npm",
+  "domains": [
+    "www.npmjs.com",
+    "registry.npmjs.org"
+  ],
+  "envVar": "NPM_ACCESS_TOKEN",
+  "startUrl": "https://www.npmjs.com/",
+  "keysPage": "https://www.npmjs.com/",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Menu"],
+        ["text/Menu"]
+      ],
+      "keystand": {
+        "note": "Top-right avatar menu (visible text Menu, accessible name Profile menu). The tokens page URL holds the account name, so the recipe goes through the menu and never names it."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Access Tokens"],
+        ["text/Access Tokens"]
+      ]
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Generate New Token"],
+        ["text/Generate New Token"]
+      ],
+      "keystand": {
+        "note": "A link to the granular-token form. Classic tokens are retired."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#create-gat_tokenName"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Bypass two-factor authentication (2FA)"],
+        ["text/Bypass two-factor authentication (2FA)"],
+        ["#create-gat_bypass2FA"]
+      ],
+      "keystand": {
+        "note": "Ticks the box: the token publishes without a one-time code. npm will revoke such tokens in January 2027, and warns about it on this form."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Read and write (publish and stage)"],
+        ["text/Read and write (publish and stage)"],
+        ["#create-gat_packagesAndScopesPermission_Read-and-write"]
+      ],
+      "keystand": {
+        "note": "Packages and scopes permission. Organizations stay on No access."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/All packages"],
+        ["text/All packages"],
+        ["#packagesAll"]
+      ],
+      "keystand": {
+        "note": "Applies to current and future packages. The summary then reads 'read and write access to all packages', 'Publish new versions directly' and an expiry date 7 days out (the form's default; 90 is the most npm allows for a write token)."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Generate token"],
+          ["text/Generate token"]
+        ],
+        "note": "No passkey or one-time code was asked when this was learned (2026-12-15). The token is shown once on the next page."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "npm_"
+      }
+    }
+  ],
+  "check": {
+    "url": "https://registry.npmjs.org/-/whoami",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Read-only: answers 200 with the account name for a live token, 401 for a bad or revoked one."
+  },
+  "expiry": {
+    "days": 7,
+    "note": "The form's default for a token that can publish."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-15",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Run end to end on 2026-12-15 with keystand get npm in a signed-in Chrome profile: menu, Access Tokens, Generate New Token, name, bypass-2FA box, read and write for all packages, Generate token. One 40-character token (npm_ prefix) was read from the one-time page, delivered to Keychain and Doppler, and accepted by registry.npmjs.org/-/whoami; it then published packages. No passkey or one-time code was asked at creation. Not yet run: revoke (the tokens list deletes rows through a checkbox and a Delete Selected button) and a second run from a signed-out profile."
+  },
+  "docs": ["https://docs.npmjs.com/creating-and-viewing-access-tokens"]
+}
