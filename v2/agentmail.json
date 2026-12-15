@@ -1,0 +1,89 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "agentmail",
+  "kind": "browser",
+  "domains": [
+    "agentmail.to",
+    "console.agentmail.to",
+    "api.agentmail.to"
+  ],
+  "envVar": "AGENTMAIL_API_KEY",
+  "startUrl": "https://console.agentmail.to/dashboard/api-keys",
+  "keysPage": "https://console.agentmail.to/dashboard/api-keys",
+  "loginPatterns": [
+    "/sign-in",
+    "/login",
+    "accounts.google.com"
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"]
+      ],
+      "keystand": {
+        "note": "Opens the Create API key dialog (no key yet). A 'Welcome to AgentMail' onboarding dialog can sit over the page on a new account: Close onboarding"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#api-key-name"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Never"],
+        ["text/Never"]
+      ],
+      "keystand": {
+        "note": "Expiration select; options Never, 7, 30, 90 days, 1 year, custom date"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/30 days"],
+        ["text/30 days"]
+      ]
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "am_"
+      }
+    }
+  ],
+  "expiry": {
+    "days": 30
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Google SSO (already signed in), basic consent. Minted live through the recipe (30 days) and the key read. No revoke: rows show only the key head (am_us_xxxxxx), no tail, so Keystand cannot pin the row; delete by hand ('Delete key: NAME' on the row)."
+  },
+  "docs": ["https://docs.agentmail.to/api-reference"],
+  "note": "AgentMail console API key, full access in the organization, 30 days."
+}
