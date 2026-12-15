@@ -42,19 +42,19 @@
     }
   ],
   "check": {
-    "url": "https://console.neon.tech/api/v2/projects",
+    "url": "https://console.neon.tech/api/v2/users/me",
     "header": "Authorization",
     "value": "Bearer {key}",
-    "note": "GET /api/v2/projects with Bearer token; 200 on valid, 401 on invalid"
+    "note": "GET /api/v2/users/me: 200 valid, 401 invalid. Not /projects: an organization account answers it 400 'org_id is required' even for a good key (2026-12-15)."
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
+    "rowText": "{label}",
     "rowButton": "Actions for api key",
     "rowButtonSelector": "button",
     "menuItem": "Revoke key",
     "nativeConfirm": null,
     "confirmButton": "Revoke",
-    "note": "Row button 'Actions for api key <label>' opens menu -> 'Revoke key' -> confirm modal -> button 'Revoke'. Row confirmed removed."
+    "note": "Row button 'Actions for api key <label>' opens menu -> 'Revoke key' -> confirm modal -> button 'Revoke'. Row confirmed removed. 2026-12-15: the Personal API keys list shows the key's name, created and last-used dates, never a masked key: the row is found by our label alone."
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",

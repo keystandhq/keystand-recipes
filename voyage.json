@@ -1,7 +1,8 @@
 {
   "site": "voyage",
   "domains": [
-    "voyageai.com"
+    "voyageai.com",
+    "voyageai.us.auth0.com"
   ],
   "envVar": "VOYAGE_API_KEY",
   "startUrl": "https://dashboard.voyageai.com/organization/api-keys",
@@ -72,5 +73,6 @@
     "level": "lifecycle",
     "at": "2026-12-06",
     "notes": "Full live cycle 2026-12-06 through Keyrack: Google SSO sign-in (two clicks on the account chooser, no password typed), canary ALL steps (the option click pick:last handles the project breadcrumb), mint (pa- key), check valid, match strong (row name + masked display + Never used), revoke end-to-end: the row's icon-only destructive trigger [data-state=closed].text-red-500 opens a confirm dialog (cancel / 'Revoke key' / close) and 'Revoke key' deletes the key; .env and Keychain copies were removed by the revoke. The row buttons have no aria-haspopup and no text, so the engine's row-scoped selector now also walks open shadow roots and refusals list what the row/dialog actually contains (engine fix 2026-12-06). The site-made 'default_abilities' key row is never touched."
-  }
+  },
+  "note": " 2026-12-15: sign-in is Voyage's own Auth0 tenant voyageai.us.auth0.com (Continue with Google there); it is in domains so the agent may sign in on it."
 }
