@@ -61,12 +61,11 @@
     "note": "Live: bogus Bearer token 401, valid token 200"
   },
   "revoke": {
-    "rowButton": "Delete",
-    "menuItem": null,
-    "nativeConfirm": null,
-    "confirmButton": null,
     "rowText": "{label} apify_api_{last4}",
-    "note": "Token rows on Settings > Integrations show name + masked token (first4...last4); deletion via 'Delete' button opens a confirm dialog that requires typing the exact token name. The engine's safety filter prevents typing the confirmation text when it contains digit runs. Human deletes or rotates tokens."
+    "rowButton": "Delete",
+    "confirmType": "{label}",
+    "confirmButton": "Delete",
+    "note": "Token rows on Settings > Integrations show the name and a masked token (first4...last4); Delete opens a confirm dialog that needs the exact token name typed (revoke.confirmType, engine 7), then its Delete button"
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-08T00:00:00Z",

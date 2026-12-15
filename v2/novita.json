@@ -61,20 +61,18 @@
     "note": "GET /v3/user/balance with Bearer token; 403 INVALID_API_KEY on bogus, 200 on valid"
   },
   "revoke": {
-    "rowText": "{label} sk_{last4}",
-    "rowButton": "Delete",
-    "rowButtonSelector": "button[aria-label*='Delete']",
-    "menuItem": null,
-    "nativeConfirm": null,
+    "rowText": "{label}",
+    "rowButtonSelector": "#main__settings__key_management__remove-key",
     "confirmButton": "Confirm",
-    "note": "Delete button per key row; confirm dialog with Confirm button."
+    "note": "The row's trash button has id main__settings__key_management__remove-key (no text); found by the key's name (the rows show only the key head). The Delete API Key dialog needs the key's name typed, then Confirm.",
+    "confirmType": "{label}"
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
-    "level": "minted",
-    "at": "2026-12-10",
-    "notes": "Live: Google SSO sign-in, Add New Key dialog with name, sk_ token created, delivered to Keychain and .env, check endpoint verified (403 INVALID_API_KEY on bogus)."
+    "level": "lifecycle",
+    "at": "2026-12-15",
+    "notes": "Google SSO, Add New Key dialog with name, key created and read, check verified (403 on a bogus key), revoked through the row's trash button (id main__settings__key_management__remove-key) with the key name typed in the confirm dialog; row found by the key's name and confirmed gone."
   },
   "docs": ["https://novita.ai/docs/api-reference/"]
 }
