@@ -17,7 +17,7 @@ permissions:
   contents: read
 
 env:
-  KEYSTAND_REF: dc6dfa40d89007f2b27f09e514862cd80ea8876e
+  KEYSTAND_REF: 9df4cc51e3b943373a0459fd204925f470b69c89
 
 jobs:
   check:
