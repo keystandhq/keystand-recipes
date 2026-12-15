@@ -62,7 +62,7 @@
     "note": "Standard models endpoint returns 200 on valid key, 401 on bogus"
   },
   "revoke": {
-    "rowText": "{label} Bm****{last4}",
+    "rowText": "{label}",
     "rowButton": "Open menu",
     "rowButtonSelector": "button[aria-label='Open menu']",
     "menuItem": "Delete Key",

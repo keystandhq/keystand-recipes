@@ -63,7 +63,7 @@
     "note": "GET /v0/meta/whoami with Bearer token; 200 on valid, 401 on bogus"
   },
   "revoke": {
-    "rowText": "{label} patBsS{last4}",
+    "rowText": "{label}",
     "rowButton": "Open overflow menu",
     "rowButtonSelector": "button[aria-label='Open overflow menu']",
     "menuItem": "Delete token",
