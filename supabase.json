@@ -27,6 +27,18 @@
     {
       "action": "click",
       "selector": null,
+      "text": "7 days Recommended",
+      "note": "opens the Expires in list (the default shows as '7 days Recommended')"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "note": "--scope expiry=\"24 hours\" | \"30 days\" | \"90 days\" | \"Never\"; default 7 days",
+      "textRe": "{scope:expiry|7 days}(?:\\s+Recommended)?"
+    },
+    {
+      "action": "click",
+      "selector": null,
       "text": "Select an organization"
     },
     {
@@ -49,13 +61,13 @@
     {
       "action": "click",
       "selector": null,
-      "text": "Preset \u00b7 No access"
+      "text": "Preset · No access"
     },
     {
       "action": "click",
       "selector": null,
-      "text": "Read-only",
-      "note": "least privilege; presets: No access, Read-only, Full access"
+      "note": "--scope preset=\"No access\" | \"Read-only\" | \"Full access\" (default Read-only, the least)",
+      "textRe": "{scope:preset|Read-only}(?:\\s.*)?"
     },
     {
       "action": "click",
@@ -89,17 +101,14 @@
   },
   "expiry": {
     "days": 7,
-    "note": "Default '7 days RECOMMENDED'; options 24 hours, 7, 30, 90 days, Custom, Never."
+    "note": "Default '7 days RECOMMENDED'; --scope expiry picks 24 hours, 30 days, 90 days or Never."
   },
-  "perms": [
-    "read-only"
-  ],
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
     "level": "lifecycle",
-    "at": "2026-12-05",
-    "notes": "Full lifecycle run live 2026-12-05 through Keyrack: Generate new token > name > org and project picked from --scope ({scope:org}/{scope:project}) > preset Read-only > Review access > Create token; sbp_ token read from screen; check on api.supabase.com/v1/projects valid; strong mask match (12 head + 4 tail); revoked via More options > Delete token > Delete; row gone."
+    "at": "2026-12-15",
+    "notes": "Full lifecycle run live 2026-12-15 through the compiled helper: Generate new token > name > expiry (--scope expiry, default 7 days) > org and project from --scope > preset (--scope preset: No access, Read-only, Full access; default Read-only) > Review access > Create token; sbp_ token read from screen; check on api.supabase.com/v1/projects valid; strong mask match (12 head + 4 tail); revoked via More options > Delete token > Delete; row gone. Full access with 24 hours checked on the site's View permissions (read-write, one project, expires in a day)."
   },
   "docs": [
     "https://supabase.com/docs/guides/platform/access-control"
