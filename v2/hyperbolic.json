@@ -11,14 +11,34 @@
   ],
   "steps": [
     {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"]
+      ],
+      "keystand": {
+        "note": "Opens the Create API Key form (name, expiry 90 days, permissions: the defaults are kept). Since 2026-12-15; before, this click made the key."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role=dialog] input[placeholder*='CI deploys'], [role=dialog] input[type='text']"]
+        ],
+        "value": "{label}",
+        "note": "Name: letters, digits, spaces, dashes and underscores (Keystand's labels fit)."
+      }
+    },
+    {
       "type": "customStep",
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          ["aria/Create API Key"],
-          ["text/Create API Key"]
-        ],
-        "note": "Mints on the first click: no name or scope form. The 'API Key Created' dialog shows the key masked until the eye button (or Copy to clipboard) is pressed."
+          ["aria/Create Key"],
+          ["text/Create Key"]
+        ]
       }
     },
     {

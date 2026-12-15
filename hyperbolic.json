@@ -13,8 +13,19 @@
       "action": "click",
       "selector": null,
       "text": "Create API Key",
-      "mints": true,
-      "note": "Mints on the first click: no name or scope form. The 'API Key Created' dialog shows the key masked until the eye button (or Copy to clipboard) is pressed."
+      "note": "Opens the Create API Key form (name, expiry 90 days, permissions: the defaults are kept). Since 2026-12-15; before, this click made the key."
+    },
+    {
+      "action": "fill",
+      "selector": "[role=dialog] input[placeholder*='CI deploys'], [role=dialog] input[type='text']",
+      "value": "{label}",
+      "note": "Name: letters, digits, spaces, dashes and underscores (Keystand's labels fit)."
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create Key",
+      "mints": true
     },
     {
       "action": "readKey",
