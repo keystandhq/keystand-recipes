@@ -1,0 +1,56 @@
+{
+  "site": "stability",
+  "kind": "browser",
+  "domains": [
+    "stability.ai",
+    "platform.stability.ai",
+    "api.stability.ai",
+    "auth.stability.ai",
+    "generous-milk-49.authkit.app"
+  ],
+  "envVar": "STABILITY_API_KEY",
+  "startUrl": "https://platform.stability.ai/dashboard/api-keys",
+  "keysPage": "https://platform.stability.ai/dashboard/api-keys",
+  "loginPatterns": [
+    "/login",
+    "authkit.app",
+    "accounts.google.com"
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key",
+      "mints": true,
+      "note": "The keys page's 'Create API Key' button creates the key at once (no dialog, no name field). The new key is a new table row dated today, shown in plain text with Hide key and Delete key buttons"
+    },
+    {
+      "action": "readKey",
+      "prefix": "sk-",
+      "selector": null,
+      "note": "The new row (the one with today's date) shows the full sk- key; the account's default row shows only sk-••••••••••XXXX masked text and no date"
+    }
+  ],
+  "check": {
+    "url": "https://api.stability.ai/v1/user/account",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Free account endpoint: 200 with the account, 401 on a bogus key"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Google SSO (AuthKit tenant generous-milk-49.authkit.app, basic consent). Minted live; check valid. Terms dialog (checkbox + Accept) appears once on a brand-new account: accept it by hand. No revoke: key rows show only a mask (no name), so Keystand cannot pin the row; delete by hand (Delete key on the row)."
+  },
+  "docs": [
+    "https://platform.stability.ai/docs/getting-started"
+  ],
+  "note": "Stability AI platform. Sign-in goes through a WorkOS AuthKit tenant host (generous-milk-49.authkit.app). A new account sees an 'Accept our terms to continue' dialog (age 18 + terms checkbox, then Accept) the first time it opens the keys page: the human accepts it once; there is no optional-step field to put it in the recipe."
+}
