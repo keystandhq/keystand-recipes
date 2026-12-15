@@ -1,0 +1,10 @@
+Keystand recipes
+https://github.com/keystandhq/keystand-recipes
+
+The recipes in this repository (<site>.json, and the generated v2/<site>.json) are licensed under the Creative
+Commons Attribution 4.0 International License (CC BY 4.0): see LICENSE.
+
+Attribution: "Keystand recipes" (https://github.com/keystandhq/keystand).
+
+The Keystand program that runs them (code, extension, tools) is a separate project under the Apache License 2.0:
+https://github.com/keystandhq/keystand
