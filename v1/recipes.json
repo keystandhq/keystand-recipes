@@ -1,7 +1,7 @@
 {
- "commit": "dae0ef990882f5ed75a28594e6900327249678ac",
+ "commit": "d8e0d95bc6f9080e5e7515c179697500af2d65d5",
  "format": 1,
- "generatedAt": "2026-12-15T07:42:00Z",
+ "generatedAt": "2026-12-15T10:26:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -79,7 +79,7 @@
    "verified": "lifecycle"
   },
   "agnes": {
-   "hash": "sha256:959ec52ee21340280a461712e43c564a4e881c2fc1e9e7fec212edd032fd1c14",
+   "hash": "sha256:a20a18326a8093793e665687f75f8a68780e2c50c9aea946ebb9795df7691595",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -137,7 +137,7 @@
      {
       "action": "click",
       "mints": true,
-      "selector": "[role='dialog'] button:has-text('Create')",
+      "selector": null,
       "text": "Create"
      },
      {
@@ -369,7 +369,7 @@
    "verified": "minted"
   },
   "appwrite": {
-   "hash": "sha256:39e0c70b019c534edabe0f50f662d0c51c3a466a46e93d21dd33363f3110c620",
+   "hash": "sha256:8140460ccc2b8bef78738825a899735684c2dc89098f3c39b7711daa4601be65",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -397,7 +397,6 @@
      "menuItem": "Delete",
      "nativeConfirm": null,
      "rowButton": "Actions",
-     "rowButtonSelector": "button:has-text('Actions')",
      "rowText": "{label} standard{last4}"
     },
     "site": "appwrite",
@@ -426,7 +425,7 @@
      {
       "action": "click",
       "mints": true,
-      "selector": "button[type='submit'], [role='dialog'] button:has-text('Create API key')",
+      "selector": null,
       "text": "Create API key"
      },
      {
@@ -1874,7 +1873,7 @@
    "verified": "lifecycle"
   },
   "exa": {
-   "hash": "sha256:0b88d8a9ef088d92c739cf5dec37511027841c60dca9ec84a969d5414101e366",
+   "hash": "sha256:766bfb1fc344b136633b3b56bde88998b218143cba049b4f131051a81436eac4",
    "minEngine": 9,
    "recipe": {
     "check": {
@@ -1902,6 +1901,11 @@
      "menuItem": "Delete",
      "nativeConfirm": null,
      "rowButton": "Actions for"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
     },
     "site": "exa",
     "startUrl": "https://dashboard.exa.ai/api-keys",
@@ -2884,6 +2888,66 @@
    },
    "verified": "lifecycle"
   },
+  "hyperbrowser": {
+   "hash": "sha256:002d29acb17b1f20d216d2a44e0da1b9918bc55ff5ce3ea4cd2012e9b0765a83",
+   "minEngine": 2,
+   "recipe": {
+    "check": {
+     "header": "x-api-key",
+     "url": "https://api.hyperbrowser.ai/api/team/credit-info",
+     "value": "{key}"
+    },
+    "domains": [
+     "hyperbrowser.ai",
+     "app.hyperbrowser.ai",
+     "api.hyperbrowser.ai"
+    ],
+    "envVar": "HYPERBROWSER_API_KEY",
+    "keysPage": "https://app.hyperbrowser.ai/settings?tab=api_key",
+    "kind": "browser",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "accounts.google.com"
+    ],
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "hyperbrowser",
+    "startUrl": "https://app.hyperbrowser.ai/settings?tab=api_key",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Generate key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role='dialog'] input",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "hb_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "kimi": {
    "hash": "sha256:99c3ca3d2da79840d7a3f73deda470ab39b4f68390f9a999e1d306b4f67fedb0",
    "minEngine": 2,
@@ -3176,6 +3240,86 @@
    },
    "verified": "minted"
   },
+  "llamacloud": {
+   "hash": "sha256:1933b31cc50e7d0d89464c28e3c4078c5131de9a67af19c651d86efb26d1d72e",
+   "minEngine": 2,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.cloud.llamaindex.ai/api/v1/projects",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "llamaindex.ai",
+     "cloud.llamaindex.ai",
+     "api.cloud.llamaindex.ai",
+     "login.llamaindex.ai"
+    ],
+    "envVar": "LLAMA_CLOUD_API_KEY",
+    "expiry": {
+     "days": 30
+    },
+    "keysPage": "https://cloud.llamaindex.ai/",
+    "kind": "browser",
+    "learnedAt": "2026-12-15T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "login.llamaindex.ai",
+     "accounts.google.com",
+     "/login"
+    ],
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "llamacloud",
+    "startUrl": "https://cloud.llamaindex.ai/",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Generate New Key"
+     },
+     {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Never"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "30 days"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create secret key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "llx-",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-15",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "llmkiwi": {
    "hash": "sha256:672f5b8a5e250d771612a0c05c416aab5f59b9fe9dac9cbc853f6931ed3a6e23",
    "minEngine": 4,
@@ -3441,7 +3585,7 @@
    "verified": "lifecycle"
   },
   "mixedbread": {
-   "hash": "sha256:5eecc0c245d5527ada6729ea53bd81ea48285d13f6b11204f85e457157ead1ed",
+   "hash": "sha256:dc7faa8ca2d1e564b305dfcad1893c8091deb931594e61a63eb797eb236c7245",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3493,7 +3637,7 @@
      {
       "action": "click",
       "mints": true,
-      "selector": "[role='dialog'] button:has-text('Create')",
+      "selector": null,
       "text": "Create"
      },
      {
@@ -3510,12 +3654,12 @@
    "verified": "lifecycle"
   },
   "neon": {
-   "hash": "sha256:222f963e7f9f9075703ad7dc92370958058dbce298933f0bfdc463fa045d12cc",
+   "hash": "sha256:f46a4c67d5f62156ef7f18bce4506da75c2daf3893850b7032914be39b8e8e85",
    "minEngine": 4,
    "recipe": {
     "check": {
      "header": "Authorization",
-     "url": "https://console.neon.tech/api/v2/projects",
+     "url": "https://console.neon.tech/api/v2/users/me",
      "value": "Bearer {key}"
     },
     "domains": [
@@ -3539,7 +3683,7 @@
      "nativeConfirm": null,
      "rowButton": "Actions for api key",
      "rowButtonSelector": "button",
-     "rowText": "{label} ({last4})"
+     "rowText": "{label}"
     },
     "site": "neon",
     "startUrl": "https://console.neon.tech/app/settings#api-keys",
@@ -4623,7 +4767,7 @@
    "verified": "lifecycle"
   },
   "render": {
-   "hash": "sha256:5b2dac9c1028de9a32403d696b5837fa3d9963d98b9d1fb6f0ff8eefc01e34eb",
+   "hash": "sha256:e4e66aa4c31b0835eeeac9c3acfeeb233bafab42b5ae2a1ad661865f28d057de",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -4674,8 +4818,8 @@
      },
      {
       "action": "click",
-      "selector": "[role='dialog'] button:has-text('workspace')",
-      "text": null
+      "selector": null,
+      "text": "workspace"
      },
      {
       "action": "click",
@@ -4894,7 +5038,7 @@
    "verified": "lifecycle"
   },
   "sentry": {
-   "hash": "sha256:41675088bab219c8034b9bc239b7a23058b6d559d8b827470b18514053ffa858",
+   "hash": "sha256:69cae9a26e5a314df3a3ff5becba116c1ed47df6badb0ae1ace61eb62670cb5c",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -4940,7 +5084,7 @@
      },
      {
       "action": "click",
-      "selector": "input[id*='org:read'], button:has-text('Read'), div:has-text('Organization') ~ * [role='combobox']",
+      "selector": "input[id*='org:read']",
       "text": null
      },
      {
@@ -5537,7 +5681,7 @@
    "verified": "minted"
   },
   "upstage": {
-   "hash": "sha256:6503d55e0e9727b328f3c99286bbf4c4aac0e7bff86f8c56e1ec4687afdb3c44",
+   "hash": "sha256:db245dafb9332d683a37d3aad62855d4520c52c904a797f12c1426709678be8a",
    "minEngine": 9,
    "recipe": {
     "check": {
@@ -5584,7 +5728,7 @@
      {
       "action": "click",
       "mints": true,
-      "selector": "[role='dialog'] button:has-text('Create')",
+      "selector": null,
       "text": "Create"
      },
      {
@@ -5604,7 +5748,7 @@
    "verified": "lifecycle"
   },
   "upstash": {
-   "hash": "sha256:b8733c7dd60fa163fe9d6b3bda82c4182bf207654f8d5802837219a2b3035a7b",
+   "hash": "sha256:315af5fbc825006fbd64dd0e1ee0181c3fda6d49dc35bd8864b4f539c5073ba9",
    "minEngine": 4,
    "recipe": {
     "domains": [
@@ -5630,7 +5774,6 @@
      "menuItem": null,
      "nativeConfirm": null,
      "rowButton": "Delete",
-     "rowButtonSelector": "button:has-text('Delete')",
      "rowText": "{label} ({last4})"
     },
     "site": "upstash",
@@ -5837,7 +5980,7 @@
    "verified": "lifecycle"
   },
   "vlmrun": {
-   "hash": "sha256:a7c067a22a0d4cfbdc336df83eaf902aca2e953cbaa9db2c1e3ae8edf86e1825",
+   "hash": "sha256:de53ad890235b81bd67e881070e39ec67d0458361d7d1360c839a32f4080d449",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -5883,7 +6026,7 @@
      {
       "action": "click",
       "mints": true,
-      "selector": "[role='dialog'] button:has-text('Create')",
+      "selector": null,
       "text": "Create"
      },
      {
@@ -5905,7 +6048,7 @@
    "verified": "lifecycle"
   },
   "voyage": {
-   "hash": "sha256:202f06a26045c43d503e1e10c9710d5f92bfe6c7d45b2a5d25736ef88f3e1773",
+   "hash": "sha256:dc1e5cbb47d0d718279889b7fb1e079c94d0a2b63d04c2f1a5ee2df2a51b58bb",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -5916,7 +6059,8 @@
      "value": "Bearer {key}"
     },
     "domains": [
-     "voyageai.com"
+     "voyageai.com",
+     "voyageai.us.auth0.com"
     ],
     "envVar": "VOYAGE_API_KEY",
     "keysPage": "https://dashboard.voyageai.com/organization/api-keys",
@@ -5981,7 +6125,7 @@
    "verified": "lifecycle"
   },
   "weatherapi": {
-   "hash": "sha256:954dce4aeea59ad1954463cf37f1fb61222a9ee1dfdf51cb390b9e9426cb6538",
+   "hash": "sha256:8f9fe418d73430184956c1415717a94f6ff843f51d7b48dc7af096bb146e8319",
    "minEngine": 9,
    "recipe": {
     "check": {
@@ -6008,40 +6152,35 @@
      "accounts.google.com"
     ],
     "revoke": {
-     "confirmButton": "Delete",
+     "confirmButton": null,
      "menuItem": null,
-     "nativeConfirm": "OK",
+     "nativeConfirm": "Delete this API key?",
      "rowButton": "Delete",
-     "rowButtonSelector": "button:has-text('Delete')",
-     "rowText": "{label} ({last4})"
+     "rowButtonSelector": "button[onclick^='akDelete']",
+     "rowText": "{label}"
     },
     "site": "weatherapi",
     "startUrl": "https://www.weatherapi.com/my/",
     "steps": [
      {
-      "action": "click",
-      "selector": null,
-      "text": "Add API key"
-     },
-     {
       "action": "fill",
-      "selector": "input[placeholder*='name']",
+      "selector": "#apikeys-newtitle",
       "value": "{label}"
      },
      {
       "action": "click",
       "mints": true,
       "selector": null,
-      "text": "Create API key"
+      "text": "Add API key"
      },
      {
       "action": "readKey",
       "prefix": null,
-      "selector": "table [role='cell']"
+      "selector": "#apikeys-table tbody tr:last-child code.ak-key"
      }
     ],
     "verified": {
-     "at": "2026-12-10",
+     "at": "2026-12-15",
      "level": "lifecycle"
     }
    },
@@ -6372,5 +6511,5 @@
    "verified": "lifecycle"
   }
  },
- "version": 202612150742
+ "version": 202612151026
 }
