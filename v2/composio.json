@@ -10,7 +10,7 @@
   ],
   "envVar": "COMPOSIO_API_KEY",
   "startUrl": "https://dashboard.composio.dev/",
-  "keysPage": "https://dashboard.composio.dev/your_workspace/~/settings",
+  "keysPage": "https://dashboard.composio.dev/",
   "loginPatterns": [
     "/login",
     "accounts.google.com"
@@ -54,9 +54,9 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-08T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "docs-only",
     "at": "2026-12-10",
-    "notes": "Full lifecycle live: Google SSO, oak_ key generated, delivered to Keychain + .env, check (backend.composio.dev/api/v3/tools), revoked via Settings > Regenerate (old key invalidated, new key generated), confirmed on page."
+    "notes": "The keys page is per account, so this address is only the site's front page and needs relearning before use. Earlier, with an account address: Full lifecycle live: Google SSO, oak_ key generated, delivered to Keychain + .env, check (backend.composio.dev/api/v3/tools), revoked via Settings > Regenerate (old key invalidated, new key generated), confirmed on page."
   },
   "docs": ["https://docs.composio.dev/"]
 }
