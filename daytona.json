@@ -1,0 +1,84 @@
+{
+  "site": "daytona",
+  "kind": "browser",
+  "domains": [
+    "daytona.io",
+    "app.daytona.io",
+    "api.daytona.io",
+    "auth.daytona.io",
+    "www.daytona.io"
+  ],
+  "envVar": "DAYTONA_API_KEY",
+  "startUrl": "https://app.daytona.io/dashboard/keys",
+  "keysPage": "https://app.daytona.io/dashboard/keys",
+  "loginPatterns": [
+    "auth.daytona.io",
+    "accounts.google.com",
+    "/login"
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key",
+      "note": "Opens the Create API Key dialog. A 'Set Default Region' dialog can sit over the page on a new organization: Cancel it (the create dialog still works)"
+    },
+    {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Sandboxes",
+      "note": "Permissions tab: Sandboxes = read/write on sandboxes only. The default Full Access tab grants everything"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Show API key",
+      "note": "The key is shown once, hidden until Show is pressed"
+    },
+    {
+      "action": "readKey",
+      "prefix": "dtn_",
+      "selector": null
+    }
+  ],
+  "revoke": {
+    "rowText": "{label} {last3}",
+    "rowButton": "Open menu",
+    "menuItem": "Revoke",
+    "confirmButton": "Revoke",
+    "note": "Row 'Open menu' -> Revoke; a confirm dialog may follow"
+  },
+  "check": {
+    "url": "https://app.daytona.io/api/sandbox",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "200 with a (possibly empty) list; 401 on a bogus key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Google SSO (auth.daytona.io), basic consent. Minted live through the recipe (Sandboxes scope), key read, revoked through the row menu. The check URL is untested (needs app.daytona.io in the helper's check hosts, added after this run)."
+  },
+  "docs": [
+    "https://www.daytona.io/docs/en/api-keys/"
+  ],
+  "note": "Daytona dashboard API keys. Default region dialog may appear on new orgs."
+}
