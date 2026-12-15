@@ -1,0 +1,97 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "supabase-publishable",
+  "domains": ["supabase.com"],
+  "envVar": "SUPABASE_PUBLISHABLE_KEY",
+  "startUrl": "https://supabase.com/dashboard/organizations",
+  "keysPage": "https://supabase.com/dashboard/organizations",
+  "loginPatterns": [
+    "/sign-in",
+    "/sign-up",
+    "/login",
+    "github.com/login"
+  ],
+  "labelFormat": "snake",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "{scope:org}(?:\\s.*)?",
+        "note": "the user's organization, from --scope org=<name>; its card also shows the plan and project count"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "{scope:project}(?:\\s.*)?",
+        "note": "the project, from --scope project=<name>; its card also shows region and size"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Project Settings"],
+        ["text/Project Settings"]
+      ]
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ]
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "New publishable key"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["input[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the form takes lowercase letters, digits and underscore only: labelFormat snake makes the label that"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [],
+        "textRe": "Create Publishable API key"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "sb_publishable_"
+      }
+    }
+  ],
+  "revoke": {
+    "rowButton": "More actions",
+    "menuItem": "Delete API key",
+    "nativeConfirm": null,
+    "confirmButton": "Yes, irreversibly delete this API key",
+    "rowText": "{label}",
+    "note": "Row menu 'More actions for API key <name>' has one item, Delete API key; its dialog asks for the key name typed in, then Yes, irreversibly delete this API key. The row shows the whole key.",
+    "confirmType": "{label}"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "lifecycle",
+    "at": "2026-12-15",
+    "notes": "Full lifecycle run live 2026-12-15 through the compiled helper on a real project: org and project from --scope, New publishable key > name (labelFormat snake) > create; key read from the new row (The row shows the whole key.); site key id pinned; revoked via More actions > Delete API key > the name typed in > Yes, irreversibly delete this API key; row gone. No check: the key is only valid against its own project's host, which is not on the recipe's domains."
+  },
+  "docs": ["https://supabase.com/docs/guides/api/api-keys"]
+}
