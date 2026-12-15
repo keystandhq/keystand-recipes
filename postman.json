@@ -1,0 +1,67 @@
+{
+  "site": "postman",
+  "kind": "browser",
+  "domains": [
+    "postman.co",
+    "go.postman.co",
+    "identity.getpostman.com",
+    "api.getpostman.com",
+    "getpostman.com",
+    "postman.com"
+  ],
+  "envVar": "POSTMAN_API_KEY",
+  "startUrl": "https://go.postman.co/settings/me/api-keys",
+  "keysPage": "https://go.postman.co/settings/me/api-keys",
+  "loginPatterns": [
+    "identity.getpostman.com",
+    "/login",
+    "accounts.google.com"
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Generate API Key",
+      "note": "Opens the 'Generate an API key' dialog (no key yet)"
+    },
+    {
+      "action": "fill",
+      "selector": "input[data-testid=\"aether-text-input\"]",
+      "value": "{label}"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Generate API Key",
+      "mints": true,
+      "note": "The dialog's own button (the page's opener button has the same text)"
+    },
+    {
+      "action": "readKey",
+      "prefix": "PMAK-",
+      "selector": null
+    }
+  ],
+  "check": {
+    "url": "https://api.getpostman.com/me",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "note": "200 with the user; 401 on a bogus key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Google SSO, basic consent. Minted live through the recipe, key read, check valid (api.getpostman.com/me). No revoke: rows show only the key head, so Keystand cannot pin the row; delete by hand (row menu, Delete)."
+  },
+  "docs": [
+    "https://learning.postman.com/docs/developer/postman-api/authentication/"
+  ],
+  "note": "Postman personal API key (PMAK-). The page redirects to a team subdomain of postman.co."
+}
