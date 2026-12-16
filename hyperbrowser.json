@@ -13,11 +13,23 @@
     "/login",
     "accounts.google.com"
   ],
-  "signIn": {
-    "sso": [
-      "google"
-    ]
+  "check": {
+    "url": "https://api.hyperbrowser.ai/api/team/credit-info",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "401 on a bogus key"
   },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Google SSO, basic consent. Minted live through the recipe, key read, check valid (api.hyperbrowser.ai/api/team/credit-info). No revoke yet: the key list loads too slowly for the revoke's 10 second wait (match sees 0 rows); each row has a 'Delete NAME' button, found by the key's name once the wait is longer."
+  },
+  "docs": [
+    "https://docs.hyperbrowser.ai/"
+  ],
+  "note": "Hyperbrowser API key, unrestricted, no expiry set.",
   "steps": [
     {
       "action": "click",
@@ -44,21 +56,15 @@
       "note": "The 'Save your API key' dialog shows the key once, hidden until read"
     }
   ],
-  "check": {
-    "url": "https://api.hyperbrowser.ai/api/team/credit-info",
-    "header": "x-api-key",
-    "value": "{key}",
-    "note": "401 on a bogus key"
+  "signIn": {
+    "sso": [
+      "google"
+    ]
   },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-15T00:00:00Z",
-  "verified": {
-    "level": "minted",
-    "at": "2026-12-15",
-    "notes": "Google SSO, basic consent. Minted live through the recipe, key read, check valid (api.hyperbrowser.ai/api/team/credit-info). No revoke yet: the key list loads too slowly for the revoke's 10 second wait (match sees 0 rows); each row has a 'Delete NAME' button, found by the key's name once the wait is longer."
-  },
-  "docs": [
-    "https://docs.hyperbrowser.ai/"
-  ],
-  "note": "Hyperbrowser API key, unrestricted, no expiry set."
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "confirmButton": "Delete",
+    "note": "Each row has its own 'Delete <name>' button, then a dialog with Delete. The 'Initial Key' belongs to the account and is never touched."
+  }
 }

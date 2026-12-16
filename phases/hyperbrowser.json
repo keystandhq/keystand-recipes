@@ -1,0 +1,81 @@
+{
+  "site": "hyperbrowser",
+  "kind": "browser",
+  "domains": [
+    "hyperbrowser.ai",
+    "app.hyperbrowser.ai",
+    "api.hyperbrowser.ai"
+  ],
+  "envVar": "HYPERBROWSER_API_KEY",
+  "startUrl": "https://app.hyperbrowser.ai/settings?tab=api_key",
+  "keysPage": "https://app.hyperbrowser.ai/settings?tab=api_key",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.hyperbrowser.ai/api/team/credit-info",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "401 on a bogus key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-15",
+    "notes": "Google SSO, basic consent. Minted live through the recipe, key read, check valid (api.hyperbrowser.ai/api/team/credit-info). No revoke yet: the key list loads too slowly for the revoke's 10 second wait (match sees 0 rows); each row has a 'Delete NAME' button, found by the key's name once the wait is longer."
+  },
+  "docs": [
+    "https://docs.hyperbrowser.ai/"
+  ],
+  "note": "Hyperbrowser API key, unrestricted, no expiry set.",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Continue with Google; sign-up and sign-in are the same button. A new account lands in the app with an 'Initial Key' already made, which is never touched."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Generate key",
+        "note": "Opens the Add a new API key dialog (no key yet). A 'Welcome to Hyperbrowser' dialog can show on a new account: Close it first"
+      },
+      {
+        "action": "fill",
+        "selector": "[role='dialog'] input",
+        "value": "{label}",
+        "note": "Key name (the first field)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create key",
+        "mints": true
+      },
+      {
+        "action": "readKey",
+        "prefix": "hb_",
+        "selector": null,
+        "note": "The 'Save your API key' dialog shows the key once, hidden until read"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Delete",
+      "confirmButton": "Delete",
+      "note": "Each row has its own 'Delete <name>' button, then a dialog with Delete. The 'Initial Key' belongs to the account and is never touched."
+    }
+  }
+}
