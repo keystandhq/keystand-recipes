@@ -110,15 +110,17 @@
       "note": "Each row has 'Delete key: NAME'; found by the name Keystand chose. A key that has been used asks for its name typed before 'Delete API key' enables."
     },
     "deleteAccount": {
-      "status": "mapped",
+      "status": "tested",
       "url": "https://console.agentmail.to/dashboard/settings",
       "steps": [
         "Open Settings > General.",
         "Press Delete organization (at the bottom). A dialog opens; nothing is deleted yet.",
         "Type the organization's name, as the dialog shows it, into the one text field.",
-        "Press the dialog's Delete organization button (disabled until the name matches)."
+        "Press the dialog's Delete organization button (disabled until the name matches). API access stops at once; the organization can be restored for 7 days.",
+        "To retest: organization switcher > New Organization, give it a name, press Create organization, Skip the invite screen.",
+        "Make the new organization the active one. From the deleted organization a scripted press on the switcher entry did nothing; Clerk.setActive on the page worked."
       ],
-      "note": "Seen 2026-12-16, not pressed. This deletes the organization (its keys and inboxes): API access stops at once, permanent after 7 days, an admin can restore it until then. There is no delete for the sign-in account itself (looked in Personal account > Profile and > Security). Not yet known: whether the same Google account gets a new organization and the onboarding wizard again afterwards."
+      "note": "Done 2026-12-16 on a test account. This deletes the organization; there is no delete for the sign-in account itself (looked in Personal account > Profile and > Security). The new organization starts with no keys (no 'Onboarding key'), and the welcome wizard does NOT come back: it belongs to the user. So this retests a fresh organization (create, check, revoke passed in the Keystand extension), but sign-up, the last-name screen and the wizard still need a Google account that has never used AgentMail."
     }
   }
 }
