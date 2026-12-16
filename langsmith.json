@@ -13,24 +13,36 @@
     "/login",
     "accounts.google.com"
   ],
-  "signIn": {
-    "sso": [
-      "google"
-    ]
+  "check": {
+    "url": "https://api.smith.langchain.com/api/v1/sessions?limit=1",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "Personal access tokens ride in x-api-key (403 Forbidden on a bogus key; Authorization Bearer also works with 401 'Invalid token')"
   },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-14T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-16",
+    "notes": "Through Playwright on the Playwright Extension: create, check valid, revoke pinned to the row's masked key with the type-the-name confirm, and the revoked key answers 403. Sign-up (Google, new account) replayed separately on a fresh account the same day."
+  },
+  "docs": [
+    "https://docs.smith.langchain.com/"
+  ],
+  "note": "LangSmith (LangChain's tracing/eval platform). The bare /settings/apikeys URL redirects into the org-scoped /o/<org>/settings/apikeys. Signed out, the app root shows the login widget; /login exists as a route. Personal Access Tokens (lsv2_pt_) are what apps use (LANGSMITH_API_KEY); Service Tokens exist separately on the workspace settings. Keys expire in 3 months by default (pick Never manually for a long-lived one).",
   "steps": [
     {
       "action": "click",
       "selector": "button[aria-label='Create API key']",
       "text": "API Key",
-      "expect": "input[name='description']",
+      "expect": "input[name='description'], input[placeholder^='Description']",
       "note": "The keys-page button whose accessible name (aria-label) is 'Create API key' and visible innerText is 'API Key'. expect waits/retries until the 'Create an API Key' dialog's description field mounts"
     },
     {
       "action": "fill",
-      "selector": "input[name='description']",
+      "selector": "input[name='description'], input[placeholder^='Description']",
       "value": "{label}",
-      "note": "Description field inside the 'Create an API Key' dialog (the Settings view itself is a [role='dialog'] containing two search inputs, so target input[name='description'] specifically). Create API Key stays disabled until this has text. Key Type 'Personal Access Token' (lsv2_pt_) is the default radio; leave it. Expiration defaults to 3 months"
+      "note": "Description field of the create dialog. On 2026-12-16 its placeholder is 'Description...'; the older form had name=description. The Settings view is itself a dialog with search inputs, so never take the first textbox. Key Type 'Personal Access Token' (lsv2_pt_) is the default; leave it."
     },
     {
       "action": "click",
@@ -46,27 +58,15 @@
       "note": "The key is shown once right after creation ('API keys can't be viewed after creation'); the table only ever shows lsv2_pt_a...wxyz-style masked text ids"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
   "revoke": {
     "rowButton": "Delete key",
     "confirmType": "{label}",
     "confirmButton": "Delete",
     "note": "The row's Actions cell has 'Deactivate key' and 'Delete key'. Delete opens a 'Delete key' dialog: 'Deletion is permanent and cannot be undone. To confirm, type <the key's description> below' — confirmType {label} types it, then the Delete button (disabled until typed) is pressed. The row identity: the masked key text (lsv2_pt_...) each row shows once, plus the Description column"
-  },
-  "check": {
-    "url": "https://api.smith.langchain.com/api/v1/sessions?limit=1",
-    "header": "x-api-key",
-    "value": "{key}",
-    "note": "Personal access tokens ride in x-api-key (403 Forbidden on a bogus key; Authorization Bearer also works with 401 'Invalid token')"
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-14T00:00:00Z",
-  "verified": {
-    "level": "minted",
-    "at": "2026-12-15",
-    "notes": "Google SSO live. Full keystand get langsmith live-proven 2026-12-15: button[aria-label='Create API key'] (innerText 'API Key', expect input[name='description']) opens 'Create an API Key', fills input[name='description'], clicks Create API Key, reads lsv2_pt_ key, delivers to Keychain + .env; keystand check returned valid (200) against api.smith.langchain.com. Delete-key dialog with type-the-description confirm (confirmType {label}) observed live."
-  },
-  "docs": [
-    "https://docs.smith.langchain.com/"
-  ],
-  "note": "LangSmith (LangChain's tracing/eval platform). The bare /settings/apikeys URL redirects into the org-scoped /o/<org>/settings/apikeys. Signed out, the app root shows the login widget; /login exists as a route. Personal Access Tokens (lsv2_pt_) are what apps use (LANGSMITH_API_KEY); Service Tokens exist separately on the workspace settings. Keys expire in 3 months by default (pick Never manually for a long-lived one)."
+  }
 }

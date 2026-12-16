@@ -1,0 +1,86 @@
+{
+  "site": "langsmith",
+  "kind": "browser",
+  "domains": [
+    "langchain.com",
+    "smith.langchain.com",
+    "api.smith.langchain.com"
+  ],
+  "envVar": "LANGSMITH_API_KEY",
+  "startUrl": "https://smith.langchain.com/settings/apikeys",
+  "keysPage": "https://smith.langchain.com/settings/apikeys",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.smith.langchain.com/api/v1/sessions?limit=1",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "Personal access tokens ride in x-api-key (403 Forbidden on a bogus key; Authorization Bearer also works with 401 'Invalid token')"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-14T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-16",
+    "notes": "Through Playwright on the Playwright Extension: create, check valid, revoke pinned to the row's masked key with the type-the-name confirm, and the revoked key answers 403. Sign-up (Google, new account) replayed separately on a fresh account the same day."
+  },
+  "docs": [
+    "https://docs.smith.langchain.com/"
+  ],
+  "note": "LangSmith (LangChain's tracing/eval platform). The bare /settings/apikeys URL redirects into the org-scoped /o/<org>/settings/apikeys. Signed out, the app root shows the login widget; /login exists as a route. Personal Access Tokens (lsv2_pt_) are what apps use (LANGSMITH_API_KEY); Service Tokens exist separately on the workspace settings. Keys expire in 3 months by default (pick Never manually for a long-lived one).",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "'Google' on the sign-in page, then pick the account and Continue on Google's consent (name and email only). Sign-up and sign-in are the same button.",
+        "A new account lands on /onboarding. It is not a gate: Settings opens from the sidebar with nothing answered.",
+        "A 'Try Engine for free' promo dialog with a Got it button can show over the app. It does not stop the keys page from working."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": "button[aria-label='Create API key']",
+        "text": "API Key",
+        "expect": "input[name='description'], input[placeholder^='Description']",
+        "note": "The keys-page button whose accessible name (aria-label) is 'Create API key' and visible innerText is 'API Key'. expect waits/retries until the 'Create an API Key' dialog's description field mounts"
+      },
+      {
+        "action": "fill",
+        "selector": "input[name='description'], input[placeholder^='Description']",
+        "value": "{label}",
+        "note": "Description field of the create dialog. On 2026-12-16 its placeholder is 'Description...'; the older form had name=description. The Settings view is itself a dialog with search inputs, so never take the first textbox. Key Type 'Personal Access Token' (lsv2_pt_) is the default; leave it."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key",
+        "mints": true,
+        "note": "The dialog footer's Create button (capital K; the page button behind the dialog says 'Create API key'): the mint"
+      },
+      {
+        "action": "readKey",
+        "prefix": "lsv2_pt_",
+        "selector": null,
+        "note": "The key is shown once right after creation ('API keys can't be viewed after creation'); the table only ever shows lsv2_pt_a...wxyz-style masked text ids"
+      }
+    ],
+    "revoke": {
+      "rowButton": "Delete key",
+      "confirmType": "{label}",
+      "confirmButton": "Delete",
+      "note": "The row's Actions cell has 'Deactivate key' and 'Delete key'. Delete opens a 'Delete key' dialog: 'Deletion is permanent and cannot be undone. To confirm, type <the key's description> below' — confirmType {label} types it, then the Delete button (disabled until typed) is pressed. The row identity: the masked key text (lsv2_pt_...) each row shows once, plus the Description column"
+    },
+    "deleteAccount": {
+      "status": "not-offered",
+      "note": "Looked through Settings on 2026-12-16 on a new free account: no control to delete the account or its organization. A sign-up can therefore only be retested with a Google account that has never been here."
+    }
+  }
+}
