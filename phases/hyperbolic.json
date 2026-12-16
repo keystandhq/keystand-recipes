@@ -1,0 +1,91 @@
+{
+  "envVar": "HYPERBOLIC_API_KEY",
+  "startUrl": "https://app.hyperbolic.ai/settings/api-keys",
+  "keysPage": "https://app.hyperbolic.ai/settings/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "accounts.google.com"
+  ],
+  "site": "hyperbolic",
+  "domains": [
+    "hyperbolic.xyz",
+    "hyperbolic.ai"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-08T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-08",
+    "notes": "Live: get --new minted a key (read with the reveal after the mint, stored), the creation diff pinned its row by the masked display (the row index React keys are ignored), then revoke clicked the row's icon button and Revoke API Key; the row was gone and store copies were deleted. No check endpoint (see earlier note)."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.hyperbolic.ai: button \"Continue with Google\". Sign-up and sign-in are the same button when it leads to Google.",
+        "Google's account list and basic-identity consent: the sign-in routine presses the profile's own account (not recipe steps)."
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "I’m not sure yet — just exploring",
+        "note": "recorded on app.hyperbolic.ai/onboarding/survey. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip",
+        "note": "recorded on app.hyperbolic.ai/onboarding/survey. Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key",
+        "note": "Opens the Create API Key form (name, expiry 90 days, permissions: the defaults are kept). Since 2026-12-15; before, this click made the key."
+      },
+      {
+        "action": "fill",
+        "selector": "[role=dialog] input[placeholder*='CI deploys'], [role=dialog] input[type='text']",
+        "value": "{label}",
+        "note": "Name: letters, digits, spaces, dashes and underscores (Keystand's labels fit)."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Key",
+        "mints": true
+      },
+      {
+        "action": "readKey",
+        "prefix": "sk_live_",
+        "selector": null,
+        "reveal": {
+          "text": "Copy to clipboard"
+        }
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Key Saved"
+      }
+    ],
+    "revoke": {
+      "rowButtonSelector": "button",
+      "confirmButton": "Revoke API Key",
+      "note": "The row's only button (icon, no name) opens an Are you sure dialog naming the masked key, with Cancel and Revoke API Key."
+    },
+    "deleteAccount": {
+      "status": "mapped",
+      "url": "https://app.hyperbolic.ai/settings/api-keys",
+      "steps": [
+        "1. click button \"Done\"",
+        "Recorded end state: app.hyperbolic.ai."
+      ]
+    }
+  }
+}

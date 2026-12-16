@@ -20,9 +20,9 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-15",
   "verified": {
-    "level": "key",
+    "level": "lifecycle",
     "at": "2026-12-16",
-    "notes": "Phases built from a guided Muse recording (Muse named each control, Playwright pressed it), then THIS recipe was run through Playwright on the second test account (already signed up): signed in with Google, created the key, read it (ctx7sk-), check valid, delivered, then revoked from the keys list by the revoke steps (row pinned by the key's masked tail), row gone. The first revoke run failed (button is 'Revoke' in the row; 'Revoke API Key' is the confirm): fixed here. Sign-up from a new account not replayed through this recipe."
+    "notes": "On a test Google account: its Context7 account was deleted, then THIS recipe signed it up again from nothing through Google, created the key, read it, check valid, delivered, revoked it from the keys list (row gone); the account was then deleted again with the recorded steps (User menu, Account, Security, Delete account, type the words, Delete account). Signing up again after a delete works."
   },
   "docs": [
     "https://context7.com/docs/api-guide"
