@@ -20,6 +20,18 @@
     {
       "action": "click",
       "selector": null,
+      "text": "Get started",
+      "optional": true,
+      "note": "A new account's first visit lands on /app/onboarding ('Welcome to Google AI Studio', one Get started button); skipped when it isn't there."
+    },
+    {
+      "action": "goto",
+      "url": "https://aistudio.google.com/app/api-keys",
+      "note": "Back to the keys page after the welcome screen."
+    },
+    {
+      "action": "click",
+      "selector": null,
       "text": "Create API key",
       "note": "Opens the Create API key dialog"
     },
@@ -32,7 +44,7 @@
     {
       "action": "click",
       "selector": null,
-      "text": "Create key in existing project",
+      "text": ["Create key", "Create key in existing project"],
       "mints": true,
       "note": "Submits form and reveals the new API key in modal"
     },
