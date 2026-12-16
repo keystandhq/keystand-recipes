@@ -39,7 +39,21 @@
         "Click Continue with Google and pick the account. Sign-up and sign-in are the same button.",
         "First landing: a Privacy Policy dialog over the dashboard (onboarding step 1).",
         "Then: a Set Default Region dialog over the dashboard (onboarding step 2)."
-      ]
+      ],
+      "terms": {
+        "seen": "2026-12-16",
+        "google": [],
+        "agreements": [
+          {
+            "text": "By creating an account, you agree to the Terms of Service and Privacy Policy",
+            "links": [
+              "https://www.daytona.io/terms-of-service",
+              "https://www.daytona.io/privacy-policy"
+            ]
+          }
+        ],
+        "boxes": []
+      }
     },
     "signIn": {
       "sso": [
