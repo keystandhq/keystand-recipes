@@ -42,7 +42,8 @@
         "Google's account chooser: the profile's own account, then 'Continue' on the basic-identity consent (handled by the sign-in routine, not a recipe step).",
         "dashboard.convex.dev/accept ('Welcome to Convex! We need you to take a look at these before we continue'): tick the 'I've read and accept the Terms of Service' checkbox, then 'Continue'.",
         "Lands on the team dashboard. No questionnaire, organisation or project step was needed before the access-tokens page."
-      ]
+      ],
+      "note": "A NEW sign-up can stop at auth.convex.dev/radar-challenge/send (\"Verify your phone number: You must have a valid mobile phone number to sign up\"). Seen 2026-12-16 for a new Google account (test@example.com) right after the Google consent. It needs a person with a phone; the recipe cannot pass it. An account that already exists signs in without it (testaccount does)."
     },
     "signIn": {
       "sso": [
