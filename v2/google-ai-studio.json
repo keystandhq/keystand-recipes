@@ -63,8 +63,8 @@
       "parameters": {
         "selectors": [
           ["aria/Create key"],
-        ["aria/Create key in existing project"],
-        ["text/Create key"],
+          ["aria/Create key in existing project"],
+          ["text/Create key"],
           ["text/Create key in existing project"]
         ],
         "note": "Submits form and reveals the new API key in modal"
