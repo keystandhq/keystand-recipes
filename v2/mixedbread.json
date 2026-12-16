@@ -13,7 +13,34 @@
     "/sign-in",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.mixedbread.com/v1/embeddings",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "method": "POST",
+    "body": "{\"model\":\"mixedbread-ai/mxbai-embed-large-v1\",\"input\":[\"hi\"]}",
+    "note": "POST /v1/embeddings with model mixedbread-ai/mxbai-embed-large-v1; 200 on valid, 401 on bogus"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-11",
+    "notes": "Full lifecycle live via get --new: Google SSO, org onboarding (name+slug), nav API Keys, Create Key dialog, mxb_ captured from the shown-once dialog, delivered to Keychain and .env, check POST /v1/embeddings (model mixedbread-ai/mxbai-embed-large-v1) 200, revoked via row menu > Revoke > dialog Revoke Key, row removed and API flipped to 401."
+  },
+  "docs": ["https://www.mixedbread.com/docs"],
   "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on www.platform.mixedbread.com. Skipped when this screen is not there."
+      }
+    },
     {
       "type": "click",
       "selectors": [
@@ -65,14 +92,6 @@
       }
     }
   ],
-  "check": {
-    "url": "https://api.mixedbread.com/v1/embeddings",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "method": "POST",
-    "body": "{\"model\":\"mixedbread-ai/mxbai-embed-large-v1\",\"input\":[\"hi\"]}",
-    "note": "POST /v1/embeddings with model mixedbread-ai/mxbai-embed-large-v1; 200 on valid, 401 on bogus"
-  },
   "revoke": {
     "rowText": "{label}",
     "rowButton": "Open menu",
@@ -80,14 +99,7 @@
     "menuItem": "Revoke",
     "nativeConfirm": null,
     "confirmButton": "Revoke Key",
-    "note": "Row menu > Revoke opens 'Revoke API Key' dialog naming the key; 'Revoke Key' confirms. Confirmed row removed."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-11T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live via get --new: Google SSO, org onboarding (name+slug), nav API Keys, Create Key dialog, mxb_ captured from the shown-once dialog, delivered to Keychain and .env, check POST /v1/embeddings (model mixedbread-ai/mxbai-embed-large-v1) 200, revoked via row menu > Revoke > dialog Revoke Key, row removed and API flipped to 401."
-  },
-  "docs": ["https://www.mixedbread.com/docs"]
+    "note": "Row menu > Revoke opens 'Revoke API Key' dialog naming the key; 'Revoke Key' confirms. Confirmed row removed.",
+    "openVia": "API Keys"
+  }
 }

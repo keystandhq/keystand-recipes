@@ -9,7 +9,41 @@
     "/sign-in",
     "accounts.google.com"
   ],
+  "site": "hyperbolic",
+  "domains": [
+    "hyperbolic.xyz",
+    "hyperbolic.ai"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-08T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-08",
+    "notes": "Live: get --new minted a key (read with the reveal after the mint, stored), the creation diff pinned its row by the masked display (the row index React keys are ignored), then revoke clicked the row's icon button and Revoke API Key; the row was gone and store copies were deleted. No check endpoint (see earlier note)."
+  },
   "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/I’m not sure yet — just exploring"],
+        ["text/I’m not sure yet — just exploring"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.hyperbolic.ai/onboarding/survey. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.hyperbolic.ai/onboarding/survey. Skipped when this screen is not there."
+      }
+    },
     {
       "type": "click",
       "selectors": [
@@ -63,17 +97,5 @@
     "rowButtonSelector": "button",
     "confirmButton": "Revoke API Key",
     "note": "The row's only button (icon, no name) opens an Are you sure dialog naming the masked key, with Cancel and Revoke API Key."
-  },
-  "site": "hyperbolic",
-  "domains": [
-    "hyperbolic.xyz",
-    "hyperbolic.ai"
-  ],
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-08T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-08",
-    "notes": "Live: get --new minted a key (read with the reveal after the mint, stored), the creation diff pinned its row by the masked display (the row index React keys are ignored), then revoke clicked the row's icon button and Revoke API Key; the row was gone and store copies were deleted. No check endpoint (see earlier note)."
   }
 }
