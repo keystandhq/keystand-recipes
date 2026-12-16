@@ -1,0 +1,100 @@
+{
+  "site": "clerk",
+  "domains": [
+    "clerk.com"
+  ],
+  "envVar": "CLERK_SECRET_KEY",
+  "startUrl": "https://dashboard.clerk.com/last-active?path=api-keys",
+  "keysPage": "https://dashboard.clerk.com/last-active?path=api-keys",
+  "loginPatterns": [
+    "/sign-in",
+    "/sign-up",
+    "accounts.google.com"
+  ],
+  "emailVerify": {
+    "method": "code",
+    "from": "clerk",
+    "note": "Creating a secret key opens 'Verification required': a 6-digit code is emailed by Clerk's notifications sender (first-time senders land in spam; the gmailCode search covers spam). The code input is Clerk's shadow DOM: [aria-label^=\"Enter verification\"]. Clerk auto-submits on the sixth digit; no Continue click."
+  },
+  "check": {
+    "url": "https://api.clerk.com/v1/users?limit=1",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "free list of users; bogus 401"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-05T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-16",
+    "notes": "Through Playwright on the Playwright Extension: create, key read through the row's Copy button, check valid, revoke by name (the row shows no mask), and the revoked key answers 401. No emailed code was asked for on these runs."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Sign in with Google; sign-up and sign-in are the same button.",
+        "A new account has no application, and keys live inside one: Create application, name it, Next, Create application.",
+        "The keys asked for here are the application's secret keys (sk_), on last-active?path=api-keys. The separate 'API keys' product under Developer is something else."
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Add new key"
+      },
+      {
+        "action": "fill",
+        "selector": "input[name=\"name\"]",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create key",
+        "mints": true,
+        "note": "Opens 'Verification required' (a code is emailed) before the key is made"
+      },
+      {
+        "action": "gmailCode",
+        "from": "clerk",
+        "want": "code",
+        "since": 15,
+        "note": "Clerk asks for an emailed 6-digit code only sometimes; with no code box the engine skips this step and the fill after it."
+      },
+      {
+        "action": "fill",
+        "selector": "[aria-label^=\"Enter verification\"]",
+        "value": "{code}",
+        "note": "Six-digit OTP in Clerk's shadow DOM (aria-label 'Enter verification code'); the site auto-submits on the sixth digit"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "closes 'Secret key created successfully'"
+      },
+      {
+        "action": "readKey",
+        "prefix": "sk_",
+        "selector": null,
+        "reveal": {
+          "text": "Copy API key {label}"
+        },
+        "note": "Since 2026-12-16 the success dialog shows no key, only Done. The key is in the list: our row's own 'Copy API key <name>' button. Never 'Reveal Secret Key' on the page, which belongs to the default key."
+      }
+    ],
+    "revoke": {
+      "rowButton": "Delete API key",
+      "menuItem": null,
+      "nativeConfirm": null,
+      "confirmButton": "Delete key",
+      "note": "Row icon button 'Delete API key <name>' > dialog 'Delete Secret Key' naming the key, with a field (input[name=extraConfirmation]) that must read Delete (revoke.confirmType, engine 7) > 'Delete key'. Row shows only name/date, key hidden behind 'Show key', so match is weak. The site-made 'default' key must never be touched.",
+      "confirmType": "Delete"
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

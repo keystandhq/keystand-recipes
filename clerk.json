@@ -16,6 +16,19 @@
     "from": "clerk",
     "note": "Creating a secret key opens 'Verification required': a 6-digit code is emailed by Clerk's notifications sender (first-time senders land in spam; the gmailCode search covers spam). The code input is Clerk's shadow DOM: [aria-label^=\"Enter verification\"]. Clerk auto-submits on the sixth digit; no Continue click."
   },
+  "check": {
+    "url": "https://api.clerk.com/v1/users?limit=1",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "free list of users; bogus 401"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-05T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-16",
+    "notes": "Through Playwright on the Playwright Extension: create, key read through the row's Copy button, check valid, revoke by name (the row shows no mask), and the revoked key answers 401. No emailed code was asked for on these runs."
+  },
   "steps": [
     {
       "action": "click",
@@ -39,7 +52,7 @@
       "from": "clerk",
       "want": "code",
       "since": 15,
-      "note": "Reads the emailed 6-digit code (spam included)"
+      "note": "Clerk asks for an emailed 6-digit code only sometimes; with no code box the engine skips this step and the fill after it."
     },
     {
       "action": "fill",
@@ -48,21 +61,21 @@
       "note": "Six-digit OTP in Clerk's shadow DOM (aria-label 'Enter verification code'); the site auto-submits on the sixth digit"
     },
     {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes 'Secret key created successfully'"
+    },
+    {
       "action": "readKey",
       "prefix": "sk_",
       "selector": null,
       "reveal": {
-        "text": "Reveal Secret Key"
+        "text": "Copy API key {label}"
       },
-      "note": "'Secret key created successfully' dialog hides the key behind 'Reveal Secret Key'"
+      "note": "Since 2026-12-16 the success dialog shows no key, only Done. The key is in the list: our row's own 'Copy API key <name>' button. Never 'Reveal Secret Key' on the page, which belongs to the default key."
     }
   ],
-  "check": {
-    "url": "https://api.clerk.com/v1/users?limit=1",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "free list of users; bogus 401"
-  },
   "revoke": {
     "rowButton": "Delete API key",
     "menuItem": null,
@@ -70,12 +83,5 @@
     "confirmButton": "Delete key",
     "note": "Row icon button 'Delete API key <name>' > dialog 'Delete Secret Key' naming the key, with a field (input[name=extraConfirmation]) that must read Delete (revoke.confirmType, engine 7) > 'Delete key'. Row shows only name/date, key hidden behind 'Show key', so match is weak. The site-made 'default' key must never be touched.",
     "confirmType": "Delete"
-  },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-05T00:00:00Z",
-  "verified": {
-    "level": "minted",
-    "at": "2026-12-05",
-    "notes": "Live 2026-12-05 through Keyrack: Google sign-in created the account; a test application (Consumer, default auth options) had to be created first; deep link dashboard.clerk.com/last-active?path=api-keys opens the keys page. Round 2 was BLOCKED at 'Verification required' (code emailed) - completed by hand 2026-12-05 with the gmail machinery: Resend click (shadow DOM), code read from Gmail (the mail had landed in spam; search now covers spam), filled into [aria-label=\"Enter verification code\"] in Clerk's shadow DOM; the site auto-submitted on the sixth digit and minted without any Continue click. Key read behind 'Reveal Secret Key', saved (sk_test_...), check /v1/users?limit=1 returned valid through Keyrack's check. Level minted: mint + check live; the typed-Delete revoke (confirmType Delete) is from round 1 by hand and not yet replayed by the engine. The site-made 'default' key and the user's own 'Test'/'Test2' rows are never touched."
   }
 }
