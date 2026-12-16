@@ -11,12 +11,22 @@
     "/sign-in",
     "accounts.google.com"
   ],
-  "signIn": {
-    "sso": [
-      "google",
-      "github"
-    ]
+  "check": {
+    "url": "https://context7.com/api/v2/libs/search?libraryName=keystand&query=keystand",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Read-only search: 200 for a live key, 401 for a bad one."
   },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-15",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-16",
+    "notes": "Phases built from a guided Muse recording (Muse named each control, Playwright pressed it), then THIS recipe was run through Playwright on the second test account (already signed up): signed in with Google, created the key, read it (ctx7sk-), check valid, delivered, then revoked from the keys list by the revoke steps (row pinned by the key's masked tail), row gone. The first revoke run failed (button is 'Revoke' in the row; 'Revoke API Key' is the confirm): fixed here. Sign-up from a new account not replayed through this recipe."
+  },
+  "docs": [
+    "https://context7.com/docs/api-guide"
+  ],
   "steps": [
     {
       "action": "click",
@@ -42,20 +52,16 @@
       "selector": null
     }
   ],
-  "check": {
-    "url": "https://context7.com/api/v2/libs/search?libraryName=keystand&query=keystand",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "Read-only search: 200 for a live key, 401 for a bad one."
+  "signIn": {
+    "sso": [
+      "google",
+      "github"
+    ]
   },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-15",
-  "verified": {
-    "level": "minted",
-    "at": "2026-12-15",
-    "notes": "Learned and run on 2026-12-15 in a signed-in Chrome profile: Settings, Create API Key, name, create. One 43-character key (ctx7sk- prefix) was read from the one-time dialog, delivered to Keychain and Doppler, and accepted by the check URL; the same key then authorised the refresh API. Not yet run: revoke (the keys table has a Revoke button per row, rows show only a masked tail) and a run from a signed-out profile."
-  },
-  "docs": [
-    "https://context7.com/docs/api-guide"
-  ]
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Revoke",
+    "confirmButton": "Revoke API Key",
+    "note": "The key row's own Revoke button opens a confirm dialog whose button is Revoke API Key. The row shows only a masked tail (ctx7sk-****xxxx), so the runner pins the row by the key it just minted."
+  }
 }

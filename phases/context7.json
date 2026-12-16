@@ -1,0 +1,115 @@
+{
+  "site": "context7",
+  "kind": "browser",
+  "domains": [
+    "context7.com"
+  ],
+  "envVar": "CONTEXT7_API_KEY",
+  "startUrl": "https://context7.com/dashboard?tab=settings",
+  "keysPage": "https://context7.com/dashboard?tab=settings",
+  "loginPatterns": [
+    "/sign-in",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://context7.com/api/v2/libs/search?libraryName=keystand&query=keystand",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Read-only search: 200 for a live key, 401 for a bad one."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-15",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-16",
+    "notes": "Phases built from a guided Muse recording (Muse named each control, Playwright pressed it), then THIS recipe was run through Playwright on the second test account (already signed up): signed in with Google, created the key, read it (ctx7sk-), check valid, delivered, then revoked from the keys list by the revoke steps (row pinned by the key's masked tail), row gone. The first revoke run failed (button is 'Revoke' in the row; 'Revoke API Key' is the confirm): fixed here. Sign-up from a new account not replayed through this recipe."
+  },
+  "docs": [
+    "https://context7.com/docs/api-guide"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "context7.com: button \"Sign in\". Sign-up and sign-in are the same button when it leads to Google.",
+        "Google's account list and basic-identity consent: the sign-in routine presses the profile's own account (not recipe steps)."
+      ],
+      "terms": {
+        "seen": "2026-12-16",
+        "google": [
+          "https://www.googleapis.com/auth/userinfo.email",
+          "https://www.googleapis.com/auth/userinfo.profile",
+          "openid"
+        ],
+        "agreements": [
+          {
+            "text": "By continuing, you agree to our Terms of Service, Privacy Policy and Context7 Addendum.",
+            "links": [
+              "https://upstash.com/trust/terms.pdf",
+              "https://upstash.com/trust/privacy.pdf",
+              "https://upstash.com/trust/context7addendum.pdf"
+            ]
+          }
+        ],
+        "boxes": [
+          {
+            "question": "Write accessNeeded only to add libraries or update your teamspace settings with the Admin MCP or the API. Fetching docs works without it.",
+            "tickedByDefault": false,
+            "required": false,
+            "links": []
+          }
+        ]
+      }
+    },
+    "signIn": {
+      "sso": [
+        "google",
+        "github"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key...",
+        "note": "Opens the Create API Key dialog; no key yet."
+      },
+      {
+        "action": "fill",
+        "selector": "#keyName",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key",
+        "mints": true,
+        "note": "The dialog's button (no dots). Write access stays unticked, so the key is read-only: enough to search and fetch docs."
+      },
+      {
+        "action": "readKey",
+        "prefix": "ctx7sk-",
+        "selector": null
+      }
+    ],
+    "deleteAccount": {
+      "status": "mapped",
+      "url": "https://context7.com/dashboard",
+      "steps": [
+        "1. click button \"User menu\"",
+        "2. click menuitem \"Account\"",
+        "3. click button \"Security\"",
+        "4. click button \"Delete account\"",
+        "5. type the words the box asks for (\"Delete account\") textbox \"Delete account\"",
+        "6. click button \"Delete account\" in the row \"Cancel\"",
+        "Recorded end state: context7.com."
+      ]
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Revoke",
+      "confirmButton": "Revoke API Key",
+      "note": "The key row's own Revoke button opens a confirm dialog whose button is Revoke API Key. The row shows only a masked tail (ctx7sk-****xxxx), so the runner pins the row by the key it just minted."
+    }
+  }
+}
