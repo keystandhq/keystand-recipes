@@ -15,12 +15,41 @@
     "accounts.google.com",
     "/login"
   ],
-  "signIn": {
-    "sso": [
-      "google"
-    ]
+  "expiry": {
+    "days": 30
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-16",
+    "notes": "Recipe mint, read and check proven earlier through the Keystand extension and Playwright. Sign-up screens, the terms step, the revoke and the account deletion come from the 2026-12-16 Muse recording of convex.dev (guided: Muse named the control, Playwright pressed it, 21 steps, replayed without Muse on the Muse lane); this file has not been replayed end to end yet, and no sign-up terms were captured for it (no asks.json)."
+  },
+  "docs": [
+    "https://docs.convex.dev/management-api"
+  ],
+  "note": "Convex team access token (Management API), 30 days.",
+  "check": {
+    "url": "https://api.convex.dev/v1/token_details",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Convex Management API: 200 with the token's details; 401 on a bogus token"
   },
   "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Terms of Service",
+      "note": "The new-account /accept screen: the checkbox 'I've read and accept the Terms of Service' (accept_terms). Skipped when the screen is not there. From the 2026-12-16 Muse recording.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Continue",
+      "note": "The same /accept screen's Continue button (disabled until the box is ticked). Skipped when the screen is not there.",
+      "optional": true
+    },
     {
       "action": "click",
       "selector": null,
@@ -52,26 +81,23 @@
     {
       "action": "readKey",
       "selector": null
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "Closes the 'Team Access Token Created' dialog after the token is read (the recording presses Done)."
     }
   ],
-  "expiry": {
-    "days": 30
+  "signIn": {
+    "sso": [
+      "google"
+    ]
   },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-15T00:00:00Z",
-  "verified": {
-    "level": "minted",
-    "at": "2026-12-15",
-    "notes": "Google SSO (auth.convex.dev), basic consent; a one-time Terms checkbox + Continue appears on a brand-new account (accept by hand). Minted live through the recipe (30 days expiry), key read, check valid. No revoke: the token list shows only the name, so Keystand cannot pin the row; delete by hand (Delete on the row)."
-  },
-  "docs": [
-    "https://docs.convex.dev/management-api"
-  ],
-  "note": "Convex team access token (Management API), 30 days.",
-  "check": {
-    "url": "https://api.convex.dev/v1/token_details",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "Convex Management API: 200 with the token's details; 401 on a bogus token"
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "confirmButton": "Delete",
+    "note": "The token list shows each token's name with a Delete button; Delete opens a confirm with a second Delete (the recording presses Delete in the row named for the test token, twice). The row is found by the token's name alone: the list shows no mask. Recorded by Muse/Playwright; not yet run through this recipe."
   }
 }

@@ -1,0 +1,123 @@
+{
+  "site": "convex",
+  "kind": "browser",
+  "domains": [
+    "convex.dev",
+    "dashboard.convex.dev",
+    "auth.convex.dev",
+    "api.convex.dev"
+  ],
+  "envVar": "CONVEX_ACCESS_TOKEN",
+  "startUrl": "https://dashboard.convex.dev/team/settings/access-tokens",
+  "keysPage": "https://dashboard.convex.dev/team/settings/access-tokens",
+  "loginPatterns": [
+    "auth.convex.dev",
+    "accounts.google.com",
+    "/login"
+  ],
+  "expiry": {
+    "days": 30
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-16",
+    "notes": "Recipe mint, read and check proven earlier through the Keystand extension and Playwright. Sign-up screens, the terms step, the revoke and the account deletion come from the 2026-12-16 Muse recording of convex.dev (guided: Muse named the control, Playwright pressed it, 21 steps, replayed without Muse on the Muse lane); this file has not been replayed end to end yet, and no sign-up terms were captured for it (no asks.json)."
+  },
+  "docs": [
+    "https://docs.convex.dev/management-api"
+  ],
+  "note": "Convex team access token (Management API), 30 days.",
+  "check": {
+    "url": "https://api.convex.dev/v1/token_details",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Convex Management API: 200 with the token's details; 401 on a bogus token"
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "auth.convex.dev sign-in page: click 'Continue with Google'. Sign-up and sign-in are the same button.",
+        "Google's account chooser: the profile's own account, then 'Continue' on the basic-identity consent (handled by the sign-in routine, not a recipe step).",
+        "dashboard.convex.dev/accept ('Welcome to Convex! We need you to take a look at these before we continue'): tick the 'I've read and accept the Terms of Service' checkbox, then 'Continue'.",
+        "Lands on the team dashboard. No questionnaire, organisation or project step was needed before the access-tokens page."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Terms of Service",
+        "note": "The new-account /accept screen: the checkbox 'I've read and accept the Terms of Service' (accept_terms). Skipped when the screen is not there. From the 2026-12-16 Muse recording."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "The same /accept screen's Continue button (disabled until the box is ticked). Skipped when the screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Token",
+        "note": "Opens the Create Team Access Token panel (no key yet). A team access token can do what the signed-in member can do on the team"
+      },
+      {
+        "action": "fill",
+        "selector": "#tokenName",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "No expiration",
+        "note": "Expiration select; options 1 hour, 24 hours, 7, 30, 90 days, 1 year"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "30 days"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Save",
+        "mints": true
+      },
+      {
+        "action": "readKey",
+        "selector": null
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "Closes the 'Team Access Token Created' dialog after the token is read (the recording presses Done)."
+      }
+    ],
+    "deleteAccount": {
+      "status": "mapped",
+      "url": "https://dashboard.convex.dev/profile",
+      "steps": [
+        "Open the user-profile menu (top right), choose 'Profile Settings' (dashboard.convex.dev/profile).",
+        "Click 'Delete Account', then 'Delete account' in the first dialog.",
+        "Type the words the box asks for ('Delete my account') and press 'Delete my account'.",
+        "Confirm the final 'Delete' in the last dialog (not 'Cancel'). The page returns to the sign-in page. Recorded and replayed by the Muse lane (convex.dev jsonl), not yet by this recipe."
+      ]
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Delete",
+      "confirmButton": "Delete",
+      "note": "The token list shows each token's name with a Delete button; Delete opens a confirm with a second Delete (the recording presses Delete in the row named for the test token, twice). The row is found by the token's name alone: the list shows no mask. Recorded by Muse/Playwright; not yet run through this recipe."
+    }
+  }
+}
