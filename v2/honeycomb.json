@@ -21,6 +21,17 @@
     {
       "type": "click",
       "selectors": [
+        ["aria/Create Team"],
+        ["text/Create Team"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Onboarding, new account: 'Create new team' with the team name already filled in by the site; its one button. Skipped when the account has a team."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
         ["aria/Manage Data"],
         ["text/Manage Data"]
       ],
@@ -70,9 +81,9 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          ["aria/Create"],
-          ["text/Create"]
-        ]
+          [":is([role=\"dialog\"], dialog[open], [aria-modal=\"true\"]) button[type=\"submit\"]"]
+        ],
+        "note": "Create: the dialog's own submit button; a looser match finds 'Create Ingest API Key' behind the dialog."
       }
     },
     {
@@ -97,8 +108,8 @@
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
     "level": "minted",
-    "at": "2026-12-15",
-    "notes": "Google SSO, basic consent. Minted live through the recipe, the full 64 char key read from the Key Secret field, check valid (api.honeycomb.io/1/auth). No revoke: rows show only the 32 char Key ID, which is the first half of the key, so Keystand cannot pin the row; delete by hand ('Delete NAME' on the row)."
+    "at": "2026-12-16",
+    "notes": "Google SSO from a new account. Onboarding: 'Create new team' with the site's prefilled name (optional step). Minted and checked valid in the Keystand extension and through Playwright, on separate Chrome profiles. No revoke: rows show only the Key ID, which is the first half of the key, so the row can't be pinned safely; delete by hand."
   },
   "docs": [
     "https://docs.honeycomb.io/api/authentication",
