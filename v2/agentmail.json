@@ -22,6 +22,17 @@
     {
       "type": "click",
       "selectors": [
+        ["aria/Close onboarding"],
+        ["text/Close onboarding"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "A new account first sees a 'Welcome to AgentMail' onboarding panel (name your first inbox) over the page; its own close control, not Create inbox. Skipped when it is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
         ["aria/Create API Key"],
         ["text/Create API Key"]
       ],

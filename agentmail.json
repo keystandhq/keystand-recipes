@@ -23,6 +23,13 @@
     {
       "action": "click",
       "selector": null,
+      "text": "Close onboarding",
+      "optional": true,
+      "note": "A new account first sees a 'Welcome to AgentMail' onboarding panel (name your first inbox) over the page; its own close control, not Create inbox. Skipped when it is not there."
+    },
+    {
+      "action": "click",
+      "selector": null,
       "text": "Create API Key",
       "note": "Opens the Create API key dialog (no key yet). A 'Welcome to AgentMail' onboarding dialog can sit over the page on a new account: Close onboarding"
     },
