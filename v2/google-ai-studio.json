@@ -21,6 +21,24 @@
     {
       "type": "click",
       "selectors": [
+        ["aria/Get started"],
+        ["text/Get started"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "A new account's first visit lands on /app/onboarding ('Welcome to Google AI Studio', one Get started button); skipped when it isn't there."
+      }
+    },
+    {
+      "type": "navigate",
+      "url": "https://aistudio.google.com/app/api-keys",
+      "keystand": {
+        "note": "Back to the keys page after the welcome screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
         ["aria/Create API key"],
         ["text/Create API key"]
       ],
@@ -44,7 +62,9 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          ["aria/Create key in existing project"],
+          ["aria/Create key"],
+        ["text/Create key"],
+        ["aria/Create key in existing project"],
           ["text/Create key in existing project"]
         ],
         "note": "Submits form and reveals the new API key in modal"
