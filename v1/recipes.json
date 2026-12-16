@@ -1,7 +1,7 @@
 {
- "commit": "25df49b514a37ba14971c0704bd65fe5fc22eab0",
+ "commit": "335d94f432090dae7fe4c5276baaecf4ae8acd29",
  "format": 1,
- "generatedAt": "2026-12-16T14:04:00Z",
+ "generatedAt": "2026-12-16T15:21:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3774,8 +3774,8 @@
    "verified": "lifecycle"
   },
   "mixedbread": {
-   "hash": "sha256:1a84e406bee108b209857451e991d618fa6533305a309f1e80ee27feebd5d06b",
-   "minEngine": 4,
+   "hash": "sha256:7bd4dec7813f98cdfe909b4c8bd7490024c8b6fe8513983db6cc26aa385b3c42",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "body": "{\"model\":\"mixedbread-ai/mxbai-embed-large-v1\",\"input\":[\"hi\"]}",
@@ -3801,6 +3801,7 @@
      "confirmButton": "Revoke Key",
      "menuItem": "Revoke",
      "nativeConfirm": null,
+     "openVia": "API Keys",
      "rowButton": "Open menu",
      "rowButtonSelector": "button[aria-haspopup=menu]",
      "rowText": "{label}"
@@ -3808,6 +3809,12 @@
     "site": "mixedbread",
     "startUrl": "https://www.platform.mixedbread.com/",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Continue"
+     },
      {
       "action": "click",
       "selector": null,
@@ -4041,8 +4048,8 @@
    "verified": "minted"
   },
   "novita": {
-   "hash": "sha256:bee6ae44b5b6efce453b7afb38980d4658669067ec084c2a3e47d9138832b6ea",
-   "minEngine": 7,
+   "hash": "sha256:4afbb59beaec058a774e157c586831af3206b33eaf08a87da55c30c2f8e42d88",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -4070,6 +4077,17 @@
     "site": "novita",
     "startUrl": "https://novita.ai/settings/key-management",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "#agreement-consent"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Agree and continue"
+     },
      {
       "action": "click",
       "selector": null,
@@ -6899,5 +6917,5 @@
   "cli": "1.0.4",
   "extension": "1.0.3"
  },
- "version": 202612161404
+ "version": 202612161521
 }
