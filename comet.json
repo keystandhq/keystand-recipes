@@ -19,7 +19,7 @@
     "sso": [
       "google"
     ],
-    "note": "The login page offers Continue with Google, GitHub and SSO; the keys page sends a signed-out visitor to the marketing page /site/, so the run starts on /login, which sends a signed-in visitor on to the app"
+    "note": "Sign-in and sign-up are the same Continue with Google. A signed-out visitor to the keys page is sent to the marketing page /site/, so the run starts on /login, which sends a signed-in visitor on to the app after a moment."
   },
   "steps": [
     {
@@ -53,8 +53,8 @@
   "learnedAt": "2026-12-12T00:00:00Z",
   "verified": {
     "level": "minted",
-    "at": "2026-12-13",
-    "notes": "keystand get (engine 10), signed-in profile: Copy's window.prompt captured on comet.com, the account's one key delivered to .env; the check endpoint answered 200 for it and 401 for a bogus key. The signed-out start (/login, Google SSO) was not re-run with this recipe."
+    "at": "2026-12-16",
+    "notes": "Google SSO from a new account. The account's one key copied through the Copy click's prompt and checked valid, in the Keystand extension and through Playwright on separate Chrome profiles. No revoke: the site only offers 'Generate new API key', which replaces the key."
   },
   "docs": [
     "https://www.comet.com/docs/v2/"

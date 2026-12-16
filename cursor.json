@@ -91,5 +91,6 @@
     "sso": [
       "google"
     ]
-  }
+  },
+  "note": "Needs an account whose key dialog offers the Cursor type. A new free account (seen 2026-12-16) offers only 'Grok API' (needs a payment method) and 'Grok Build', so this recipe stops at the type picker there; no other type is substituted."
 }
