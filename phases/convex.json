@@ -21,9 +21,9 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "minted",
     "at": "2026-12-16",
-    "notes": "Sign-up through account deletion replayed by Playwright alone (no Muse) on a Google account that had never been to convex.dev: Google sign-in, the /accept terms checkbox and Continue, create the team token, delete it (its name is gone from the page), delete the account, back at the sign-in page; 19 steps from the 2026-12-16 Muse recording (guided: Muse named, Playwright pressed). The recipe's own mint, read and check were proven earlier in the Keystand extension and Playwright; its revoke and account steps have been replayed as that recording, not yet as this recipe through keystand get/revoke. No sign-up terms were captured for it (no asks.json)."
+    "notes": "2026-12-16, Playwright (testaccount, Chrome Profile 3) ran THIS recipe through pw_get on a Google account whose Convex account had been deleted: 9 steps, token minted, read, check valid, delivered. Its revoke does not work yet (the token list is not a table: 'the key list did not load'), so the level stays minted. Separately, the 19 steps of the 2026-12-16 Muse recording (sign-up, terms, create, delete the token, delete the account) replayed from a new sign-up by Playwright alone: that proves the path, not this recipe's revoke or account deletion. No sign-up terms were captured for Convex (no asks.json)."
   },
   "docs": [
     "https://docs.convex.dev/management-api"
@@ -117,7 +117,7 @@
       "rowText": "{label}",
       "rowButton": "Delete",
       "confirmButton": "Delete",
-      "note": "The token list shows each token's name with a Delete button; Delete opens a confirm with a second Delete (the recording presses Delete in the row named for the test token, twice). The row is found by the token's name alone: the list shows no mask. Recorded by Muse/Playwright; not yet run through this recipe."
+      "note": "The token list shows each token's name with a Delete button; Delete opens a confirm with a second Delete (the Muse recording presses Delete in the row named for the test token, twice). NOT working through this recipe yet: the list is not a table, so the Playwright revoke reads 'the key list did not load' (2026-12-16 run on a new testaccount account); the test token was deleted by a hand-written script. Needs row detection for text-block rows."
     }
   }
 }
