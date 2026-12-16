@@ -1,0 +1,111 @@
+{
+  "site": "daytona",
+  "kind": "browser",
+  "domains": [
+    "daytona.io",
+    "app.daytona.io",
+    "api.daytona.io",
+    "auth.daytona.io",
+    "www.daytona.io"
+  ],
+  "envVar": "DAYTONA_API_KEY",
+  "startUrl": "https://app.daytona.io/dashboard/keys",
+  "keysPage": "https://app.daytona.io/dashboard/keys",
+  "loginPatterns": [
+    "auth.daytona.io",
+    "accounts.google.com",
+    "/login"
+  ],
+  "check": {
+    "url": "https://app.daytona.io/api/sandbox",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "200 with a (possibly empty) list; 401 on a bogus key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "lifecycle",
+    "at": "2026-12-16",
+    "notes": "Google SSO from a new account. Onboarding: the site's Privacy Policy dialog (accept_terms) and a Set Default Region dialog, both optional steps. Minted, checked valid and revoked in the Keystand extension and through Playwright, on separate Chrome profiles."
+  },
+  "docs": [
+    "https://www.daytona.io/docs/en/api-keys/"
+  ],
+  "note": "Daytona dashboard API keys. Default region dialog may appear on new orgs.",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Click Continue with Google and pick the account. Sign-up and sign-in are the same button.",
+        "First landing: a Privacy Policy dialog over the dashboard (onboarding step 1).",
+        "Then: a Set Default Region dialog over the dashboard (onboarding step 2)."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Accept and continue",
+        "note": "A new account first sees a 'Privacy Policy' dialog over the dashboard (the site's own terms, accept_terms). Skipped when it is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Cancel",
+        "note": "A new organization then shows 'Set Default Region' over the dashboard; Cancel it (the create dialog works without a region). Skipped when it is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key",
+        "note": "Opens the Create API Key dialog. A 'Set Default Region' dialog can sit over the page on a new organization: Cancel it (the create dialog still works)"
+      },
+      {
+        "action": "fill",
+        "selector": "#name",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Sandboxes",
+        "note": "Permissions tab: Sandboxes = read/write on sandboxes only. The default Full Access tab grants everything"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Show API key",
+        "note": "The key is shown once, hidden until Show is pressed"
+      },
+      {
+        "action": "readKey",
+        "prefix": "dtn_",
+        "selector": null
+      }
+    ],
+    "revoke": {
+      "rowText": "{label} dtn",
+      "rowButton": "Open menu",
+      "menuItem": "Revoke",
+      "confirmButton": "Revoke",
+      "note": "Row 'Open menu' -> Revoke; a confirm dialog may follow. The row reads '<name> dtn****<last 3>' (the stars sit between), so rowText is the name and the prefix."
+    },
+    "deleteAccount": {
+      "status": "not-mapped",
+      "note": "Nobody has looked for the delete-account page yet. Map it on a test account: the page, each click in order, what it asks to be typed, and whether the same email can sign up again."
+    }
+  }
+}
