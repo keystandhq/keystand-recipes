@@ -18,9 +18,21 @@
     "/login",
     "accounts.google.com"
   ],
-  "signIn": {
-    "sso": ["google"]
+  "check": {
+    "url": "https://api.getpostman.com/me",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "note": "200 with the user; 401 on a bogus key"
   },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-16",
+    "notes": "Google SSO from a brand-new account (account deleted first), in the Keystand extension and through Playwright, on separate Chrome profiles: sign up, mint the first key, check valid, revoke by name from the row menu."
+  },
+  "docs": ["https://learning.postman.com/docs/developer/postman-api/authentication/"],
+  "note": "Postman personal API key (PMAK-). The page redirects to a team subdomain of postman.co. An account holds at most 5 personal keys: at 5, Generate API key is disabled until one is deleted. A new account lands on /onboarding/user (questions that vary by A/B test); they are not a gate, the keys page opens without answering them.",
   "steps": [
     {
       "type": "click",
@@ -75,21 +87,9 @@
       }
     }
   ],
-  "check": {
-    "url": "https://api.getpostman.com/me",
-    "header": "X-API-Key",
-    "value": "{key}",
-    "note": "200 with the user; 401 on a bogus key"
+  "signIn": {
+    "sso": ["google"]
   },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-15T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-16",
-    "notes": "Google SSO from a new account. Full key is read from the dialog's text box (the list shows a truncated copy). Minted, checked valid and revoked by name from the row menu in the Keystand extension and through Playwright, on separate Chrome profiles."
-  },
-  "docs": ["https://learning.postman.com/docs/developer/postman-api/authentication/"],
-  "note": "Postman personal API key (PMAK-). The page redirects to a team subdomain of postman.co. An account holds at most 5 personal keys: at 5, Generate API key is disabled until one is deleted. A new account lands on /onboarding/user (questions that vary by A/B test); they are not a gate, the keys page opens without answering them.",
   "revoke": {
     "rowText": "{label}",
     "rowButton": "More actions for",
