@@ -17,7 +17,8 @@
   "signIn": {
     "sso": [
       "google"
-    ]
+    ],
+    "note": "Google SSO (Clerk). Sign-up and sign-in are the same button."
   },
   "steps": [
     {
@@ -25,13 +26,20 @@
       "selector": null,
       "text": "Close onboarding",
       "optional": true,
-      "note": "A new account first sees a 'Welcome to AgentMail' onboarding panel (name your first inbox) over the page; its own close control, not Create inbox. Skipped when it is not there."
+      "note": "Onboarding, new account: a wizard opens over the keys page ('About you' survey about the person, then 'Your inbox is ready'). Only its own close control is pressed: the survey stays unanswered, and the wizard's 'Create account' buttons sign up with other companies and are never pressed. Closing dismisses it for good. Skipped when it is not there."
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close onboarding",
+      "optional": true,
+      "note": "Onboarding again: the wizard can draw after the page has loaded, or move to its second screen after the first close. Skipped when it is not there."
     },
     {
       "action": "click",
       "selector": null,
       "text": "Create API Key",
-      "note": "Opens the Create API key dialog (no key yet). A 'Welcome to AgentMail' onboarding dialog can sit over the page on a new account: Close onboarding"
+      "note": "Navigate: opens the Create API key dialog (no key yet)."
     },
     {
       "action": "fill",
@@ -51,9 +59,10 @@
     },
     {
       "action": "click",
-      "selector": null,
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
       "text": "Create",
-      "mints": true
+      "mints": true,
+      "note": "Create: the dialog's own submit button. Never a looser match: the onboarding wizard has 'Create account' buttons."
     },
     {
       "action": "readKey",
@@ -68,17 +77,27 @@
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
     "level": "lifecycle",
-    "at": "2026-12-15",
-    "notes": "Google SSO (already signed in), basic consent. Minted live through the recipe (30 days), key read, revoked through the row's Delete key button and confirmed gone. The row is found by the key's name (the rows show only the key head), so the label must be unique on the page."
+    "at": "2026-12-16",
+    "notes": "Google SSO from a new account (Clerk; a missing last name comes from the email). Onboarding wizard closed by its own control. Minted, checked valid and revoked (a used key asks for its name typed) in the Keystand extension and through Playwright, on separate Chrome profiles."
   },
   "docs": [
     "https://docs.agentmail.to/api-reference"
   ],
-  "note": "AgentMail console API key, full access in the organization, 30 days.",
+  "note": "AgentMail console API key, full access in the organization, 30 days. A new account already has one key the site makes itself ('Onboarding key'); Keystand never touches it.",
   "revoke": {
     "rowText": "{label}",
     "rowButton": "Delete key",
-    "confirmButton": "Delete",
-    "note": "Each row has 'Delete key: NAME'; found by the name Keystand chose"
+    "confirmType": "{label}",
+    "confirmButton": [
+      "Delete API key",
+      "Delete"
+    ],
+    "note": "Each row has 'Delete key: NAME'; found by the name Keystand chose. A key that has been used asks for its name typed before 'Delete API key' enables."
+  },
+  "check": {
+    "url": "https://api.agentmail.to/v0/inboxes",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "a made-up key returned 403 via curl"
   }
 }
