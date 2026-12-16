@@ -82,7 +82,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-15",
     "notes": "Full lifecycle live on Windows 11 (engine 13): optional new-org steps skipped on an account that has its org, New API token opens /<org>/settings/api-tokens/new, Create token, xaat- token read from the View API token dialog, Done, row pinned at creation (keys-page after picture), check GET /v1/datasets valid, reuse, revoke via the row's Actions menu -> Delete, row gone. A brand-new account: org created by the optional steps, then Axiom's two required survey questions are the human's (once)."
   },

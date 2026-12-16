@@ -79,7 +79,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-11",
     "notes": "Full lifecycle live via get --new: Google SSO (Cognito) with required terms acceptance, recipe minted key, clipboard reveal (copy full key) captured the real 32-char value, GET /v1/models 200 on the key, revoked via row Revoke + dialog Revoke key, row confirmed gone and API flipped to 401. Note: a fresh signup run mints into a second organization (org-… per siteRecord.listUrl), not the Default Organization the first login lands in."
   },

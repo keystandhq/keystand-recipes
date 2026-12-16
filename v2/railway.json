@@ -65,7 +65,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-08T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-08",
     "notes": "Full lifecycle live: Google SSO sign-in, mint (rlwy_acct_), check valid (GraphQL me{id}), revoke via the row's Delete token button (auto-approved under revoke_approval trusted_own: Keystand-made + row pinned site-key-id/strong), row confirmed gone ('You have no tokens yet'), stores cleaned (.env + Keychain)."
   },

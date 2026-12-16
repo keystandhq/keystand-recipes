@@ -70,7 +70,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-06",
     "notes": "Full live cycle 2026-12-06 through Keyrack: Google SSO sign-in (two clicks on the account chooser, no password typed), canary ALL steps (the option click pick:last handles the project breadcrumb), mint (pa- key), check valid, match strong (row name + masked display + Never used), revoke end-to-end: the row's icon-only destructive trigger [data-state=closed].text-red-500 opens a confirm dialog (cancel / 'Revoke key' / close) and 'Revoke key' deletes the key; .env and Keychain copies were removed by the revoke. The row buttons have no aria-haspopup and no text, so the engine's row-scoped selector now also walks open shadow roots and refusals list what the row/dialog actually contains (engine fix 2026-12-06). The site-made 'default_abilities' key row is never touched."
   },

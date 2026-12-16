@@ -66,7 +66,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-15",
     "notes": "Full live lifecycle proven on engine 12: magic-link sign-up via authorization.betterstack.com (Ahoy ?url= unwrapped), keystand get betterstack minted on /settings/global-api-tokens and captured the 24-char alnum token via row Copy clipboard-hook (delivered to Keychain + .env), keystand check valid (HTTP 200 on uptime.betterstack.com/api/v2/monitors & telemetry.betterstack.com/api/v1/sources vs 401 bogus), keystand revoke <id> --yes clicked ellipsis dropdown -> menu -> accepted Rails native confirm('Are you sure'), verified row gone and deleted .env + Keychain."
   },

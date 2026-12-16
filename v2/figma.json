@@ -83,7 +83,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-10",
     "notes": "Full lifecycle live: Google SSO, generated figd_ token, delivered to Keychain and .env, verified check against api.figma.com/v1/me, revoked via Revoke access button, confirmed row removed."
   },

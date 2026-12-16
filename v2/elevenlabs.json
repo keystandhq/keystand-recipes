@@ -118,7 +118,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T02:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-10",
     "notes": "Full lifecycle live: Google SSO (sso_populas on for popup handling), Create Key dialog with Name and Expire, key shown once in dialog, delivered to Keychain + .env, check endpoint (xi-api-key header), revoked via Open menu > Delete > confirm, both test keys confirmed gone."
   },

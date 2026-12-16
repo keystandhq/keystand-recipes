@@ -64,7 +64,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-11",
     "notes": "Full lifecycle live: Google SSO (account auto-created), key created on the api-keys page, sk_kiwi_ captured from the shown-once dialog, delivered to Keychain and .env, check classification verified (401 invalid_api_key), revoked via card Revoke + alertdialog, card confirmed removed."
   },

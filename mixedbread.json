@@ -65,7 +65,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-11",
     "notes": "Full lifecycle live via get --new: Google SSO, org onboarding (name+slug), nav API Keys, Create Key dialog, mxb_ captured from the shown-once dialog, delivered to Keychain and .env, check POST /v1/embeddings (model mixedbread-ai/mxbai-embed-large-v1) 200, revoked via row menu > Revoke > dialog Revoke Key, row removed and API flipped to 401."
   },

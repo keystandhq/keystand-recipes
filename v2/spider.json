@@ -72,7 +72,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-08T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-08",
     "notes": "Live: Google SSO sign-up; get --new made a key through the create dialog and read it right after the mint, check valid, revoke through the site removed the row (0 keys afterwards). The learn run's mint step recorded the opener as the mint, so the recipe was written by hand."
   }

@@ -59,7 +59,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-11",
     "notes": "Full lifecycle live: Google SSO on console.neon.tech, navigated to Account settings > Personal API keys, created key with napi_ prefix, delivered to Keychain and .env, verified check against console.neon.tech/api/v2/projects, revoked via menu > Revoke key > confirm Revoke, row confirmed removed."
   },

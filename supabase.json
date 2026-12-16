@@ -106,7 +106,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-15",
     "notes": "Full lifecycle run live 2026-12-15 through the compiled helper: Generate new token > name > expiry (--scope expiry, default 7 days) > org and project from --scope > preset (--scope preset: No access, Read-only, Full access; default Read-only) > Review access > Create token; sbp_ token read from screen; check on api.supabase.com/v1/projects valid; strong mask match (12 head + 4 tail); revoked via More options > Delete token > Delete; row gone. Full access with 24 hours checked on the site's View permissions (read-write, one project, expires in a day)."
   },

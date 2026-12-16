@@ -76,7 +76,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-16",
     "notes": "Google SSO from a new account (Clerk; a missing last name comes from the email). Onboarding wizard closed by its own control. Minted, checked valid and revoked (a used key asks for its name typed) in the Keystand extension and through Playwright, on separate Chrome profiles."
   },

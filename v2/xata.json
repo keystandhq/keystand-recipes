@@ -90,7 +90,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-12T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-15",
     "notes": "Google SSO. Minted live through the recipe (1 month), key read, check valid (api.xata.tech/organizations), revoked through the row menu and confirmed gone, twice. The row is found by the key's name (the rows show only the key's last 3 characters)."
   },

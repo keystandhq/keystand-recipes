@@ -68,7 +68,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-09T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-10",
     "notes": "Full lifecycle live: Google SSO, database created, API key created via dialog (admin role selected from Radix dropdown, name filled, Create key clicked), key shown once in disabled textbox (engine fix for disabled inputs working), delivered to Keychain + .env, revoked via more actions > Delete > type key name > Delete key, row confirmed gone."
   },

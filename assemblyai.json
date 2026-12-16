@@ -60,7 +60,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-06",
     "notes": "Full live cycle 2026-12-06: Google SSO session (no password typed), mint kr-aai-r15 (Create new API key > token_name > Create), CAPTURE (see readKey note: new row + in-flow success alert, the masked display value IS the copy button - clicked by selector via the engine's mask-label pick, clipboard hook captured), check valid (GET v2/transcript?limit=1, bogus 401 per docs), revoke end-to-end via the recipe path (row Edit menu > Delete > typed key-name confirm > Delete; secret stores cleaned). The site-made 'Default API Key' row is never touched. Two blockers found and resolved this round: (1) the dashboard SPA freezes forever when its tab is opened in a background/minimized Chrome window - fixed in background.js (open now focuses the window); (2) the free plan caps keys at 2 and each project must keep >=1 active key, so every diagnostic mint needs its predecessor deleted first (docs/account-management.md). Six uncaptured throwaway keys (r7-r12 era) were minted+deleted while learning the capture mechanism; all confirmed deleted on site 2026-12-06."
   }

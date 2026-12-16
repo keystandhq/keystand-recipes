@@ -84,7 +84,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-11",
     "notes": "Full lifecycle live: Google SSO on app.vlm.run, key created via Create API Key dialog (sk- shown once), delivered to Keychain and .env, check classification verified (403 invalid-api-key JSON on bogus), revoked via row Delete + dialog, row confirmed removed."
   },

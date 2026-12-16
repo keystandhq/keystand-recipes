@@ -80,7 +80,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-10",
     "notes": "Full lifecycle live: Google SSO, created personal API key with Read-only access, phx_ token delivered to Keychain and .env, verified check against us.i.posthog.com, revoked via menu > Delete key > Permanently delete, row confirmed gone."
   },

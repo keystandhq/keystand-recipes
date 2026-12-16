@@ -95,7 +95,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-03T06:30:00.000Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-06",
     "notes": "Full lifecycle run 2026-12-06: signed in, minted via `keyrack get` (pattern bug found and fixed first: the pattern catalog only knew sk-ant-api03-/admin01- full-match regexes; the console mints sk-ant-usr- 106-char keys for Individual orgs, so readKey's fits() rejected every candidate and every get died at 'no key appeared' — patterns/anthropic.json now has anthropic.user, confidence live). Revoke verified end-to-end via `keyrack match` (mask-fits-one-row, strong) then `keyrack revoke`: rowButton 'More actions' (aria-label 'More actions for <name>'; the button's innerText is an icon-font glyph \\ue061, so matching must fall back to the aria-label), menu item 'Delete API key', confirm 'Delete' — row gone, copies cleaned. Login: 'Continue with Google' is Google Identity Services POPUP mode (redirect_uri=gis_transform) — synthetic clicks cannot complete it: no user activation means the popup is blocked, and same-tab navigation loses the opener that gsi/transform postMessages the credential to. 'Continue with email' sends a MAGIC LINK (no code variant): mail-app link handlers gate on isTrusted, so the link must be opened via the drive openlink command (background tab navigation has no activation gate). First run also created the org: onboarding is Individual vs Organization, then a credits wall ($5 min, card) with 'Skip for now' — skipped, never touched payment. Free-org keys show 'This key won't work until you add credits', so check (x-api-key -> /v1/models) is expected to 401 on credits, not on key validity."
   },

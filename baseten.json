@@ -57,7 +57,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-10",
     "notes": "Full lifecycle live: Google SSO auto-sign-in, Create API key dialog (Full access, Show to reveal b10_ key), delivered to Keychain + .env, check (api.baseten.co/v1/models), revoked via API key actions > Revoke > confirm, row confirmed gone."
   },

@@ -53,7 +53,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-15",
     "notes": "Re-proven 2026-12-15 on Windows 11 (installed build, Credential Manager + .env), existing account signed in with Google: key made in 17 s (30 hex, WeatherAPI answers 200), reused in 1 s, revoked (native confirm matched by its text, row gone, both copies deleted). The 2026-12-10 recipe no longer worked: its name selector was case-sensitive and also matched the chat widget, readKey's selector read the first row (Main), the row text '{label} ({last4})' is not shown, and its row button used Playwright syntax. Free plan: 5 keys per account; the add form hides at 5."
   },

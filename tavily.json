@@ -44,7 +44,7 @@
     "note": "Row menu button aria-label 'Actions for <key name>' (substring 'Actions for' inside the one matched row). Menu: Key settings / Delete key. Confirm dialog 'Delete \u201c<name>\u201d?' with Cancel / Delete key (dialog buttons win over the menu item of the same name). Rows show '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022 Key ending in XXXX' (the engine reads it as display '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022XXXX') and carry data-key-name=<name>."
   },
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-05",
     "notes": "Full lifecycle run live 2026-12-05 through Keyrack (a test Chrome profile): Create API key > name > Create; key (tvly-) read from screen; check /usage valid; row matched certain (creation diff; data-key-name + display '\u2022\u2022\u2022\u2022\u2022\u2022\u2022\u2022XXXX'); revoked via Actions for > Delete key > Delete key; row gone. Tavily offers no expiry or limit in the create dialog (a usage limit is only in Key settings after creation), so these keys have neither. Needed engine fixes: 'Key ending in XXXX' recognised as a mask; 'Checking status\u2026' no longer mistaken for one."
   },

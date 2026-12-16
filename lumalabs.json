@@ -54,7 +54,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-05",
     "notes": "Full lifecycle run live 2026-12-05 through Keyrack: Create Key > name > dialog Create Key; key (luma-api- prefix) read from screen; check on agents.lumalabs.ai/v1/files valid; matched by masked display; revoked via row 'Revoke' > 'Revoke Key'; row now shows Revoked."
   },

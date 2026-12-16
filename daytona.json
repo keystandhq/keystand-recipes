@@ -87,7 +87,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-16",
     "notes": "Google SSO from a new account. Onboarding: the site's Privacy Policy dialog (accept_terms) and a Set Default Region dialog, both optional steps. Minted, checked valid and revoked in the Keystand extension and through Playwright, on separate Chrome profiles."
   },

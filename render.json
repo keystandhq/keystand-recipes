@@ -77,7 +77,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-10",
     "notes": "Full lifecycle live: Google SSO on dashboard.render.com, navigated to Account settings > API Keys, generated scoped key with rnd_ prefix, delivered to Keychain and .env, verified check against api.render.com/v1/owners, revoked via modal and confirmed row gone."
   },

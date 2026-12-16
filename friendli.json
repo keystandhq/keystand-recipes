@@ -77,7 +77,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-11",
     "notes": "Full lifecycle live: Google SSO sign-up (skipped payment upsell), created Personal API Key (flp_, 50 chars), delivered to Keychain and .env, check verified (401 on bogus via /serverless/completions), revoked via row menu > Revoke with typed-name confirmation after rename; row confirmed removed."
   },

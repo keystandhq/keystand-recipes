@@ -76,7 +76,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-10",
     "notes": "Full lifecycle live: Google SSO on app.runwayml.com -> dev.runway.com, created key_ token, read to Keychain and .env, revoked via row menu > Delete key > Delete, row confirmed removed from list."
   },

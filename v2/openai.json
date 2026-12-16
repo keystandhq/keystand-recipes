@@ -103,7 +103,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-03T06:30:00.000Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-05",
     "notes": "Full lifecycle run live 2026-12-05 through Keyrack: Create new secret key > name > expiration 30 days (Radix select, pointer events) > hard spend limit 10 > Create secret key; key read from screen; check /v1/models valid; matched by last 4 + own label (strong); revoked via row 'Revoke' > 'Revoke key'; row shows Revoked."
   },

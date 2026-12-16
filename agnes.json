@@ -61,7 +61,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-15",
     "notes": "Full lifecycle live on Windows 11 (Keystand 1.0.3, fresh account via Google SSO): Create new secret key -> name dialog -> Save -> key read from the dialog -> Confirm (the row shows only after it; pinned at creation), check GET /v1/models valid, reuse, revoke via the row's delete icon + Remove dialog, row gone."
   },

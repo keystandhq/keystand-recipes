@@ -88,7 +88,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-11",
     "notes": "Full lifecycle live: Google SSO on enter.pollinations.ai, Secret key created via Create dialog, sk_ read from the dialog, delivered to Keychain and .env, check endpoint identified (401 on bogus), revoked via card Delete + dialog Delete, key card confirmed removed."
   },

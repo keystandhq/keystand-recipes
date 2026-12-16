@@ -63,7 +63,7 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-16",
     "notes": "Google SSO from a new account. Full key is read from the dialog's text box (the list shows a truncated copy). Minted, checked valid and revoked by name from the row menu in the Keystand extension and through Playwright, on separate Chrome profiles."
   },

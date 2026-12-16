@@ -48,7 +48,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-14T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-15",
     "notes": "Full live lifecycle proven on engine 12: keystand get maptiler read the 20-char key from table tr td:first-child a (key len 20, delivered to Keychain + .env, verified HTTP 200 on api.maptiler.com/maps/basic-v2/tiles.json vs 403 bogus), keystand revoke <id> --yes executed revoke.mode='page' (/account/keys/<uuid>/revoke -> Revoke button -> verified row gone from /account/keys/, deleted .env + Keychain, marked ledger revoked, old key verified HTTP 403). Also verified creating a fresh key on /account/keys/new when 0 active keys exist."
   },

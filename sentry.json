@@ -65,7 +65,7 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "lifecycle",
+    "level": "key",
     "at": "2026-12-11",
     "notes": "Full lifecycle live: Google SSO on sentry.io, navigated to Account settings > API > Auth Tokens, created token with sntryu_ prefix, delivered to Keychain and .env, verified check against sentry.io/api/0/, revoked via modal Confirm, row confirmed removed."
   },
