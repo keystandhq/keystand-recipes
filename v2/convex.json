@@ -22,9 +22,9 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "minted",
+    "level": "lifecycle",
     "at": "2026-12-16",
-    "notes": "Recipe mint, read and check proven earlier through the Keystand extension and Playwright. Sign-up screens, the terms step, the revoke and the account deletion come from the 2026-12-16 Muse recording of convex.dev (guided: Muse named the control, Playwright pressed it, 21 steps, replayed without Muse on the Muse lane); this file has not been replayed end to end yet, and no sign-up terms were captured for it (no asks.json)."
+    "notes": "Sign-up through account deletion replayed by Playwright alone (no Muse) on a Google account that had never been to convex.dev: Google sign-in, the /accept terms checkbox and Continue, create the team token, delete it (its name is gone from the page), delete the account, back at the sign-in page; 19 steps from the 2026-12-16 Muse recording (guided: Muse named, Playwright pressed). The recipe's own mint, read and check were proven earlier in the Keystand extension and Playwright; its revoke and account steps have been replayed as that recording, not yet as this recipe through keystand get/revoke. No sign-up terms were captured for it (no asks.json)."
   },
   "docs": ["https://docs.convex.dev/management-api"],
   "note": "Convex team access token (Management API), 30 days.",
