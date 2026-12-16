@@ -31,6 +31,13 @@
     {
       "action": "click",
       "selector": null,
+      "text": "Not now",
+      "note": "recorded on context7.com/dashboard. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
       "text": "Create API Key...",
       "note": "Opens the Create API Key dialog; no key yet."
     },
