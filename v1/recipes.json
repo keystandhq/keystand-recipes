@@ -1,7 +1,7 @@
 {
- "commit": "f16c0a2acdc17cec2dfcaa6365ca35a1f17d2e2a",
+ "commit": "25df49b514a37ba14971c0704bd65fe5fc22eab0",
  "format": 1,
- "generatedAt": "2026-12-16T08:59:00Z",
+ "generatedAt": "2026-12-16T14:04:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1320,8 +1320,8 @@
    "verified": "minted"
   },
   "context7": {
-   "hash": "sha256:485106ab9230c260caa68d62962a5c7774ccfe9a01f32dcf10a14139b4cf0c82",
-   "minEngine": 2,
+   "hash": "sha256:28a7e99dd4ca0ca51fe639854ae6a2d3959a166f009b03e7d23680ef59e21df4",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -1340,6 +1340,11 @@
      "/sign-in",
      "accounts.google.com"
     ],
+    "revoke": {
+     "confirmButton": "Revoke API Key",
+     "rowButton": "Revoke",
+     "rowText": "{label}"
+    },
     "signIn": {
      "sso": [
       "google",
@@ -1349,6 +1354,12 @@
     "site": "context7",
     "startUrl": "https://context7.com/dashboard?tab=settings",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Not now"
+     },
      {
       "action": "click",
       "selector": null,
@@ -1372,11 +1383,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-15",
-     "level": "minted"
+     "at": "2026-12-16",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "convex": {
    "hash": "sha256:7cba099073a4d0aa3ccbf9c9144e8460e58b4a31e15749d8c737b1b8a4383664",
@@ -2084,7 +2095,7 @@
    "verified": "lifecycle"
   },
   "fal": {
-   "hash": "sha256:4ba2ad7c7122b823d40afed5cc72b6add85f91eea6bf2ee2dfef24f1680c8bf8",
+   "hash": "sha256:995d03901cbd6d852281ef2a448e5fd336de9715df1271e274c67b1bb4786ef0",
    "minEngine": 2,
    "recipe": {
     "check": {
@@ -2135,7 +2146,7 @@
      {
       "action": "readKey",
       "prefix": null,
-      "selector": null
+      "selector": "[role='dialog'] pre"
      },
      {
       "action": "click",
@@ -2997,8 +3008,8 @@
    "verified": "lifecycle"
   },
   "hyperbolic": {
-   "hash": "sha256:8c50cfdbe8cb727a13958f0ffbd69475361a959cea14cb12360d1c7f064237b8",
-   "minEngine": 9,
+   "hash": "sha256:51fd31d840c8068a04eea43e5c588aeb711d811bea95d4cedcb6a2f7126237bf",
+   "minEngine": 13,
    "recipe": {
     "domains": [
      "hyperbolic.xyz",
@@ -3021,6 +3032,18 @@
     "site": "hyperbolic",
     "startUrl": "https://app.hyperbolic.ai/settings/api-keys",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "I’m not sure yet — just exploring"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip"
+     },
      {
       "action": "click",
       "selector": null,
@@ -3059,8 +3082,8 @@
    "verified": "lifecycle"
   },
   "hyperbrowser": {
-   "hash": "sha256:002d29acb17b1f20d216d2a44e0da1b9918bc55ff5ce3ea4cd2012e9b0765a83",
-   "minEngine": 2,
+   "hash": "sha256:0a6b1d44de51447592fd87015526f26542ede31a3816574d2f309560345c7e15",
+   "minEngine": 4,
    "recipe": {
     "check": {
      "header": "x-api-key",
@@ -3081,6 +3104,11 @@
      "/login",
      "accounts.google.com"
     ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "rowButton": "Delete",
+     "rowText": "{label}"
+    },
     "signIn": {
      "sso": [
       "google"
@@ -3177,7 +3205,7 @@
    "verified": "minted"
   },
   "langfuse": {
-   "hash": "sha256:eccfcb31ed88262037b16fe3a1ca4e07816496bea93832dd981138dfd4a452ea",
+   "hash": "sha256:9443e27b0629b260fac2b44e7a7e9db1995f9a93ce06759a1d31b3051276432e",
    "minEngine": 9,
    "recipe": {
     "domains": [
@@ -3245,17 +3273,6 @@
       "action": "click",
       "selector": null,
       "text": "30 days"
-     },
-     {
-      "action": "click",
-      "expect": "[role=listbox]",
-      "selector": null,
-      "text": "Developer"
-     },
-     {
-      "action": "click",
-      "selector": null,
-      "text": "Application"
      },
      {
       "action": "click",
@@ -6882,5 +6899,5 @@
   "cli": "1.0.4",
   "extension": "1.0.3"
  },
- "version": 202612160859
+ "version": 202612161404
 }
