@@ -1,13 +1,18 @@
 {
- "commit": "93d67128f5d1240c33e90f5b2c3bf1405085e160",
+ "commit": "f16c0a2acdc17cec2dfcaa6365ca35a1f17d2e2a",
  "format": 1,
- "generatedAt": "2026-12-15T14:59:00Z",
+ "generatedAt": "2026-12-16T08:59:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
-   "hash": "sha256:a7464b2e62f94377983fb825b5ab1c59960646ce9d82e46c9107581bcacff535",
-   "minEngine": 4,
+   "hash": "sha256:ed2c3c73d9310ae039c0f3aa9a5d45a36bdfc6fcaea218bab38d2a4aa1300016",
+   "minEngine": 13,
    "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.agentmail.to/v0/inboxes",
+     "value": "Bearer {key}"
+    },
     "domains": [
      "agentmail.to",
      "console.agentmail.to",
@@ -27,7 +32,11 @@
      "accounts.google.com"
     ],
     "revoke": {
-     "confirmButton": "Delete",
+     "confirmButton": [
+      "Delete API key",
+      "Delete"
+     ],
+     "confirmType": "{label}",
      "rowButton": "Delete key",
      "rowText": "{label}"
     },
@@ -39,6 +48,18 @@
     "site": "agentmail",
     "startUrl": "https://console.agentmail.to/dashboard/api-keys",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Close onboarding"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Close onboarding"
+     },
      {
       "action": "click",
       "selector": null,
@@ -62,7 +83,7 @@
      {
       "action": "click",
       "mints": true,
-      "selector": null,
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
       "text": "Create"
      },
      {
@@ -72,7 +93,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-15",
+     "at": "2026-12-16",
      "level": "lifecycle"
     }
    },
@@ -1004,7 +1025,7 @@
    "verified": "lifecycle"
   },
   "clerk": {
-   "hash": "sha256:64e1742378b4beaaaae30065e8ee0448327aec99ae419a1056a5e40f72beb863",
+   "hash": "sha256:75e73733cad3d7243736e2e2746e9b3d7f8ef12201d5211f76ac33edd88cf5dd",
    "minEngine": 9,
    "recipe": {
     "check": {
@@ -1066,20 +1087,25 @@
       "value": "{code}"
      },
      {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     },
+     {
       "action": "readKey",
       "prefix": "sk_",
       "reveal": {
-       "text": "Reveal Secret Key"
+       "text": "Copy API key {label}"
       },
       "selector": null
      }
     ],
     "verified": {
-     "at": "2026-12-05",
-     "level": "minted"
+     "at": "2026-12-16",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "cloudflare": {
    "hash": "sha256:8e7923302a6e10daa40af0e5a3084062f7d5abdbacdf6322a80b8392cd551fcb",
@@ -1163,7 +1189,7 @@
    "verified": "lifecycle"
   },
   "cohere": {
-   "hash": "sha256:1e8768db4a9d0faa233b3801e6d353fcc68a9a829d3180c1c9a36c624117c476",
+   "hash": "sha256:0cc840c7e0e966345b23631c298cf9da75bbd7c1fd20c579b4d58a23b2933902",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -1204,11 +1230,11 @@
      {
       "action": "click",
       "selector": null,
-      "text": "New Trial Key"
+      "text": "New Trial key"
      },
      {
       "action": "fill",
-      "selector": "input[name=\"name\"]",
+      "selector": "input[placeholder^='Add name'], input[name='name']",
       "value": "{label}"
      },
      {
@@ -1229,14 +1255,14 @@
      }
     ],
     "verified": {
-     "at": "2026-12-05",
+     "at": "2026-12-16",
      "level": "lifecycle"
     }
    },
    "verified": "lifecycle"
   },
   "comet": {
-   "hash": "sha256:ac845890129711b7630d5019e58ebe4988ec1184e13f51b47e0e06578b72e273",
+   "hash": "sha256:06b9bb2e34b8b38f01968f1300c6c0142210b85cfd7484cd3b332bc699c1907f",
    "minEngine": 10,
    "recipe": {
     "check": {
@@ -1287,7 +1313,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-13",
+     "at": "2026-12-16",
      "level": "minted"
     }
    },
@@ -1353,8 +1379,8 @@
    "verified": "minted"
   },
   "convex": {
-   "hash": "sha256:6d7e137a66f28cb06e63ca711d3ad0877085951812b0c04aa14fe9b46e4167a3",
-   "minEngine": 2,
+   "hash": "sha256:7cba099073a4d0aa3ccbf9c9144e8460e58b4a31e15749d8c737b1b8a4383664",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -1380,6 +1406,11 @@
      "accounts.google.com",
      "/login"
     ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "rowButton": "Delete",
+     "rowText": "{label}"
+    },
     "signIn": {
      "sso": [
       "google"
@@ -1388,6 +1419,18 @@
     "site": "convex",
     "startUrl": "https://dashboard.convex.dev/team/settings/access-tokens",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Terms of Service"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Continue"
+     },
      {
       "action": "click",
       "selector": null,
@@ -1417,10 +1460,15 @@
      {
       "action": "readKey",
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
      }
     ],
     "verified": {
-     "at": "2026-12-15",
+     "at": "2026-12-16",
      "level": "minted"
     }
    },
@@ -1513,8 +1561,8 @@
    "verified": "lifecycle"
   },
   "daytona": {
-   "hash": "sha256:42d7ac51e6768a72a656eabe541263832ebf097306b77242fe8d35f6762cc742",
-   "minEngine": 4,
+   "hash": "sha256:a6eeb5fc067f9a3e030afd3280fb30272a0a6c456923639c468c35f57243825b",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -1542,7 +1590,7 @@
      "confirmButton": "Revoke",
      "menuItem": "Revoke",
      "rowButton": "Open menu",
-     "rowText": "{label} {last3}"
+     "rowText": "{label} dtn"
     },
     "signIn": {
      "sso": [
@@ -1552,6 +1600,18 @@
     "site": "daytona",
     "startUrl": "https://app.daytona.io/dashboard/keys",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Accept and continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Cancel"
+     },
      {
       "action": "click",
       "selector": null,
@@ -1585,7 +1645,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-15",
+     "at": "2026-12-16",
      "level": "lifecycle"
     }
    },
@@ -2618,8 +2678,8 @@
    "verified": "minted"
   },
   "google-ai-studio": {
-   "hash": "sha256:4681c02cd880c06d47fc31c2ccdeadbfc931d21afab9cc13a212dc799f469059",
-   "minEngine": 4,
+   "hash": "sha256:a08c69f8e85a90cedc8d517a85e84971b3de3d6d9d50954feb03cd4c379e2405",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "x-goog-api-key",
@@ -2659,6 +2719,16 @@
     "steps": [
      {
       "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Get started"
+     },
+     {
+      "action": "goto",
+      "url": "https://aistudio.google.com/app/api-keys"
+     },
+     {
+      "action": "click",
       "selector": null,
       "text": "Create API key"
      },
@@ -2671,7 +2741,10 @@
       "action": "click",
       "mints": true,
       "selector": null,
-      "text": "Create key in existing project"
+      "text": [
+       "Create key",
+       "Create key in existing project"
+      ]
      },
      {
       "action": "readKey",
@@ -2767,8 +2840,8 @@
    "verified": "lifecycle"
   },
   "honeycomb": {
-   "hash": "sha256:03d6f8201cad1fba469c96b43a3b2f07b19a7b1340d633c0672e41fd00a2e041",
-   "minEngine": 9,
+   "hash": "sha256:84687c9794c16a8eaefacd26ce0f35843678ba7f1dd4d5e474fbc69259a8ada7",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "X-Honeycomb-Team",
@@ -2799,6 +2872,12 @@
     "steps": [
      {
       "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Create Team"
+     },
+     {
+      "action": "click",
       "selector": null,
       "text": "Manage Data"
      },
@@ -2825,8 +2904,8 @@
      {
       "action": "click",
       "mints": true,
-      "selector": null,
-      "text": "Create"
+      "selector": ":is([role=\"dialog\"], dialog[open], [aria-modal=\"true\"]) button[type=\"submit\"]",
+      "text": null
      },
      {
       "action": "readKey",
@@ -2838,7 +2917,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-15",
+     "at": "2026-12-16",
      "level": "minted"
     }
    },
@@ -3202,7 +3281,7 @@
    "verified": "minted"
   },
   "langsmith": {
-   "hash": "sha256:f3e699caae5a2e52224eed04860748b8fa7fc1ce9ef32613ae30f4eb441d8ea7",
+   "hash": "sha256:52cccb804d9f1e619730347afe903b0e27d9552e64f9efc695a3c5ca07feabf7",
    "minEngine": 7,
    "recipe": {
     "check": {
@@ -3239,13 +3318,13 @@
     "steps": [
      {
       "action": "click",
-      "expect": "input[name='description']",
+      "expect": "input[name='description'], input[placeholder^='Description']",
       "selector": "button[aria-label='Create API key']",
       "text": "API Key"
      },
      {
       "action": "fill",
-      "selector": "input[name='description']",
+      "selector": "input[name='description'], input[placeholder^='Description']",
       "value": "{label}"
      },
      {
@@ -3261,11 +3340,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-15",
-     "level": "minted"
+     "at": "2026-12-16",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "linear": {
    "hash": "sha256:9aa614922e820c7a7c2c85e238d516e0a503c8efb9d000ef0a7ddf20129868c1",
@@ -3678,7 +3757,7 @@
    "verified": "lifecycle"
   },
   "mixedbread": {
-   "hash": "sha256:dc7faa8ca2d1e564b305dfcad1893c8091deb931594e61a63eb797eb236c7245",
+   "hash": "sha256:1a84e406bee108b209857451e991d618fa6533305a309f1e80ee27feebd5d06b",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3706,8 +3785,8 @@
      "menuItem": "Revoke",
      "nativeConfirm": null,
      "rowButton": "Open menu",
-     "rowButtonSelector": "button",
-     "rowText": "{label} ({last4})"
+     "rowButtonSelector": "button[aria-haspopup=menu]",
+     "rowText": "{label}"
     },
     "site": "mixedbread",
     "startUrl": "https://www.platform.mixedbread.com/",
@@ -4670,8 +4749,8 @@
    "verified": "lifecycle"
   },
   "postman": {
-   "hash": "sha256:db367432bb525e3cc7654993e0fa61176007641be2501c2cd0eaa760591735ef",
-   "minEngine": 2,
+   "hash": "sha256:3dad1ccbcb79d4746555f53afb30058507aa59528278b1da3a670fb52d12c676",
+   "minEngine": 4,
    "recipe": {
     "check": {
      "header": "X-API-Key",
@@ -4696,6 +4775,12 @@
      "/login",
      "accounts.google.com"
     ],
+    "revoke": {
+     "confirmButton": "Delete API Key",
+     "menuItem": "Delete",
+     "rowButton": "More actions for",
+     "rowText": "{label}"
+    },
     "signIn": {
      "sso": [
       "google"
@@ -4723,15 +4808,20 @@
      {
       "action": "readKey",
       "prefix": "PMAK-",
-      "selector": null
+      "selector": "[role=\"dialog\"] input[data-testid=\"aether-text-input\"]"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close modal"
      }
     ],
     "verified": {
-     "at": "2026-12-15",
-     "level": "minted"
+     "at": "2026-12-16",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "qdrant": {
    "hash": "sha256:6b2fbbb7f88cd077b1454474a243056ff46f192beccb550229f74f048fd42cb6",
@@ -5708,8 +5798,8 @@
    "verified": "minted"
   },
   "tavily": {
-   "hash": "sha256:47b91cc902608984dd392418e65157d27041373895bfd399957f4145a104ca12",
-   "minEngine": 2,
+   "hash": "sha256:177d5654477e244f3d0d8118214a18335f8599e759e755cd6200abcc9be5aaea",
+   "minEngine": 13,
    "recipe": {
     "account": {
      "page": "https://app.tavily.com/settings"
@@ -5741,9 +5831,26 @@
      "nativeConfirm": null,
      "rowButton": "Actions for"
     },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
     "site": "tavily",
     "startUrl": "https://app.tavily.com/home",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip setup"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip anyway"
+     },
      {
       "action": "click",
       "selector": null,
@@ -5767,11 +5874,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-05",
-     "level": "lifecycle"
+     "at": "2026-12-16",
+     "level": "minted"
     }
    },
-   "verified": "lifecycle"
+   "verified": "minted"
   },
   "tokenharbor": {
    "hash": "sha256:a4bfe631c6e702fd4d54e16e03602e64a574bcd5debc58a7bc4c1e44f748dff2",
@@ -6008,7 +6115,7 @@
    "verified": "lifecycle"
   },
   "upstash": {
-   "hash": "sha256:315af5fbc825006fbd64dd0e1ee0181c3fda6d49dc35bd8864b4f539c5073ba9",
+   "hash": "sha256:0f47fd6daceeeaddf66d6caca312d4e9d2d3a8d8cfd857805983c5f042ca95e9",
    "minEngine": 4,
    "recipe": {
     "domains": [
@@ -6034,7 +6141,7 @@
      "menuItem": null,
      "nativeConfirm": null,
      "rowButton": "Delete",
-     "rowText": "{label} ({last4})"
+     "rowText": "{label}"
     },
     "site": "upstash",
     "startUrl": "https://console.upstash.com/account/api",
@@ -6775,5 +6882,5 @@
   "cli": "1.0.4",
   "extension": "1.0.3"
  },
- "version": 202612151459
+ "version": 202612160859
 }
