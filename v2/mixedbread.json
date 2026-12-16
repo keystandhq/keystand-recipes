@@ -74,9 +74,9 @@
     "note": "POST /v1/embeddings with model mixedbread-ai/mxbai-embed-large-v1; 200 on valid, 401 on bogus"
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
+    "rowText": "{label}",
     "rowButton": "Open menu",
-    "rowButtonSelector": "button",
+    "rowButtonSelector": "button[aria-haspopup=menu]",
     "menuItem": "Revoke",
     "nativeConfirm": null,
     "confirmButton": "Revoke Key",
