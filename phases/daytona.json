@@ -104,8 +104,8 @@
       "note": "Row 'Open menu' -> Revoke; a confirm dialog may follow. The row reads '<name> dtn****<last 3>' (the stars sit between), so rowText is the name and the prefix."
     },
     "deleteAccount": {
-      "status": "not-mapped",
-      "note": "Nobody has looked for the delete-account page yet. Map it on a test account: the page, each click in order, what it asks to be typed, and whether the same email can sign up again."
+      "status": "not-offered",
+      "note": "Looked 2026-12-16 in the user menu, Account Settings (/dashboard/user/account-settings: linked accounts and privacy preferences only) and organization Settings (/dashboard/settings, Personal organization: name, region, OpenTelemetry). No delete for the account or the personal organization. Testing sign-up again needs a different Google account, or asking Daytona support."
     }
   }
 }

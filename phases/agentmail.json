@@ -110,8 +110,15 @@
       "note": "Each row has 'Delete key: NAME'; found by the name Keystand chose. A key that has been used asks for its name typed before 'Delete API key' enables."
     },
     "deleteAccount": {
-      "status": "not-mapped",
-      "note": "Nobody has looked for the delete-account page yet. Map it on a test account: the page, each click in order, what it asks to be typed, and whether the same email can sign up again."
+      "status": "mapped",
+      "url": "https://console.agentmail.to/dashboard/settings",
+      "steps": [
+        "Open Settings > General.",
+        "Press Delete organization (at the bottom). A dialog opens; nothing is deleted yet.",
+        "Type the organization's name, as the dialog shows it, into the one text field.",
+        "Press the dialog's Delete organization button (disabled until the name matches)."
+      ],
+      "note": "Seen 2026-12-16, not pressed. This deletes the organization (its keys and inboxes): API access stops at once, permanent after 7 days, an admin can restore it until then. There is no delete for the sign-in account itself (looked in Personal account > Profile and > Security). Not yet known: whether the same Google account gets a new organization and the onboarding wizard again afterwards."
     }
   }
 }
