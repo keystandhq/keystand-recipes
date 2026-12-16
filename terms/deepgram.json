@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By creating an account using any of the options below, you agree to the Deepgram Terms of Service and have read our Privacy Policy.",
+      "links": [
+        "https://deepgram.com/terms",
+        "https://deepgram.com/privacy"
+      ]
+    }
+  ],
+  "boxes": []
+}

@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By creating an account, you accept the Terms of Service (opens in a new tab) and acknowledge the Privacy Policy (opens in a new tab) .",
+      "links": [
+        "https://gnews.io/legal/terms-of-service",
+        "https://gnews.io/legal/privacy-policy"
+      ]
+    }
+  ],
+  "boxes": []
+}

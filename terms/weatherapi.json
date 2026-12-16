@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "No account yet? Continuing with Google or GitHub creates one. By continuing you agree to our T&C's and Privacy Policy.",
+      "links": [
+        "https://www.weatherapi.com/terms",
+        "https://www.weatherapi.com/privacy"
+      ]
+    }
+  ],
+  "boxes": []
+}

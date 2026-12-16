@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By signing up, you agree to Apify's Privacy Policy and Terms & Conditions.",
+      "links": [
+        "https://docs.apify.com/legal/privacy-policy",
+        "https://docs.apify.com/legal/general-terms-and-conditions"
+      ]
+    }
+  ],
+  "boxes": []
+}

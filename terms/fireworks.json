@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By signing up, you agree to our Terms of Service and Data Processing Agreement.",
+      "links": [
+        "https://fireworks.ai/terms-of-service",
+        "https://fireworks.ai/privacy-policy"
+      ]
+    }
+  ],
+  "boxes": []
+}

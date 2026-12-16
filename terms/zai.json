@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By logging in, you agree to our Terms of Service and Privacy Policy",
+      "links": [
+        "https://z-cdn.chatglm.cn/z-ai/static/Z.ai_Terms_of_Use.html",
+        "https://z-cdn.chatglm.cn/z-ai/static/Z.ai_Privacy_Policy.html"
+      ]
+    }
+  ],
+  "boxes": []
+}

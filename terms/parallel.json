@@ -1,0 +1,16 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By continuing, you agree to the Terms, Customer Terms and Privacy Policy.",
+      "links": [
+        "https://parallel.ai/terms-of-service",
+        "https://parallel.ai/customer-terms",
+        "https://www.parallel.ai/privacy-policy"
+      ]
+    }
+  ],
+  "boxes": []
+}

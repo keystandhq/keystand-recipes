@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By logging in to Netlify, you agree to our terms of service and privacy policy.",
+      "links": [
+        "https://www.netlify.com/legal/self-serve-subscription-agreement/",
+        "https://www.netlify.com/privacy"
+      ]
+    }
+  ],
+  "boxes": []
+}

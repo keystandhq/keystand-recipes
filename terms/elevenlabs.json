@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By clicking “Sign up with Google” I agree to the Terms of Service, and acknowledge ElevenLabs’ Privacy Policy.",
+      "links": [
+        "https://elevenlabs.io/terms-of-use",
+        "https://elevenlabs.io/privacy-policy"
+      ]
+    }
+  ],
+  "boxes": []
+}

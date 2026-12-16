@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By signing up, you agree to our Terms of Service and Privacy Policy.",
+      "links": [
+        "https://www.clerk.com/terms",
+        "https://www.clerk.com/privacy"
+      ]
+    }
+  ],
+  "boxes": []
+}

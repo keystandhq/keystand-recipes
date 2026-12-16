@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By signing in, you agree to the Terms of Service and Privacy Policy.",
+      "links": [
+        "https://www.braintrust.dev/legal/terms-of-service",
+        "https://www.braintrust.dev/legal/privacy-policy"
+      ]
+    }
+  ],
+  "boxes": []
+}

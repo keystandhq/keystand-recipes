@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By signing up, you agree to our terms of service and privacy policy.",
+      "links": [
+        "https://render.com/terms",
+        "https://render.com/privacy"
+      ]
+    }
+  ],
+  "boxes": []
+}

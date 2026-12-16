@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By joining, you agree to our Terms of Service and Privacy Policy",
+      "links": [
+        "https://vercel.com/legal/terms",
+        "https://vercel.com/legal/privacy-notice"
+      ]
+    }
+  ],
+  "boxes": []
+}

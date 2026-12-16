@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By creating an account, you agree to the Terms of Service and Privacy Policy",
+      "links": [
+        "https://www.convex.dev/legal/tos/v2022-03-02",
+        "https://www.convex.dev/legal/privacy/v2024-09-24"
+      ]
+    }
+  ],
+  "boxes": []
+}

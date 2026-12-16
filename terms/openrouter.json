@@ -1,0 +1,16 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "I agree to the Terms of Service, Privacy Policy, and Model Terms.",
+      "links": [
+        "https://openrouter.ai/terms",
+        "https://openrouter.ai/privacy",
+        "https://openrouter.ai/docs/guides/routing/provider-selection"
+      ]
+    }
+  ],
+  "boxes": []
+}

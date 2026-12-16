@@ -1,0 +1,16 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By continuing, I agree to Cloudflare's terms, privacy policy, and cookie policy.",
+      "links": [
+        "https://www.cloudflare.com/subscriptionagreement/",
+        "https://www.cloudflare.com/privacypolicy/",
+        "https://www.cloudflare.com/cookie-policy/"
+      ]
+    }
+  ],
+  "boxes": []
+}

@@ -1,0 +1,15 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By continuing, you agree to our Terms of Service and Privacy Policy.",
+      "links": [
+        "https://www.langchain.com/terms-of-service",
+        "https://www.langchain.com/privacy-policy"
+      ]
+    }
+  ],
+  "boxes": []
+}

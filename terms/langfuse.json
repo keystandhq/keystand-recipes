@@ -1,0 +1,16 @@
+{
+  "seen": "2026-12-16",
+  "from": "page",
+  "google": [],
+  "agreements": [
+    {
+      "text": "By signing in you are agreeing to our ClickHouse General Terms and Conditions, Langfuse Cloud Addendum, and Langfuse Privacy Policy. You also confirm that the entered data is accurate.",
+      "links": [
+        "https://clickhouse.com/legal/clickhouse-general-terms-and-conditions",
+        "https://clickhouse.com/legal/langfuse-cloud-addendum",
+        "https://langfuse.com/privacy"
+      ]
+    }
+  ],
+  "boxes": []
+}
