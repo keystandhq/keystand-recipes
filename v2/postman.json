@@ -57,7 +57,21 @@
       "type": "customStep",
       "name": "keystand.readKey",
       "parameters": {
-        "prefix": "PMAK-"
+        "prefix": "PMAK-",
+        "selectors": [
+          ["[role=\"dialog\"] input[data-testid=\"aether-text-input\"]"]
+        ],
+        "note": "The full key is only in the dialog's text box. The list behind the dialog shows a truncated copy with the same prefix, which must never be read as the key."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close modal"],
+        ["text/Close modal"]
+      ],
+      "keystand": {
+        "note": "Closes the 'Copy your API key' dialog and returns to the list, where the new row is pinned at creation"
       }
     }
   ],
@@ -70,10 +84,17 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "minted",
-    "at": "2026-12-15",
-    "notes": "Google SSO, basic consent. Minted live through the recipe, key read, check valid (api.getpostman.com/me). No revoke: rows show only the key head, so Keystand cannot pin the row; delete by hand (row menu, Delete)."
+    "level": "lifecycle",
+    "at": "2026-12-16",
+    "notes": "Google SSO from a new account. Full key is read from the dialog's text box (the list shows a truncated copy). Minted, checked valid and revoked by name from the row menu in the Keystand extension and through Playwright, on separate Chrome profiles."
   },
   "docs": ["https://learning.postman.com/docs/developer/postman-api/authentication/"],
-  "note": "Postman personal API key (PMAK-). The page redirects to a team subdomain of postman.co."
+  "note": "Postman personal API key (PMAK-). The page redirects to a team subdomain of postman.co. An account holds at most 5 personal keys: at 5, Generate API key is disabled until one is deleted. A new account lands on /onboarding/user (questions that vary by A/B test); they are not a gate, the keys page opens without answering them.",
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "More actions for",
+    "menuItem": "Delete",
+    "confirmButton": "Delete API Key",
+    "note": "Row reads '<name> <truncated key> <dates>'; the engine masks the key part, so the row is found by the name Keystand chose. 'More actions for <name>' -> Delete -> 'Delete API key?' dialog, confirm 'Delete API Key'. Nothing to type."
+  }
 }
