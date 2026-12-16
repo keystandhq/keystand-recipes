@@ -1,0 +1,102 @@
+{
+  "site": "postman",
+  "kind": "browser",
+  "domains": [
+    "postman.co",
+    "go.postman.co",
+    "identity.getpostman.com",
+    "api.getpostman.com",
+    "getpostman.com",
+    "postman.com"
+  ],
+  "envVar": "POSTMAN_API_KEY",
+  "startUrl": "https://go.postman.co/settings/me/api-keys",
+  "keysPage": "https://go.postman.co/settings/me/api-keys",
+  "loginPatterns": [
+    "identity.getpostman.com",
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.getpostman.com/me",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "note": "200 with the user; 401 on a bogus key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-16",
+    "notes": "Google SSO from a brand-new account (account deleted first), in the Keystand extension and through Playwright, on separate Chrome profiles: sign up, mint the first key, check valid, revoke by name from the row menu."
+  },
+  "docs": [
+    "https://learning.postman.com/docs/developer/postman-api/authentication/"
+  ],
+  "note": "Postman personal API key (PMAK-). The page redirects to a team subdomain of postman.co. An account holds at most 5 personal keys: at 5, Generate API key is disabled until one is deleted. A new account lands on /onboarding/user (questions that vary by A/B test); they are not a gate, the keys page opens without answering them.",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Sign In with Google and pick the account. Sign-up and sign-in are the same button.",
+        "A new account lands on /onboarding/user. The questions vary (A/B: a yes/no about a local folder, or name, role and team size). They are not a gate: the keys page opens with none answered, and Keystand answers none.",
+        "The first key on a new account: Postman's 'Copy your API key' dialog closes itself within a tenth of a second. Both engines watch the dialog's text box from before the create click and read it anyway."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Generate API Key",
+        "note": "Opens the 'Generate an API key' dialog (no key yet)"
+      },
+      {
+        "action": "fill",
+        "selector": "input[data-testid=\"aether-text-input\"]",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Generate API Key",
+        "mints": true,
+        "note": "The dialog's own button (the page's opener button has the same text)"
+      },
+      {
+        "action": "readKey",
+        "prefix": "PMAK-",
+        "selector": "[role=\"dialog\"] input[data-testid=\"aether-text-input\"]",
+        "note": "The full key is only in the dialog's text box. The list behind the dialog shows a truncated copy with the same prefix, which must never be read as the key."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close modal",
+        "note": "Closes the 'Copy your API key' dialog and returns to the list, where the new row is pinned at creation"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "More actions for",
+      "menuItem": "Delete",
+      "confirmButton": "Delete API Key",
+      "note": "Row reads '<name> <truncated key> <dates>'; the engine masks the key part, so the row is found by the name Keystand chose. 'More actions for <name>' -> Delete -> 'Delete API key?' dialog, confirm 'Delete API Key'. Nothing to type."
+    },
+    "deleteAccount": {
+      "status": "tested",
+      "url": "https://go.postman.co/settings/me/account",
+      "steps": [
+        "Settings > Teams > Leave. On 'Leave and delete <team> team?' pick Delete workspaces, type the team name, press Leave and Delete Team. This signs you out.",
+        "Sign In with Google again. Settings > Account > Delete Account.",
+        "On the 'Delete Account' page press Delete Account. It asks you to sign in again in a new tab: Sign In with Google, same account.",
+        "The tab ends up on www.postman.com: the account is gone, at once."
+      ],
+      "note": "Done many times on two test accounts 2026-12-16. The same Google account can sign up again immediately and is a fully new user, onboarding and the first-key dialog included, so the whole recipe can be retested from zero."
+    }
+  }
+}
