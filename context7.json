@@ -22,7 +22,7 @@
   "verified": {
     "level": "lifecycle",
     "at": "2026-12-16",
-    "notes": "On a test Google account: its Context7 account was deleted, then THIS recipe signed it up again from nothing through Google, created the key, read it, check valid, delivered, revoked it from the keys list (row gone); the account was then deleted again with the recorded steps (User menu, Account, Security, Delete account, type the words, Delete account). Signing up again after a delete works."
+    "notes": "Run twice on a test Google account, all by the recipe and its phases: signed up from nothing through Google, created the key, read it, check valid, delivered, revoked it from the keys list (row gone), then deleted the account with phases.deleteAccount.run (tools/pw_delete.ts: User menu, Account, Security, Delete account, type the words, Delete account). Signing up again after a delete worked both times."
   },
   "docs": [
     "https://context7.com/docs/api-guide"
