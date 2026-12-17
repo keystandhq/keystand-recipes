@@ -1,0 +1,84 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "steel",
+  "domains": ["steel.dev"],
+  "envVar": "STEEL_API_KEY",
+  "startUrl": "https://app.steel.dev/settings/api-keys",
+  "keysPage": "https://app.steel.dev/settings/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key C"],
+        ["aria/Create API key"],
+        ["text/Create API key C"],
+        ["text/Create API key"]
+      ]
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["input[placeholder=\"e.g. Production\"]"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create API key"],
+          ["text/Create API key"]
+        ],
+        "pick": "last"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "ste-",
+        "reveal": {
+          "text": "Show key"
+        }
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ]
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "rowButtonSelector": "button[aria-label^=\"Delete\"]",
+    "confirmButton": "Yes, delete"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked."
+  },
+  "check": {
+    "url": "https://api.steel.dev/v1/sessions",
+    "header": "Steel-Api-Key",
+    "value": "{key}"
+  }
+}
