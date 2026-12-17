@@ -14,12 +14,11 @@
     "github.com/login"
   ],
   "check": {
-    "url": "https://api.friendli.ai/serverless/completions",
+    "url": "https://api.friendli.ai/dedicated/v1/endpoints",
     "header": "Authorization",
     "value": "Bearer {key}",
-    "method": "POST",
-    "body": "{\"model\":\"zai-org/glm-5.3\",\"prompt\":\"hi\",\"max_tokens\":1}",
-    "note": "POST /serverless/completions; 401 'Unauthorized. Please provide a valid credential.' on bogus"
+    "method": "GET",
+    "note": "An account with no payment method gets 403 from every Friendli API with a good key, and 401 with a bogus one. This endpoint answers 422 (past auth, missing parameters) for a fresh key, so a working key reads as unknown rather than unauthorised; a revoked or bogus one gets 401."
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
