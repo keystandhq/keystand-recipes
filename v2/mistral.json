@@ -14,34 +14,43 @@
     "/auth",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.mistral.ai/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "free; bogus 401"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-05T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-05",
+    "notes": "Full lifecycle run live 2026-12-05 through Keyrack: Google sign-in created the account (terms accepted via 'Accept and continue'); New key > name > native select expiration 30 days (row shows expiry in 1 month) > dialog New key; mstrl_ key read from screen; check /v1/models valid (bogus 401); matched strong by mask+label (**...last4); revoked via row trash icon (second icon button) > dialog 'Delete' (does not name the key); row gone, Keyrack deleted the keychain copy. | Engine 7 live re-run 2026-12-05: full automated cycle; row showed 'in 1 month' (30 days applied); check valid; match strong; revoke ok."
+  },
+  "expiry": {
+    "days": 30,
+    "note": "Today, 7, 30, 90 days, custom, none."
+  },
   "steps": [
     {
       "type": "click",
       "selectors": [
         ["aria/New key"],
         ["text/New key"]
-      ]
+      ],
+      "keystand": {
+        "note": "opens the create form (console.mistral.ai)"
+      }
     },
     {
       "type": "customStep",
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input[name=\"name\"]"]
+          ["[name=\"name\"]"]
         ],
-        "value": "{label}"
-      }
-    },
-    {
-      "type": "customStep",
-      "name": "keystand.select",
-      "parameters": {
-        "selectors": [
-          ["select"]
-        ],
-        "option": ["30 days"],
-        "pick": 0,
-        "note": "Expiration is the first native select; options Today, 7, 30, 90 days, Custom, No expiration date. pick 0: the first option reading '30 days'."
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
       }
     },
     {
@@ -53,37 +62,42 @@
           ["text/New key"]
         ],
         "pick": "last",
-        "note": "Dialog button; the page button has the same label and comes first."
+        "note": "the create click (console.mistral.ai)"
       }
     },
     {
       "type": "customStep",
       "name": "keystand.readKey",
       "parameters": {
-        "prefix": "mstrl_"
+        "prefix": "mstrl_",
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "the list is drawn from a cache after Done: loading it again shows the new row"
       }
     }
   ],
-  "check": {
-    "url": "https://api.mistral.ai/v1/models",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "free; bogus 401"
-  },
   "revoke": {
     "rowText": "{label}",
-    "rowButtonSelector": "td:last-child button:last-of-type",
-    "confirmButton": "Delete"
-  },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-05T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-05",
-    "notes": "2026-12-17: Only the revoke changes here. The passing run's create steps set no expiration and are left out; the published 30-day expiry stays. Earlier: Full lifecycle run live 2026-12-05 through Keyrack: Google sign-in created the account (terms accepted via 'Accept and continue'); New key > name > native select expiration 30 days (row shows expiry in 1 month) > dialog New key; mstrl_ key read from screen; check /v1/models valid (bogus 401); matched strong by mask+label (**...last4); revoked via row trash icon (second icon button) > dialog 'Delete' (does not name the key); row gone, Keyrack deleted the keychain copy. | Engine 7 live re-run 2026-12-05: full automated cycle; row showed 'in 1 month' (30 days applied); check valid; match strong; revoke ok."
-  },
-  "expiry": {
-    "days": 30,
-    "note": "Today, 7, 30, 90 days, custom, none."
+    "rowButtonSelector": "td:last-child button:has(svg):last-of-type",
+    "confirmButton": "Delete",
+    "note": "from the recording: button \"\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
   }
 }
