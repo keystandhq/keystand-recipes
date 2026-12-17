@@ -1,7 +1,7 @@
 {
- "commit": "7911c1c9de79930cfa241fdf63a778a640f5f614",
+ "commit": "9285438b0520b97974b1b672c12781f7118b9250",
  "format": 1,
- "generatedAt": "2026-12-17T11:05:00Z",
+ "generatedAt": "2026-12-17T12:06:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -2459,8 +2459,8 @@
    "verified": "lifecycle"
   },
   "friendli": {
-   "hash": "sha256:51e9abbce33c21ee6efd166e33fd734e61492f1b809ad17b90c42584a9642b37",
-   "minEngine": 4,
+   "hash": "sha256:aed3d7f75dbe04c7cde463e362138c4c3a55c203d6a25e47ab9d6139b4b8f4b8",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "body": "{\"model\":\"zai-org/glm-5.3\",\"prompt\":\"hi\",\"max_tokens\":1}",
@@ -2485,28 +2485,25 @@
     ],
     "revoke": {
      "confirmButton": "Revoke",
+     "confirmType": "{label}",
      "menuItem": "Revoke",
      "nativeConfirm": null,
      "rowButton": "API key actions",
-     "rowButtonSelector": "button",
-     "rowText": "{label} ({last4})"
+     "rowText": "{label}"
     },
     "site": "friendli",
     "startUrl": "https://friendli.ai/suite",
     "steps": [
      {
       "action": "click",
-      "selector": null,
-      "text": "Sign in with Google"
-     },
-     {
-      "action": "click",
+      "optional": true,
       "selector": null,
       "text": "Skip for now"
      },
      {
-      "action": "goto",
-      "url": "https://friendli.ai/suite/setting/keys"
+      "action": "click",
+      "selector": null,
+      "text": "Create Personal API Key"
      },
      {
       "action": "click",
@@ -2515,7 +2512,7 @@
      },
      {
       "action": "fill",
-      "selector": "input[type='text'], [role='dialog'] input",
+      "selector": "[placeholder^=\"Enter the API key\"]",
       "value": "{label}"
      },
      {
@@ -8217,5 +8214,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171105
+ "version": 202612171206
 }
