@@ -1,7 +1,7 @@
 {
- "commit": "79d9d67e83bcdacbfcf8dff0aa675497cc3400ba",
+ "commit": "a42a2199ccb64fa09745c5d77b031c044af5c3d3",
  "format": 1,
- "generatedAt": "2026-12-17T17:52:00Z",
+ "generatedAt": "2026-12-17T17:53:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3534,6 +3534,79 @@
       "action": "readKey",
       "prefix": "sk-",
       "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "laminar": {
+   "hash": "sha256:b4691e0003c32b20f987b75657eb33b5fc0538462436e32a2b2c711f5f90bf16",
+   "minEngine": 4,
+   "recipe": {
+    "domains": [
+     "laminar.sh"
+    ],
+    "envVar": "LMNR_PROJECT_API_KEY",
+    "keysPage": "https://laminar.sh/projects",
+    "learnedAt": "2026-12-17T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/signup",
+     "/sign-up",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Revoke",
+     "openVia": "Project API Keys",
+     "rowButton": "Delete",
+     "rowButtonSelector": "button[aria-label=\"Delete\"]",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "laminar",
+    "startUrl": "https://laminar.sh/projects",
+    "steps": [
+     {
+      "action": "click",
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "text": "Project API Keys"
+     },
+     {
+      "action": "click",
+      "expect": "input[placeholder=\"API key name\"]",
+      "textRe": "^API Key$"
+     },
+     {
+      "action": "fill",
+      "selector": "input[placeholder=\"API key name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "text": "Create"
+     },
+     {
+      "action": "readKey"
+     },
+     {
+      "action": "click",
+      "text": "Close"
      }
     ],
     "verified": {
@@ -9152,5 +9225,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171752
+ "version": 202612171753
 }
