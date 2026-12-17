@@ -1,7 +1,7 @@
 {
- "commit": "dfeea80370b93f855c62785175a350b6a39a17a1",
+ "commit": "571e5946d4fd48fcffe0bcc112eb5b58d49e8f02",
  "format": 1,
- "generatedAt": "2026-12-17T13:06:00Z",
+ "generatedAt": "2026-12-17T13:13:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3797,7 +3797,7 @@
    "verified": "lifecycle"
   },
   "mistral": {
-   "hash": "sha256:4db0a540eb1cfa3665c4bac89ef7ef6ef73e8c4b1d6c279739963d0475c5756d",
+   "hash": "sha256:4a394a3f2794f872b10a720ee9bf9a67da1e4c4f7a742d3ca193527d748940f1",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3826,7 +3826,7 @@
     ],
     "revoke": {
      "confirmButton": "Delete",
-     "rowButtonSelector": "td:last-child button:last-of-type",
+     "rowButtonSelector": "td:last-child button:has(svg):last-of-type",
      "rowText": "{label}"
     },
     "site": "mistral",
@@ -3839,16 +3839,8 @@
      },
      {
       "action": "fill",
-      "selector": "input[name=\"name\"]",
+      "selector": "[name=\"name\"]",
       "value": "{label}"
-     },
-     {
-      "action": "select",
-      "option": [
-       "30 days"
-      ],
-      "pick": 0,
-      "selector": "select"
      },
      {
       "action": "click",
@@ -3861,6 +3853,15 @@
       "action": "readKey",
       "prefix": "mstrl_",
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     },
+     {
+      "action": "click",
+      "text": "API Keys"
      }
     ],
     "verified": {
@@ -8219,5 +8220,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171306
+ "version": 202612171313
 }
