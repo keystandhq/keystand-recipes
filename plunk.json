@@ -33,9 +33,8 @@
       "optional": true
     },
     {
-      "action": "click",
-      "text": "Settings",
-      "optional": true
+      "action": "goto",
+      "url": "https://next-app.useplunk.com/settings"
     },
     {
       "action": "click",

@@ -46,14 +46,8 @@
       }
     },
     {
-      "type": "click",
-      "selectors": [
-        ["aria/Settings"],
-        ["text/Settings"]
-      ],
-      "keystand": {
-        "optional": true
-      }
+      "type": "navigate",
+      "url": "https://next-app.useplunk.com/settings"
     },
     {
       "type": "click",
