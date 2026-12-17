@@ -15,48 +15,79 @@
     "/login",
     "accounts.google.com"
   ],
-  "steps": [
-    {
-      "type": "customStep",
-      "name": "keystand.mint",
-      "parameters": {
-        "selectors": [
-          ["aria/Generate API Key"],
-          ["text/Generate API Key"]
-        ],
-        "note": "Button in Settings -> API Keys generates oak_ key and reveals in input"
-      }
-    },
-    {
-      "type": "customStep",
-      "name": "keystand.readKey",
-      "parameters": {
-        "prefix": "oak_",
-        "note": "Extracts the newly generated oak_ API key from the settings section"
-      }
-    }
-  ],
   "check": {
     "url": "https://backend.composio.dev/api/v3/tools",
     "header": "x-api-key",
     "value": "{key}",
     "note": "GET /api/v3/tools with x-api-key header; returns 200 on valid, 401 on invalid"
   },
-  "revoke": {
-    "rowText": "{label} oak_****{last4}",
-    "rowButton": "Regenerate",
-    "rowButtonSelector": "button[aria-label*='Regenerate']",
-    "menuItem": null,
-    "nativeConfirm": null,
-    "confirmButton": "Regenerate",
-    "note": "2026-12-10 live: Settings > Regenerate opens 'Regenerate access token' confirm with Regenerate button. Proven: old key invalidated, new key generated (revoke = regenerate)."
-  },
-  "learnedBy": "maintainer",
+  "learnedBy": "agent",
   "learnedAt": "2026-12-08T00:00:00Z",
   "verified": {
-    "level": "docs-only",
-    "at": "2026-12-10",
-    "notes": "The keys page is per account, so this address is only the site's front page and needs relearning before use. Earlier, with an account address: Full lifecycle live: Google SSO, oak_ key generated, delivered to Keychain + .env, check (backend.composio.dev/api/v3/tools), revoked via Settings > Regenerate (old key invalidated, new key generated), confirmed on page."
+    "level": "key",
+    "at": "2026-12-18",
+    "notes": "Muse-learned 2026-12-18; Keystand alone (Playwright, no Muse) on an existing account: API Keys -> Create API Key -> name -> Create, key read from the dialog (its close button stays disabled until Copy, which is never pressed; the run reads the key without closing it), check valid (GET /api/v3/tools), revoke via the row's icon button + Revoke, the API refused the key afterwards."
   },
-  "docs": ["https://docs.composio.dev/"]
+  "docs": ["https://docs.composio.dev/"],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (dashboard.composio.dev); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (dashboard.composio.dev)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click (dashboard.composio.dev)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:has(svg)",
+    "confirmButton": "Revoke",
+    "note": "from the recording: button \"\", then button \"Revoke\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  },
+  "signIn": {
+    "sso": ["google"],
+    "note": "Continue with Google signs up and signs in; a first-time account (Google consent for basic identity) lands on the dashboard with no welcome screens (seen 2026-12-17 in a real first sign-up)."
+  }
 }
