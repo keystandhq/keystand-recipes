@@ -1,7 +1,7 @@
 {
- "commit": "71cccceb9793bee778f2c12f932aa914fac758c3",
+ "commit": "de3364a24695ca6bfec3d4154595c2fee7a0c2af",
  "format": 1,
- "generatedAt": "2026-12-17T14:47:00Z",
+ "generatedAt": "2026-12-17T14:48:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5246,6 +5246,70 @@
    },
    "verified": "lifecycle"
   },
+  "requesty": {
+   "hash": "sha256:4bcc92523b52da8d69d4fd78e5724309face2fd4f3a33859d23ec69fee79aeb8",
+   "minEngine": 4,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://router.requesty.ai/v1/models",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "requesty.ai"
+    ],
+    "envVar": "REQUESTY_API_KEY",
+    "keysPage": "https://app.requesty.ai/api-keys",
+    "learnedAt": "2026-12-17T00:00:00Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Delete",
+     "menuItem": "Delete key",
+     "rowButton": "Actions for",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "requesty",
+    "startUrl": "https://app.requesty.ai/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create key"
+     },
+     {
+      "action": "fill",
+      "selector": "[placeholder^=\"e.g. Production\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "rqsty-sk-",
+      "selector": "[role=\"dialog\"] input[type=\"text\"], [role=\"dialog\"] input:not([type])"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "resend": {
    "hash": "sha256:db56db61f7d0cccb29eeb29d26dca7580739e65b77b3b2d395d96c0f542236a7",
    "minEngine": 7,
@@ -8372,5 +8436,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171447
+ "version": 202612171448
 }
