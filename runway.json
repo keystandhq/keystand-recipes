@@ -1,8 +1,12 @@
 {
   "check": {
+    "url": "https://api.dev.runwayml.com/v1/organization",
     "header": "Authorization",
-    "url": "https://api.dev.runwayml.com/v1/tasks",
-    "value": "Bearer {key}"
+    "value": "Bearer {key}",
+    "headers": {
+      "X-Runway-Version": "2024-11-06"
+    },
+    "note": "Without X-Runway-Version every call answers 400, valid key or not. With it a dead key answers 401."
   },
   "domains": [
     "runwayml.com",
