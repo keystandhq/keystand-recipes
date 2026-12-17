@@ -61,18 +61,18 @@
   },
   "revoke": {
     "rowButton": null,
-    "rowButtonSelector": "[data-state=\"closed\"].text-red-500",
+    "rowButtonSelector": "button:has(svg[class*=\"trash\"])",
     "menuItem": null,
     "nativeConfirm": null,
     "confirmButton": "Revoke key",
-    "note": "Row has two icon-only shadcn buttons (both data-state=closed): neutral and text-red-500 (destructive). The red one opens a confirm dialog with buttons cancel / 'Revoke key' / close; 'Revoke key' confirms."
+    "note": "Each key row has two icon-only buttons in its last cell: a pencil (rename) and a trash can (delete), told apart by the lucide icon class, not by colour classes. The trash opens a confirm dialog (Cancel / Revoke key / close); Revoke key deletes the key."
   },
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
     "level": "key",
     "at": "2026-12-18",
-    "notes": "2026-12-18: Playwright run from this recipe alone on an account made by Google sign-up the day before: key made, check valid, revoked, row gone, the API refused the key 17 s after the revoke (an earlier run saw it still accepted 40 s after, so Voyage takes a little while). Sign-up path: signIn google on the Auth0 page; first-time /accept-tos and /create-default-org are in loginPatterns."
+    "notes": "2026-12-18: Playwright runs from this recipe alone: two keys made (check valid each), the first revoked while the second was listed (right row, the second still worked), then the second revoked; the API refused each key within about a minute (Voyage keeps a revoked key working for up to ~60 s). The row's delete button is found by its trash icon, not by colour classes. Sign-up path: signIn google on the Auth0 page; first-time /accept-tos and /create-default-org are in loginPatterns."
   },
   "note": " 2026-12-15: sign-in is Voyage's own Auth0 tenant voyageai.us.auth0.com (Continue with Google there); it is in domains so the agent may sign in on it.",
   "signIn": {
