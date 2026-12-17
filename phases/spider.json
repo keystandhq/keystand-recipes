@@ -38,11 +38,6 @@
       ],
       "note": "Source: a Playwright run of 2026-12-16 on an email Google showed its first-time consent screen for. Only what the run log says: the screens in between were not recorded."
     },
-    "signIn": {
-      "sso": [
-        "google"
-      ]
-    },
     "onboarding": [],
     "create": [
       {

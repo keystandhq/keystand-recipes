@@ -62,11 +62,6 @@
       },
       "note": "Source: the terms recorded here and a Playwright run of 2026-12-16 (Google sign-up, key made, checked, revoked)."
     },
-    "signIn": {
-      "sso": [
-        "google"
-      ]
-    },
     "onboarding": [],
     "create": [
       {
