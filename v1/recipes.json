@@ -1,7 +1,7 @@
 {
- "commit": "2cf41399732424bd7f35123c79937b5ad5eb9c40",
+ "commit": "cc251c69e262a310e5cb50cb406be1c22f6d36aa",
  "format": 1,
- "generatedAt": "2026-12-17T16:31:00Z",
+ "generatedAt": "2026-12-17T16:33:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5711,6 +5711,99 @@
    },
    "verified": "lifecycle"
   },
+  "sambanova": {
+   "hash": "sha256:a72601be92f77965f7b71240f5e70abd78389aa4a54df8d2aac0b7cb4696ff33",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "body": "{\"model\":\"gemma-4-31B-it\",\"messages\":[{\"role\":\"user\",\"content\":\"a\"}],\"max_tokens\":1}",
+     "header": "Authorization",
+     "method": "POST",
+     "url": "https://api.sambanova.ai/v1/chat/completions",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "sambanova.ai",
+     "cloud.sambanova.ai",
+     "api.sambanova.ai"
+    ],
+    "envVar": "SAMBANOVA_API_KEY",
+    "keysPage": "https://cloud.sambanova.ai/apis",
+    "learnedAt": "2026-12-18T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/signup",
+     "/sign-up",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Revoke API Key",
+     "confirmType": "DELETE",
+     "rowButton": "Delete key",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "sambanova",
+    "startUrl": "https://cloud.sambanova.ai/apis",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Reject"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Finish"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "[name=\"add-api-key\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-18",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "sentry": {
    "hash": "sha256:e842d9aaf290bdcafde8e43705aff4468e9da8849a85272a8a7a5eca60ded955",
    "minEngine": 4,
@@ -8891,5 +8984,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171631
+ "version": 202612171633
 }
