@@ -47,28 +47,33 @@
       {
         "action": "click",
         "selector": null,
-        "text": "New Trial key"
+        "text": "Create Trial key",
+        "note": "opens the create form (dashboard.cohere.com)"
       },
       {
         "action": "fill",
-        "selector": "input[placeholder^='Add name'], input[name='name']",
-        "value": "{label}"
+        "selector": "#name",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
       },
       {
         "action": "click",
         "selector": null,
-        "text": "Generate Trial Key",
-        "mints": true
+        "text": "Generate Trial key",
+        "mints": true,
+        "note": "the create click (dashboard.cohere.com)"
       },
       {
         "action": "readKey",
-        "prefix": "cohere_",
-        "selector": null
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button",
+        "prefix": "cohere_"
       },
       {
         "action": "click",
         "selector": null,
-        "text": "Done"
+        "text": "Close",
+        "note": "closes the created-key dialog after the key is read"
       }
     ],
     "revoke": {
@@ -76,8 +81,8 @@
       "menuItem": null,
       "nativeConfirm": null,
       "confirmButton": "I understand, delete this key",
-      "note": "Rows: key name + 7 bullets + last 4; buttons Rename / Delete (icon-less). Confirm dialog does NOT name the key; button 'I understand, delete this key'. The site pre-creates a 'default' trial key: never touch it.",
-      "rowText": "{label} •••••••{last4}"
+      "note": "from the recording: button \"Delete\", then button \"I understand, delete this key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet).",
+      "rowText": "{label}"
     },
     "deleteAccount": {
       "status": "not-mapped"
