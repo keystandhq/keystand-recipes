@@ -44,7 +44,10 @@
     {
       "action": "click",
       "selector": null,
-      "text": ["Create key", "Create key in existing project"],
+      "text": [
+        "Create key",
+        "Create key in existing project"
+      ],
       "mints": true,
       "note": "Submits form and reveals the new API key in modal"
     },
@@ -63,12 +66,12 @@
   },
   "revoke": {
     "rowText": "{label} ({last4})",
-    "rowButton": "Delete key",
-    "rowButtonSelector": "button",
-    "menuItem": null,
+    "rowButton": "View more actions",
+    "rowButtonSelector": "button[aria-label=\"View more actions\"]",
+    "menuItem": "Delete key",
     "nativeConfirm": null,
     "confirmButton": "Delete",
-    "note": "API key details view has 'Delete key' button -> confirm dialog -> 'Delete' button. Confirmed row gone."
+    "note": "2026-12-17: the row has eight buttons; 'View more actions' opens Rename key / Delete key, then a confirm dialog's Delete."
   },
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",

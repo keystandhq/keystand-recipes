@@ -7,37 +7,32 @@
     "api.braintrust.dev"
   ],
   "envVar": "BRAINTRUST_API_KEY",
-  "startUrl": "https://www.braintrust.dev/app/settings?subroute=api-keys",
-  "keysPage": "https://www.braintrust.dev/app/settings?subroute=api-keys",
+  "startUrl": "https://www.braintrust.dev/app/settings/api-keys",
+  "keysPage": "https://www.braintrust.dev/app/settings/api-keys",
   "loginPatterns": [
     "/signin",
     "/signup",
     "accounts.google.com"
   ],
-  "check": {
-    "url": "https://api.braintrust.dev/v1/project?limit=1",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "method": "GET",
-    "note": "lists the org's projects; a bogus key returns 401 (seen via curl)"
-  },
-  "note": "Google SSO sign-up lands on a legal-consent checkbox page, then 'Create your organization' (name, region; the Create button needs a second click after the fill) and the org's key page lives under /app/<org>/settings/api-keys, so the generic settings URL may show 'Select an organization'. Keys carry an expiration (1 year default).",
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-07T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-09",
-    "notes": "Full lifecycle live: Google SSO, org created, minted sk- token (shown once in alertdialog), delivered, revoked via row Delete button with confirm dialog, row confirmed gone."
-  },
-  "docs": ["https://www.braintrust.dev/docs/guides/access-control"],
   "steps": [
     {
       "type": "click",
-      "selectors": [],
+      "selectors": [
+        ["aria/API keys"],
+        ["text/API keys"]
+      ],
       "keystand": {
-        "textRe": "^API key$",
-        "expect": "#apiKeyName",
-        "note": "navigation as recorded (www.braintrust.dev); the start URL may already be the keys page"
+        "note": "keysPage redirects into the current org settings; the sidebar link opens the keys list (/app/settings?subroute=api-keys is an organization chooser once the account has two orgs)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API key"],
+        ["text/API key"]
+      ],
+      "keystand": {
+        "note": "opens the 'Create new API key' dialog (name and an expiration, default 1 year)"
       }
     },
     {
@@ -45,10 +40,10 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["#apiKeyName"]
+          ["input[placeholder=\"Enter API key name\"]"]
         ],
         "value": "{label}",
-        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+        "note": "key name field in the dialog"
       }
     },
     {
@@ -59,32 +54,39 @@
           ["aria/Create"],
           ["text/Create"]
         ],
-        "note": "the create click (www.braintrust.dev)"
+        "note": "mints; an 'API key created' alert dialog shows the key once with a Copy token button"
       }
     },
     {
       "type": "customStep",
       "name": "keystand.readKey",
       "parameters": {
-        "prefix": "sk-",
-        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
-      }
-    },
-    {
-      "type": "click",
-      "selectors": [
-        ["aria/Close"],
-        ["text/Close"]
-      ],
-      "keystand": {
-        "note": "closes the created-key dialog after the key is read"
+        "prefix": "sk-"
       }
     }
   ],
+  "check": {
+    "url": "https://api.braintrust.dev/v1/project?limit=1",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "method": "GET",
+    "note": "lists the org's projects; a bogus key returns 401 (seen via curl)"
+  },
   "revoke": {
-    "rowText": "{label}",
+    "rowText": "{label} ({last4})",
     "rowButton": "Delete",
+    "rowButtonSelector": "button[aria-label^=\"Delete\"]",
+    "menuItem": null,
+    "nativeConfirm": null,
     "confirmButton": "Delete",
-    "note": "from the recording: button \"Delete ks-muse-d8b6\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
-  }
+    "openVia": "API keys"
+  },
+  "note": "Google SSO sign-up lands on a legal-consent checkbox page, then 'Create your organization' (name, region; the Create button needs a second click after the fill) and the org's key page lives under /app/<org>/settings/api-keys, so the generic settings URL may show 'Select an organization'. Keys carry an expiration (1 year default).",
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-07T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-17"
+  },
+  "docs": ["https://www.braintrust.dev/docs/guides/access-control"]
 }
