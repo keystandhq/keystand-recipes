@@ -1,54 +1,19 @@
 {
   "format": "keystand.recipe/2",
-  "check": {
-    "header": "Authorization",
-    "url": "https://api.trigger.dev/api/v1/whoami",
-    "value": "Bearer {key}"
-  },
+  "site": "trigger-dev",
   "domains": [
     "trigger.dev",
     "cloud.trigger.dev",
     "api.trigger.dev"
   ],
   "envVar": "TRIGGER_API_KEY",
-  "expiry": {
-    "days": 90
-  },
+  "startUrl": "https://cloud.trigger.dev/",
   "keysPage": "https://cloud.trigger.dev/",
-  "learnedAt": "2026-12-08T00:00:00Z",
-  "learnedBy": "maintainer",
   "loginPatterns": [
     "/login",
     "accounts.google.com"
   ],
-  "revoke": {
-    "confirmButton": "Revoke API key",
-    "menuItem": "Revoke API key…",
-    "openVia": "API keys",
-    "rowButtonSelector": "button",
-    "rowText": "{label}"
-  },
-  "site": "trigger-dev",
-  "startUrl": "https://cloud.trigger.dev/",
   "steps": [
-    {
-      "type": "click",
-      "selectors": [
-        ["form:has(input[name='type'][value='free']) button[type='submit']"]
-      ],
-      "keystand": {
-        "optional": true
-      }
-    },
-    {
-      "type": "click",
-      "selectors": [
-        ["form:has(input[name='intent'][value='skip']) button[type='submit']"]
-      ],
-      "keystand": {
-        "optional": true
-      }
-    },
     {
       "type": "change",
       "selectors": [
@@ -122,8 +87,29 @@
       ]
     }
   ],
+  "check": {
+    "url": "https://api.trigger.dev/api/v1/whoami",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /api/v1/whoami returns 200 on valid, 401 on invalid token"
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "button",
+    "menuItem": "Revoke API key…",
+    "confirmButton": "Revoke API key",
+    "openVia": "API keys"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-08T00:00:00Z",
   "verified": {
+    "level": "key",
     "at": "2026-12-17",
-    "level": "lifecycle"
-  }
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. A new account's plan choice is not part of these steps. Earlier: The keys page is per account, so this address is only the site's front page and needs relearning before use. Earlier, with an account address: Full lifecycle live: Google SSO, walked onboarding, created dev key (tr_dev_), key revoked via Actions column Revoke button with confirm dialog, row confirmed gone."
+  },
+  "expiry": {
+    "days": 90,
+    "note": "Trigger.dev modal defaults to 90 days expiry"
+  },
+  "docs": ["https://trigger.dev/docs/documentation/concepts/api-keys"]
 }
