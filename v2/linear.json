@@ -26,7 +26,8 @@
     "nativeConfirm": null,
     "rowButton": "Open menu",
     "rowButtonSelector": "button[aria-label='Open menu']",
-    "rowText": "{label} ({last4})"
+    "rowText": "{label}",
+    "note": "The row shows no key mask, only the name: pinned by our label. Menu > Revoke API key opens a confirm dialog naming the key, with a Revoke button."
   },
   "site": "linear",
   "startUrl": "https://linear.app/settings/account/security",
