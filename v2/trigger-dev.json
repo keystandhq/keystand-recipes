@@ -38,10 +38,12 @@
       "type": "click",
       "selectors": [
         ["aria/API keys"],
-        ["text/API keys"]
+        ["text/API keys"],
+        ["a[href$=\"/apikeys\"]"]
       ],
       "keystand": {
-        "optional": true
+        "optional": true,
+        "note": "the project's sidebar link, found by where it leads (the org and project slugs differ per account)"
       }
     },
     {
@@ -58,7 +60,8 @@
         "selectors": [
           ["#api-key-name"]
         ],
-        "value": "{label}"
+        "value": "{label}",
+        "note": "the key name field in the Create API key dialog; other fields (expiry 90 days, full access preset) keep their defaults"
       }
     },
     {
@@ -67,9 +70,10 @@
       "parameters": {
         "selectors": [
           ["aria/Create API key"],
-          ["text/Create API key"]
+          ["text/Create API key"],
+          ["[role=\"dialog\"] button[type=\"submit\"]"]
         ],
-        "pick": "last"
+        "note": "the dialog's submit; it stays disabled until the name is filled, so a run that could not press it made no key"
       }
     },
     {
@@ -105,7 +109,7 @@
   "verified": {
     "level": "key",
     "at": "2026-12-18",
-    "notes": "2026-12-18: Playwright run from this recipe alone on an account made by Google sign-up the day before: key made, check valid, revoked from the project's keys list, API refused the key at once. First-time screens (project name, Create, API keys) are optional steps."
+    "notes": "2026-12-18: Playwright run from this recipe alone on an account made by Google sign-up the day before: key made, check valid, revoked from the project's keys list, API refused the key at once. The API keys link is found by its href (org and project slugs differ per account); the mint is the dialog's submit, disabled until the name is filled. First-time screens (project name, Create) are optional steps."
   },
   "expiry": {
     "days": 90,

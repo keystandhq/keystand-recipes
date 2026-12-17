@@ -27,9 +27,10 @@
     },
     {
       "action": "click",
-      "selector": null,
+      "selector": "a[href$=\"/apikeys\"]",
       "text": "API keys",
-      "optional": true
+      "optional": true,
+      "note": "the project's sidebar link, found by where it leads (the org and project slugs differ per account)"
     },
     {
       "action": "click",
@@ -39,14 +40,15 @@
     {
       "action": "fill",
       "selector": "#api-key-name",
-      "value": "{label}"
+      "value": "{label}",
+      "note": "the key name field in the Create API key dialog; other fields (expiry 90 days, full access preset) keep their defaults"
     },
     {
       "action": "click",
-      "selector": null,
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
       "text": "Create API key",
-      "pick": "last",
-      "mints": true
+      "mints": true,
+      "note": "the dialog's submit; it stays disabled until the name is filled, so a run that could not press it made no key"
     },
     {
       "action": "readKey",
@@ -77,7 +79,7 @@
   "verified": {
     "level": "key",
     "at": "2026-12-18",
-    "notes": "2026-12-18: Playwright run from this recipe alone on an account made by Google sign-up the day before: key made, check valid, revoked from the project's keys list, API refused the key at once. First-time screens (project name, Create, API keys) are optional steps."
+    "notes": "2026-12-18: Playwright run from this recipe alone on an account made by Google sign-up the day before: key made, check valid, revoked from the project's keys list, API refused the key at once. The API keys link is found by its href (org and project slugs differ per account); the mint is the dialog's submit, disabled until the name is filled. First-time screens (project name, Create) are optional steps."
   },
   "expiry": {
     "days": 90,
