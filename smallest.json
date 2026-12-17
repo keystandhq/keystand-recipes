@@ -1,0 +1,75 @@
+{
+  "site": "smallest",
+  "domains": [
+    "smallest.ai"
+  ],
+  "envVar": "SMALLEST_API_KEY",
+  "startUrl": "https://app.smallest.ai/dashboard/api-keys",
+  "keysPage": "https://app.smallest.ai/dashboard/api-keys",
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Start Building",
+      "optional": true,
+      "note": "New account: the welcome screen after Google. Skipped when it is not there."
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create an API key",
+      "note": "opens the create form (app.smallest.ai)"
+    },
+    {
+      "action": "fill",
+      "selector": "#api-name",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "mints": true,
+      "note": "the create click (app.smallest.ai)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button",
+      "prefix": "sk_"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete API key",
+    "note": "from the recording: button \"Delete API key ks-muse-6d4c\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  },
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: keystand 1.0.21 (Playwright) created and deleted keys by name (ks-test-dea7 signed in; ks-test-43a2 starting signed out, Keystand pressed Continue with Google itself). The account existed, so the new-account welcome step (Start Building) is from the recording only. The check was tried with a fresh key: 200, bogus key 401."
+  },
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.smallest.ai/atoms/v1/user",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "200 with a new key, 401 with a bogus one."
+  },
+  "docs": [
+    "https://docs.smallest.ai"
+  ]
+}

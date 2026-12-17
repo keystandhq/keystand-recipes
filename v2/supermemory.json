@@ -16,6 +16,56 @@
   ],
   "steps": [
     {
+      "type": "change",
+      "selectors": [
+        ["#workspace-name"]
+      ],
+      "value": "Workspace",
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create workspace"],
+        ["text/Create workspace"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip for now"],
+        ["text/Skip for now"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
       "type": "click",
       "selectors": [
         ["aria/Create key"],
@@ -40,7 +90,8 @@
           ["aria/Create key"],
           ["text/Create key"]
         ],
-        "pick": "last"
+        "pick": "last",
+        "note": "the dialog's submit button; the page button behind it has the same label"
       }
     },
     {
@@ -70,11 +121,15 @@
   "verified": {
     "level": "key",
     "at": "2026-12-17",
-    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked."
+    "notes": "Recorded with Muse + Playwright, sign-up screens included. Proved by Keystand alone signed in (two keys, both revoked); the signed-out start needs the sign-in routine to wait for this login page to draw its buttons."
   },
   "check": {
     "url": "https://api.supermemory.ai/v3/settings",
     "header": "Authorization",
     "value": "Bearer {key}"
+  },
+  "signIn": {
+    "sso": ["google"],
+    "note": "Continue with Google signs up and signs in; a new account then names a workspace and skips two welcome screens."
   }
 }

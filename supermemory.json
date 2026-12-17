@@ -17,6 +17,32 @@
   ],
   "steps": [
     {
+      "action": "fill",
+      "selector": "#workspace-name",
+      "value": "Workspace",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "text": "Create workspace",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "text": "Skip",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "text": "Skip for now",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "text": "API Keys",
+      "optional": true
+    },
+    {
       "action": "click",
       "text": "Create key"
     },
@@ -29,7 +55,8 @@
       "action": "click",
       "text": "Create key",
       "pick": "last",
-      "mints": true
+      "mints": true,
+      "note": "the dialog's submit button; the page button behind it has the same label"
     },
     {
       "action": "readKey",
@@ -52,11 +79,17 @@
   "verified": {
     "level": "key",
     "at": "2026-12-17",
-    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked."
+    "notes": "Recorded with Muse + Playwright, sign-up screens included. Proved by Keystand alone signed in (two keys, both revoked); the signed-out start needs the sign-in routine to wait for this login page to draw its buttons."
   },
   "check": {
     "url": "https://api.supermemory.ai/v3/settings",
     "header": "Authorization",
     "value": "Bearer {key}"
+  },
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "Continue with Google signs up and signs in; a new account then names a workspace and skips two welcome screens."
   }
 }

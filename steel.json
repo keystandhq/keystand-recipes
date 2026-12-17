@@ -13,9 +13,15 @@
     "/signup",
     "/sign-up",
     "/auth",
-    "accounts.google.com"
+    "accounts.google.com",
+    "auth.steel.dev"
   ],
   "steps": [
+    {
+      "action": "click",
+      "text": "API Keys",
+      "optional": true
+    },
     {
       "action": "click",
       "text": [
@@ -32,7 +38,8 @@
       "action": "click",
       "text": "Create API key",
       "pick": "last",
-      "mints": true
+      "mints": true,
+      "note": "the dialog's submit button; the page button behind it has the same label"
     },
     {
       "action": "readKey",
@@ -57,11 +64,17 @@
   "verified": {
     "level": "key",
     "at": "2026-12-17",
-    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked."
+    "notes": "Recorded with Muse + Playwright. Proved by Keystand alone signed in: two keys, both revoked. A new account welcome form asks questions about the person: human step."
   },
   "check": {
     "url": "https://api.steel.dev/v1/sessions",
     "header": "Steel-Api-Key",
     "value": "{key}"
+  },
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "auth.steel.dev: Sign in with Google signs up and signs in. A new account then gets a welcome form with required questions about the person (use, role, where they heard of Steel) and no Skip was seen: that form is a human step."
   }
 }

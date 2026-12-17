@@ -1,0 +1,123 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "plunk",
+  "domains": ["useplunk.com"],
+  "envVar": "PLUNK_API_KEY",
+  "startUrl": "https://next-app.useplunk.com/settings",
+  "keysPage": "https://next-app.useplunk.com/settings",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "type": "change",
+      "selectors": [
+        ["input[placeholder=\"Northwind Coffee\"]"]
+      ],
+      "value": "My Project",
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create project"],
+        ["text/Create project"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue to dashboard"],
+        ["text/Continue to dashboard"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Settings"],
+        ["text/Settings"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["text/Create API key"]
+      ]
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["input[placeholder=\"Production server\"]"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create key"],
+          ["text/Create key"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "sk_"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ]
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Actions for",
+    "rowButtonSelector": "button[aria-label^=\"Actions for\"]",
+    "menuItem": "Revoke key",
+    "confirmButton": "Revoke key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked."
+  },
+  "signIn": {
+    "sso": ["google"],
+    "note": "Google signs up and signs in; a new account names a project and can continue to the dashboard."
+  },
+  "check": {
+    "url": "https://next-api.useplunk.com/contacts",
+    "header": "Authorization",
+    "value": "Bearer {key}"
+  }
+}
