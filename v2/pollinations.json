@@ -18,17 +18,21 @@
     "accounts.google.com",
     "/login"
   ],
+  "check": {
+    "url": "https://gen.pollinations.ai/account/balance",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /account/balance; 200 on valid, 401 on bogus. text.pollinations.ai endpoints stay 200 even with a bogus key (anonymous tier), so they are not usable as checks."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-11",
+    "notes": "Full lifecycle live: Google SSO on enter.pollinations.ai, Secret key created via Create dialog, sk_ read from the dialog, delivered to Keychain and .env, check endpoint identified (401 on bogus), revoked via card Delete + dialog Delete, key card confirmed removed."
+  },
+  "docs": ["https://gen.pollinations.ai/docs"],
   "steps": [
-    {
-      "type": "click",
-      "selectors": [
-        ["aria/Secret"],
-        ["text/Secret"]
-      ],
-      "keystand": {
-        "note": "Switch the key type to Secret (server-side); the default is App"
-      }
-    },
     {
       "type": "click",
       "selectors": [
@@ -36,7 +40,7 @@
         ["text/Create"]
       ],
       "keystand": {
-        "note": "Opens the Create Secret key dialog"
+        "note": "opens the create form (enter.pollinations.ai)"
       }
     },
     {
@@ -44,10 +48,10 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input[type='text'], input[name='name']"]
+          ["[placeholder=\"Secret name\"]"]
         ],
         "value": "{label}",
-        "note": "Name field in the dialog"
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
       }
     },
     {
@@ -58,7 +62,8 @@
           ["aria/Create"],
           ["text/Create"]
         ],
-        "note": "Creates the key and shows the full sk_ value in a dialog with a Copy secret key button"
+        "pick": "last",
+        "note": "the create click (enter.pollinations.ai)"
       }
     },
     {
@@ -66,31 +71,26 @@
       "name": "keystand.readKey",
       "parameters": {
         "prefix": "sk_",
-        "note": "The full key text is in the dialog DOM; the scan captures sk_..."
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
       }
     }
   ],
-  "check": {
-    "url": "https://gen.pollinations.ai/account/balance",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "GET /account/balance; 200 on valid, 401 on bogus. text.pollinations.ai endpoints stay 200 even with a bogus key (anonymous tier), so they are not usable as checks."
-  },
   "revoke": {
-    "rowText": "{label} ({last4})",
+    "rowText": "{label}",
     "rowButton": "Delete secret key",
-    "rowButtonSelector": "button",
     "menuItem": null,
     "nativeConfirm": null,
     "confirmButton": "Delete",
-    "note": "The key card hosts Edit/Rotate/Delete secret key buttons; Delete opens 'Delete secret key?' dialog with a Delete button. Confirmed removed."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-11T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live: Google SSO on enter.pollinations.ai, Secret key created via Create dialog, sk_ read from the dialog, delivered to Keychain and .env, check endpoint identified (401 on bogus), revoked via card Delete + dialog Delete, key card confirmed removed."
-  },
-  "docs": ["https://gen.pollinations.ai/docs"]
+    "note": "from the recording: button \"Delete secret key\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
 }

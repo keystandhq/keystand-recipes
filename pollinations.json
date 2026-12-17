@@ -17,53 +17,11 @@
     "accounts.google.com",
     "/login"
   ],
-  "steps": [
-    {
-      "action": "click",
-      "selector": null,
-      "text": "Secret",
-      "note": "Switch the key type to Secret (server-side); the default is App"
-    },
-    {
-      "action": "click",
-      "selector": null,
-      "text": "Create",
-      "note": "Opens the Create Secret key dialog"
-    },
-    {
-      "action": "fill",
-      "selector": "input[type='text'], input[name='name']",
-      "value": "{label}",
-      "note": "Name field in the dialog"
-    },
-    {
-      "action": "click",
-      "selector": null,
-      "text": "Create",
-      "mints": true,
-      "note": "Creates the key and shows the full sk_ value in a dialog with a Copy secret key button"
-    },
-    {
-      "action": "readKey",
-      "prefix": "sk_",
-      "selector": null,
-      "note": "The full key text is in the dialog DOM; the scan captures sk_..."
-    }
-  ],
   "check": {
     "url": "https://gen.pollinations.ai/account/balance",
     "header": "Authorization",
     "value": "Bearer {key}",
     "note": "GET /account/balance; 200 on valid, 401 on bogus. text.pollinations.ai endpoints stay 200 even with a bogus key (anonymous tier), so they are not usable as checks."
-  },
-  "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Delete secret key",
-    "rowButtonSelector": "button",
-    "menuItem": null,
-    "nativeConfirm": null,
-    "confirmButton": "Delete",
-    "note": "The key card hosts Edit/Rotate/Delete secret key buttons; Delete opens 'Delete secret key?' dialog with a Delete button. Confirmed removed."
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
@@ -74,5 +32,47 @@
   },
   "docs": [
     "https://gen.pollinations.ai/docs"
-  ]
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "note": "opens the create form (enter.pollinations.ai)"
+    },
+    {
+      "action": "fill",
+      "selector": "[placeholder=\"Secret name\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "the create click (enter.pollinations.ai)",
+      "pick": "last"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button",
+      "prefix": "sk_"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete secret key",
+    "menuItem": null,
+    "nativeConfirm": null,
+    "confirmButton": "Delete",
+    "note": "from the recording: button \"Delete secret key\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
 }
