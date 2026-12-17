@@ -1,7 +1,7 @@
 {
- "commit": "064dd63144b0498161c06adabcd0778b49b6ff88",
+ "commit": "7115f0c64fb32f04eff1f77a5df790fe44feb753",
  "format": 1,
- "generatedAt": "2026-12-17T13:31:00Z",
+ "generatedAt": "2026-12-17T13:40:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -2468,14 +2468,13 @@
    "verified": "lifecycle"
   },
   "friendli": {
-   "hash": "sha256:aed3d7f75dbe04c7cde463e362138c4c3a55c203d6a25e47ab9d6139b4b8f4b8",
+   "hash": "sha256:c66442423b797bddaf37a615bcceaa572c72659771d6921bfc44d16e3e7c24cc",
    "minEngine": 13,
    "recipe": {
     "check": {
-     "body": "{\"model\":\"zai-org/glm-5.3\",\"prompt\":\"hi\",\"max_tokens\":1}",
      "header": "Authorization",
-     "method": "POST",
-     "url": "https://api.friendli.ai/serverless/completions",
+     "method": "GET",
+     "url": "https://api.friendli.ai/dedicated/v1/endpoints",
      "value": "Bearer {key}"
     },
     "domains": [
@@ -8220,5 +8219,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171331
+ "version": 202612171340
 }
