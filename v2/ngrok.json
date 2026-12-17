@@ -1,0 +1,86 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "ngrok",
+  "domains": ["ngrok.com"],
+  "envVar": "NGROK_API_KEY",
+  "startUrl": "https://dashboard.ngrok.com/api-keys",
+  "keysPage": "https://dashboard.ngrok.com/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["a[href=\"/api-keys/new\"]"]
+      ]
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["input[name=\"description\"]"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create API key"],
+          ["text/Create API key"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "selectors": [
+          ["code"]
+        ]
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Copy & Close"],
+        ["text/Copy & Close"]
+      ]
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "rowButtonSelector": "button[aria-label^=\"Delete\"]",
+    "confirmButton": "Delete API key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked."
+  },
+  "check": {
+    "url": "https://api.ngrok.com/api_keys",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "headers": {
+      "Ngrok-Version": "2"
+    }
+  },
+  "signIn": {
+    "sso": ["google"],
+    "note": "Google signs up and signs in."
+  }
+}
