@@ -1,0 +1,123 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "cal",
+  "domains": ["cal.com"],
+  "envVar": "CAL_API_KEY",
+  "startUrl": "https://app.cal.com/settings/developer/api-keys",
+  "keysPage": "https://app.cal.com/settings/developer/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Set me up"],
+        ["text/Set me up"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Settings"],
+        ["text/Settings"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API keys"],
+        ["text/API keys"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/New"],
+        ["text/New"]
+      ]
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#note"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "cal_"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ]
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Options for",
+    "rowButtonSelector": "button[aria-label^=\"Options for\"]",
+    "menuItem": "Delete",
+    "confirmButton": "Revoke this API key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked."
+  },
+  "check": {
+    "url": "https://api.cal.com/v2/me",
+    "header": "Authorization",
+    "value": "Bearer {key}"
+  },
+  "signIn": {
+    "sso": ["google"],
+    "note": "Sign in with Google signs up and signs in; a new account presses Set me up and Continue on its welcome screens."
+  }
+}
