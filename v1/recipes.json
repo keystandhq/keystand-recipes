@@ -1,7 +1,7 @@
 {
- "commit": "d8066919d539d2326e829da625e12c9ef72eaad9",
+ "commit": "c7ef27eb5435218c2237df455c55657003790419",
  "format": 1,
- "generatedAt": "2026-12-17T15:59:00Z",
+ "generatedAt": "2026-12-17T16:03:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4746,7 +4746,7 @@
    "verified": "lifecycle"
   },
   "plunk": {
-   "hash": "sha256:96da1249026a974271c4653a33908f7912e4d23543fb41993b54b12a53fff8cc",
+   "hash": "sha256:9679a745fd1609927ecf86eb5af64f829704feb0ba8e1bf04319df2cb7df9cfb",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -4799,7 +4799,7 @@
      {
       "action": "click",
       "optional": true,
-      "text": "Continue to dashboard"
+      "text": "Skip setup"
      },
      {
       "action": "click",
@@ -8785,5 +8785,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171559
+ "version": 202612171603
 }
