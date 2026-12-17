@@ -1,7 +1,7 @@
 {
- "commit": "6ec590521060996a53c51209a05b95ea4d62d36e",
+ "commit": "acbbcf4660f43bb0ac54d6d849244a2c5775485a",
  "format": 1,
- "generatedAt": "2026-12-17T16:41:00Z",
+ "generatedAt": "2026-12-17T16:44:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4298,6 +4298,78 @@
       "action": "readKey",
       "prefix": "NRAK-",
       "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "ngrok": {
+   "hash": "sha256:65bec4f64cc152bb3f03df7e17bcf1349c50e40408bbcffff3e387ca0e6797e6",
+   "minEngine": 9,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "headers": {
+      "Ngrok-Version": "2"
+     },
+     "url": "https://api.ngrok.com/api_keys",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "ngrok.com"
+    ],
+    "envVar": "NGROK_API_KEY",
+    "keysPage": "https://dashboard.ngrok.com/api-keys",
+    "learnedAt": "2026-12-17T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/signup",
+     "/sign-up",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete API key",
+     "rowButton": "Delete",
+     "rowButtonSelector": "button[aria-label^=\"Delete\"]",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "ngrok",
+    "startUrl": "https://dashboard.ngrok.com/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": "a[href=\"/api-keys/new\"]"
+     },
+     {
+      "action": "fill",
+      "selector": "input[name=\"description\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "text": "Create API key"
+     },
+     {
+      "action": "readKey",
+      "selector": "code"
+     },
+     {
+      "action": "click",
+      "text": "Copy & Close"
      }
     ],
     "verified": {
@@ -8994,5 +9066,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171641
+ "version": 202612171644
 }
