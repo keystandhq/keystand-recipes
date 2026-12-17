@@ -29,7 +29,7 @@
     },
     {
       "action": "click",
-      "text": "Continue to dashboard",
+      "text": "Skip setup",
       "optional": true
     },
     {
@@ -78,7 +78,7 @@
     "sso": [
       "google"
     ],
-    "note": "Google signs up and signs in; a new account names a project and can continue to the dashboard."
+    "note": "Google signs up and signs in. A new account names a project, then gets a setup chooser (/onboarding) with Skip setup."
   },
   "check": {
     "url": "https://next-api.useplunk.com/contacts",
