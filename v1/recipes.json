@@ -1,7 +1,7 @@
 {
- "commit": "86304fe09f6c29587aa1d4bb6d90280e0b83825d",
+ "commit": "d8066919d539d2326e829da625e12c9ef72eaad9",
  "format": 1,
- "generatedAt": "2026-12-17T15:46:00Z",
+ "generatedAt": "2026-12-17T15:59:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -6753,6 +6753,90 @@
    },
    "verified": "lifecycle"
   },
+  "turso": {
+   "hash": "sha256:e1172254fdff720206692c903d4ae364f2e83caecfa3049497c81e0c537fa3de",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.turso.tech/v1/auth/validate",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "turso.tech"
+    ],
+    "envVar": "TURSO_API_TOKEN",
+    "keysPage": "https://app.turso.tech",
+    "learnedAt": "2026-12-17T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "rowButton": "Delete",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "turso",
+    "startUrl": "https://app.turso.tech",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[aria-label=\"Close\"]",
+      "text": "Close"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API Tokens"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create Token"
+     },
+     {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create Token"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "twelvedata": {
    "hash": "sha256:8023152389e3f07e6c6b57b376a5dc570e2f735ae6f80c4bceab8eb1dfc4ab28",
    "minEngine": 10,
@@ -8701,5 +8785,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171546
+ "version": 202612171559
 }
