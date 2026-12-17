@@ -14,17 +14,23 @@
     "accounts.google.com",
     "github.com/login"
   ],
+  "check": {
+    "url": "https://api.friendli.ai/serverless/completions",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "method": "POST",
+    "body": "{\"model\":\"zai-org/glm-5.3\",\"prompt\":\"hi\",\"max_tokens\":1}",
+    "note": "POST /serverless/completions; 401 'Unauthorized. Please provide a valid credential.' on bogus"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-11",
+    "notes": "Full lifecycle live: Google SSO sign-up (skipped payment upsell), created Personal API Key (flp_, 50 chars), delivered to Keychain and .env, check verified (401 on bogus via /serverless/completions), revoked via row menu > Revoke with typed-name confirmation after rename; row confirmed removed."
+  },
+  "docs": ["https://friendli.ai/docs/guides/serverless/templates"],
   "steps": [
-    {
-      "type": "click",
-      "selectors": [
-        ["aria/Sign in with Google"],
-        ["text/Sign in with Google"]
-      ],
-      "keystand": {
-        "note": "Google SSO on friendli.ai"
-      }
-    },
     {
       "type": "click",
       "selectors": [
@@ -32,14 +38,8 @@
         ["text/Skip for now"]
       ],
       "keystand": {
-        "note": "Onboarding: payment method upsell can be skipped; free tier works without a card"
-      }
-    },
-    {
-      "type": "navigate",
-      "url": "https://friendli.ai/suite/setting/keys",
-      "keystand": {
-        "note": "Personal API keys page (also under account menu > Personal API Keys)"
+        "optional": true,
+        "note": "recorded on friendli.ai. Skipped when this screen is not there."
       }
     },
     {
@@ -49,7 +49,17 @@
         ["text/Create Personal API Key"]
       ],
       "keystand": {
-        "note": "Opens Create Personal API Key dialog"
+        "note": "navigation as recorded (friendli.ai); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create Personal API Key"],
+        ["text/Create Personal API Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (friendli.ai)"
       }
     },
     {
@@ -57,10 +67,10 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input[type='text'], [role='dialog'] input"]
+          ["[placeholder^=\"Enter the API key\"]"]
         ],
         "value": "{label}",
-        "note": "API Key Name field"
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
       }
     },
     {
@@ -71,7 +81,7 @@
           ["aria/Create Key"],
           ["text/Create Key"]
         ],
-        "note": "Mints key; flp_ secret is shown once in the table with a copy warning"
+        "note": "the create click (friendli.ai)"
       }
     },
     {
@@ -79,33 +89,17 @@
       "name": "keystand.readKey",
       "parameters": {
         "prefix": "flp_",
-        "note": "Extracts flp_ token (50 chars) from the table"
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
       }
     }
   ],
-  "check": {
-    "url": "https://api.friendli.ai/serverless/completions",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "method": "POST",
-    "body": "{\"model\":\"zai-org/glm-5.3\",\"prompt\":\"hi\",\"max_tokens\":1}",
-    "note": "POST /serverless/completions; 401 'Unauthorized. Please provide a valid credential.' on bogus"
-  },
   "revoke": {
-    "rowText": "{label} ({last4})",
+    "rowText": "{label}",
     "rowButton": "API key actions",
-    "rowButtonSelector": "button",
     "menuItem": "Revoke",
     "nativeConfirm": null,
     "confirmButton": "Revoke",
-    "note": "Row actions menu > Revoke opens dialog requiring the exact key name typed; Revoke button enables after match. If the label contains a long digit run, Rename the key to a digit-free name first (row actions > Rename) and then type the new name."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-11T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live: Google SSO sign-up (skipped payment upsell), created Personal API Key (flp_, 50 chars), delivered to Keychain and .env, check verified (401 on bogus via /serverless/completions), revoked via row menu > Revoke with typed-name confirmation after rename; row confirmed removed."
-  },
-  "docs": ["https://friendli.ai/docs/guides/serverless/templates"]
+    "note": "Row actions menu > Revoke, then type the key name. No rowButtonSelector: the empty list after the last key is deleted has no row with this button.",
+    "confirmType": "{label}"
+  }
 }
