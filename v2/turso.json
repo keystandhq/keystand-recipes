@@ -1,0 +1,120 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "turso",
+  "domains": ["turso.tech"],
+  "envVar": "TURSO_API_TOKEN",
+  "startUrl": "https://app.turso.tech",
+  "keysPage": "https://app.turso.tech",
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"],
+        ["button[aria-label=\"Close\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "New account: a rating survey opens over the dashboard. Closed with its own X, never answered. Skipped when it is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Settings"],
+        ["text/Settings"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.turso.tech); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Tokens"],
+        ["text/API Tokens"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.turso.tech); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create Token"],
+        ["text/Create Token"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.turso.tech)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#name"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create Token"],
+          ["text/Create Token"]
+        ],
+        "note": "the create click (app.turso.tech)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowButton": "Delete",
+    "confirmButton": "Delete",
+    "rowText": "{label}",
+    "note": "from the recording: button \"Delete\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  },
+  "signIn": {
+    "sso": ["google"]
+  },
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: keystand 1.0.21 (Playwright) created ks-test-2efa and deleted it by name with another token in the list, on an existing account. Deleting the LAST token works but is not yet proven by the runner: the empty list reads 'No API tokens for this organization'. The check was tried with a fresh token: 200, bogus token 401. New account (from the recording, not run by Keystand): a username is asked for after Google, and a rating survey opens, which the recipe closes and never answers."
+  },
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.turso.tech/v1/auth/validate",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "200 with a new token, 401 with a bogus one."
+  },
+  "docs": ["https://docs.turso.tech"]
+}
