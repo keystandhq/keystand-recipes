@@ -1,7 +1,7 @@
 {
- "commit": "669b56a80e3bb4ff74c6f0a8330cba47189320b0",
+ "commit": "0aedd4275bea446503dee0af56960afef19ffb2d",
  "format": 1,
- "generatedAt": "2026-12-17T12:19:00Z",
+ "generatedAt": "2026-12-17T12:22:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -2609,8 +2609,8 @@
    "verified": "lifecycle"
   },
   "gnews": {
-   "hash": "sha256:c6fa118b18b1c51e0553913b4f2b816f63db46301ee29898f4b379a52700c310",
-   "minEngine": 4,
+   "hash": "sha256:11be8e2c02cf5e1520faef141996acc48a52e411f5d2e4f5d23ca32eac971140",
+   "minEngine": 2,
    "recipe": {
     "check": {
      "header": "X-Api-Key",
@@ -2630,13 +2630,6 @@
      "/login",
      "accounts.google.com"
     ],
-    "revoke": {
-     "confirmButton": null,
-     "menuItem": null,
-     "nativeConfirm": null,
-     "rowButton": "Delete",
-     "rowText": "{label} ({last4})"
-    },
     "site": "gnews",
     "startUrl": "https://gnews.io/dashboard",
     "steps": [
@@ -2653,7 +2646,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-12",
+     "at": "2026-12-17",
      "level": "minted"
     }
    },
@@ -3454,7 +3447,7 @@
    "verified": "lifecycle"
   },
   "linear": {
-   "hash": "sha256:049d6935d92434d0b8a68ac5b7694c462817dc3632dd99b5d5868e1ee7d7e324",
+   "hash": "sha256:31e3cf6b7ea49ccf084ac5b4b081014515294b9ef05b5f25772e4bbfd59f463e",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3511,11 +3504,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-08",
-     "level": "minted"
+     "at": "2026-12-17",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "llamacloud": {
    "hash": "sha256:e985fd3964d8c2e6bdc7fa01ed93e3009ad8c3e9490638b8246597f9485f4426",
@@ -8217,5 +8210,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171219
+ "version": 202612171222
 }
