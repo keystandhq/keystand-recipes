@@ -4,7 +4,7 @@
   {
    "keyId": "keystand-main-1",
    "alg": "Ed25519",
-   "sig": "HkMKboYoISrkATMMCddZzjN6DkUFywMwVgg6IgL4TElWzYjrR15ZIy0s3mtUwa5IoJ18A/XlOZ4ubK2r21YdDA=="
+   "sig": "lw4y5OhVC+QiP9+ZebhDOORnK+k/E+yrhqu1NhE2SyLFegyfgHC8+sS0/hLjYuN8ru2iCgpMXZbA21A6i+TABQ=="
   }
  ]
 }
