@@ -1,7 +1,7 @@
 {
- "commit": "533279fed04efed67fab0fca64642382f0445403",
+ "commit": "2ba10080598ef9a61b35d62f81c2004e460f42fe",
  "format": 1,
- "generatedAt": "2026-12-17T17:49:00Z",
+ "generatedAt": "2026-12-17T17:51:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -7619,7 +7619,7 @@
    "verified": "lifecycle"
   },
   "voyage": {
-   "hash": "sha256:ba474c9f1372b95d834fd2f42f6c8861831abb6a3687291234db30ba0be81908",
+   "hash": "sha256:1ff27ffbb474ce3bfb9817e06892a20e61450980e64e690273c3e643fc4199e0",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -7649,7 +7649,7 @@
      "menuItem": null,
      "nativeConfirm": null,
      "rowButton": null,
-     "rowButtonSelector": "[data-state=\"closed\"].text-red-500"
+     "rowButtonSelector": "button:has(svg[class*=\"trash\"])"
     },
     "signIn": {
      "sso": [
@@ -9153,5 +9153,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171749
+ "version": 202612171751
 }
