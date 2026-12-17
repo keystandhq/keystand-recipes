@@ -1,7 +1,7 @@
 {
- "commit": "249d1ff4cb61bd8a13d2b4c5ecbe087959cbed54",
+ "commit": "533279fed04efed67fab0fca64642382f0445403",
  "format": 1,
- "generatedAt": "2026-12-17T17:05:00Z",
+ "generatedAt": "2026-12-17T17:11:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1548,8 +1548,8 @@
    "verified": "minted"
   },
   "composio": {
-   "hash": "sha256:32c9b8f0fb4d49115d006bbd85b97e8487c17baeb71e8ba73c17d191621c7bc2",
-   "minEngine": 4,
+   "hash": "sha256:efda278ad93c59b331bf2510e9c9b1fa787b0b1dc07a089b4d92ab3ded19ddf5",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "x-api-key",
@@ -1566,7 +1566,7 @@
     "envVar": "COMPOSIO_API_KEY",
     "keysPage": "https://dashboard.composio.dev/",
     "learnedAt": "2026-12-08T00:00:00Z",
-    "learnedBy": "agent",
+    "learnedBy": "maintainer",
     "loginPatterns": [
      "/login",
      "accounts.google.com"
@@ -1586,6 +1586,23 @@
     "steps": [
      {
       "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Open Platform"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "a[href$=\"/getting-started\"]:not(:has(~ a[href$=\"/getting-started\"])):not(a[href$=\"/getting-started\"] ~ a)"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Close"
+     },
+     {
+      "action": "click",
       "selector": null,
       "text": "API Keys"
      },
@@ -1602,11 +1619,12 @@
      {
       "action": "click",
       "mints": true,
-      "selector": null,
+      "selector": "button[type=\"submit\"]",
       "text": "Create"
      },
      {
       "action": "readKey",
+      "prefix": "ak_",
       "selector": null
      }
     ],
@@ -9135,5 +9153,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171705
+ "version": 202612171711
 }
