@@ -1,7 +1,7 @@
 {
- "commit": "96194b34863552031d1e4d643973f633fd9f113b",
+ "commit": "8cfa49eb997cf32dcccbc7dc62a06143bfdc8efc",
  "format": 1,
- "generatedAt": "2026-12-17T08:48:00Z",
+ "generatedAt": "2026-12-17T08:49:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5082,7 +5082,7 @@
    "verified": "lifecycle"
   },
   "render": {
-   "hash": "sha256:76b4208118fc4d7477d09a7b5ad8661468a9dafd0d0be5ba7d1ee602daf3b2fc",
+   "hash": "sha256:00e0b1a62ae83f074673624a8b873fe21c66d8aa0fd10b31cd6b1a131d9d1627",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -5107,8 +5107,10 @@
     ],
     "revoke": {
      "confirmButton": "Revoke API Key",
+     "menuItem": null,
+     "nativeConfirm": null,
      "rowButton": "Revoke",
-     "rowButtonSelector": "button[aria-label^=\"Revoke \"]",
+     "rowButtonSelector": "button[aria-label^=\"Revoke\"]",
      "rowText": "{label}"
     },
     "site": "render",
@@ -5121,7 +5123,7 @@
      },
      {
       "action": "fill",
-      "selector": "input[name='name'], [role='dialog'] input[type='text']",
+      "selector": "input[placeholder=\"name\"]",
       "value": "{label}"
      },
      {
@@ -5132,12 +5134,12 @@
      {
       "action": "click",
       "selector": null,
-      "text": "workspace"
+      "text": "Current workspace"
      },
      {
       "action": "click",
-      "selector": "[role='dialog'] button[role='switch']",
-      "text": null
+      "selector": null,
+      "text": "Read only"
      },
      {
       "action": "click",
@@ -5149,10 +5151,15 @@
       "action": "readKey",
       "prefix": "rnd_",
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
      }
     ],
     "verified": {
-     "at": "2026-12-10",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -5352,7 +5359,7 @@
    "verified": "lifecycle"
   },
   "sentry": {
-   "hash": "sha256:69cae9a26e5a314df3a3ff5becba116c1ed47df6badb0ae1ace61eb62670cb5c",
+   "hash": "sha256:ced2125963fffddd948e1b3c1f5540df45e89f59c5bc62698e4b505b8f45d0a4",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -5398,8 +5405,13 @@
      },
      {
       "action": "click",
-      "selector": "input[id*='org:read']",
+      "selector": "#Project--permission",
       "text": null
+     },
+     {
+      "action": "click",
+      "selector": "[role=option]",
+      "text": "Read"
      },
      {
       "action": "click",
@@ -5411,10 +5423,15 @@
       "action": "readKey",
       "prefix": "sntryu_",
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": "button",
+      "text": "I've saved it"
      }
     ],
     "verified": {
-     "at": "2026-12-11",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -7106,8 +7123,8 @@
   }
  },
  "release": {
-  "cli": "1.0.15",
-  "extension": "1.0.15"
+  "cli": "1.0.16",
+  "extension": "1.0.16"
  },
  "terms": {
   "airtable": {
@@ -8167,5 +8184,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612170848
+ "version": 202612170849
 }
