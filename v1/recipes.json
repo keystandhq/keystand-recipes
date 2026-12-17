@@ -1,7 +1,7 @@
 {
- "commit": "9285438b0520b97974b1b672c12781f7118b9250",
+ "commit": "669b56a80e3bb4ff74c6f0a8330cba47189320b0",
  "format": 1,
- "generatedAt": "2026-12-17T12:06:00Z",
+ "generatedAt": "2026-12-17T12:19:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -963,7 +963,7 @@
    "verified": "lifecycle"
   },
   "braintrust": {
-   "hash": "sha256:cffee109ba425fa69411548921d995a966c065ef37151faa1e97c55b7b9f2383",
+   "hash": "sha256:e71319aeca6425aeb29b89798da596203a311774ab052f9a29c583f5f9900f0a",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -988,23 +988,21 @@
     ],
     "revoke": {
      "confirmButton": "Delete",
-     "menuItem": null,
-     "nativeConfirm": null,
-     "rowButton": "Delete [KEY]",
-     "rowButtonSelector": "button[title*='Delete']",
-     "rowText": "{label} ({last4})"
+     "rowButton": "Delete",
+     "rowText": "{label}"
     },
     "site": "braintrust",
     "startUrl": "https://www.braintrust.dev/app/settings?subroute=api-keys",
     "steps": [
      {
       "action": "click",
+      "expect": "#apiKeyName",
       "selector": null,
-      "text": "API key"
+      "textRe": "^API key$"
      },
      {
       "action": "fill",
-      "selector": "input[placeholder=\"Enter API key name\"]",
+      "selector": "#apiKeyName",
       "value": "{label}"
      },
      {
@@ -1017,6 +1015,11 @@
       "action": "readKey",
       "prefix": "sk-",
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
      }
     ],
     "verified": {
@@ -8214,5 +8217,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171206
+ "version": 202612171219
 }
