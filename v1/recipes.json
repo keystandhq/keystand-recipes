@@ -1,7 +1,7 @@
 {
- "commit": "de3364a24695ca6bfec3d4154595c2fee7a0c2af",
+ "commit": "80cfb1d96abf5ce37931e234fdc759a5d105164d",
  "format": 1,
- "generatedAt": "2026-12-17T14:48:00Z",
+ "generatedAt": "2026-12-17T15:03:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1095,6 +1095,69 @@
     ],
     "verified": {
      "at": "2026-12-16",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "checkly": {
+   "hash": "sha256:6f9c706cce5d6c3ba61e797c5f3c87a787cb4a1068c721fbffaffb9ba0f0753d",
+   "minEngine": 4,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.checklyhq.com/v1/accounts",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "checklyhq.com"
+    ],
+    "envVar": "CHECKLY_API_KEY",
+    "keysPage": "https://app.checklyhq.com/settings/user/api-keys",
+    "learnedAt": "2026-12-17T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete API key",
+     "menuItem": "Delete",
+     "rowButton": "Open actions menu",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "checkly",
+    "startUrl": "https://app.checklyhq.com/settings/user/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[type=\"text\"], input[placeholder*=\"name\" i]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Create API key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "cu_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -8436,5 +8499,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171448
+ "version": 202612171503
 }
