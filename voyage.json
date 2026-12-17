@@ -71,8 +71,14 @@
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-06",
-    "notes": "Full live cycle 2026-12-06 through Keyrack: Google SSO sign-in (two clicks on the account chooser, no password typed), canary ALL steps (the option click pick:last handles the project breadcrumb), mint (pa- key), check valid, match strong (row name + masked display + Never used), revoke end-to-end: the row's icon-only destructive trigger [data-state=closed].text-red-500 opens a confirm dialog (cancel / 'Revoke key' / close) and 'Revoke key' deletes the key; .env and Keychain copies were removed by the revoke. The row buttons have no aria-haspopup and no text, so the engine's row-scoped selector now also walks open shadow roots and refusals list what the row/dialog actually contains (engine fix 2026-12-06). The site-made 'default_abilities' key row is never touched."
+    "at": "2026-12-18",
+    "notes": "2026-12-18: Playwright run from this recipe alone on an account made by Google sign-up the day before: key made, check valid, revoked, row gone, the API refused the key 17 s after the revoke (an earlier run saw it still accepted 40 s after, so Voyage takes a little while). Sign-up path: signIn google on the Auth0 page; first-time /accept-tos and /create-default-org are in loginPatterns."
   },
-  "note": " 2026-12-15: sign-in is Voyage's own Auth0 tenant voyageai.us.auth0.com (Continue with Google there); it is in domains so the agent may sign in on it."
+  "note": " 2026-12-15: sign-in is Voyage's own Auth0 tenant voyageai.us.auth0.com (Continue with Google there); it is in domains so the agent may sign in on it.",
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "Continue with Google on Voyage's Auth0 page signs up and signs in; a new account passes its terms page (/accept-tos) and default-organization page (/create-default-org) before the dashboard."
+  }
 }
