@@ -1,7 +1,7 @@
 {
- "commit": "7115f0c64fb32f04eff1f77a5df790fe44feb753",
+ "commit": "2fd94010a7f8b18449238235caac38af9e0cb662",
  "format": 1,
- "generatedAt": "2026-12-17T13:40:00Z",
+ "generatedAt": "2026-12-17T13:50:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4728,7 +4728,7 @@
    "verified": "minted"
   },
   "pollinations": {
-   "hash": "sha256:31954b5403e06d9e57a82260f667abc632f77ce97ef2b6bfd827defe6d6edb17",
+   "hash": "sha256:aad28ff1ad09f0ed11e389ed400f2708b16db5b8971ecfcc5f277b76cd9f0a25",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -4759,8 +4759,7 @@
      "menuItem": null,
      "nativeConfirm": null,
      "rowButton": "Delete secret key",
-     "rowButtonSelector": "button",
-     "rowText": "{label} ({last4})"
+     "rowText": "{label}"
     },
     "site": "pollinations",
     "startUrl": "https://enter.pollinations.ai/keys",
@@ -4768,21 +4767,17 @@
      {
       "action": "click",
       "selector": null,
-      "text": "Secret"
-     },
-     {
-      "action": "click",
-      "selector": null,
       "text": "Create"
      },
      {
       "action": "fill",
-      "selector": "input[type='text'], input[name='name']",
+      "selector": "[placeholder=\"Secret name\"]",
       "value": "{label}"
      },
      {
       "action": "click",
       "mints": true,
+      "pick": "last",
       "selector": null,
       "text": "Create"
      },
@@ -4790,6 +4785,11 @@
       "action": "readKey",
       "prefix": "sk_",
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
      }
     ],
     "verified": {
@@ -8219,5 +8219,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171340
+ "version": 202612171350
 }
