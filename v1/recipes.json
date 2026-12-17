@@ -1,7 +1,7 @@
 {
- "commit": "8eeb986324e41bac6990f0cf37bd4832d224bae4",
+ "commit": "96194b34863552031d1e4d643973f633fd9f113b",
  "format": 1,
- "generatedAt": "2026-12-17T07:18:00Z",
+ "generatedAt": "2026-12-17T07:51:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3670,8 +3670,8 @@
    "verified": "lifecycle"
   },
   "lumalabs": {
-   "hash": "sha256:4563d298bf3b8eb8f45b35951ac9424570588d5fff549037906306f32cffb43f",
-   "minEngine": 3,
+   "hash": "sha256:a867687bf0788e943282f80fb98db6f92f0484234fb9e93dec34506b7f66e4ca",
+   "minEngine": 14,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -3700,6 +3700,7 @@
     ],
     "revoke": {
      "confirmButton": "Revoke Key",
+     "goneStatus": "Revoked",
      "menuItem": null,
      "nativeConfirm": null,
      "rowButton": "Revoke"
@@ -5285,8 +5286,8 @@
    "verified": "lifecycle"
   },
   "runway": {
-   "hash": "sha256:c5e30f34b526ebc7bfb7fa8eaad7076f61fcc167e1a0b704f0ff8411dc5699b7",
-   "minEngine": 4,
+   "hash": "sha256:4957663383ad98ec45f7e995b43ac31de1accb0607398fdd5e9d4b415bfdb9b1",
+   "minEngine": 14,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -5311,6 +5312,7 @@
     ],
     "revoke": {
      "confirmButton": "Delete",
+     "goneStatus": "Deleted",
      "menuItem": "Delete key",
      "nativeConfirm": null,
      "rowButton": "Open menu",
@@ -8165,5 +8167,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612170718
+ "version": 202612170751
 }
