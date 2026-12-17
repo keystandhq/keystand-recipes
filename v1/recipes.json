@@ -1,7 +1,7 @@
 {
- "commit": "322efb01fa8b34c0cb506a4052628fb0a4d59e49",
+ "commit": "dafeb49d3f34d692111d7b7468009b1bfbd6ff00",
  "format": 1,
- "generatedAt": "2026-12-17T08:56:00Z",
+ "generatedAt": "2026-12-17T09:20:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5383,7 +5383,7 @@
    "verified": "lifecycle"
   },
   "sentry": {
-   "hash": "sha256:ced2125963fffddd948e1b3c1f5540df45e89f59c5bc62698e4b505b8f45d0a4",
+   "hash": "sha256:e842d9aaf290bdcafde8e43705aff4468e9da8849a85272a8a7a5eca60ded955",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -5450,7 +5450,7 @@
      },
      {
       "action": "click",
-      "selector": "button",
+      "selector": null,
       "text": "I've saved it"
      }
     ],
@@ -8214,5 +8214,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612170856
+ "version": 202612170920
 }
