@@ -1,7 +1,7 @@
 {
- "commit": "c8d6a73214fc6a682de83a5f5d247f9320079bec",
+ "commit": "71cccceb9793bee778f2c12f932aa914fac758c3",
  "format": 1,
- "generatedAt": "2026-12-17T14:41:00Z",
+ "generatedAt": "2026-12-17T14:47:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -953,6 +953,76 @@
       "action": "click",
       "selector": null,
       "text": "I've Saved My Key"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "braintrust": {
+   "hash": "sha256:56abf06324cf199cc7f07a0ab051ae6cd56650dbf566b0ff7b507614b72df027",
+   "minEngine": 4,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "method": "GET",
+     "url": "https://api.braintrust.dev/v1/project?limit=1",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "braintrust.dev",
+     "www.braintrust.dev",
+     "api.braintrust.dev"
+    ],
+    "envVar": "BRAINTRUST_API_KEY",
+    "keysPage": "https://www.braintrust.dev/app/settings/api-keys",
+    "learnedAt": "2026-12-07T00:00:00Z",
+    "learnedBy": "maintainer",
+    "loginPatterns": [
+     "/signin",
+     "/signup",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "menuItem": null,
+     "nativeConfirm": null,
+     "openVia": "API keys",
+     "rowButton": "Delete",
+     "rowButtonSelector": "button[aria-label^=\"Delete\"]",
+     "rowText": "{label} ({last4})"
+    },
+    "site": "braintrust",
+    "startUrl": "https://www.braintrust.dev/app/settings/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API key"
+     },
+     {
+      "action": "fill",
+      "selector": "input[placeholder=\"Enter API key name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": "sk-",
+      "selector": null
      }
     ],
     "verified": {
@@ -8302,5 +8372,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171441
+ "version": 202612171447
 }
