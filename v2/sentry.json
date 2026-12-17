@@ -80,8 +80,7 @@
       "type": "click",
       "selectors": [
         ["aria/I've saved it"],
-        ["text/I've saved it"],
-        ["button"]
+        ["text/I've saved it"]
       ],
       "keystand": {
         "note": "Closes the one-time dialog and returns to the token list, so the new row can be pinned for the revoke."

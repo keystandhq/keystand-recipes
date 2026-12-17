@@ -54,7 +54,7 @@
     },
     {
       "action": "click",
-      "selector": "button",
+      "selector": null,
       "text": "I've saved it",
       "note": "Closes the one-time dialog and returns to the token list, so the new row can be pinned for the revoke."
     }
