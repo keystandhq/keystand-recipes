@@ -1,7 +1,7 @@
 {
- "commit": "acbbcf4660f43bb0ac54d6d849244a2c5775485a",
+ "commit": "0ce93d223a89ff41230ad8d0f62ae352195893c7",
  "format": 1,
- "generatedAt": "2026-12-17T16:44:00Z",
+ "generatedAt": "2026-12-17T16:46:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4913,7 +4913,7 @@
    "verified": "lifecycle"
   },
   "plunk": {
-   "hash": "sha256:9679a745fd1609927ecf86eb5af64f829704feb0ba8e1bf04319df2cb7df9cfb",
+   "hash": "sha256:d5a1d03cbe550d1829e59737128f8564919ad56822d68e51af684fb67c1cca84",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -4969,9 +4969,8 @@
       "text": "Skip setup"
      },
      {
-      "action": "click",
-      "optional": true,
-      "text": "Settings"
+      "action": "goto",
+      "url": "https://next-app.useplunk.com/settings"
      },
      {
       "action": "click",
@@ -9066,5 +9065,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171644
+ "version": 202612171646
 }
