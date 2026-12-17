@@ -15,6 +15,16 @@
   ],
   "steps": [
     {
+      "type": "click",
+      "selectors": [
+        ["form#subscribe-verified:has(input[name=\"type\"][value=\"free\"]) button[type=\"submit\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "a new organization's select-plan page: the Free card's own button, by its form (the Free tier's form posts type=free; Hobby and Pro post type=paid from forms subscribe-hobby/subscribe-pro). No text on purpose, so nothing falls back to a paid card's button. If Trigger.dev then asks to verify a card, that is payment and stays the human's."
+      }
+    },
+    {
       "type": "change",
       "selectors": [
         ["input[placeholder=\"Your project name\"]"]
@@ -109,7 +119,7 @@
   "verified": {
     "level": "key",
     "at": "2026-12-18",
-    "notes": "2026-12-18: Playwright run from this recipe alone on an account made by Google sign-up the day before: key made, check valid, revoked from the project's keys list, API refused the key at once. The API keys link is found by its href (org and project slugs differ per account); the mint is the dialog's submit, disabled until the name is filled. First-time screens (project name, Create) are optional steps."
+    "notes": "2026-12-18: Playwright run from this recipe alone on an account made by Google sign-up the day before: key made, check valid, revoked from the project's keys list, API refused the key at once (the Free-plan step was skipped there: that account had chosen its plan). The Free step's selector follows Trigger.dev's source (TierFree's form subscribe-verified posts type=free); on the billing page it matched nothing while the Hobby and Pro forms (type=paid) were present. The API keys link is found by its href; the mint is the dialog's submit."
   },
   "expiry": {
     "days": 90,
@@ -118,6 +128,6 @@
   "docs": ["https://trigger.dev/docs/documentation/concepts/api-keys"],
   "signIn": {
     "sso": ["google"],
-    "note": "Continue with Google signs up and signs in. A new account names its first project (the optional fill and Create), then opens API keys."
+    "note": "Continue with Google signs up and signs in. A new organization picks a plan first (the optional Free step), then names its first project (the optional fill and Create), then opens API keys."
   }
 }
