@@ -15,6 +15,20 @@
     "accounts.google.com",
     "github.com/login"
   ],
+  "check": {
+    "url": "https://sentry.io/api/0/",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /api/0/ with Bearer token; 200 on valid, 401 on invalid"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17 live: permission step rewritten for the current form (Project dropdown > Read) and the token dialog closed after the read so the row is pinned; installed keystand 1.0.15 get, check, revoke on an existing test account, Playwright."
+  },
+  "docs": ["https://docs.sentry.io/api/"],
   "steps": [
     {
       "type": "click",
@@ -87,11 +101,8 @@
       }
     }
   ],
-  "check": {
-    "url": "https://sentry.io/api/0/",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "GET /api/0/ with Bearer token; 200 on valid, 401 on invalid"
+  "signIn": {
+    "sso": ["google"]
   },
   "revoke": {
     "rowText": "{label} ({last4})",
@@ -101,13 +112,5 @@
     "nativeConfirm": null,
     "confirmButton": "Confirm",
     "note": "Row button 'Revoke' opens confirm dialog -> button 'Confirm'. Row confirmed removed."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-11T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-17",
-    "notes": "2026-12-17 live: permission step rewritten for the current form (Project dropdown > Read) and the token dialog closed after the read so the row is pinned; installed keystand 1.0.15 get, check, revoke on an existing test account, Playwright."
-  },
-  "docs": ["https://docs.sentry.io/api/"]
+  }
 }

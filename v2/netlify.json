@@ -21,16 +21,12 @@
     "/login",
     "accounts.google.com"
   ],
-  "revoke": {
-    "confirmButton": "Delete",
-    "menuItem": "Delete personal token",
-    "nativeConfirm": null,
-    "rowButton": "Open menu",
-    "rowButtonSelector": "button[aria-label*='Open menu']",
-    "rowText": "{label}"
-  },
   "site": "netlify",
   "startUrl": "https://app.netlify.com/user/applications",
+  "verified": {
+    "at": "2026-12-17",
+    "level": "lifecycle"
+  },
   "steps": [
     {
       "type": "click",
@@ -67,8 +63,15 @@
       }
     }
   ],
-  "verified": {
-    "at": "2026-12-17",
-    "level": "lifecycle"
+  "signIn": {
+    "sso": ["google"]
+  },
+  "revoke": {
+    "confirmButton": "Delete",
+    "menuItem": "Delete personal token",
+    "nativeConfirm": null,
+    "rowButton": "Open menu",
+    "rowButtonSelector": "button[aria-label*='Open menu']",
+    "rowText": "{label}"
   }
 }

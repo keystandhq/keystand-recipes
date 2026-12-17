@@ -1,0 +1,79 @@
+{
+  "check": {
+    "body": "{\"query\":\"{viewer{id}}\"}",
+    "header": "Authorization",
+    "method": "POST",
+    "url": "https://api.linear.app/graphql",
+    "value": "{key}"
+  },
+  "domains": [
+    "linear.app",
+    "api.linear.app"
+  ],
+  "envVar": "LINEAR_API_KEY",
+  "keysPage": "https://linear.app/settings/account/security",
+  "learnedAt": "2026-12-08T00:00:00Z",
+  "learnedBy": "maintainer",
+  "loginPatterns": [
+    "/login",
+    "/signup",
+    "accounts.google.com"
+  ],
+  "site": "linear",
+  "startUrl": "https://linear.app/settings/account/security",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "Playwright, signed-in profile, runner from branch fix-pin-gnews-linear: create, row pinned, check 200, revoke by label row, check 401. keystand 1.0.18 itself needs that runner fix (it keeps the rewritten /agent address as listUrl)."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Google sign-up, with Google's first-time consent.",
+        "A new account then sees 'Create a workspace': name, URL and region. The way through it is not recorded."
+      ],
+      "note": "Source: a Playwright run of 2026-12-17 on an email Google showed its first-time consent screen for. Only what the run log says: the screens in between were not recorded. It did not make a key."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "New API key"
+      },
+      {
+        "action": "fill",
+        "selector": "input[name=\"label\"], input[name=\"name\"]",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "mints": true,
+        "selector": null,
+        "text": "Create"
+      },
+      {
+        "action": "readKey",
+        "prefix": "lin_",
+        "selector": null
+      }
+    ],
+    "revoke": {
+      "confirmButton": "Revoke",
+      "menuItem": "Revoke API key",
+      "nativeConfirm": null,
+      "rowButton": "Open menu",
+      "rowButtonSelector": "button[aria-label='Open menu']",
+      "rowText": "{label}",
+      "note": "The row shows no key mask, only the name: pinned by our label. Menu > Revoke API key opens a confirm dialog naming the key, with a Revoke button."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

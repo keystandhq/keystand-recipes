@@ -1,0 +1,65 @@
+{
+  "site": "twelvedata",
+  "kind": "browser",
+  "domains": [
+    "twelvedata.com",
+    "api.twelvedata.com"
+  ],
+  "envVar": "TWELVEDATA_API_KEY",
+  "startUrl": "https://twelvedata.com/account/api-keys",
+  "keysPage": "https://twelvedata.com/account/api-keys",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.twelvedata.com/price?symbol=AAPL",
+    "header": "Authorization",
+    "value": "apikey {key}",
+    "note": "TwelveData accepts the key via query param or Authorization: apikey header; 401 on bogus"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-12T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-13",
+    "notes": "keystand get (engine 10), signed-in profile: Reveal, readKey existing from the Secret key input, the account's one key delivered to .env; keystand check valid (200 with a price)."
+  },
+  "docs": [
+    "https://twelvedata.com/docs"
+  ],
+  "note": "One key per account ('Secret key', no name or suffix on the row). No engine revoke: the only control is Regenerate, which is never clicked; revoking is the human's, on the site.",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Google sign-up with the first-time consent, then the keys: the run made a key with this recipe's steps."
+      ],
+      "note": "Source: a Playwright run of 2026-12-17 on an email Google showed its first-time consent screen for. Only what the run log says: the screens in between were not recorded."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Reveal",
+        "mints": true,
+        "note": "The account has one 'Secret key'; Reveal only shows it (its input already holds the value). Marked mints so a failure after it is finish-by-hand. NEVER click the row's third-column button: its only menu item is 'Regenerate API key...' (a link to /account/api-keys/regenerate), which replaces the user's key; never open that path"
+      },
+      {
+        "action": "readKey",
+        "prefix": null,
+        "selector": "tbody tr input[type='text']",
+        "existing": true,
+        "note": "The account's one existing key, from the one text input in the Secret key row (there is no copy button)"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

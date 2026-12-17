@@ -12,21 +12,6 @@
     "/login",
     "accounts.google.com"
   ],
-  "steps": [
-    {
-      "action": "click",
-      "selector": null,
-      "text": "Show the API key",
-      "mints": true,
-      "note": "Reveals the account's single API key (32 hex chars) in the page text"
-    },
-    {
-      "action": "readKey",
-      "prefix": null,
-      "selector": null,
-      "note": "Generic scan finds the 32-hex key"
-    }
-  ],
   "check": {
     "url": "https://gnews.io/api/v4/search?q=example",
     "header": "X-Api-Key",
@@ -43,5 +28,25 @@
   "docs": [
     "https://gnews.io/docs/v4"
   ],
-  "note": "One key per account, shown on the dashboard with no name or id, and no way to delete it: the only controls are 'Generate a new API key' on /account (replaces the key with a new one) and Delete account. No revoke block on purpose; replacing the key is the person's, on https://gnews.io/account."
+  "note": "One key per account, shown on the dashboard with no name or id, and no way to delete it: the only controls are 'Generate a new API key' on /account (replaces the key with a new one) and Delete account. No revoke block on purpose; replacing the key is the person's, on https://gnews.io/account.",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Show the API key",
+      "mints": true,
+      "note": "Reveals the account's single API key (32 hex chars) in the page text"
+    },
+    {
+      "action": "readKey",
+      "prefix": null,
+      "selector": null,
+      "note": "Generic scan finds the 32-hex key"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  }
 }

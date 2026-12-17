@@ -1,0 +1,121 @@
+{
+  "site": "doppler",
+  "domains": [
+    "doppler.com",
+    "dashboard.doppler.com"
+  ],
+  "envVar": "DOPPLER_TOKEN",
+  "startUrl": "https://dashboard.doppler.com/",
+  "keysPage": "https://dashboard.doppler.com/",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.doppler.com/v3/me",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "returns the token's own metadata; a bogus token returned 401 via curl"
+  },
+  "note": "Doppler allows one personal token per user per workplace: once it exists the page shows only a Roll button on its row (no create, no delete), and Roll replaces the value in place. So a second mint is not possible from this flow, and revoke is not covered (no delete control on the row). A first sign-in creates a workplace (name, free Developer plan, a short survey) before the dashboard opens.",
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-07T01:10:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-07",
+    "notes": "Personal token made live 2026-12-07 and read through the copy icon into the stores; check valid. Revoke not taught."
+  },
+  "docs": [
+    "https://docs.doppler.com/reference/auth-me",
+    "https://docs.doppler.com/reference/api"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "A first sign-in lands on /workplace/create: 'Workplace name' and 'Next'; 'Start for Free' (the free plan); a survey answer 'Google/search engine'; 'Finish Set Up'.",
+        "Then the dashboard. Account > Tokens > Personal for the token; the site may ask for 'Proceed with Google' again on the way."
+      ],
+      "note": "Source: Muse recording of 2026-12-16; not replayed as this recipe yet. The Google sign-up press itself is not in this recording (only the re-auth press)."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "fill",
+        "selector": "input[placeholder=\"Workplace name\"]",
+        "value": "My Workplace",
+        "note": "dashboard.doppler.com/workplace/create, a new account's first screen (Muse recording 2026-12-16): the name. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "textRe": "Next",
+        "note": "dashboard.doppler.com/workplace/create, a new account's first screen (Muse recording 2026-12-16): the next page. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "textRe": "Start for Free",
+        "note": "dashboard.doppler.com/workplace/create, a new account's first screen (Muse recording 2026-12-16): the free plan. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "textRe": "Google/search engine",
+        "note": "dashboard.doppler.com/workplace/create, a new account's first screen (Muse recording 2026-12-16): the survey answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "textRe": "Finish Set Up",
+        "note": "dashboard.doppler.com/workplace/create, a new account's first screen (Muse recording 2026-12-16): finish. Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Tokens",
+        "note": "sidebar link; the tokens pages live under /workplace/<workplace id>/tokens/..., so the recipe starts at the dashboard root and navigates"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Personal Personal",
+        "note": "the 'Personal' tab (its accessible text repeats the label)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create a personal token"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "the dialog's Create button makes the token at once; personal tokens have no name field"
+      },
+      {
+        "action": "readKey",
+        "prefix": "dp.pt.",
+        "selector": null,
+        "reveal": {
+          "selector": "[id^=headlessui-input] ~ button"
+        },
+        "note": "The 'Copy Token' dialog shows the token in a masked input; the value is only reachable through the unlabeled copy icon next to it, read via the clipboard hook."
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

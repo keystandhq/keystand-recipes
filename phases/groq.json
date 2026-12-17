@@ -38,7 +38,10 @@
   },
   "phases": {
     "signUp": {
-      "screens": [],
+      "screens": [
+        "Google sign-up; continuing accepts the Services Agreement.",
+        "Then the keys page; the run needed no other recipe step."
+      ],
       "terms": {
         "seen": "2026-12-16",
         "google": [
@@ -56,7 +59,13 @@
           }
         ],
         "boxes": []
-      }
+      },
+      "note": "Source: the terms recorded here and a Playwright run of 2026-12-16 (Google sign-up, key made, checked, revoked)."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
     },
     "onboarding": [],
     "create": [

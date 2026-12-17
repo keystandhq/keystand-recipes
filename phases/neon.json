@@ -1,0 +1,89 @@
+{
+  "site": "neon",
+  "domains": [
+    "neon.tech",
+    "console.neon.tech",
+    "neon.com"
+  ],
+  "envVar": "NEON_API_KEY",
+  "startUrl": "https://console.neon.tech/app/settings#api-keys",
+  "keysPage": "https://console.neon.tech/app/settings#api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signup",
+    "accounts.google.com",
+    "github.com/login"
+  ],
+  "check": {
+    "url": "https://console.neon.tech/api/v2/users/me",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /api/v2/users/me: 200 valid, 401 invalid. Not /projects: an organization account answers it 400 'org_id is required' even for a good key (2026-12-15)."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-11",
+    "notes": "Full lifecycle live: Google SSO on console.neon.tech, navigated to Account settings > Personal API keys, created key with napi_ prefix, delivered to Keychain and .env, verified check against console.neon.tech/api/v2/projects, revoked via menu > Revoke key > confirm Revoke, row confirmed removed."
+  },
+  "docs": [
+    "https://neon.tech/docs/reference/api-reference"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "console.neon.tech sign-in: the Google button.",
+        "Google's account chooser and, on a first visit, the basic-identity consent: the sign-in routine presses the profile's own account (not recipe steps).",
+        "A new account lands on /app/<org>/welcome: confirm the organization, 'Personal projects', \"I'm not using an agent\", then \"I don't need a project yet\".",
+        "Then Settings > 'API keys'."
+      ],
+      "note": "Source: Muse recording of 2026-12-16; not replayed as this recipe yet. No steps: the first control is labelled with the account's own name. A later run stopped at a passkey prompt from Google or the site; that stays with the person."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create new API key",
+        "note": "Opens Create new API key modal on console.neon.tech"
+      },
+      {
+        "action": "fill",
+        "selector": "[role='dialog'] input[name='name'], [role='dialog'] input[type='text'], input[placeholder*='name']",
+        "value": "{label}",
+        "note": "Key name input"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "Mints API key and displays napi_ token in modal dialog"
+      },
+      {
+        "action": "readKey",
+        "prefix": "napi_",
+        "selector": null,
+        "note": "Extracts napi_ token from dialog"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Actions for api key",
+      "rowButtonSelector": "button",
+      "menuItem": "Revoke key",
+      "nativeConfirm": null,
+      "confirmButton": "Revoke",
+      "note": "Row button 'Actions for api key <label>' opens menu -> 'Revoke key' -> confirm modal -> button 'Revoke'. Row confirmed removed. 2026-12-15: the Personal API keys list shows the key's name, created and last-used dates, never a masked key: the row is found by our label alone."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "site": "agnes",
+  "domains": [
+    "agnes.ai",
+    "agnes-ai.com",
+    "platform.agnes-ai.com",
+    "apihub.agnes-ai.com"
+  ],
+  "envVar": "AGNES_API_KEY",
+  "startUrl": "https://platform.agnes-ai.com/settings/apiKeys",
+  "keysPage": "https://platform.agnes-ai.com/settings/apiKeys",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://apihub.agnes-ai.com/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /v1/models: 401 AgnesAI_error 'Invalid token' on bogus (2026-12-15; POST /v1/chat/completions now answers 404)"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-15",
+    "notes": "Full lifecycle live on Windows 11 (Keystand 1.0.3, fresh account via Google SSO): Create new secret key -> name dialog -> Save -> key read from the dialog -> Confirm (the row shows only after it; pinned at creation), check GET /v1/models valid, reuse, revoke via the row's delete icon + Remove dialog, row gone."
+  },
+  "docs": [
+    "https://www.agnes-ai.com/en/docs/overview"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Google sign-up with the first-time consent, then the keys: the run made a key with this recipe's steps."
+      ],
+      "note": "Source: this recipe's verified note (fresh account through Google) and a Playwright run of 2026-12-16 (Google sign-up, key made, checked, revoked)."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create new secret key",
+        "note": "the personal keys' button (the first; Enterprise Keys has a second one below)"
+      },
+      {
+        "action": "fill",
+        "selector": "[role='dialog'] input[type='text'], [role='dialog'] input",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Save",
+        "mints": true
+      },
+      {
+        "action": "readKey",
+        "prefix": "sk-",
+        "selector": "[role='dialog'] input"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Confirm",
+        "note": "closes the key dialog; only then does the new row show in the table (the creation pin needs it)"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "delete",
+      "rowButtonSelector": "[aria-label='delete']",
+      "menuItem": null,
+      "nativeConfirm": null,
+      "confirmButton": "Remove",
+      "note": "Row 'delete' opens 'Remove Key' dialog naming the key; 'Remove' confirms. Confirmed row removed."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

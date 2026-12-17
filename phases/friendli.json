@@ -1,0 +1,100 @@
+{
+  "site": "friendli",
+  "domains": [
+    "friendli.ai",
+    "api.friendli.ai",
+    "suite.friendli.ai"
+  ],
+  "envVar": "FRIENDLI_TOKEN",
+  "startUrl": "https://friendli.ai/suite",
+  "keysPage": "https://friendli.ai/suite",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com",
+    "github.com/login"
+  ],
+  "check": {
+    "url": "https://api.friendli.ai/dedicated/v1/endpoints",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "method": "GET",
+    "note": "An account with no payment method gets 403 from every Friendli API with a good key, and 401 with a bogus one. This endpoint answers 422 (past auth, missing parameters) for a fresh key, so a working key reads as unknown rather than unauthorised; a revoked or bogus one gets 401."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-11",
+    "notes": "Full lifecycle live: Google SSO sign-up (skipped payment upsell), created Personal API Key (flp_, 50 chars), delivered to Keychain and .env, check verified (401 on bogus via /serverless/completions), revoked via row menu > Revoke with typed-name confirmation after rename; row confirmed removed."
+  },
+  "docs": [
+    "https://friendli.ai/docs/guides/serverless/templates"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Google sign-up; a payment upsell is skipped.",
+        "First landing on the suite overview: 'Skip for now', then 'Create Personal API Key'."
+      ],
+      "note": "Source: Muse recording of 2026-12-17 and this recipe's own verified note."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip for now",
+        "note": "recorded on friendli.ai. Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Personal API Key",
+        "note": "navigation as recorded (friendli.ai); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Personal API Key",
+        "note": "opens the create form (friendli.ai)"
+      },
+      {
+        "action": "fill",
+        "selector": "[placeholder^=\"Enter the API key\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Key",
+        "mints": true,
+        "note": "the create click (friendli.ai)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button",
+        "prefix": "flp_"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "API key actions",
+      "menuItem": "Revoke",
+      "nativeConfirm": null,
+      "confirmButton": "Revoke",
+      "note": "Row actions menu > Revoke, then type the key name. No rowButtonSelector: the empty list after the last key is deleted has no row with this button.",
+      "confirmType": "{label}"
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

@@ -12,6 +12,22 @@
     "/login",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.qdrant.io/api/v1/accounts",
+    "header": "api-key",
+    "value": "{key}",
+    "note": "Qdrant cloud API accounts endpoint returns 200 on valid, 401 on bogus"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-09T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-09",
+    "notes": "Live: Google SSO sign-in, cluster created, API key creation flow walked. Key displayed in disabled input which engine.readKey couldn't capture (fixed: engine now reads disabled inputs). Auth0 session expired during re-verification; check/revoke pending."
+  },
+  "docs": [
+    "https://qdrant.tech/documentation/cloud/authentication/"
+  ],
   "steps": [
     {
       "action": "click",
@@ -45,11 +61,10 @@
       "note": "Extracts newly created key from the dialog input"
     }
   ],
-  "check": {
-    "url": "https://api.qdrant.io/api/v1/accounts",
-    "header": "api-key",
-    "value": "{key}",
-    "note": "Qdrant cloud API accounts endpoint returns 200 on valid, 401 on bogus"
+  "signIn": {
+    "sso": [
+      "google"
+    ]
   },
   "revoke": {
     "rowText": "{label} ({last4})",
@@ -59,15 +74,5 @@
     "nativeConfirm": null,
     "confirmButton": "Delete",
     "note": "Row actions menu reveals Delete option."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-09T00:00:00Z",
-  "verified": {
-    "level": "minted",
-    "at": "2026-12-09",
-    "notes": "Live: Google SSO sign-in, cluster created, API key creation flow walked. Key displayed in disabled input which engine.readKey couldn't capture (fixed: engine now reads disabled inputs). Auth0 session expired during re-verification; check/revoke pending."
-  },
-  "docs": [
-    "https://qdrant.tech/documentation/cloud/authentication/"
-  ]
+  }
 }

@@ -8,6 +8,29 @@
     "/onboarding",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.cartesia.ai/voices",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "method": "GET",
+    "note": "bogus key 401, valid key 200 (live)"
+  },
+  "docs": [
+    "https://docs.cartesia.ai"
+  ],
+  "site": "cartesia",
+  "domains": [
+    "play.cartesia.ai",
+    "cartesia.ai",
+    "api.cartesia.ai"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-08T00:00:00Z",
+  "verified": {
+    "level": "start-to-revoke",
+    "at": "2026-12-16",
+    "notes": "2026-12-16: One Playwright run on a new account Keystand signed up (first-time Google consent): key made, check valid, key revoked. Earlier: Live: Google SSO sign-in, API key created via dialog, key shown once in masked textbox with Copy button. The readKey engine can't capture from this masked textbox yet (needs clipboard-aware readKey). Key created but not captured."
+  },
   "steps": [
     {
       "action": "click",
@@ -39,28 +62,10 @@
       "text": "Done"
     }
   ],
-  "check": {
-    "url": "https://api.cartesia.ai/voices",
-    "header": "X-API-Key",
-    "value": "{key}",
-    "method": "GET",
-    "note": "bogus key 401, valid key 200 (live)"
-  },
-  "docs": [
-    "https://docs.cartesia.ai"
-  ],
-  "site": "cartesia",
-  "domains": [
-    "play.cartesia.ai",
-    "cartesia.ai",
-    "api.cartesia.ai"
-  ],
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-08T00:00:00Z",
-  "verified": {
-    "level": "start-to-revoke",
-    "at": "2026-12-16",
-    "notes": "2026-12-16: One Playwright run on a new account Keystand signed up (first-time Google consent): key made, check valid, key revoked. Earlier: Live: Google SSO sign-in, API key created via dialog, key shown once in masked textbox with Copy button. The readKey engine can't capture from this masked textbox yet (needs clipboard-aware readKey). Key created but not captured."
+  "signIn": {
+    "sso": [
+      "google"
+    ]
   },
   "revoke": {
     "rowButton": "Actions",

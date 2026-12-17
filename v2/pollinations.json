@@ -85,6 +85,9 @@
       }
     }
   ],
+  "signIn": {
+    "sso": ["google"]
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButton": "Delete secret key",

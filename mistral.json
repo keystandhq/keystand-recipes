@@ -71,6 +71,11 @@
       "note": "the list is drawn from a cache after Done: loading it again shows the new row"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButtonSelector": "td:last-child button:has(svg):last-of-type",

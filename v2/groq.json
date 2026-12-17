@@ -15,6 +15,24 @@
     "accounts.google.com",
     "console.groq.com/login"
   ],
+  "check": {
+    "url": "https://api.groq.com/openai/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "bogus key returned 401 via curl"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-05T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-05",
+    "notes": "Full lifecycle live: Google SSO, API key created via Create API Key dialog, check valid (api endpoint), revoked via row Revoke button > confirm dialog, row confirmed gone."
+  },
+  "docs": ["https://console.groq.com/docs/quickstart"],
+  "expiry": {
+    "days": 30,
+    "note": "Select offers No expiration, 7, 30, 60, 90 days, Custom."
+  },
   "steps": [
     {
       "type": "click",
@@ -72,11 +90,8 @@
       }
     }
   ],
-  "check": {
-    "url": "https://api.groq.com/openai/v1/models",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "bogus key returned 401 via curl"
+  "signIn": {
+    "sso": ["google"]
   },
   "revoke": {
     "rowButton": null,
@@ -85,17 +100,5 @@
     "nativeConfirm": null,
     "confirmButton": "Revoke Key",
     "note": "2026-12-09 live: row has two buttons (Edit, Revoke API Key). Revoke opens 'Revoke API Key' confirm dialog with 'Revoke Key' button. Proven: key revoked, row confirmed gone."
-  },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-05T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-05",
-    "notes": "Full lifecycle live: Google SSO, API key created via Create API Key dialog, check valid (api endpoint), revoked via row Revoke button > confirm dialog, row confirmed gone."
-  },
-  "docs": ["https://console.groq.com/docs/quickstart"],
-  "expiry": {
-    "days": 30,
-    "note": "Select offers No expiration, 7, 30, 60, 90 days, Custom."
   }
 }

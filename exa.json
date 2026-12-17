@@ -32,6 +32,27 @@
     {
       "action": "click",
       "selector": null,
+      "textRe": "Engineering( E)?",
+      "note": "dashboard.exa.ai/onboarding, a new account's questions (Muse recording 2026-12-16): the role. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "textRe": "Skip",
+      "note": "dashboard.exa.ai/onboarding, a new account's questions (Muse recording 2026-12-16): skip the rest. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Yes, I don't want the $10 in credits anyway!",
+      "note": "dashboard.exa.ai/onboarding, a new account's questions (Muse recording 2026-12-16): the confirm; it declines the onboarding credit. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
       "text": "Create Key",
       "note": "opens the create form (dashboard.exa.ai)"
     },

@@ -11,6 +11,26 @@
     "/login",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://cloud.appwrite.io/v1/projects",
+    "header": "X-Appwrite-Key",
+    "value": "{key}",
+    "note": "GET /v1/projects returns 200 on valid, 401 on invalid token (though usually requires project ID context)"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-08T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-09",
+    "notes": "Full lifecycle live: Google SSO, onboarding completed, project API key created (delivered to Keychain and .env), revoked via row Actions > Delete > confirm, row confirmed gone."
+  },
+  "expiry": {
+    "days": 365,
+    "note": "Appwrite modal defaults to Never expire"
+  },
+  "docs": [
+    "https://appwrite.io/docs/advanced/authentication/api-keys"
+  ],
   "steps": [
     {
       "action": "click",
@@ -50,11 +70,10 @@
       "note": "Extracts token from dialog textbox"
     }
   ],
-  "check": {
-    "url": "https://cloud.appwrite.io/v1/projects",
-    "header": "X-Appwrite-Key",
-    "value": "{key}",
-    "note": "GET /v1/projects returns 200 on valid, 401 on invalid token (though usually requires project ID context)"
+  "signIn": {
+    "sso": [
+      "google"
+    ]
   },
   "revoke": {
     "rowText": "{label} standard{last4}",
@@ -63,19 +82,5 @@
     "nativeConfirm": null,
     "confirmButton": "Delete",
     "note": "2026-12-09 live: row Actions menu has Delete; confirm dialog 'Delete API key' with Delete button. Proven: key revoked, row confirmed gone."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-08T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-09",
-    "notes": "Full lifecycle live: Google SSO, onboarding completed, project API key created (delivered to Keychain and .env), revoked via row Actions > Delete > confirm, row confirmed gone."
-  },
-  "expiry": {
-    "days": 365,
-    "note": "Appwrite modal defaults to Never expire"
-  },
-  "docs": [
-    "https://appwrite.io/docs/advanced/authentication/api-keys"
-  ]
+  }
 }

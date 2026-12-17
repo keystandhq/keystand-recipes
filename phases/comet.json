@@ -1,0 +1,75 @@
+{
+  "site": "comet",
+  "kind": "browser",
+  "domains": [
+    "comet.com",
+    "www.comet.com",
+    "api.comet.com"
+  ],
+  "envVar": "COMET_API_KEY",
+  "startUrl": "https://www.comet.com/login?from=llm",
+  "keysPage": "https://www.comet.com/account-settings/apiKeys",
+  "loginPatterns": [
+    "/login",
+    "/signup",
+    "/site/",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://www.comet.com/api/rest/v2/workspaces",
+    "header": "Authorization",
+    "value": "{key}",
+    "note": "GET /api/rest/v2/workspaces with the raw key as the Authorization header: 200 valid, 401 bogus (2026-12-13; the old /api/v2/workspace/workspaces answers 404 to every key)"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-12T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-16",
+    "notes": "Google SSO from a new account. The account's one key copied through the Copy click's prompt and checked valid, in the Keystand extension and through Playwright on separate Chrome profiles. No revoke: the site only offers 'Generate new API key', which replaces the key."
+  },
+  "docs": [
+    "https://www.comet.com/docs/v2/"
+  ],
+  "note": "One key per user. No engine revoke: 'Generate new API key' replaces the key and is never clicked; revoking is the human's, on the site.",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Google sign-up with the first-time consent, then the keys: the run made a key with this recipe's steps."
+      ],
+      "note": "Source: a Playwright run of 2026-12-16 on an email Google showed its first-time consent screen for. Only what the run log says: the screens in between were not recorded."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "Sign-in and sign-up are the same Continue with Google. A signed-out visitor to the keys page is sent to the marketing page /site/, so the run starts on /login, which sends a signed-in visitor on to the app after a moment."
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "goto",
+        "url": "https://www.comet.com/account-settings/apiKeys",
+        "note": "The keys page; a PostSignUpQuestions survey dialog may cover it (it has no close control and is never answered); the Copy click works under it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Copy",
+        "mints": true,
+        "capturePrompt": true,
+        "note": "Each user has exactly one API key and this recipe only copies it. Comet's Copy falls back to window.prompt(message, key) when the copy command is refused; the engine takes the prompt's default text (on comet.com only) and cancels it. NEVER click 'Generate new API key': it deletes the user's key"
+      },
+      {
+        "action": "readKey",
+        "prefix": null,
+        "selector": null,
+        "existing": true,
+        "note": "The account's one existing key, from the Copy click's captured prompt only"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

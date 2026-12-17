@@ -67,6 +67,11 @@
       "note": "closes the created-key dialog after the key is read"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButton": "Delete secret key",

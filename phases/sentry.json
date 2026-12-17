@@ -1,0 +1,104 @@
+{
+  "site": "sentry",
+  "domains": [
+    "sentry.io",
+    "us.sentry.io",
+    "de.sentry.io",
+    "app.sentry.io"
+  ],
+  "envVar": "SENTRY_AUTH_TOKEN",
+  "startUrl": "https://sentry.io/settings/account/api/auth-tokens/",
+  "keysPage": "https://sentry.io/settings/account/api/auth-tokens/",
+  "loginPatterns": [
+    "/auth/login/",
+    "accounts.google.com",
+    "github.com/login"
+  ],
+  "check": {
+    "url": "https://sentry.io/api/0/",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /api/0/ with Bearer token; 200 on valid, 401 on invalid"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17 live: permission step rewritten for the current form (Project dropdown > Read) and the token dialog closed after the read so the row is pinned; installed keystand 1.0.15 get, check, revoke on an existing test account, Playwright."
+  },
+  "docs": [
+    "https://docs.sentry.io/api/"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Google sign-up, with Google's first-time consent. The page after it asks for Google again and pressing it had no effect; the way past it is not recorded."
+      ],
+      "note": "Source: a Playwright run of 2026-12-17 on an email Google showed its first-time consent screen for. Only what the run log says: the screens in between were not recorded. It did not make a key."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create New Token",
+        "note": "Navigates to new-token creation page on sentry.io"
+      },
+      {
+        "action": "fill",
+        "selector": "input[name='name'], input[placeholder*='name'], input[id*='name']",
+        "value": "{label}",
+        "note": "Token name field"
+      },
+      {
+        "action": "click",
+        "selector": "#Project--permission",
+        "text": null,
+        "note": "The form needs one permission. Permissions are dropdowns (no scope checkboxes): open Project."
+      },
+      {
+        "action": "click",
+        "selector": "[role=option]",
+        "text": "Read",
+        "note": "Project: Read, the smallest choice that lets Create Token submit. Seen live 2026-12-17."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Token",
+        "mints": true,
+        "note": "Mints personal auth token and reveals modal dialog"
+      },
+      {
+        "action": "readKey",
+        "prefix": "sntryu_",
+        "selector": null,
+        "note": "Extracts sntryu_ personal token from dialog"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "I've saved it",
+        "note": "Closes the one-time dialog and returns to the token list, so the new row can be pinned for the revoke."
+      }
+    ],
+    "revoke": {
+      "rowText": "{label} ({last4})",
+      "rowButton": "Revoke",
+      "rowButtonSelector": "button",
+      "menuItem": null,
+      "nativeConfirm": null,
+      "confirmButton": "Confirm",
+      "note": "Row button 'Revoke' opens confirm dialog -> button 'Confirm'. Row confirmed removed."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

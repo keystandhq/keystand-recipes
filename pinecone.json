@@ -20,23 +20,47 @@
     "/auth",
     "accounts.google.com"
   ],
-  "revoke": {
-    "confirmButton": "Delete API key",
-    "confirmType": "{siteLabel}",
-    "menuItem": "Delete",
-    "nativeConfirm": null,
-    "rowButton": null,
-    "rowButtonSelector": "button[id^=\"api-key-actions\"]"
-  },
   "site": "pinecone",
   "startUrl": "https://app.pinecone.io/organizations/-/projects/-/keys",
+  "verified": {
+    "at": "2026-12-05",
+    "level": "lifecycle"
+  },
   "steps": [
     {
       "action": "click",
       "selector": null,
+      "text": "I'm building a small or personal project",
+      "note": "app.pinecone.io/organizations/registration, a new account's first screens (Muse recording 2026-12-16): the use. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "textRe": "Start for free",
+      "note": "app.pinecone.io/organizations/registration, a new account's first screens (Muse recording 2026-12-16): the free plan. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "textRe": "Skip",
+      "note": "app.pinecone.io/organizations/registration, a new account's first screens (Muse recording 2026-12-16): the optional question. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "textRe": "Close",
+      "note": "A dialog over a new account's first project (Muse recording 2026-12-16). Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
       "text": "Close modal",
-      "optional": true,
-      "note": "A promo dialog (e.g. 'Twice the embedding tokens') can cover the keys page; close it with its own close control. Skipped when it is not there."
+      "note": "A promo dialog (e.g. 'Twice the embedding tokens') can cover the keys page; close it with its own close control. Skipped when it is not there.",
+      "optional": true
     },
     {
       "action": "click",
@@ -67,8 +91,17 @@
       "selector": null
     }
   ],
-  "verified": {
-    "at": "2026-12-05",
-    "level": "lifecycle"
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "revoke": {
+    "confirmButton": "Delete API key",
+    "confirmType": "{siteLabel}",
+    "menuItem": "Delete",
+    "nativeConfirm": null,
+    "rowButton": null,
+    "rowButtonSelector": "button[id^=\"api-key-actions\"]"
   }
 }

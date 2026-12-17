@@ -19,17 +19,13 @@
     "/signup",
     "accounts.google.com"
   ],
-  "revoke": {
-    "confirmButton": "Revoke",
-    "menuItem": "Revoke API key",
-    "nativeConfirm": null,
-    "rowButton": "Open menu",
-    "rowButtonSelector": "button[aria-label='Open menu']",
-    "rowText": "{label}",
-    "note": "The row shows no key mask, only the name: pinned by our label. Menu > Revoke API key opens a confirm dialog naming the key, with a Revoke button."
-  },
   "site": "linear",
   "startUrl": "https://linear.app/settings/account/security",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "Playwright, signed-in profile, runner from branch fix-pin-gnews-linear: create, row pinned, check 200, revoke by label row, check 401. keystand 1.0.18 itself needs that runner fix (it keeps the rewritten /agent address as listUrl)."
+  },
   "steps": [
     {
       "action": "click",
@@ -53,9 +49,18 @@
       "selector": null
     }
   ],
-  "verified": {
-    "level": "key",
-    "at": "2026-12-17",
-    "notes": "Playwright, signed-in profile, runner from branch fix-pin-gnews-linear: create, row pinned, check 200, revoke by label row, check 401. keystand 1.0.18 itself needs that runner fix (it keeps the rewritten /agent address as listUrl)."
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "revoke": {
+    "confirmButton": "Revoke",
+    "menuItem": "Revoke API key",
+    "nativeConfirm": null,
+    "rowButton": "Open menu",
+    "rowButtonSelector": "button[aria-label='Open menu']",
+    "rowText": "{label}",
+    "note": "The row shows no key mask, only the name: pinned by our label. Menu > Revoke API key opens a confirm dialog naming the key, with a Revoke button."
   }
 }

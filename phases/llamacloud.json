@@ -1,0 +1,126 @@
+{
+  "site": "llamacloud",
+  "kind": "browser",
+  "domains": [
+    "llamaindex.ai",
+    "cloud.llamaindex.ai",
+    "api.cloud.llamaindex.ai",
+    "login.llamaindex.ai"
+  ],
+  "envVar": "LLAMA_CLOUD_API_KEY",
+  "startUrl": "https://cloud.llamaindex.ai/",
+  "keysPage": "https://cloud.llamaindex.ai/",
+  "loginPatterns": [
+    "login.llamaindex.ai",
+    "accounts.google.com",
+    "/login"
+  ],
+  "expiry": {
+    "days": 30
+  },
+  "check": {
+    "url": "https://api.cloud.llamaindex.ai/api/v1/projects",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "200 with the key's projects; 401 on a bogus key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Later runs the same night ended needs_human at the revoke twice. Earlier: Google SSO, basic consent. Minted live through the recipe (30 days), key read, check valid (api.cloud.llamaindex.ai/api/v1/projects). No revoke: the keys page address holds the organization id, so Keystand cannot open it for a revoke; the row has a 'Revoke API key' button, delete by hand."
+  },
+  "docs": [
+    "https://developers.llamaindex.ai/python/cloud/general/api_key/"
+  ],
+  "note": "LlamaCloud project API key, 30 days.",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "login.llamaindex.ai: 'Continue with Google'.",
+        "Google's account chooser and, on a first visit, the basic-identity consent: the sign-in routine presses the profile's own account (not recipe steps).",
+        "The project page opens with two dialogs: 'Close', then 'Not now'. Then 'API Keys'."
+      ],
+      "note": "Source: Muse recording of 2026-12-16; not replayed as this recipe yet."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "textRe": "Close",
+        "note": "A new account's first landing on cloud.llamaindex.ai (Muse recording 2026-12-16): the first dialog. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "textRe": "Not now",
+        "note": "A new account's first landing on cloud.llamaindex.ai (Muse recording 2026-12-16): the second dialog. Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API Keys",
+        "note": "Left navigation link; the keys page's address holds the organization id, so the recipe starts at the root and clicks. A 'Get 2x your plan credits' dialog can show once: close it first (Not now)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Generate New Key",
+        "note": "Opens the Generate Project API Key dialog (no key yet)"
+      },
+      {
+        "action": "fill",
+        "selector": "#name",
+        "value": "{label}",
+        "note": "Key name (optional field)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Never",
+        "note": "Expiration select; options Never, 7, 30, 60, 90 days, 1 year"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "30 days"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create secret key",
+        "mints": true
+      },
+      {
+        "action": "readKey",
+        "prefix": "llx-",
+        "selector": null,
+        "note": "The 'Save Your New Key' dialog shows the key once"
+      }
+    ],
+    "revoke": {
+      "openVia": "API Keys",
+      "rowText": "{label}",
+      "rowButton": "Revoke API key",
+      "confirmButton": [
+        "Revoke",
+        "Revoke key",
+        "Revoke API key",
+        "Delete",
+        "Confirm"
+      ],
+      "note": "the keys page address holds the organization id, so revoke opens the root and follows the API Keys link; the row has one trash button, aria-label Revoke API key"
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

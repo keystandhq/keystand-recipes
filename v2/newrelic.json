@@ -21,6 +21,23 @@
     "newrelicb2c.b2clogin.com",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.newrelic.com/graphql",
+    "method": "POST",
+    "header": "API-Key",
+    "value": "{key}",
+    "body": "{\"query\":\"{actor{user{name}}}\"}",
+    "note": "NerdGraph POST; 401 'authentication required' on a bogus key. The header must be API-Key: the legacy Api-User-Key is silently ignored (a real key 401s through it). X-Api-Key and Authorization Bearer also work"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-14T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Recipe unchanged; a new account is made on the site's own sign-up page first. Earlier: Google SSO live (account created 2026-12-14 through newrelic.com/signup -> accounts.google.com chooser -> newrelicb2c.b2clogin.com 'Please provide the following details' (display name prefilled, US region) -> org us01). Mint live: User key NRAK- 32 chars, read from the shown-once banner, delivered; check 401-on-bogus proven, 200 with the live key."
+  },
+  "docs": ["https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/"],
+  "note": "Sign-in can land on login.newrelic.com, id.onenewrelic.com or the Azure B2C tenant newrelicb2c.b2clogin.com (New Relic's own auth handler — needed in the recipe's domains or the sign-in routine stops off-domain). One sign-up per Google identity; multiple user keys allowed. The API keys page needs an account selected (?account=<id> auto-redirects).",
   "steps": [
     {
       "type": "click",
@@ -63,27 +80,13 @@
       }
     }
   ],
+  "signIn": {
+    "sso": ["google"]
+  },
   "revoke": {
     "rowButton": "Row actions",
     "menuItem": "Delete",
     "confirmButton": "Delete",
     "note": "The row's kebab 'Row actions' opens Copy key ID / Edit / Deactivate / Delete (menu verified live 2026-12-14); Delete opens a confirm dialog with a Delete button. The row identity is the NRAK- id shown masked in the row cell"
-  },
-  "check": {
-    "url": "https://api.newrelic.com/graphql",
-    "method": "POST",
-    "header": "API-Key",
-    "value": "{key}",
-    "body": "{\"query\":\"{actor{user{name}}}\"}",
-    "note": "NerdGraph POST; 401 'authentication required' on a bogus key. The header must be API-Key: the legacy Api-User-Key is silently ignored (a real key 401s through it). X-Api-Key and Authorization Bearer also work"
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-14T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-17",
-    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Recipe unchanged; a new account is made on the site's own sign-up page first. Earlier: Google SSO live (account created 2026-12-14 through newrelic.com/signup -> accounts.google.com chooser -> newrelicb2c.b2clogin.com 'Please provide the following details' (display name prefilled, US region) -> org us01). Mint live: User key NRAK- 32 chars, read from the shown-once banner, delivered; check 401-on-bogus proven, 200 with the live key."
-  },
-  "docs": ["https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/"],
-  "note": "Sign-in can land on login.newrelic.com, id.onenewrelic.com or the Azure B2C tenant newrelicb2c.b2clogin.com (New Relic's own auth handler — needed in the recipe's domains or the sign-in routine stops off-domain). One sign-up per Google identity; multiple user keys allowed. The API keys page needs an account selected (?account=<id> auto-redirects)."
+  }
 }

@@ -14,6 +14,20 @@
     "/login",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://apihub.agnes-ai.com/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /v1/models: 401 AgnesAI_error 'Invalid token' on bogus (2026-12-15; POST /v1/chat/completions now answers 404)"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-15",
+    "notes": "Full lifecycle live on Windows 11 (Keystand 1.0.3, fresh account via Google SSO): Create new secret key -> name dialog -> Save -> key read from the dialog -> Confirm (the row shows only after it; pinned at creation), check GET /v1/models valid, reuse, revoke via the row's delete icon + Remove dialog, row gone."
+  },
+  "docs": ["https://www.agnes-ai.com/en/docs/overview"],
   "steps": [
     {
       "type": "click",
@@ -66,11 +80,8 @@
       }
     }
   ],
-  "check": {
-    "url": "https://apihub.agnes-ai.com/v1/models",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "GET /v1/models: 401 AgnesAI_error 'Invalid token' on bogus (2026-12-15; POST /v1/chat/completions now answers 404)"
+  "signIn": {
+    "sso": ["google"]
   },
   "revoke": {
     "rowText": "{label}",
@@ -80,13 +91,5 @@
     "nativeConfirm": null,
     "confirmButton": "Remove",
     "note": "Row 'delete' opens 'Remove Key' dialog naming the key; 'Remove' confirms. Confirmed row removed."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-11T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-15",
-    "notes": "Full lifecycle live on Windows 11 (Keystand 1.0.3, fresh account via Google SSO): Create new secret key -> name dialog -> Save -> key read from the dialog -> Confirm (the row shows only after it; pinned at creation), check GET /v1/models valid, reuse, revoke via the row's delete icon + Remove dialog, row gone."
-  },
-  "docs": ["https://www.agnes-ai.com/en/docs/overview"]
+  }
 }

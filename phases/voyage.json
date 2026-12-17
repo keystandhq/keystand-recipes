@@ -1,0 +1,96 @@
+{
+  "site": "voyage",
+  "domains": [
+    "voyageai.com",
+    "voyageai.us.auth0.com"
+  ],
+  "envVar": "VOYAGE_API_KEY",
+  "startUrl": "https://dashboard.voyageai.com/organization/api-keys",
+  "keysPage": "https://dashboard.voyageai.com/organization/api-keys",
+  "loginPatterns": [
+    "auth0.com",
+    "/login",
+    "/accept-tos",
+    "/create-default-org",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.voyageai.com/v1/embeddings",
+    "method": "POST",
+    "body": "{\"input\":\"a\",\"model\":\"voyage-3.5-lite\"}",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Costs a few tokens of the free allowance; bogus 401."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-05T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-06",
+    "notes": "Full live cycle 2026-12-06 through Keyrack: Google SSO sign-in (two clicks on the account chooser, no password typed), canary ALL steps (the option click pick:last handles the project breadcrumb), mint (pa- key), check valid, match strong (row name + masked display + Never used), revoke end-to-end: the row's icon-only destructive trigger [data-state=closed].text-red-500 opens a confirm dialog (cancel / 'Revoke key' / close) and 'Revoke key' deletes the key; .env and Keychain copies were removed by the revoke. The row buttons have no aria-haspopup and no text, so the engine's row-scoped selector now also walks open shadow roots and refusals list what the row/dialog actually contains (engine fix 2026-12-06). The site-made 'default_abilities' key row is never touched."
+  },
+  "note": " 2026-12-15: sign-in is Voyage's own Auth0 tenant voyageai.us.auth0.com (Continue with Google there); it is in domains so the agent may sign in on it.",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "'Continue with Google' on voyageai.us.auth0.com, with the first-time consent.",
+        "Then the keys: one run made, checked and revoked a key; two later sign-up runs ended signed out."
+      ],
+      "note": "Source: a Playwright run of 2026-12-16 and 2026-12-17 on an email Google showed its first-time consent screen for. Only what the run log says: the screens in between were not recorded."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create new secret key"
+      },
+      {
+        "action": "fill",
+        "selector": "input[placeholder=\"My Test Key\"]",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "selector": "button[role=\"combobox\"]",
+        "text": "Select project",
+        "note": "Project select (Radix); the only project is 'default project'. Re-clicked until its options list ([role=listbox]) appears (engine 3 expect); needs a live canary.",
+        "expect": "[role=listbox]"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "default project",
+        "pick": "last",
+        "note": "Option in the open list; the breadcrumb has the same text and comes first."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create secret key",
+        "mints": true
+      },
+      {
+        "action": "readKey",
+        "prefix": "pa-",
+        "selector": null
+      }
+    ],
+    "revoke": {
+      "rowButton": null,
+      "rowButtonSelector": "[data-state=\"closed\"].text-red-500",
+      "menuItem": null,
+      "nativeConfirm": null,
+      "confirmButton": "Revoke key",
+      "note": "Row has two icon-only shadcn buttons (both data-state=closed): neutral and text-red-500 (destructive). The red one opens a confirm dialog with buttons cancel / 'Revoke key' / close; 'Revoke key' confirms."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

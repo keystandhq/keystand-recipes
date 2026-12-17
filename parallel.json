@@ -32,6 +32,13 @@
     {
       "action": "click",
       "selector": null,
+      "textRe": "Skip",
+      "note": "A new account's /welcome page (Muse recording 2026-12-16). Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
       "text": "CREATE NEW API KEY",
       "note": "opens the create form (platform.parallel.ai)"
     },
@@ -61,6 +68,11 @@
       "note": "pressed after the key was made, as recorded (platform.parallel.ai)"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButton": "OPEN MENU",

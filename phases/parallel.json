@@ -1,0 +1,97 @@
+{
+  "site": "parallel",
+  "domains": [
+    "platform.parallel.ai",
+    "parallel.ai",
+    "api.parallel.ai"
+  ],
+  "envVar": "PARALLEL_API_KEY",
+  "startUrl": "https://platform.parallel.ai/settings?tab=api-keys",
+  "keysPage": "https://platform.parallel.ai/settings?tab=api-keys",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.parallel.ai/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Standard models endpoint returns 200 on valid key, 401 on bogus"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-08T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-09",
+    "notes": "Full lifecycle live: Google SSO, created test key, check valid (api.parallel.ai/v1/models), revoked via Open menu > Delete Key > confirm, row confirmed gone."
+  },
+  "docs": [
+    "https://docs.parallel.ai/"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "platform.parallel.ai/login: 'Continue with Google'.",
+        "Google's account chooser and, on a first visit, the basic-identity consent: the sign-in routine presses the profile's own account (not recipe steps).",
+        "A new account lands on /welcome: 'Skip'. The welcome page also offers 'Create a new key'."
+      ],
+      "note": "Source: Muse recording of 2026-12-16; not replayed as this recipe yet."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "textRe": "Skip",
+        "note": "A new account's /welcome page (Muse recording 2026-12-16). Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "CREATE NEW API KEY",
+        "note": "opens the create form (platform.parallel.ai)"
+      },
+      {
+        "action": "fill",
+        "selector": "[placeholder^=\"Give a descriptive\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "CREATE NEW API KEY",
+        "mints": true,
+        "note": "the create click (platform.parallel.ai)",
+        "pick": "last"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "I SAVED MY KEY",
+        "note": "pressed after the key was made, as recorded (platform.parallel.ai)"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "OPEN MENU",
+      "menuItem": "DELETE KEY",
+      "confirmButton": "DELETE KEY",
+      "note": "from the recording: button \"OPEN MENU\", then button \"DELETE KEY\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

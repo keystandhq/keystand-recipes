@@ -92,6 +92,9 @@
       }
     }
   ],
+  "signIn": {
+    "sso": ["google"]
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButton": "API key actions",

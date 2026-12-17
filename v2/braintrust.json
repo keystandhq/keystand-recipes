@@ -14,6 +14,22 @@
     "/signup",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.braintrust.dev/v1/project?limit=1",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "method": "GET",
+    "note": "lists the org's projects; a bogus key returns 401 (seen via curl)"
+  },
+  "note": "Google SSO sign-up lands on a legal-consent checkbox page, then 'Create your organization' (name, region; the Create button needs a second click after the fill) and the org's key page lives under /app/<org>/settings/api-keys, so the generic settings URL may show 'Select an organization'. Keys carry an expiration (1 year default).",
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-07T00:00:00Z",
+  "verified": {
+    "at": "2026-12-17",
+    "level": "key",
+    "notes": "Keystand 1.0.21 alone through Playwright on an existing two-org account: get, check valid, revoke. Revoking the last key deletes it but 1.0.22 cannot yet read the empty state."
+  },
+  "docs": ["https://www.braintrust.dev/docs/guides/access-control"],
   "steps": [
     {
       "type": "click",
@@ -65,12 +81,8 @@
       }
     }
   ],
-  "check": {
-    "url": "https://api.braintrust.dev/v1/project?limit=1",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "method": "GET",
-    "note": "lists the org's projects; a bogus key returns 401 (seen via curl)"
+  "signIn": {
+    "sso": ["google"]
   },
   "revoke": {
     "rowText": "{label} ({last4})",
@@ -80,14 +92,5 @@
     "nativeConfirm": null,
     "confirmButton": "Delete",
     "openVia": "API keys"
-  },
-  "note": "Google SSO sign-up lands on a legal-consent checkbox page, then 'Create your organization' (name, region; the Create button needs a second click after the fill) and the org's key page lives under /app/<org>/settings/api-keys, so the generic settings URL may show 'Select an organization'. Keys carry an expiration (1 year default).",
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-07T00:00:00Z",
-  "verified": {
-    "at": "2026-12-17",
-    "level": "key",
-    "notes": "Keystand 1.0.21 alone through Playwright on an existing two-org account: get, check valid, revoke. Revoking the last key deletes it but 1.0.22 cannot yet read the empty state."
-  },
-  "docs": ["https://www.braintrust.dev/docs/guides/access-control"]
+  }
 }

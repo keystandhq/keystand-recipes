@@ -31,7 +31,10 @@
   "note": "Do NOT delete a test account here to retest: after deleting a Firecrawl account, it cannot be created again (reported by the maintainer 2026-12-16).",
   "phases": {
     "signUp": {
-      "screens": [],
+      "screens": [
+        "Google sign-up, with a required box: 'I agree to Firecrawl's Terms of Service and acknowledge the Privacy Policy'.",
+        "Then the dashboard's API keys; the run needed no other recipe step."
+      ],
       "terms": {
         "seen": "2026-12-16",
         "google": [
@@ -49,7 +52,13 @@
           }
         ],
         "boxes": []
-      }
+      },
+      "note": "Source: the terms recorded here and a Playwright run of 2026-12-16 (Google sign-up, key made, checked, revoked). The terms box and its button belong to the sign-in routine under accept_terms; they are deliberately not recipe steps."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
     },
     "onboarding": [],
     "create": [

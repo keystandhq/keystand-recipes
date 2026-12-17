@@ -94,6 +94,9 @@
       }
     }
   ],
+  "signIn": {
+    "sso": ["google"]
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButtonSelector": "td:last-child button:has(svg):last-of-type",

@@ -9,6 +9,14 @@
     "/users/sign_in",
     "accounts.google.com"
   ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-05T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Over three Playwright runs on an account Keystand had signed up: terms, onboarding, key made, key revoked. No check endpoint. Earlier: needs human / partial 2026-12-05: Google sign-in created the account (Free plan terms accepted, sample data skipped). All API Keys > New API Key > fill '[role=dialog] textarea' (description) > Create works by hand (search ACL; validity field takes a Unix timestamp, not expressible). In the Keyrack run no key was created yet readKey returned a 32-char hex string already on the page, so that ledger row does not correspond to a key made by Keyrack (do not revoke it). The key made by hand was deleted by hand (typed DELETE confirm): nothing left on site. No check endpoint (needs the app-specific host). | Engine 7 live run 2026-12-05 FAILED: readKey returned a value (a 32-char hex string) but the keys page lists 'No matching API Key', so it is a false capture (not a key we made); revoke refused (no row). Do NOT treat as lifecycle. Nothing created on site."
+  },
+  "perms": ["search"],
   "steps": [
     {
       "type": "click",
@@ -17,7 +25,8 @@
         ["text/Yes"]
       ],
       "keystand": {
-        "optional": true
+        "optional": true,
+        "note": "A first-time screen; skipped when it is not there."
       }
     },
     {
@@ -27,7 +36,8 @@
         ["text/Skip"]
       ],
       "keystand": {
-        "optional": true
+        "optional": true,
+        "note": "A first-time screen; skipped when it is not there."
       }
     },
     {
@@ -37,7 +47,8 @@
         ["text/Skip for now"]
       ],
       "keystand": {
-        "optional": true
+        "optional": true,
+        "note": "A first-time screen; skipped when it is not there."
       }
     },
     {
@@ -81,13 +92,5 @@
     "note": "Row 'Delete' > dialog 'Delete API key' with a text field (#confirm-word-input-delete) that must read DELETE (revoke.confirmType, engine 7) > 'Confirm'. Rows show the full key and the description. Typed confirm not yet run live.",
     "confirmType": "DELETE",
     "rowText": "{label}"
-  },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-05T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-17",
-    "notes": "2026-12-17: Over three Playwright runs on an account Keystand had signed up: terms, onboarding, key made, key revoked. No check endpoint. Earlier: needs human / partial 2026-12-05: Google sign-in created the account (Free plan terms accepted, sample data skipped). All API Keys > New API Key > fill '[role=dialog] textarea' (description) > Create works by hand (search ACL; validity field takes a Unix timestamp, not expressible). In the Keyrack run no key was created yet readKey returned a 32-char hex string already on the page, so that ledger row does not correspond to a key made by Keyrack (do not revoke it). The key made by hand was deleted by hand (typed DELETE confirm): nothing left on site. No check endpoint (needs the app-specific host). | Engine 7 live run 2026-12-05 FAILED: readKey returned a value (a 32-char hex string) but the keys page lists 'No matching API Key', so it is a false capture (not a key we made); revoke refused (no row). Do NOT treat as lifecycle. Nothing created on site."
-  },
-  "perms": ["search"]
+  }
 }

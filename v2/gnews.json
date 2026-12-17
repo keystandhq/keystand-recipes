@@ -13,6 +13,21 @@
     "/login",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://gnews.io/api/v4/search?q=example",
+    "header": "X-Api-Key",
+    "value": "{key}",
+    "note": "Key sent in the X-Api-Key header, never in the URL; 401 on a well-formed unknown key, 400 when no key is sent"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-12T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-17",
+    "notes": "keystand 1.0.18, signed-in profile: get reveals the account's one key; check valid. Revoke not offered by the site (regenerate only)."
+  },
+  "docs": ["https://gnews.io/docs/v4"],
+  "note": "One key per account, shown on the dashboard with no name or id, and no way to delete it: the only controls are 'Generate a new API key' on /account (replaces the key with a new one) and Delete account. No revoke block on purpose; replacing the key is the person's, on https://gnews.io/account.",
   "steps": [
     {
       "type": "customStep",
@@ -34,19 +49,7 @@
       }
     }
   ],
-  "check": {
-    "url": "https://gnews.io/api/v4/search?q=example",
-    "header": "X-Api-Key",
-    "value": "{key}",
-    "note": "Key sent in the X-Api-Key header, never in the URL; 401 on a well-formed unknown key, 400 when no key is sent"
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-12T00:00:00Z",
-  "verified": {
-    "level": "minted",
-    "at": "2026-12-17",
-    "notes": "keystand 1.0.18, signed-in profile: get reveals the account's one key; check valid. Revoke not offered by the site (regenerate only)."
-  },
-  "docs": ["https://gnews.io/docs/v4"],
-  "note": "One key per account, shown on the dashboard with no name or id, and no way to delete it: the only controls are 'Generate a new API key' on /account (replaces the key with a new one) and Delete account. No revoke block on purpose; replacing the key is the person's, on https://gnews.io/account."
+  "signIn": {
+    "sso": ["google"]
+  }
 }

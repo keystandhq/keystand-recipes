@@ -13,6 +13,20 @@
     "/login",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.axiom.co/v1/datasets",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /v1/datasets with Bearer token; 200 on valid, 401 on invalid"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-10T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-15",
+    "notes": "Full lifecycle live on Windows 11 (engine 13): optional new-org steps skipped on an account that has its org, New API token opens /<org>/settings/api-tokens/new, Create token, xaat- token read from the View API token dialog, Done, row pinned at creation (keys-page after picture), check GET /v1/datasets valid, reuse, revoke via the row's Actions menu -> Delete, row gone. A brand-new account: org created by the optional steps, then Axiom's two required survey questions are the human's (once)."
+  },
+  "docs": ["https://axiom.co/docs/integrate/api-tokens"],
   "steps": [
     {
       "type": "change",
@@ -86,11 +100,8 @@
       }
     }
   ],
-  "check": {
-    "url": "https://api.axiom.co/v1/datasets",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "GET /v1/datasets with Bearer token; 200 on valid, 401 on invalid"
+  "signIn": {
+    "sso": ["google"]
   },
   "revoke": {
     "rowText": "{label}",
@@ -106,13 +117,5 @@
       "Delete"
     ],
     "note": "2026-12-10 live: row Delete token button opens confirm dialog. Proven: token revoked, row confirmed gone."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-10T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-15",
-    "notes": "Full lifecycle live on Windows 11 (engine 13): optional new-org steps skipped on an account that has its org, New API token opens /<org>/settings/api-tokens/new, Create token, xaat- token read from the View API token dialog, Done, row pinned at creation (keys-page after picture), check GET /v1/datasets valid, reuse, revoke via the row's Actions menu -> Delete, row gone. A brand-new account: org created by the optional steps, then Axiom's two required survey questions are the human's (once)."
-  },
-  "docs": ["https://axiom.co/docs/integrate/api-tokens"]
+  }
 }

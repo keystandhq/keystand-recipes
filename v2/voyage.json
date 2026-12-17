@@ -15,6 +15,22 @@
     "/create-default-org",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.voyageai.com/v1/embeddings",
+    "method": "POST",
+    "body": "{\"input\":\"a\",\"model\":\"voyage-3.5-lite\"}",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Costs a few tokens of the free allowance; bogus 401."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-05T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-06",
+    "notes": "Full live cycle 2026-12-06 through Keyrack: Google SSO sign-in (two clicks on the account chooser, no password typed), canary ALL steps (the option click pick:last handles the project breadcrumb), mint (pa- key), check valid, match strong (row name + masked display + Never used), revoke end-to-end: the row's icon-only destructive trigger [data-state=closed].text-red-500 opens a confirm dialog (cancel / 'Revoke key' / close) and 'Revoke key' deletes the key; .env and Keychain copies were removed by the revoke. The row buttons have no aria-haspopup and no text, so the engine's row-scoped selector now also walks open shadow roots and refusals list what the row/dialog actually contains (engine fix 2026-12-06). The site-made 'default_abilities' key row is never touched."
+  },
+  "note": " 2026-12-15: sign-in is Voyage's own Auth0 tenant voyageai.us.auth0.com (Continue with Google there); it is in domains so the agent may sign in on it.",
   "steps": [
     {
       "type": "click",
@@ -74,13 +90,8 @@
       }
     }
   ],
-  "check": {
-    "url": "https://api.voyageai.com/v1/embeddings",
-    "method": "POST",
-    "body": "{\"input\":\"a\",\"model\":\"voyage-3.5-lite\"}",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "Costs a few tokens of the free allowance; bogus 401."
+  "signIn": {
+    "sso": ["google"]
   },
   "revoke": {
     "rowButton": null,
@@ -89,13 +100,5 @@
     "nativeConfirm": null,
     "confirmButton": "Revoke key",
     "note": "Row has two icon-only shadcn buttons (both data-state=closed): neutral and text-red-500 (destructive). The red one opens a confirm dialog with buttons cancel / 'Revoke key' / close; 'Revoke key' confirms."
-  },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-05T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-06",
-    "notes": "Full live cycle 2026-12-06 through Keyrack: Google SSO sign-in (two clicks on the account chooser, no password typed), canary ALL steps (the option click pick:last handles the project breadcrumb), mint (pa- key), check valid, match strong (row name + masked display + Never used), revoke end-to-end: the row's icon-only destructive trigger [data-state=closed].text-red-500 opens a confirm dialog (cancel / 'Revoke key' / close) and 'Revoke key' deletes the key; .env and Keychain copies were removed by the revoke. The row buttons have no aria-haspopup and no text, so the engine's row-scoped selector now also walks open shadow roots and refusals list what the row/dialog actually contains (engine fix 2026-12-06). The site-made 'default_abilities' key row is never touched."
-  },
-  "note": " 2026-12-15: sign-in is Voyage's own Auth0 tenant voyageai.us.auth0.com (Continue with Google there); it is in domains so the agent may sign in on it."
+  }
 }

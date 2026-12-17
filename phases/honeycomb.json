@@ -1,0 +1,112 @@
+{
+  "site": "honeycomb",
+  "kind": "browser",
+  "domains": [
+    "honeycomb.io",
+    "ui.honeycomb.io",
+    "api.honeycomb.io"
+  ],
+  "envVar": "HONEYCOMB_API_KEY",
+  "startUrl": "https://ui.honeycomb.io",
+  "keysPage": "https://ui.honeycomb.io",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.honeycomb.io/1/auth",
+    "header": "X-Honeycomb-Team",
+    "value": "{key}",
+    "note": "200 with the key's team and type; 401 on a bogus key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. A delete can take a while to reach the API. Earlier: Google SSO from a new account. Onboarding: 'Create new team' with the site's prefilled name (optional step). Minted and checked valid in the Keystand extension and through Playwright, on separate Chrome profiles. No revoke: rows show only the Key ID, which is the first half of the key, so the row can't be pinned safely; delete by hand."
+  },
+  "docs": [
+    "https://docs.honeycomb.io/api/authentication",
+    "https://docs.honeycomb.io/configure/environments/manage-api-keys"
+  ],
+  "note": "Honeycomb ingest API key. The usable key is ID plus secret joined, which the dialog's Key Secret field shows whole.",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Google sign-up.",
+        "A new account sees 'Create new team' with the site's prefilled name (the optional step)."
+      ],
+      "note": "Source: this recipe's verified note."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Team",
+        "note": "Onboarding, new account: 'Create new team' with the team name already filled in by the site; its one button. Skipped when the account has a team."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Manage Data",
+        "note": "Left navigation; opens Usage, Send Data, Environments, Datasets, Data Pulse. Skip this click if the group is already open"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Environments"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "View API keys",
+        "note": "The first environment's row (a new team has one, 'test')"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Ingest API Key",
+        "note": "Opens the form (no key yet)"
+      },
+      {
+        "action": "fill",
+        "selector": "#input_name",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "selector": ":is([role=\"dialog\"], dialog[open], [aria-modal=\"true\"]) button[type=\"submit\"]",
+        "text": null,
+        "mints": true,
+        "note": "Create: the dialog's own submit button; a looser match finds 'Create Ingest API Key' behind the dialog."
+      },
+      {
+        "action": "readKey",
+        "prefix": "hcaik_",
+        "selector": null,
+        "reveal": {
+          "text": "Toggle Key Secret visibility"
+        },
+        "note": "The dialog shows a 32 char Key ID and a 64 char Key Secret; the secret field is the full key (ID plus secret), the value for X-Honeycomb-Team"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Delete",
+      "confirmType": "{label}",
+      "confirmButton": "Delete",
+      "note": "the row's trash button; the dialog names the key and wants its name typed. Deletes can take a minute to reach the API"
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

@@ -15,6 +15,20 @@
     "accounts.google.com",
     "/login"
   ],
+  "check": {
+    "url": "https://api.upstage.ai/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /v1/models is free (200 on valid, 401 on bogus); chat/document endpoints 403 'suspended due to insufficient credit' on the no-card tier"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Full lifecycle live via get --new: Google SSO (Cognito) with required terms acceptance, recipe minted key, clipboard reveal (copy full key) captured the real 32-char value, GET /v1/models 200 on the key, revoked via row Revoke + dialog Revoke key, row confirmed gone and API flipped to 401. Note: a fresh signup run mints into a second organization (org-… per siteRecord.listUrl), not the Default Organization the first login lands in."
+  },
+  "docs": ["https://console.upstage.ai/docs/getting-started"],
   "steps": [
     {
       "type": "click",
@@ -79,24 +93,13 @@
       }
     }
   ],
-  "check": {
-    "url": "https://api.upstage.ai/v1/models",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "GET /v1/models is free (200 on valid, 401 on bogus); chat/document endpoints 403 'suspended due to insufficient credit' on the no-card tier"
+  "signIn": {
+    "sso": ["google"]
   },
   "revoke": {
     "rowText": "{label} ({last4})",
     "rowButton": "Revoke",
     "confirmButton": "Revoke key",
     "note": "Row 'Revoke' button opens 'Revoke API key' dialog named with the label; 'Revoke key' confirms. Confirmed row removed."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-11T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-17",
-    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Full lifecycle live via get --new: Google SSO (Cognito) with required terms acceptance, recipe minted key, clipboard reveal (copy full key) captured the real 32-char value, GET /v1/models 200 on the key, revoked via row Revoke + dialog Revoke key, row confirmed gone and API flipped to 401. Note: a fresh signup run mints into a second organization (org-… per siteRecord.listUrl), not the Default Organization the first login lands in."
-  },
-  "docs": ["https://console.upstage.ai/docs/getting-started"]
+  }
 }

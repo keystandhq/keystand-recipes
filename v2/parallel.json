@@ -30,6 +30,15 @@
   "steps": [
     {
       "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Skip",
+        "optional": true,
+        "note": "A new account's /welcome page (Muse recording 2026-12-16). Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
       "selectors": [
         ["aria/CREATE NEW API KEY"],
         ["text/CREATE NEW API KEY"]
@@ -79,6 +88,9 @@
       }
     }
   ],
+  "signIn": {
+    "sso": ["google"]
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButton": "OPEN MENU",

@@ -1,0 +1,92 @@
+{
+  "site": "weatherapi",
+  "domains": [
+    "weatherapi.com",
+    "www.weatherapi.com",
+    "api.weatherapi.com"
+  ],
+  "envVar": "WEATHERAPI_KEY",
+  "startUrl": "https://www.weatherapi.com/my/",
+  "keysPage": "https://www.weatherapi.com/my/",
+  "loginPatterns": [
+    "/signup",
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.weatherapi.com/v1/current.json?q=London",
+    "header": "key",
+    "value": "{key}",
+    "method": "GET",
+    "note": "GET current.json with the key in the `key` header (not the query string: URLs end up in logs); 200 on valid, 2006 error (HTTP 401) on invalid; a request with no key gets 1002"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-10T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. The revoke looks for the row in the keys table only; the activity log under it names deleted keys. Earlier: Re-proven 2026-12-15 on Windows 11 (installed build, Credential Manager + .env), existing account signed in with Google: key made in 17 s (30 hex, WeatherAPI answers 200), reused in 1 s, revoked (native confirm matched by its text, row gone, both copies deleted). The 2026-12-10 recipe no longer worked: its name selector was case-sensitive and also matched the chat widget, readKey's selector read the first row (Main), the row text '{label} ({last4})' is not shown, and its row button used Playwright syntax. Free plan: 5 keys per account; the add form hides at 5."
+  },
+  "expiry": {
+    "days": 3650,
+    "note": "Free plan keys don't expire"
+  },
+  "docs": [
+    "https://www.weatherapi.com/docs/"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "weatherapi.com/signup: 'Sign up with Google'.",
+        "Google's account chooser and, on a first visit, the basic-identity consent: the sign-in routine presses the profile's own account (not recipe steps).",
+        "Lands on /my/ with a survey: 'Something else'."
+      ],
+      "note": "Source: Muse recording of 2026-12-16; not replayed as this recipe yet."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "textRe": "Something else",
+        "note": "A new account's survey on /my/ (Muse recording 2026-12-16). Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "fill",
+        "selector": "#apikeys-newtitle",
+        "value": "{label}",
+        "note": "2026-12-15: the API keys card has the name box (placeholder 'Name, e.g. Mobile app') inline beside the Add API key button. Not input[placeholder*='name']: that misses the capital N and would match the Olark chat's 'Enter your name...' box. The form (#apikeys-add) is hidden once the account has its plan's maximum keys ('5 of 5 keys used.' on Free): then nothing can be made until a key is deleted."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Add API key",
+        "mints": true,
+        "note": "2026-12-15: this button creates the key at once (an empty name makes 'API Key N'); there is no separate Create button any more."
+      },
+      {
+        "action": "readKey",
+        "prefix": null,
+        "selector": "#apikeys-table tbody tr:last-child code.ak-key",
+        "note": "A new key is appended as the LAST row; its key is the row's code.ak-key (30 hex). readKey's selector reads only the first match, so it must name the last row (the first is the account's Main key, in the before-picture)."
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Delete",
+      "rowButtonSelector": "button[onclick^='akDelete']",
+      "nativeConfirm": "Delete this API key?",
+      "note": "2026-12-10 live: Delete button triggers a native JS confirm() dialog. Engine auto-answers OK via CDP Page.handleJavaScriptDialog (debugger attach + Page.enable before click). Proven: key deleted, row confirmed gone. 2026-12-15: rows show the key's name and the whole key in separate cells, never '(last4)': the row is found by our label alone (Keystand's labels name one row; several or none = refused). Delete opens a native confirm('Delete this API key? Apps using it will stop working within a few minutes.'); there is no in-page dialog. The row button is the row's own button[onclick^='akDelete'] (the old \"button:has-text('Delete')\" is Playwright syntax, not CSS, and matched nothing).",
+      "listSelector": "#apikeys-table"
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

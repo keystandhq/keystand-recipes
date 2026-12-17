@@ -1,0 +1,110 @@
+{
+  "site": "axiom",
+  "domains": [
+    "axiom.co",
+    "app.axiom.co",
+    "api.axiom.co"
+  ],
+  "envVar": "AXIOM_API_TOKEN",
+  "startUrl": "https://app.axiom.co/settings/api-tokens",
+  "keysPage": "https://app.axiom.co/settings/api-tokens",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.axiom.co/v1/datasets",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /v1/datasets with Bearer token; 200 on valid, 401 on invalid"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-10T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-15",
+    "notes": "Full lifecycle live on Windows 11 (engine 13): optional new-org steps skipped on an account that has its org, New API token opens /<org>/settings/api-tokens/new, Create token, xaat- token read from the View API token dialog, Done, row pinned at creation (keys-page after picture), check GET /v1/datasets valid, reuse, revoke via the row's Actions menu -> Delete, row gone. A brand-new account: org created by the optional steps, then Axiom's two required survey questions are the human's (once)."
+  },
+  "docs": [
+    "https://axiom.co/docs/integrate/api-tokens"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "auth.axiom.co: 'Continue with Google'.",
+        "app.axiom.co: a new-organization form (name), then 'Create org' (the two optional onboarding steps).",
+        "/<org>/onboarding: a survey (a role choice), closed with 'Close'. Then Settings for the tokens."
+      ],
+      "note": "Source: Muse recording of 2026-12-16; not replayed as this recipe yet."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "fill",
+        "selector": "form:has(input[name='edgeDeployment']) input[name='name']",
+        "value": "Personal",
+        "note": "a new account's 'Start here: New organization' form (name + edge deployment); skipped once the org exists"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create org",
+        "note": "then Axiom asks two required survey questions (role, company size) on /<org>/onboarding: the human's, once"
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "New API token",
+        "note": "opens the full page /<org>/settings/api-tokens/new (not a dialog since 2026-12)"
+      },
+      {
+        "action": "fill",
+        "selector": "form input[name='name']",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create token",
+        "mints": true,
+        "note": "the page header's Create token (Basic permissions: ingest only, the default)"
+      },
+      {
+        "action": "readKey",
+        "prefix": "xaat-",
+        "selector": null,
+        "note": "tokens start xaat- (hyphen) since 2026-12; shown in the 'View API token' dialog"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "closes the dialog and returns to the list, where the new row is pinned at creation"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": null,
+      "rowButtonSelector": "button[aria-label^='Actions for']",
+      "menuItem": [
+        "Delete token",
+        "Delete"
+      ],
+      "nativeConfirm": null,
+      "confirmButton": [
+        "Delete token",
+        "Delete"
+      ],
+      "note": "2026-12-10 live: row Delete token button opens confirm dialog. Proven: token revoked, row confirmed gone."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

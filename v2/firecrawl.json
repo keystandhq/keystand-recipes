@@ -14,6 +14,20 @@
     "/auth",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.firecrawl.dev/v2/team/credit-usage",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "free; bogus 401"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-05T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-05",
+    "notes": "needs human / partial 2026-12-05: Google sign-in worked (account existed; onboarding terms agreed, marketing opt-in left off). Create > input[name=api-key-name] > Create key makes the key (list does not refresh until reload), but the key is shown masked (fc-xxxxx...tail) until 'Show API key' is clicked, and recipes cannot click between the mint and readKey, so Keyrack never captured it. Three test keys were made while mapping and all revoked by hand (Actions for <name> > Revoke > 'Revoke key'); nothing left on site; the site-made Default key untouched. Expiry select ('Never') did not open via synthetic click, so keys were non-expiring. | Engine 7 live run 2026-12-05 FAILED at readKey.reveal (kind reveal-failed: 'Couldn't click the reveal control'); the key was created with 'Expires: Never' and removed via rowText row click (Actions > Revoke > Revoke key). Level unchanged. | Engine 7 round 2 (2026-12-05): full automated cycle. The create form and the 'Your API key is ready' panel are one role-less position:fixed overlay; the mint box is now the nearest fixed ancestor of the create button, so revealKey finds 'Show API key' (eye in the MCP install snippet) there and readKey reads fc- from it. Check valid; match strong (mask+label); revoke ok, row gone; site Default key untouched."
+  },
+  "note": "Do NOT delete a test account here to retest: after deleting a Firecrawl account, it cannot be created again (reported by the maintainer 2026-12-16).",
   "steps": [
     {
       "type": "click",
@@ -54,11 +68,8 @@
       }
     }
   ],
-  "check": {
-    "url": "https://api.firecrawl.dev/v2/team/credit-usage",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "free; bogus 401"
+  "signIn": {
+    "sso": ["google"]
   },
   "revoke": {
     "rowButton": "Actions for",
@@ -66,13 +77,5 @@
     "nativeConfirm": null,
     "confirmButton": "Revoke key",
     "note": "Row icon button 'Actions for <name>' > menu Revoke > dialog 'Revoke API key?' naming the key > 'Revoke key'. Rows show fc- + bullets + last 4."
-  },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-05T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-05",
-    "notes": "needs human / partial 2026-12-05: Google sign-in worked (account existed; onboarding terms agreed, marketing opt-in left off). Create > input[name=api-key-name] > Create key makes the key (list does not refresh until reload), but the key is shown masked (fc-xxxxx...tail) until 'Show API key' is clicked, and recipes cannot click between the mint and readKey, so Keyrack never captured it. Three test keys were made while mapping and all revoked by hand (Actions for <name> > Revoke > 'Revoke key'); nothing left on site; the site-made Default key untouched. Expiry select ('Never') did not open via synthetic click, so keys were non-expiring. | Engine 7 live run 2026-12-05 FAILED at readKey.reveal (kind reveal-failed: 'Couldn't click the reveal control'); the key was created with 'Expires: Never' and removed via rowText row click (Actions > Revoke > Revoke key). Level unchanged. | Engine 7 round 2 (2026-12-05): full automated cycle. The create form and the 'Your API key is ready' panel are one role-less position:fixed overlay; the mint box is now the nearest fixed ancestor of the create button, so revealKey finds 'Show API key' (eye in the MCP install snippet) there and readKey reads fc- from it. Check valid; match strong (mask+label); revoke ok, row gone; site Default key untouched."
-  },
-  "note": "Do NOT delete a test account here to retest: after deleting a Firecrawl account, it cannot be created again (reported by the maintainer 2026-12-16)."
+  }
 }

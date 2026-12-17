@@ -14,6 +14,22 @@
     "accounts.google.com",
     "github.com/login"
   ],
+  "check": {
+    "url": "https://console.neon.tech/api/v2/users/me",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /api/v2/users/me: 200 valid, 401 invalid. Not /projects: an organization account answers it 400 'org_id is required' even for a good key (2026-12-15)."
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-11T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-11",
+    "notes": "Full lifecycle live: Google SSO on console.neon.tech, navigated to Account settings > Personal API keys, created key with napi_ prefix, delivered to Keychain and .env, verified check against console.neon.tech/api/v2/projects, revoked via menu > Revoke key > confirm Revoke, row confirmed removed."
+  },
+  "docs": [
+    "https://neon.tech/docs/reference/api-reference"
+  ],
   "steps": [
     {
       "action": "click",
@@ -41,11 +57,10 @@
       "note": "Extracts napi_ token from dialog"
     }
   ],
-  "check": {
-    "url": "https://console.neon.tech/api/v2/users/me",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "GET /api/v2/users/me: 200 valid, 401 invalid. Not /projects: an organization account answers it 400 'org_id is required' even for a good key (2026-12-15)."
+  "signIn": {
+    "sso": [
+      "google"
+    ]
   },
   "revoke": {
     "rowText": "{label}",
@@ -55,15 +70,5 @@
     "nativeConfirm": null,
     "confirmButton": "Revoke",
     "note": "Row button 'Actions for api key <label>' opens menu -> 'Revoke key' -> confirm modal -> button 'Revoke'. Row confirmed removed. 2026-12-15: the Personal API keys list shows the key's name, created and last-used dates, never a masked key: the row is found by our label alone."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-11T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live: Google SSO on console.neon.tech, navigated to Account settings > Personal API keys, created key with napi_ prefix, delivered to Keychain and .env, verified check against console.neon.tech/api/v2/projects, revoked via menu > Revoke key > confirm Revoke, row confirmed removed."
-  },
-  "docs": [
-    "https://neon.tech/docs/reference/api-reference"
-  ]
+  }
 }

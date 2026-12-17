@@ -1,0 +1,78 @@
+{
+  "check": {
+    "header": "Authorization",
+    "url": "https://api.netlify.com/api/v1/user",
+    "value": "Bearer {key}"
+  },
+  "domains": [
+    "netlify.com",
+    "app.netlify.com",
+    "api.netlify.com"
+  ],
+  "envVar": "NETLIFY_AUTH_TOKEN",
+  "expiry": {
+    "days": 7
+  },
+  "keysPage": "https://app.netlify.com/user/applications",
+  "learnedAt": "2026-12-08T00:00:00Z",
+  "learnedBy": "maintainer",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "site": "netlify",
+  "startUrl": "https://app.netlify.com/user/applications",
+  "verified": {
+    "at": "2026-12-17",
+    "level": "lifecycle"
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "Google sign-up, with Google's first-time consent.",
+        "A new account is held on app.netlify.com/signup-questions, a questionnaire. The way through it is not recorded."
+      ],
+      "note": "Source: Muse recording of 2026-12-16 (stopped on the questionnaire) and Playwright runs of 2026-12-16/17 on first-time emails, which did not reach the keys."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "New access token"
+      },
+      {
+        "action": "fill",
+        "selector": "input[name='description'], input[name='token'], [role='dialog'] input",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "mints": true,
+        "selector": null,
+        "text": "Generate token"
+      },
+      {
+        "action": "readKey",
+        "prefix": "nfp_",
+        "selector": null
+      }
+    ],
+    "revoke": {
+      "confirmButton": "Delete",
+      "menuItem": "Delete personal token",
+      "nativeConfirm": null,
+      "rowButton": "Open menu",
+      "rowButtonSelector": "button[aria-label*='Open menu']",
+      "rowText": "{label}"
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

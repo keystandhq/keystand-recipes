@@ -16,10 +16,43 @@
     "accounts.google.com",
     "/login"
   ],
-  "signIn": {
-    "sso": ["google"]
+  "expiry": {
+    "days": 30
   },
+  "check": {
+    "url": "https://api.cloud.llamaindex.ai/api/v1/projects",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "200 with the key's projects; 401 on a bogus key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-15T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Later runs the same night ended needs_human at the revoke twice. Earlier: Google SSO, basic consent. Minted live through the recipe (30 days), key read, check valid (api.cloud.llamaindex.ai/api/v1/projects). No revoke: the keys page address holds the organization id, so Keystand cannot open it for a revoke; the row has a 'Revoke API key' button, delete by hand."
+  },
+  "docs": ["https://developers.llamaindex.ai/python/cloud/general/api_key/"],
+  "note": "LlamaCloud project API key, 30 days.",
   "steps": [
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Close",
+        "optional": true,
+        "note": "A new account's first landing on cloud.llamaindex.ai (Muse recording 2026-12-16): the first dialog. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Not now",
+        "optional": true,
+        "note": "A new account's first landing on cloud.llamaindex.ai (Muse recording 2026-12-16): the second dialog. Skipped when this screen is not there."
+      }
+    },
     {
       "type": "click",
       "selectors": [
@@ -87,24 +120,9 @@
       }
     }
   ],
-  "expiry": {
-    "days": 30
+  "signIn": {
+    "sso": ["google"]
   },
-  "check": {
-    "url": "https://api.cloud.llamaindex.ai/api/v1/projects",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "200 with the key's projects; 401 on a bogus key"
-  },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-15T00:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-17",
-    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Later runs the same night ended needs_human at the revoke twice. Earlier: Google SSO, basic consent. Minted live through the recipe (30 days), key read, check valid (api.cloud.llamaindex.ai/api/v1/projects). No revoke: the keys page address holds the organization id, so Keystand cannot open it for a revoke; the row has a 'Revoke API key' button, delete by hand."
-  },
-  "docs": ["https://developers.llamaindex.ai/python/cloud/general/api_key/"],
-  "note": "LlamaCloud project API key, 30 days.",
   "revoke": {
     "openVia": "API Keys",
     "rowText": "{label}",

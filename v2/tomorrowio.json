@@ -15,6 +15,21 @@
     "/signup",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.tomorrow.io/v4/timelines?location=40.7,-74.0&fields=temperature",
+    "header": "apikey",
+    "value": "{key}",
+    "note": "Static URL (the check template never substitutes {key} into the URL): the key rides in the apikey header; 401 on bogus, 200 with a valid one. fields is required or the endpoint 400s before auth. The apikey query param works too but is unusable here"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-14T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-14",
+    "notes": "Google SSO signup live (account auto-created on first OAuth). The keys page's one row keeps the key in a disabled password-type input named api-key; readKey.existing reads its value; the check (GET /v4/timelines, apikey) proved the delivered key live. No revoke section: the row shows no delete control (an eye/copy pair and an on/off toggle only)."
+  },
+  "docs": ["https://docs.tomorrow.io/"],
+  "note": "One key per account. get never creates: the run signs in with Google SSO if needed, lands on home, clicks 'Manage API Keys' and reads the key row's masked input. The home page's 'Your API Key: <key>' button copies the key to the clipboard and is never clicked by a run.",
   "steps": [
     {
       "type": "navigate",
@@ -47,19 +62,7 @@
       }
     }
   ],
-  "check": {
-    "url": "https://api.tomorrow.io/v4/timelines?location=40.7,-74.0&fields=temperature",
-    "header": "apikey",
-    "value": "{key}",
-    "note": "Static URL (the check template never substitutes {key} into the URL): the key rides in the apikey header; 401 on bogus, 200 with a valid one. fields is required or the endpoint 400s before auth. The apikey query param works too but is unusable here"
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-14T00:00:00Z",
-  "verified": {
-    "level": "minted",
-    "at": "2026-12-14",
-    "notes": "Google SSO signup live (account auto-created on first OAuth). The keys page's one row keeps the key in a disabled password-type input named api-key; readKey.existing reads its value; the check (GET /v4/timelines, apikey) proved the delivered key live. No revoke section: the row shows no delete control (an eye/copy pair and an on/off toggle only)."
-  },
-  "docs": ["https://docs.tomorrow.io/"],
-  "note": "One key per account. get never creates: the run signs in with Google SSO if needed, lands on home, clicks 'Manage API Keys' and reads the key row's masked input. The home page's 'Your API Key: <key>' button copies the key to the clipboard and is never clicked by a run."
+  "signIn": {
+    "sso": ["google"]
+  }
 }

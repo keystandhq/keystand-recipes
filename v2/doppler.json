@@ -17,7 +17,72 @@
     "/auth",
     "accounts.google.com"
   ],
+  "check": {
+    "url": "https://api.doppler.com/v3/me",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "returns the token's own metadata; a bogus token returned 401 via curl"
+  },
+  "note": "Doppler allows one personal token per user per workplace: once it exists the page shows only a Roll button on its row (no create, no delete), and Roll replaces the value in place. So a second mint is not possible from this flow, and revoke is not covered (no delete control on the row). A first sign-in creates a workplace (name, free Developer plan, a short survey) before the dashboard opens.",
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-07T01:10:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-07",
+    "notes": "Personal token made live 2026-12-07 and read through the copy icon into the stores; check valid. Revoke not taught."
+  },
+  "docs": [
+    "https://docs.doppler.com/reference/auth-me",
+    "https://docs.doppler.com/reference/api"
+  ],
   "steps": [
+    {
+      "type": "change",
+      "selectors": [
+        ["input[placeholder=\"Workplace name\"]"]
+      ],
+      "value": "My Workplace",
+      "keystand": {
+        "optional": true,
+        "note": "dashboard.doppler.com/workplace/create, a new account's first screen (Muse recording 2026-12-16): the name. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Next",
+        "optional": true,
+        "note": "dashboard.doppler.com/workplace/create, a new account's first screen (Muse recording 2026-12-16): the next page. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Start for Free",
+        "optional": true,
+        "note": "dashboard.doppler.com/workplace/create, a new account's first screen (Muse recording 2026-12-16): the free plan. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Google/search engine",
+        "optional": true,
+        "note": "dashboard.doppler.com/workplace/create, a new account's first screen (Muse recording 2026-12-16): the survey answer. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Finish Set Up",
+        "optional": true,
+        "note": "dashboard.doppler.com/workplace/create, a new account's first screen (Muse recording 2026-12-16): finish. Skipped when this screen is not there."
+      }
+    },
     {
       "type": "click",
       "selectors": [
@@ -68,22 +133,7 @@
       }
     }
   ],
-  "check": {
-    "url": "https://api.doppler.com/v3/me",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "returns the token's own metadata; a bogus token returned 401 via curl"
-  },
-  "note": "Doppler allows one personal token per user per workplace: once it exists the page shows only a Roll button on its row (no create, no delete), and Roll replaces the value in place. So a second mint is not possible from this flow, and revoke is not covered (no delete control on the row). A first sign-in creates a workplace (name, free Developer plan, a short survey) before the dashboard opens.",
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-07T01:10:00Z",
-  "verified": {
-    "level": "minted",
-    "at": "2026-12-07",
-    "notes": "Personal token made live 2026-12-07 and read through the copy icon into the stores; check valid. Revoke not taught."
-  },
-  "docs": [
-    "https://docs.doppler.com/reference/auth-me",
-    "https://docs.doppler.com/reference/api"
-  ]
+  "signIn": {
+    "sso": ["google"]
+  }
 }

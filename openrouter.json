@@ -16,7 +16,30 @@
     "accounts.google.com",
     "/sign-in"
   ],
+  "check": {
+    "url": "https://openrouter.ai/api/v1/key",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "bogus key returned 401 via curl; free, shows key metadata"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-03T07:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-04",
+    "notes": "Full lifecycle run live 2026-12-04 through Keyrack: minted with 90 days / $50, key read from the create response (screen masks it), check valid; matched by label + last 3 key chars; revoked via Row actions > Delete > Delete; row gone. /settings/keys redirects to /workspaces/default/keys."
+  },
+  "docs": [
+    "https://openrouter.ai/docs/api-reference/authentication"
+  ],
   "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "textRe": "Dismiss",
+      "note": "A notice over a new account's keys page (Muse recording 2026-12-16). Skipped when this screen is not there.",
+      "optional": true
+    },
     {
       "action": "click",
       "selector": null,
@@ -62,11 +85,10 @@
       "prefix": "sk-or-v1-"
     }
   ],
-  "check": {
-    "url": "https://openrouter.ai/api/v1/key",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "bogus key returned 401 via curl; free, shows key metadata"
+  "signIn": {
+    "sso": [
+      "google"
+    ]
   },
   "revoke": {
     "rowButton": "Row actions",
@@ -75,15 +97,5 @@
     "nativeConfirm": null,
     "confirmButton": "Delete",
     "note": "Rows show no masked key: 'Name(abc)' where abc = the LAST 3 characters of the full key, so the row is found by our label + last 3 (rowText). Per-row kebab 'Row actions'; its menu (Delete) and the confirm dialog are not verified yet. Not clicked."
-  },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-03T07:00:00Z",
-  "verified": {
-    "level": "key",
-    "at": "2026-12-04",
-    "notes": "Full lifecycle run live 2026-12-04 through Keyrack: minted with 90 days / $50, key read from the create response (screen masks it), check valid; matched by label + last 3 key chars; revoked via Row actions > Delete > Delete; row gone. /settings/keys redirects to /workspaces/default/keys."
-  },
-  "docs": [
-    "https://openrouter.ai/docs/api-reference/authentication"
-  ]
+  }
 }
