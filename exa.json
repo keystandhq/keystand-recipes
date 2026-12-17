@@ -12,33 +12,6 @@
     "auth.exa.ai",
     "accounts.google.com"
   ],
-  "steps": [
-    {
-      "action": "click",
-      "selector": null,
-      "text": "Create Key"
-    },
-    {
-      "action": "fill",
-      "selector": "input[placeholder=\"Project name\"]",
-      "value": "{label}"
-    },
-    {
-      "action": "click",
-      "selector": null,
-      "text": "Create a Key",
-      "mints": true
-    },
-    {
-      "action": "readKey",
-      "prefix": "",
-      "selector": null,
-      "reveal": {
-        "text": "Show API key"
-      },
-      "note": "The new key is masked until 'Show API key' is clicked inside the created-key dialog (readKey.reveal, engine 7)."
-    }
-  ],
   "check": {
     "url": "https://api.exa.ai/search",
     "header": "x-api-key",
@@ -47,13 +20,6 @@
     "body": "{\"query\":\"a\",\"numResults\":1}",
     "note": "No free endpoint known; /search with numResults=1 costs a tiny amount of the free credit; bogus 401."
   },
-  "revoke": {
-    "rowButton": "Actions for",
-    "menuItem": "Delete",
-    "nativeConfirm": null,
-    "confirmButton": "Delete key",
-    "note": "Row icon button 'Actions for <name>' > menu Edit/Rotate/Delete > dialog 'Delete API key?' naming the key and date > 'Delete key'. Rows show 6 head chars + asterisks."
-  },
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
@@ -61,10 +27,54 @@
     "at": "2026-12-05",
     "notes": "needs human / partial 2026-12-05: Google sign-in created the account (onboarding skipped); Create Key > input[placeholder='Project name'] > 'Create a Key' makes a key, but the success dialog shows it masked until 'Show API key' is clicked, which a recipe cannot do between mint and readKey, so Keyrack never captured it (two test keys made during mapping, both deleted by hand: nothing left on site; the site-made 'default' key untouched). Check endpoint /search (POST) costs a little free credit; bogus 401. | Engine 7 live run 2026-12-05 FAILED at readKey.reveal (kind reveal-failed); the key was created and removed via rowText row click (Actions > Delete > Delete key). Level unchanged. | Engine 7 round 2 (2026-12-05): full automated cycle. 'Show API key' in the created dialog reveals a lowercase UUID; patterns/exa.json raised to docs confidence (shape observed live) so the prefixless readKey has a format. Check valid; revoke ok via Actions > Delete > Delete key; site default key untouched."
   },
+  "note": " 2026-12-15: auth.exa.ai offers Continue with Google (and email); without signIn.sso the agent tried the email route, whose button stays disabled.",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create Key",
+      "note": "opens the create form (dashboard.exa.ai)"
+    },
+    {
+      "action": "fill",
+      "selector": "[placeholder=\"Project name\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create a Key",
+      "mints": true,
+      "note": "the create click (dashboard.exa.ai)"
+    },
+    {
+      "action": "readKey",
+      "selector": "[role=\"dialog\"] button:has(+ button[aria-label=\"Hide API key\"]) span",
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button",
+      "reveal": {
+        "text": "Show API key"
+      },
+      "prefix": "exa_"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
   "signIn": {
     "sso": [
       "google"
     ]
   },
-  "note": " 2026-12-15: auth.exa.ai offers Continue with Google (and email); without signIn.sso the agent tried the email route, whose button stays disabled."
+  "revoke": {
+    "rowButton": "Actions for",
+    "menuItem": "Delete",
+    "nativeConfirm": null,
+    "confirmButton": "Delete key",
+    "note": "from the recording: button \"Actions for ks-muse-6046\", then button \"Delete key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet).",
+    "rowText": "{label}"
+  }
 }
