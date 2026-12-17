@@ -21,6 +21,17 @@
     {
       "action": "click",
       "selector": null,
+      "text": "Finish and start chatting",
+      "optional": true,
+      "note": "New account: /oauth/finish, one more step with an optional invite code left empty"
+    },
+    {
+      "action": "goto",
+      "url": "https://tokenharbor.ai/dashboard/api-keys"
+    },
+    {
+      "action": "click",
+      "selector": null,
       "text": "+ New key",
       "note": "Expands the inline new-key form (Label + spend limits)"
     },
@@ -47,18 +58,15 @@
   "revoke": {
     "rowText": "{label} ({last4})",
     "rowButton": "Revoke",
-    "rowButtonSelector": "button",
-    "menuItem": null,
-    "nativeConfirm": null,
     "confirmButton": "Revoke key",
     "note": "Card Revoke opens 'Revoke this key?' dialog; 'Revoke key' confirms. Confirmed removed."
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "minted",
-    "at": "2026-12-11",
-    "notes": "Mint + revoke verified live earlier (Google SSO, thk_live_ key, card Revoke > 'Revoke this key?'). Check endpoint found 2026-12-15: GET tokenharbor.ai/v1/models answers 401 without or with a bogus key (OpenAI-compatible API; api.tokenharbor.ai never resolved). The mint replay now stops after the create click with no key read (the recipe's sign-up steps were dropped; the page may have changed), so the lifecycle is not re-proven."
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Over two Playwright runs on an account Keystand had signed up: finish step, key made, check valid, key revoked (401 after). The site sometimes wants a fresh sign-in before it makes a key. Earlier: Mint + revoke verified live earlier (Google SSO, thk_live_ key, card Revoke > 'Revoke this key?'). Check endpoint found 2026-12-15: GET tokenharbor.ai/v1/models answers 401 without or with a bogus key (OpenAI-compatible API; api.tokenharbor.ai never resolved). The mint replay now stops after the create click with no key read (the recipe's sign-up steps were dropped; the page may have changed), so the lifecycle is not re-proven."
   },
   "docs": [
     "https://tokenharbor.ai/docs"

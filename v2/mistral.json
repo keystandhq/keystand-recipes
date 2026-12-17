@@ -71,19 +71,16 @@
     "note": "free; bogus 401"
   },
   "revoke": {
-    "rowButton": null,
-    "rowButtonSelector": "button:nth-of-type(2)",
-    "menuItem": null,
-    "nativeConfirm": null,
-    "confirmButton": "Delete",
-    "note": "Row has two icon-only buttons: rotate (1st) and trash (2nd, picked by nth-of-type(2)). Dialog 'Delete API Key' does not name the key; button 'Delete'. Rows show **...last4."
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:last-of-type",
+    "confirmButton": "Delete"
   },
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
     "level": "key",
     "at": "2026-12-05",
-    "notes": "Full lifecycle run live 2026-12-05 through Keyrack: Google sign-in created the account (terms accepted via 'Accept and continue'); New key > name > native select expiration 30 days (row shows expiry in 1 month) > dialog New key; mstrl_ key read from screen; check /v1/models valid (bogus 401); matched strong by mask+label (**...last4); revoked via row trash icon (second icon button) > dialog 'Delete' (does not name the key); row gone, Keyrack deleted the keychain copy. | Engine 7 live re-run 2026-12-05: full automated cycle; row showed 'in 1 month' (30 days applied); check valid; match strong; revoke ok."
+    "notes": "2026-12-17: Only the revoke changes here. The passing run's create steps set no expiration and are left out; the published 30-day expiry stays. Earlier: Full lifecycle run live 2026-12-05 through Keyrack: Google sign-in created the account (terms accepted via 'Accept and continue'); New key > name > native select expiration 30 days (row shows expiry in 1 month) > dialog New key; mstrl_ key read from screen; check /v1/models valid (bogus 401); matched strong by mask+label (**...last4); revoked via row trash icon (second icon button) > dialog 'Delete' (does not name the key); row gone, Keyrack deleted the keychain copy. | Engine 7 live re-run 2026-12-05: full automated cycle; row showed 'in 1 month' (30 days applied); check valid; match strong; revoke ok."
   },
   "expiry": {
     "days": 30,

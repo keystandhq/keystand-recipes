@@ -26,8 +26,8 @@
   "learnedAt": "2026-12-08T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-08",
-    "notes": "Live: get --new minted a key (read as an id:secret pair), then revoke removed exactly that row (textId pin); row absent after reload; store copies deleted. The page caches its list, so the engine reloads once to verify."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Live: get --new minted a key (read as an id:secret pair), then revoke removed exactly that row (textId pin); row absent after reload; store copies deleted. The page caches its list, so the engine reloads once to verify."
   },
   "steps": [
     {
@@ -68,9 +68,12 @@
       "parameters": {
         "prefix": null,
         "selectors": [
-          ["[role='dialog'] pre"]
+          ["[role='dialog'] section:first-of-type span"]
         ],
-        "note": "The full key (id:secret) is the one <pre> in the 'API key created' dialog. The page behind shows the key's id, so the whole page has two key-like strings."
+        "reveal": {
+          "selector": "[role='dialog'] section:first-of-type button:first-of-type"
+        },
+        "note": "2026-12-17: the 'Your API key is ready' dialog shows the id:secret key masked in its first section, with an eye button before Copy; its only <pre> is now an MCP command."
       }
     },
     {
@@ -85,6 +88,7 @@
     "rowButton": "Actions",
     "menuItem": "Revoke key",
     "confirmButton": "Revoke key",
-    "note": "Live 2026-12-08: row Actions > Revoke key > confirm Revoke key. The row is pinned at creation by the 8-character id shown as text plus our key name (textId) and is absent from a fresh load afterwards."
+    "note": "Live 2026-12-08: row Actions > Revoke key > confirm Revoke key. The row is pinned at creation by the 8-character id shown as text plus our key name (textId) and is absent from a fresh load afterwards.",
+    "rowText": "{label}"
   }
 }

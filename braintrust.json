@@ -15,28 +15,65 @@
   ],
   "steps": [
     {
-      "action": "click",
-      "selector": null,
-      "text": "API key",
-      "note": "opens the 'Create new API key' dialog (name and an expiration, default 1 year)"
+      "action": "goto",
+      "url": "https://www.braintrust.dev/app",
+      "note": "a new account is asked for an organization here before it has a keys page"
     },
     {
       "action": "fill",
-      "selector": "input[placeholder=\"Enter API key name\"]",
+      "selector": "#org_name",
       "value": "{label}",
-      "note": "key name field in the dialog"
+      "optional": true,
+      "note": "Create your organization, only on a new account"
+    },
+    {
+      "action": "click",
+      "selector": "form:has(#org_name) button",
+      "optional": true,
+      "note": "the form's one button, Create"
+    },
+    {
+      "action": "fill",
+      "selector": "#project_name",
+      "value": "keystand",
+      "optional": true,
+      "note": "then a first project, only on a new account (not the key label: the project name stays on every page, and a revoke looks for the label)"
+    },
+    {
+      "action": "click",
+      "selector": "form:has(#project_name) button",
+      "optional": true
+    },
+    {
+      "action": "goto",
+      "url": "https://www.braintrust.dev/app/settings?subroute=api-keys"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "expect": "#apiKeyName",
+      "textRe": "^(\\+ ?)?API key$"
+    },
+    {
+      "action": "fill",
+      "selector": "#apiKeyName",
+      "value": "{label}"
     },
     {
       "action": "click",
       "selector": null,
       "text": "Create",
-      "mints": true,
-      "note": "mints; an 'API key created' alert dialog shows the key once with a Copy token button"
+      "mints": true
     },
     {
       "action": "readKey",
       "prefix": "sk-",
       "selector": null
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
     }
   ],
   "check": {
@@ -47,21 +84,18 @@
     "note": "lists the org's projects; a bogus key returns 401 (seen via curl)"
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Delete [KEY]",
-    "rowButtonSelector": "button[title*='Delete']",
-    "menuItem": null,
-    "nativeConfirm": null,
+    "rowText": "{label}",
+    "rowButton": "Delete",
     "confirmButton": "Delete",
-    "note": "2026-12-09 live: row has 'Delete [KEY]' button; confirm dialog 'Delete API key' with 'Delete' button. Proven: key revoked, row confirmed gone."
+    "note": "row button is named Delete <key name>; its dialog has one Delete"
   },
   "note": "Google SSO sign-up lands on a legal-consent checkbox page, then 'Create your organization' (name, region; the Create button needs a second click after the fill) and the org's key page lives under /app/<org>/settings/api-keys, so the generic settings URL may show 'Select an organization'. Keys carry an expiration (1 year default).",
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-07T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-09",
-    "notes": "Full lifecycle live: Google SSO, org created, minted sk- token (shown once in alertdialog), delivered, revoked via row Delete button with confirm dialog, row confirmed gone."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. The new-account organization and project steps are optional. One step (opening the create form) was rewritten from a Playwright selector to textRe after the run and has not been re-run. Earlier: Full lifecycle live: Google SSO, org created, minted sk- token (shown once in alertdialog), delivered, revoked via row Delete button with confirm dialog, row confirmed gone."
   },
   "docs": [
     "https://www.braintrust.dev/docs/guides/access-control"

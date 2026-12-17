@@ -18,6 +18,13 @@
     {
       "action": "click",
       "selector": null,
+      "text": "Skip →",
+      "optional": true,
+      "note": "a new account's How would you like to start? card covers the page"
+    },
+    {
+      "action": "click",
+      "selector": null,
       "text": "Create new key",
       "note": "Opens the Create API key dialog First login shows a required terms form: click 'Accept all' then 'Complete signup'. A fresh-signup run lands in a second organization (see siteRecord.listUrl) - the Default Organization page will not show the new key."
     },
@@ -33,6 +40,11 @@
       "text": "Create",
       "mints": true,
       "note": "Creates the key; the full value is never shown in the page - only a masked up_****XXXX cell with a 'Copy full key' button in the new row 2026-12-15: the old selector used Playwright's :has-text, which is not CSS; the engine fell back to the step's text."
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
     },
     {
       "action": "readKey",
@@ -53,9 +65,6 @@
   "revoke": {
     "rowText": "{label} ({last4})",
     "rowButton": "Revoke",
-    "rowButtonSelector": "button",
-    "menuItem": null,
-    "nativeConfirm": null,
     "confirmButton": "Revoke key",
     "note": "Row 'Revoke' button opens 'Revoke API key' dialog named with the label; 'Revoke key' confirms. Confirmed row removed."
   },
@@ -63,8 +72,8 @@
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live via get --new: Google SSO (Cognito) with required terms acceptance, recipe minted key, clipboard reveal (copy full key) captured the real 32-char value, GET /v1/models 200 on the key, revoked via row Revoke + dialog Revoke key, row confirmed gone and API flipped to 401. Note: a fresh signup run mints into a second organization (org-\u2026 per siteRecord.listUrl), not the Default Organization the first login lands in."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Full lifecycle live via get --new: Google SSO (Cognito) with required terms acceptance, recipe minted key, clipboard reveal (copy full key) captured the real 32-char value, GET /v1/models 200 on the key, revoked via row Revoke + dialog Revoke key, row confirmed gone and API flipped to 401. Note: a fresh signup run mints into a second organization (org-… per siteRecord.listUrl), not the Default Organization the first login lands in."
   },
   "docs": [
     "https://console.upstage.ai/docs/getting-started"

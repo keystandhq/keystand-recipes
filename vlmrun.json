@@ -11,7 +11,8 @@
   "loginPatterns": [
     "/login",
     "auth.vlm.run",
-    "accounts.google.com"
+    "accounts.google.com",
+    "/sign-in"
   ],
   "steps": [
     {
@@ -55,9 +56,6 @@
   "revoke": {
     "rowText": "{label} ({last4})",
     "rowButton": "Delete",
-    "rowButtonSelector": "button",
-    "menuItem": null,
-    "nativeConfirm": null,
     "confirmButton": "Delete",
     "note": "Row Delete opens 'Delete API Key?' dialog naming the key; Delete confirms. Confirmed row removed."
   },
@@ -65,8 +63,8 @@
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live: Google SSO on app.vlm.run, key created via Create API Key dialog (sk- shown once), delivered to Keychain and .env, check classification verified (403 invalid-api-key JSON on bogus), revoked via row Delete + dialog, row confirmed removed."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Full lifecycle live: Google SSO on app.vlm.run, key created via Create API Key dialog (sk- shown once), delivered to Keychain and .env, check classification verified (403 invalid-api-key JSON on bogus), revoked via row Delete + dialog, row confirmed removed."
   },
   "docs": [
     "https://vlm.run/docs"

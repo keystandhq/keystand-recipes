@@ -18,7 +18,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input[type='text'], input[placeholder*='name'], input[name*='name']"]
+          ["input[placeholder*='Key name']"]
         ],
         "value": "{label}",
         "note": "Create API key input on the keys page"
@@ -29,8 +29,8 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          ["aria/Create API Key"],
-          ["text/Create API Key"]
+          ["aria/Create key"],
+          ["text/Create key"]
         ],
         "note": "Mints sk_kiwi_... and shows the full value once in a dialog with a Copy button"
       }
@@ -55,18 +55,15 @@
   "revoke": {
     "rowText": "{label} ({last4})",
     "rowButton": "Revoke",
-    "rowButtonSelector": "button",
-    "menuItem": null,
-    "nativeConfirm": null,
     "confirmButton": "Revoke",
-    "note": "Key card Revoke opens alertdialog 'Revoke this key?' showing the masked key; Revoke confirms. Confirmed removed."
+    "note": "Key card Revoke opens alertdialog 'Revoke this key?' showing the masked key; Revoke confirms. Confirmed removed. 2026-12-17: the card has a tooltip button before Revoke, so the row button is found by its name, not as \"button\"."
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live: Google SSO (account auto-created), key created on the api-keys page, sk_kiwi_ captured from the shown-once dialog, delivered to Keychain and .env, check classification verified (401 invalid_api_key), revoked via card Revoke + alertdialog, card confirmed removed."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright: key made and revoked. Check answered unknown. Earlier: Full lifecycle live: Google SSO (account auto-created), key created on the api-keys page, sk_kiwi_ captured from the shown-once dialog, delivered to Keychain and .env, check classification verified (401 invalid_api_key), revoked via card Revoke + alertdialog, card confirmed removed."
   },
   "docs": ["https://llm.kiwi/docs"],
   "signIn": {

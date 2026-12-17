@@ -19,6 +19,17 @@
     {
       "type": "click",
       "selectors": [
+        ["aria/Skip →"],
+        ["text/Skip →"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "a new account's How would you like to start? card covers the page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
         ["aria/Create new key"],
         ["text/Create new key"]
       ],
@@ -49,6 +60,13 @@
       }
     },
     {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ]
+    },
+    {
       "type": "customStep",
       "name": "keystand.readKey",
       "parameters": {
@@ -70,9 +88,6 @@
   "revoke": {
     "rowText": "{label} ({last4})",
     "rowButton": "Revoke",
-    "rowButtonSelector": "button",
-    "menuItem": null,
-    "nativeConfirm": null,
     "confirmButton": "Revoke key",
     "note": "Row 'Revoke' button opens 'Revoke API key' dialog named with the label; 'Revoke key' confirms. Confirmed row removed."
   },
@@ -80,8 +95,8 @@
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live via get --new: Google SSO (Cognito) with required terms acceptance, recipe minted key, clipboard reveal (copy full key) captured the real 32-char value, GET /v1/models 200 on the key, revoked via row Revoke + dialog Revoke key, row confirmed gone and API flipped to 401. Note: a fresh signup run mints into a second organization (org-… per siteRecord.listUrl), not the Default Organization the first login lands in."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Full lifecycle live via get --new: Google SSO (Cognito) with required terms acceptance, recipe minted key, clipboard reveal (copy full key) captured the real 32-char value, GET /v1/models 200 on the key, revoked via row Revoke + dialog Revoke key, row confirmed gone and API flipped to 401. Note: a fresh signup run mints into a second organization (org-… per siteRecord.listUrl), not the Default Organization the first login lands in."
   },
   "docs": ["https://console.upstage.ai/docs/getting-started"]
 }

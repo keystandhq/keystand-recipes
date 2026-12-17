@@ -64,9 +64,9 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-14T00:00:00Z",
   "verified": {
-    "level": "minted",
-    "at": "2026-12-14",
-    "notes": "Google SSO live (account created 2026-12-14 through newrelic.com/signup -> accounts.google.com chooser -> newrelicb2c.b2clogin.com 'Please provide the following details' (display name prefilled, US region) -> org us01). Mint live: User key NRAK- 32 chars, read from the shown-once banner, delivered; check 401-on-bogus proven, 200 with the live key."
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Recipe unchanged; a new account is made on the site's own sign-up page first. Earlier: Google SSO live (account created 2026-12-14 through newrelic.com/signup -> accounts.google.com chooser -> newrelicb2c.b2clogin.com 'Please provide the following details' (display name prefilled, US region) -> org us01). Mint live: User key NRAK- 32 chars, read from the shown-once banner, delivered; check 401-on-bogus proven, 200 with the live key."
   },
   "docs": [
     "https://docs.newrelic.com/docs/apis/intro-apis/new-relic-api-keys/"

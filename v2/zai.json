@@ -58,17 +58,16 @@
   },
   "revoke": {
     "rowButtonSelector": "td:last-child .cursor-pointer",
-    "menuItem": null,
-    "nativeConfirm": null,
     "confirmButton": "Remove",
-    "note": "Row button: unlabelled trash icon (div.cursor-pointer) in the last cell. Confirm: Ant Design modal 'Warning: This operation will permanently delete the data. Continue?' with Cancel / Remove."
+    "note": "Row button: unlabelled trash icon (div.cursor-pointer) in the last cell. Confirm: Ant Design modal 'Warning: This operation will permanently delete the data. Continue?' with Cancel / Remove.",
+    "rowText": "{label}"
   },
   "learnedBy": "agent",
   "learnedAt": "2026-12-04",
   "verified": {
     "level": "key",
-    "at": "2026-12-04",
-    "notes": "Full lifecycle run live 2026-12-04 through Keyrack: minted (dotted {id}.{secret} key read whole, check valid), matched by masked display, revoked via the trash icon (rowButtonSelector) and the 'Remove' confirm in an Ant Design modal; row gone. Coding Plan keys (separate page) not covered; bigmodel.cn not covered."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Full lifecycle run live 2026-12-04 through Keyrack: minted (dotted {id}.{secret} key read whole, check valid), matched by masked display, revoked via the trash icon (rowButtonSelector) and the 'Remove' confirm in an Ant Design modal; row gone. Coding Plan keys (separate page) not covered; bigmodel.cn not covered."
   },
   "docs": ["https://docs.z.ai/guides/overview/quick-start"]
 }

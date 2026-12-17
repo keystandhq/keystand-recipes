@@ -13,17 +13,17 @@
     "accounts.google.com"
   ],
   "check": {
-    "url": "https://api.novita.ai/v3/user/balance",
+    "url": "https://api.novita.ai/openapi/v1/billing/balance/detail",
     "header": "Authorization",
     "value": "Bearer {key}",
-    "note": "GET /v3/user/balance with Bearer token; 403 INVALID_API_KEY on bogus, 200 on valid"
+    "note": "made-up key 401, a just-made key 200 (live 2026-12-17); /v3/user/balance answers 403 to a good key"
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-15",
-    "notes": "Google SSO, Add New Key dialog with name, key created and read, check verified (403 on a bogus key), revoked through the row's trash button (id main__settings__key_management__remove-key) with the key name typed in the confirm dialog; row found by the key's name and confirmed gone."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Google SSO, Add New Key dialog with name, key created and read, check verified (403 on a bogus key), revoked through the row's trash button (id main__settings__key_management__remove-key) with the key name typed in the confirm dialog; row found by the key's name and confirmed gone."
   },
   "docs": ["https://novita.ai/docs/api-reference/"],
   "steps": [
