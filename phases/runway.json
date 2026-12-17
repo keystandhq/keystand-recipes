@@ -1,0 +1,99 @@
+{
+  "check": {
+    "url": "https://api.dev.runwayml.com/v1/organization",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "headers": {
+      "X-Runway-Version": "2024-11-06"
+    },
+    "note": "Without X-Runway-Version every call answers 400, valid key or not. With it a dead key answers 401."
+  },
+  "domains": [
+    "runwayml.com",
+    "dev.runwayml.com",
+    "runway.com",
+    "dev.runway.com",
+    "api.dev.runwayml.com"
+  ],
+  "envVar": "RUNWAYML_API_SECRET",
+  "keysPage": "https://dev.runway.com/",
+  "learnedAt": "2026-12-10T00:00:00Z",
+  "learnedBy": "maintainer",
+  "loginPatterns": [
+    "/login",
+    "auth.runwayml.com",
+    "accounts.google.com"
+  ],
+  "site": "runway",
+  "startUrl": "https://dev.runway.com/",
+  "verified": {
+    "at": "2026-12-10",
+    "level": "lifecycle"
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "A new account lands on the Dev dashboard, which has no 'New API key' button: the sidebar link 'API keys' opens the keys list (optional step).",
+        "The first visit to the keys list shows a dialog, closed with its own 'Close' (optional step)."
+      ],
+      "note": "Source: the notes on this recipe's own optional first-time steps."
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API keys",
+        "note": "A new account lands on the Dev dashboard, which has no New API key button: the sidebar link opens the keys list (its URL has the organization id)."
+      },
+      {
+        "action": "click",
+        "selector": "[role=dialog] button[aria-label='Close']",
+        "text": "Close",
+        "note": "A new account's first visit to the keys list shows a dialog; close it with its own close control. Skipped when it is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "New API key"
+      },
+      {
+        "action": "fill",
+        "selector": "[role='dialog'] input[name='name'], [role='dialog'] input",
+        "value": "{label}"
+      },
+      {
+        "action": "click",
+        "mints": true,
+        "selector": null,
+        "text": "Create"
+      },
+      {
+        "action": "readKey",
+        "prefix": "key_",
+        "selector": null
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close",
+        "note": "Close the dialog that showed the key: the list behind it shows the new row only then, and the row is pinned for revoke after the last step."
+      }
+    ],
+    "revoke": {
+      "confirmButton": "Delete",
+      "goneStatus": "Deleted",
+      "menuItem": "Delete key",
+      "nativeConfirm": null,
+      "rowButton": "Options for",
+      "rowButtonSelector": "button[aria-label^='Options for']",
+      "rowText": "{label}",
+      "openVia": "API keys",
+      "note": "The list shows no key mask, only Status and Name: the row is pinned by our key's name. A deleted key's row stays with status Deleted."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

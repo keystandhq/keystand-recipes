@@ -1,0 +1,98 @@
+{
+  "site": "google-ai-studio",
+  "domains": [
+    "aistudio.google.com",
+    "generativelanguage.googleapis.com"
+  ],
+  "envVar": "GEMINI_API_KEY",
+  "startUrl": "https://aistudio.google.com/app/api-keys",
+  "keysPage": "https://aistudio.google.com/app/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://generativelanguage.googleapis.com/v1beta/models",
+    "header": "x-goog-api-key",
+    "value": "{key}",
+    "note": "free list of models; bogus key 400 API_KEY_INVALID"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-05T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-10",
+    "notes": "Full lifecycle live: Google SSO, created API key in existing project, read to Keychain + .env, revoked via Delete key -> confirm Delete, row confirmed removed from table."
+  },
+  "envAliases": [
+    "GOOGLE_API_KEY"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "A new account's first visit lands on /app/onboarding, 'Welcome to Google AI Studio', with one 'Get started' button (optional step)."
+      ],
+      "note": "Source: the notes on this recipe's own optional first-time steps."
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Get started",
+        "note": "A new account's first visit lands on /app/onboarding ('Welcome to Google AI Studio', one Get started button); skipped when it isn't there."
+      }
+    ],
+    "create": [
+      {
+        "action": "goto",
+        "url": "https://aistudio.google.com/app/api-keys",
+        "note": "Back to the keys page after the welcome screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API key",
+        "note": "Opens the Create API key dialog"
+      },
+      {
+        "action": "fill",
+        "selector": "input[placeholder*='key'], input[type='text']",
+        "value": "{label}",
+        "note": "Name field in create dialog"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": [
+          "Create key",
+          "Create key in existing project"
+        ],
+        "mints": true,
+        "note": "Submits form and reveals the new API key in modal"
+      },
+      {
+        "action": "readKey",
+        "prefix": "AQ.",
+        "selector": null,
+        "note": "Extracts the generated API key"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label} ({last4})",
+      "rowButton": "View more actions",
+      "rowButtonSelector": "button[aria-label=\"View more actions\"]",
+      "menuItem": "Delete key",
+      "nativeConfirm": null,
+      "confirmButton": "Delete",
+      "note": "2026-12-17: the row has eight buttons; 'View more actions' opens Rename key / Delete key, then a confirm dialog's Delete."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}
