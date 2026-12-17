@@ -1,7 +1,7 @@
 {
- "commit": "2a9553f215efe5f79b9cca490e97f1553f8e9540",
+ "commit": "7911c1c9de79930cfa241fdf63a778a640f5f614",
  "format": 1,
- "generatedAt": "2026-12-17T10:21:00Z",
+ "generatedAt": "2026-12-17T10:43:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -6182,7 +6182,7 @@
    "verified": "minted"
   },
   "trigger-dev": {
-   "hash": "sha256:428986602010458564a41de604ef0560fdd3a86fbd348718f611e92edbae4b83",
+   "hash": "sha256:68d87e9561e0b666d1716cb91e2847716095790a4919c72ea05b371c0fb2b55d",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -6216,18 +6216,6 @@
     "site": "trigger-dev",
     "startUrl": "https://cloud.trigger.dev/",
     "steps": [
-     {
-      "action": "click",
-      "optional": true,
-      "selector": "form:has(input[name='type'][value='free']) button[type='submit']",
-      "text": null
-     },
-     {
-      "action": "click",
-      "optional": true,
-      "selector": "form:has(input[name='intent'][value='skip']) button[type='submit']",
-      "text": null
-     },
      {
       "action": "fill",
       "optional": true,
@@ -8229,5 +8217,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171021
+ "version": 202612171043
 }
