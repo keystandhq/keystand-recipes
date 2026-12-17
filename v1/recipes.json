@@ -1,7 +1,7 @@
 {
- "commit": "335d94f432090dae7fe4c5276baaecf4ae8acd29",
+ "commit": "5b4e331e5945021e4f28a2507642561808b5da47",
  "format": 1,
- "generatedAt": "2026-12-16T15:21:00Z",
+ "generatedAt": "2026-12-17T04:46:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -243,6 +243,80 @@
    },
    "verified": "lifecycle"
   },
+  "algolia": {
+   "hash": "sha256:8286b05686a0731c737dc35a715e5907c24eb2af8d635422704ca26b39454822",
+   "minEngine": 13,
+   "recipe": {
+    "domains": [
+     "algolia.com"
+    ],
+    "envVar": "ALGOLIA_API_KEY",
+    "keysPage": "https://dashboard.algolia.com/account/api-keys/restricted",
+    "learnedAt": "2026-12-05T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/users/sign_in",
+     "accounts.google.com"
+    ],
+    "perms": [
+     "search"
+    ],
+    "revoke": {
+     "confirmButton": "Confirm",
+     "confirmType": "DELETE",
+     "rowButton": "Delete",
+     "rowText": "{label}"
+    },
+    "site": "algolia",
+    "startUrl": "https://dashboard.algolia.com/account/api-keys/restricted",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Yes"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip for now"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "New API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=dialog] textarea",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": "",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "anthropic": {
    "hash": "sha256:8a3c91a399aef868ec7ffef88c31ff7c6f3d9953d343758a7f97c1d654745cb9",
    "minEngine": 3,
@@ -320,7 +394,7 @@
    "verified": "lifecycle"
   },
   "apify": {
-   "hash": "sha256:0c50713c86d1fe334977757cad3a6b05fbdadedbc48db642b06b1eb4ecc66727",
+   "hash": "sha256:fd29cac0d29f144d2bc10ed59c4dc1f062990453ac67a63863d01b30bb1b0084",
    "minEngine": 7,
    "recipe": {
     "check": {
@@ -376,11 +450,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-08",
-     "level": "minted"
+     "at": "2026-12-17",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "appwrite": {
    "hash": "sha256:8140460ccc2b8bef78738825a899735684c2dc89098f3c39b7711daa4601be65",
@@ -456,7 +530,7 @@
    "verified": "lifecycle"
   },
   "assemblyai": {
-   "hash": "sha256:447529b11feb70b9e51a8dd9a05fde11bda000577bf1bf709fe743c74cad1ecb",
+   "hash": "sha256:27aeb03b1a676e99d53ee0087964eab35d34c98bb2c33f43e449fb30d6e53816",
    "minEngine": 9,
    "recipe": {
     "check": {
@@ -511,13 +585,13 @@
       "prefix": "",
       "reveal": {
        "scope": "row",
-       "selector": "button"
+       "selector": "td button:not([aria-haspopup])"
       },
       "selector": null
      }
     ],
     "verified": {
-     "at": "2026-12-06",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -811,7 +885,7 @@
    "verified": "lifecycle"
   },
   "bfl": {
-   "hash": "sha256:39b680fe54969e56a79bb1174d312d39d9b593a48499ba539509b0827932074d",
+   "hash": "sha256:bb8f7fca54828dfa1f2bfe62e349db962b183cedb40388dea88b398960d3003a",
    "minEngine": 2,
    "recipe": {
     "check": {
@@ -844,11 +918,6 @@
     "site": "bfl",
     "startUrl": "https://dashboard.bfl.ai/",
     "steps": [
-     {
-      "action": "click",
-      "selector": null,
-      "text": "Dashboard"
-     },
      {
       "action": "click",
       "selector": "main a",
@@ -887,11 +956,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-08",
-     "level": "minted"
+     "at": "2026-12-17",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "braintrust": {
    "hash": "sha256:cffee109ba425fa69411548921d995a966c065ef37151faa1e97c55b7b9f2383",
@@ -958,8 +1027,8 @@
    "verified": "lifecycle"
   },
   "cartesia": {
-   "hash": "sha256:8cf37ea9d3ca2c60e73d474af9dafbe4d641f6dcd02f4e9dd6a823d9db7882db",
-   "minEngine": 2,
+   "hash": "sha256:9196b9e03e534f633956e8dcbf8df5a163b3489c79b889dcec7dbaffdee39520",
+   "minEngine": 4,
    "recipe": {
     "check": {
      "header": "X-API-Key",
@@ -985,7 +1054,8 @@
     "revoke": {
      "confirmButton": "Delete",
      "menuItem": "Delete",
-     "rowButton": "Actions"
+     "rowButton": "Actions",
+     "rowText": "{label}"
     },
     "site": "cartesia",
     "startUrl": "https://play.cartesia.ai/keys",
@@ -1018,14 +1088,14 @@
      }
     ],
     "verified": {
-     "at": "2026-12-08",
+     "at": "2026-12-16",
      "level": "lifecycle"
     }
    },
    "verified": "lifecycle"
   },
   "clerk": {
-   "hash": "sha256:75e73733cad3d7243736e2e2746e9b3d7f8ef12201d5211f76ac33edd88cf5dd",
+   "hash": "sha256:2a418e738fde33dab2ece288dafd1526e02936ca38aa32e66f64b52d18fc5490",
    "minEngine": 9,
    "recipe": {
     "check": {
@@ -1052,9 +1122,8 @@
     "revoke": {
      "confirmButton": "Delete key",
      "confirmType": "Delete",
-     "menuItem": null,
-     "nativeConfirm": null,
-     "rowButton": "Delete API key"
+     "rowButton": "Delete API key",
+     "rowText": "{label}"
     },
     "site": "clerk",
     "startUrl": "https://dashboard.clerk.com/last-active?path=api-keys",
@@ -1101,7 +1170,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-16",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -1663,8 +1732,8 @@
    "verified": "lifecycle"
   },
   "deepgram": {
-   "hash": "sha256:4a08c32403a1a20c7eb45af2fce98793f9a1433b19cd8de51d5e3de783564478",
-   "minEngine": 2,
+   "hash": "sha256:5ea9a82d6b8483a712b43a10f0b754368d59a11d43d3313318132fdd9c1e3e0a",
+   "minEngine": 14,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -1691,7 +1760,10 @@
     "revoke": {
      "confirmButton": "Delete key",
      "nativeConfirm": null,
-     "rowButton": "Delete API key"
+     "openVia": "API keys",
+     "overlayConfirm": "Delete this API key? This will remove access for all apps and integrations that use this key.",
+     "rowButton": "Delete API key",
+     "rowText": "{label}"
     },
     "site": "deepgram",
     "startUrl": "https://console.deepgram.com",
@@ -1729,15 +1801,15 @@
      }
     ],
     "verified": {
-     "at": "2026-12-06",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
    "verified": "lifecycle"
   },
   "deepinfra": {
-   "hash": "sha256:a315dbb8a9f18f44d677ee0f26fbc011debbbe3025ecec163b0e14d1f74118c7",
-   "minEngine": 2,
+   "hash": "sha256:070327d105cd16d4a417740f6cc706f8b214482399c43a600d708b42ec3fbb09",
+   "minEngine": 4,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -1762,8 +1834,8 @@
     "revoke": {
      "confirmButton": "Delete",
      "menuItem": "Delete",
-     "nativeConfirm": null,
-     "rowButton": "Actions for"
+     "rowButton": "Actions for",
+     "rowText": "{label}"
     },
     "site": "deepinfra",
     "startUrl": "https://deepinfra.com/dash/keys",
@@ -1791,7 +1863,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-08",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -1926,7 +1998,7 @@
    "verified": "minted"
   },
   "elevenlabs": {
-   "hash": "sha256:0963e3eaad31d392f066c4b67106229693ead521e44bbf01bcf5acba817086d2",
+   "hash": "sha256:8b1040b40a29b3bbd9cdf40694199eb1c7440c7c35275cf60d2a571715b748d7",
    "minEngine": 4,
    "recipe": {
     "account": {
@@ -1960,9 +2032,7 @@
     "revoke": {
      "confirmButton": "Delete",
      "menuItem": "Delete",
-     "nativeConfirm": null,
      "rowButton": "Open menu",
-     "rowButtonSelector": "button[aria-label*='Open menu']",
      "rowText": "{label} ({last4})"
     },
     "site": "elevenlabs",
@@ -2018,7 +2088,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-10",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -2095,8 +2165,8 @@
    "verified": "lifecycle"
   },
   "fal": {
-   "hash": "sha256:995d03901cbd6d852281ef2a448e5fd336de9715df1271e274c67b1bb4786ef0",
-   "minEngine": 2,
+   "hash": "sha256:e0075d3f4069783dc15f7714af36e50794a5997062e51608b57283a711f05512",
+   "minEngine": 9,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -2122,7 +2192,8 @@
     "revoke": {
      "confirmButton": "Revoke key",
      "menuItem": "Revoke key",
-     "rowButton": "Actions"
+     "rowButton": "Actions",
+     "rowText": "{label}"
     },
     "site": "fal",
     "startUrl": "https://fal.ai/dashboard/keys",
@@ -2146,7 +2217,10 @@
      {
       "action": "readKey",
       "prefix": null,
-      "selector": "[role='dialog'] pre"
+      "reveal": {
+       "selector": "[role='dialog'] section:first-of-type button:first-of-type"
+      },
+      "selector": "[role='dialog'] section:first-of-type span"
      },
      {
       "action": "click",
@@ -2155,7 +2229,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-08",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -2851,7 +2925,7 @@
    "verified": "lifecycle"
   },
   "honeycomb": {
-   "hash": "sha256:84687c9794c16a8eaefacd26ce0f35843678ba7f1dd4d5e474fbc69259a8ada7",
+   "hash": "sha256:f111b39163ad77a403859be52b81bb12a32d505c8e0ba45b865b783373e9e814",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -2873,6 +2947,12 @@
      "/login",
      "accounts.google.com"
     ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "confirmType": "{label}",
+     "rowButton": "Delete",
+     "rowText": "{label}"
+    },
     "signIn": {
      "sso": [
       "google"
@@ -2928,11 +3008,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-16",
-     "level": "minted"
+     "at": "2026-12-17",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "huggingface": {
    "hash": "sha256:7f782e3ce11f23420412836611103528f1633bef796ed6614b8589207f770871",
@@ -3147,8 +3227,8 @@
    "verified": "minted"
   },
   "kimi": {
-   "hash": "sha256:99c3ca3d2da79840d7a3f73deda470ab39b4f68390f9a999e1d306b4f67fedb0",
-   "minEngine": 2,
+   "hash": "sha256:81c9fc321d07e9d9911cfcb791f1ad49b32631068ab68b404335401754b4d7d4",
+   "minEngine": 4,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -3172,6 +3252,12 @@
      "/signin",
      "accounts.google.com"
     ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "menuItem": "Delete",
+     "rowButton": "Actions",
+     "rowText": "{label}"
+    },
     "site": "kimi",
     "startUrl": "https://platform.kimi.ai/console/api-keys",
     "steps": [
@@ -3198,11 +3284,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-08",
-     "level": "minted"
+     "at": "2026-12-17",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "langfuse": {
    "hash": "sha256:9443e27b0629b260fac2b44e7a7e9db1995f9a93ce06759a1d31b3051276432e",
@@ -3428,8 +3514,8 @@
    "verified": "minted"
   },
   "llamacloud": {
-   "hash": "sha256:1933b31cc50e7d0d89464c28e3c4078c5131de9a67af19c651d86efb26d1d72e",
-   "minEngine": 2,
+   "hash": "sha256:e985fd3964d8c2e6bdc7fa01ed93e3009ad8c3e9490638b8246597f9485f4426",
+   "minEngine": 4,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -3455,6 +3541,18 @@
      "accounts.google.com",
      "/login"
     ],
+    "revoke": {
+     "confirmButton": [
+      "Revoke",
+      "Revoke key",
+      "Revoke API key",
+      "Delete",
+      "Confirm"
+     ],
+     "openVia": "API Keys",
+     "rowButton": "Revoke API key",
+     "rowText": "{label}"
+    },
     "signIn": {
      "sso": [
       "google"
@@ -3501,14 +3599,14 @@
      }
     ],
     "verified": {
-     "at": "2026-12-15",
-     "level": "minted"
+     "at": "2026-12-17",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "llmkiwi": {
-   "hash": "sha256:622206ca42b1cecafcf0046cb4075f2c25e65d5aba36c37a9d749550e6e67e0e",
+   "hash": "sha256:be2ef96c7ab3e9d2d32581931f27c6ce4155017802901bd6b80db7696ffef65d",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3532,10 +3630,7 @@
     ],
     "revoke": {
      "confirmButton": "Revoke",
-     "menuItem": null,
-     "nativeConfirm": null,
      "rowButton": "Revoke",
-     "rowButtonSelector": "button",
      "rowText": "{label} ({last4})"
     },
     "signIn": {
@@ -3548,14 +3643,14 @@
     "steps": [
      {
       "action": "fill",
-      "selector": "input[type='text'], input[placeholder*='name'], input[name*='name']",
+      "selector": "input[placeholder*='Key name']",
       "value": "{label}"
      },
      {
       "action": "click",
       "mints": true,
       "selector": null,
-      "text": "Create API Key"
+      "text": "Create key"
      },
      {
       "action": "readKey",
@@ -3564,7 +3659,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-11",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -3698,7 +3793,7 @@
    "verified": "lifecycle"
   },
   "mistral": {
-   "hash": "sha256:112bd864cb2b5fae06184b2f09ecc9df51d106ecf9aa96a69165b9d3216650a8",
+   "hash": "sha256:4db0a540eb1cfa3665c4bac89ef7ef6ef73e8c4b1d6c279739963d0475c5756d",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3727,10 +3822,8 @@
     ],
     "revoke": {
      "confirmButton": "Delete",
-     "menuItem": null,
-     "nativeConfirm": null,
-     "rowButton": null,
-     "rowButtonSelector": "button:nth-of-type(2)"
+     "rowButtonSelector": "td:last-child button:last-of-type",
+     "rowText": "{label}"
     },
     "site": "mistral",
     "startUrl": "https://console.mistral.ai/api-keys",
@@ -3914,7 +4007,7 @@
    "verified": "lifecycle"
   },
   "netlify": {
-   "hash": "sha256:e7a5c775fed9e6a5e52cd99f46eefbf6d775a4c68b2cb0cb6b2f0e845925415e",
+   "hash": "sha256:6ae13e4ea4dd87907790da1890ec6aae173f4ac6eef51b4f06107e95017ba191",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3931,7 +4024,7 @@
     "expiry": {
      "days": 7
     },
-    "keysPage": "https://app.netlify.com/user/applications/personal",
+    "keysPage": "https://app.netlify.com/user/applications",
     "learnedAt": "2026-12-08T00:00:00Z",
     "learnedBy": "maintainer",
     "loginPatterns": [
@@ -3947,7 +4040,7 @@
      "rowText": "{label} ({last4})"
     },
     "site": "netlify",
-    "startUrl": "https://app.netlify.com/user/applications/personal",
+    "startUrl": "https://app.netlify.com/user/applications",
     "steps": [
      {
       "action": "click",
@@ -3956,7 +4049,7 @@
      },
      {
       "action": "fill",
-      "selector": "input[name='description'], [role='dialog'] input",
+      "selector": "input[name='description'], input[name='token'], [role='dialog'] input",
       "value": "{label}"
      },
      {
@@ -3972,14 +4065,14 @@
      }
     ],
     "verified": {
-     "at": "2026-12-10",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
    "verified": "lifecycle"
   },
   "newrelic": {
-   "hash": "sha256:3fc9cef45678035ba47ee039c3555cb87251020f181ed0e413ca77517d844a57",
+   "hash": "sha256:78279060022d480e67140890ed8eaf9d3cf151158b59363081dc5a11a12527e6",
    "minEngine": 2,
    "recipe": {
     "check": {
@@ -4041,19 +4134,19 @@
      }
     ],
     "verified": {
-     "at": "2026-12-14",
-     "level": "minted"
+     "at": "2026-12-17",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "novita": {
-   "hash": "sha256:4afbb59beaec058a774e157c586831af3206b33eaf08a87da55c30c2f8e42d88",
+   "hash": "sha256:fb47a7485927371ac26f7e5db75008b4d17d75edbf62081ac5bfcb12ac4266b6",
    "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
-     "url": "https://api.novita.ai/v3/user/balance",
+     "url": "https://api.novita.ai/openapi/v1/billing/balance/detail",
      "value": "Bearer {key}"
     },
     "domains": [
@@ -4111,7 +4204,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-15",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -4367,7 +4460,7 @@
    "verified": "lifecycle"
   },
   "orcarouter": {
-   "hash": "sha256:b3b88a4e0c2c64590a068a5ffcf56a26b97391b572e07b9cf79c21b9165529e0",
+   "hash": "sha256:b962bfa120c675faf8eb02c9f2da90b2dee36588532509350fc245a11739cdee",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -4392,10 +4485,9 @@
     "revoke": {
      "confirmButton": "Delete",
      "menuItem": "Delete",
-     "nativeConfirm": null,
      "rowButton": "Key actions",
-     "rowButtonSelector": "button",
-     "rowText": "{label} ({last4})"
+     "rowButtonSelector": "td:last-child button",
+     "rowText": "{label}"
     },
     "site": "orcarouter",
     "startUrl": "https://www.orcarouter.ai/console/token",
@@ -4416,7 +4508,7 @@
      },
      {
       "action": "fill",
-      "selector": "input[type='text'], input[name='name'], [role='dialog'] input",
+      "selector": "input[placeholder^='e.g. Chatbot']",
       "value": "{label}"
      },
      {
@@ -4432,11 +4524,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-11",
-     "level": "minted"
+     "at": "2026-12-17",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "parallel": {
    "hash": "sha256:4c090317582383e082d67ecf9d7593f7892adb039378b53d24f4ffd0798b5e1f",
@@ -4985,7 +5077,7 @@
    "verified": "lifecycle"
   },
   "render": {
-   "hash": "sha256:e4e66aa4c31b0835eeeac9c3acfeeb233bafab42b5ae2a1ad661865f28d057de",
+   "hash": "sha256:76b4208118fc4d7477d09a7b5ad8661468a9dafd0d0be5ba7d1ee602daf3b2fc",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -5010,11 +5102,9 @@
     ],
     "revoke": {
      "confirmButton": "Revoke API Key",
-     "menuItem": null,
-     "nativeConfirm": null,
      "rowButton": "Revoke",
-     "rowButtonSelector": "button",
-     "rowText": "{label} ({last4})"
+     "rowButtonSelector": "button[aria-label^=\"Revoke \"]",
+     "rowText": "{label}"
     },
     "site": "render",
     "startUrl": "https://dashboard.render.com/u/settings#api-keys",
@@ -5121,7 +5211,7 @@
    "verified": "lifecycle"
   },
   "resend": {
-   "hash": "sha256:6ffc2f8ec73a692574c77a6f4410deb254490574eefeecea1a50be5a219f5728",
+   "hash": "sha256:db56db61f7d0cccb29eeb29d26dca7580739e65b77b3b2d395d96c0f542236a7",
    "minEngine": 7,
    "recipe": {
     "check": {
@@ -5150,8 +5240,8 @@
      "confirmButton": "Delete API Key",
      "confirmType": "{siteLabel}",
      "menuItem": "Delete API key",
-     "nativeConfirm": null,
-     "rowButton": "More actions"
+     "rowButton": "More actions",
+     "rowText": "{label}"
     },
     "site": "resend",
     "startUrl": "https://resend.com/api-keys",
@@ -5184,7 +5274,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-06",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -5325,7 +5415,7 @@
    "verified": "lifecycle"
   },
   "speechmatics": {
-   "hash": "sha256:70e54b34e3604611b569a4819f368dff1c63bb2284b9711ce04b7ba7f34ee619",
+   "hash": "sha256:2c19c4f7832c612f004ba3ddfbdc576f23a4fa0bcc9983fb72ae707ac98b96ac",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -5353,11 +5443,8 @@
     ],
     "revoke": {
      "confirmButton": "Delete",
-     "menuItem": null,
-     "nativeConfirm": null,
-     "rowButton": "Delete",
-     "rowButtonSelector": "table tr button",
-     "rowText": "{label} ({last4})"
+     "rowButtonSelector": "button:has(svg.lucide-trash)",
+     "rowText": "{label}"
     },
     "site": "speechmatics",
     "startUrl": "https://portal.speechmatics.com/manage-access",
@@ -5390,7 +5477,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-10",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -5916,8 +6003,8 @@
    "verified": "minted"
   },
   "tokenharbor": {
-   "hash": "sha256:a4bfe631c6e702fd4d54e16e03602e64a574bcd5debc58a7bc4c1e44f748dff2",
-   "minEngine": 4,
+   "hash": "sha256:f438f8152613daac86f1fb15b262eeafbe8316bbf90c19648bd0817723b9e7df",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -5939,10 +6026,7 @@
     ],
     "revoke": {
      "confirmButton": "Revoke key",
-     "menuItem": null,
-     "nativeConfirm": null,
      "rowButton": "Revoke",
-     "rowButtonSelector": "button",
      "rowText": "{label} ({last4})"
     },
     "signIn": {
@@ -5953,6 +6037,16 @@
     "site": "tokenharbor",
     "startUrl": "https://tokenharbor.ai/dashboard/api-keys",
     "steps": [
+     {
+      "action": "goto",
+      "url": "https://tokenharbor.ai/dashboard/api-keys"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Finish and start chatting"
+     },
      {
       "action": "goto",
       "url": "https://tokenharbor.ai/dashboard/api-keys"
@@ -5980,11 +6074,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-11",
-     "level": "minted"
+     "at": "2026-12-17",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "tomorrowio": {
    "hash": "sha256:767e2c6aa1a3b7de1519439a8d0f6e634d35b522fa7ac31adee49681ac9b4962",
@@ -6037,6 +6131,94 @@
    },
    "verified": "minted"
   },
+  "trigger-dev": {
+   "hash": "sha256:68d87e9561e0b666d1716cb91e2847716095790a4919c72ea05b371c0fb2b55d",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.trigger.dev/api/v1/whoami",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "trigger.dev",
+     "cloud.trigger.dev",
+     "api.trigger.dev"
+    ],
+    "envVar": "TRIGGER_API_KEY",
+    "expiry": {
+     "days": 90
+    },
+    "keysPage": "https://cloud.trigger.dev/",
+    "learnedAt": "2026-12-08T00:00:00Z",
+    "learnedBy": "maintainer",
+    "loginPatterns": [
+     "/login",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Revoke API key",
+     "menuItem": "Revoke API key…",
+     "openVia": "API keys",
+     "rowButtonSelector": "button",
+     "rowText": "{label}"
+    },
+    "site": "trigger-dev",
+    "startUrl": "https://cloud.trigger.dev/",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[placeholder=\"Your project name\"]",
+      "value": "keystand-test"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "API keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "textRe": "Create API key.*"
+     },
+     {
+      "action": "fill",
+      "selector": "#api-key-name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "pick": "last",
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "tr_",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "twelvedata": {
    "hash": "sha256:8023152389e3f07e6c6b57b376a5dc570e2f735ae6f80c4bceab8eb1dfc4ab28",
    "minEngine": 10,
@@ -6083,8 +6265,8 @@
    "verified": "minted"
   },
   "upstage": {
-   "hash": "sha256:db245dafb9332d683a37d3aad62855d4520c52c904a797f12c1426709678be8a",
-   "minEngine": 9,
+   "hash": "sha256:5b0540214b5f448dccf2843859e3074b50a7e06165ff9d17bc99c80e9db37d5e",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -6108,15 +6290,18 @@
     ],
     "revoke": {
      "confirmButton": "Revoke key",
-     "menuItem": null,
-     "nativeConfirm": null,
      "rowButton": "Revoke",
-     "rowButtonSelector": "button",
      "rowText": "{label} ({last4})"
     },
     "site": "upstage",
     "startUrl": "https://console.upstage.ai/api-keys",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip →"
+     },
      {
       "action": "click",
       "selector": null,
@@ -6134,6 +6319,11 @@
       "text": "Create"
      },
      {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     },
+     {
       "action": "readKey",
       "prefix": "up_",
       "reveal": {
@@ -6143,7 +6333,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-11",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -6382,7 +6572,7 @@
    "verified": "lifecycle"
   },
   "vlmrun": {
-   "hash": "sha256:de53ad890235b81bd67e881070e39ec67d0458361d7d1360c839a32f4080d449",
+   "hash": "sha256:9a78ab0ec44119b797288c9703acb55db1ab687f4274f522230272382dd2e5b6",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -6402,14 +6592,12 @@
     "loginPatterns": [
      "/login",
      "auth.vlm.run",
-     "accounts.google.com"
+     "accounts.google.com",
+     "/sign-in"
     ],
     "revoke": {
      "confirmButton": "Delete",
-     "menuItem": null,
-     "nativeConfirm": null,
      "rowButton": "Delete",
-     "rowButtonSelector": "button",
      "rowText": "{label} ({last4})"
     },
     "site": "vlmrun",
@@ -6443,7 +6631,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-11",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -6527,7 +6715,7 @@
    "verified": "lifecycle"
   },
   "weatherapi": {
-   "hash": "sha256:8f9fe418d73430184956c1415717a94f6ff843f51d7b48dc7af096bb146e8319",
+   "hash": "sha256:3a4f1ed51665b116bd87dc34569c8f19621bda7195563025d4a10918e2e314d5",
    "minEngine": 9,
    "recipe": {
     "check": {
@@ -6554,8 +6742,7 @@
      "accounts.google.com"
     ],
     "revoke": {
-     "confirmButton": null,
-     "menuItem": null,
+     "listSelector": "#apikeys-table",
      "nativeConfirm": "Delete this API key?",
      "rowButton": "Delete",
      "rowButtonSelector": "button[onclick^='akDelete']",
@@ -6582,7 +6769,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-15",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -6661,7 +6848,7 @@
    "verified": "lifecycle"
   },
   "webshare": {
-   "hash": "sha256:64e6794ee655b606a3ab0b6c72696d0f4339a5fceab2e3d04de1ec5d2fe887e6",
+   "hash": "sha256:694909332a8b6c22025f93b2230c953665691092f5a52463e3b9f78558722061",
    "minEngine": 9,
    "recipe": {
     "check": {
@@ -6685,8 +6872,8 @@
     ],
     "revoke": {
      "confirmButton": "Yes, delete it",
-     "nativeConfirm": null,
-     "rowButton": "delete api key"
+     "rowButton": "delete api key",
+     "rowText": "{label}"
     },
     "signIn": {
      "sso": [
@@ -6723,7 +6910,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-05",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -6854,7 +7041,7 @@
    "verified": "lifecycle"
   },
   "zai": {
-   "hash": "sha256:fc72a99ae1d448d5e9097f891897775f0263ef6b8d731ab4968632dc28db9f37",
+   "hash": "sha256:b4a3c757bbcce2756a1c541987f3850bd668c65f4158588b29fee733efbaa45f",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -6876,9 +7063,8 @@
     ],
     "revoke": {
      "confirmButton": "Remove",
-     "menuItem": null,
-     "nativeConfirm": null,
-     "rowButtonSelector": "td:last-child .cursor-pointer"
+     "rowButtonSelector": "td:last-child .cursor-pointer",
+     "rowText": "{label}"
     },
     "site": "zai",
     "startUrl": "https://z.ai/manage-apikey/apikey-list",
@@ -6906,7 +7092,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-04",
+     "at": "2026-12-17",
      "level": "lifecycle"
     }
    },
@@ -6917,5 +7103,1063 @@
   "cli": "1.0.4",
   "extension": "1.0.3"
  },
- "version": 202612161521
+ "terms": {
+  "airtable": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.airtable.com/tos",
+      "https://www.airtable.com/privacy"
+     ],
+     "text": "By signing up, you agree to the Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "anthropic": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.anthropic.com/legal/archive/af81645b-040b-485c-a4a0-3205ccfb3792",
+      "https://www.anthropic.com/legal/archive/171e08fc-d2fb-42ed-9fb1-5032611013aa",
+      "https://www.anthropic.com/legal/archive/136f2304-a91a-4795-b0e1-6cbb699d5ec8"
+     ],
+     "text": "By continuing, you agree to Anthropic’s Commercial Terms and Usage Policy, and acknowledge our Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "apify": {
+   "agreements": [
+    {
+     "links": [
+      "https://docs.apify.com/legal/privacy-policy",
+      "https://docs.apify.com/legal/general-terms-and-conditions"
+     ],
+     "text": "By signing up, you agree to Apify's Privacy Policy and Terms & Conditions."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "appwrite": {
+   "agreements": [
+    {
+     "links": [
+      "https://appwrite.io/terms",
+      "https://appwrite.io/privacy"
+     ],
+     "text": "By clicking continue, you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "atlassian": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.atlassian.com/legal/privacy-policy"
+     ],
+     "text": "By clicking 'Sign up', you acknowledge the Atlassian Privacy Policy , (opens new window) ."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "axiom": {
+   "agreements": [
+    {
+     "links": [
+      "https://axiom.co/docs/legal/terms-of-service",
+      "https://axiom.co/docs/legal/privacy"
+     ],
+     "text": "By using Axiom, you agree to its Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "baseten": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.baseten.co/terms-and-conditions",
+      "https://www.baseten.co/privacy-policy"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "braintrust": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.braintrust.dev/legal/terms-of-service",
+      "https://www.braintrust.dev/legal/privacy-policy"
+     ],
+     "text": "By signing in, you agree to the Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "cartesia": {
+   "agreements": [
+    {
+     "links": [
+      "https://cartesia.ai/legal/terms.html",
+      "https://cartesia.ai/legal/privacy.html",
+      "https://cartesia.ai/legal/acceptable-use.html"
+     ],
+     "text": "By continuing, you agree to our Terms, Privacy Policy and Acceptable Use Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "cerebras": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.cerebras.ai/terms-of-service",
+      "https://www.cerebras.ai/privacy-policy"
+     ],
+     "text": "By continuing, you agree to the Cerebras Terms of Use and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "clerk": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.clerk.com/terms",
+      "https://www.clerk.com/privacy"
+     ],
+     "text": "By signing up, you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "cloudflare": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.cloudflare.com/subscriptionagreement/",
+      "https://www.cloudflare.com/privacypolicy/",
+      "https://www.cloudflare.com/cookie-policy/"
+     ],
+     "text": "By continuing, I agree to Cloudflare's terms, privacy policy, and cookie policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "cohere": {
+   "agreements": [
+    {
+     "links": [
+      "https://cohere.com/terms-of-use",
+      "https://cohere.com/privacy"
+     ],
+     "text": "By signing up, you agree to the Terms of Use and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "comet": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.comet.com/site/privacy-policy/",
+      "https://www.comet.com/site/terms-of-service/"
+     ],
+     "text": "By creating an account, you agree to our Privacy Policy and Terms of Service"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "context7": {
+   "agreements": [
+    {
+     "links": [
+      "https://upstash.com/trust/terms.pdf",
+      "https://upstash.com/trust/privacy.pdf",
+      "https://upstash.com/trust/context7addendum.pdf"
+     ],
+     "text": "By continuing, you agree to our Terms of Service, Privacy Policy and Context7 Addendum."
+    }
+   ],
+   "boxes": [
+    {
+     "links": [],
+     "question": "Write accessNeeded only to add libraries or update your teamspace settings with the Admin MCP or the API. Fetching docs works without it.",
+     "required": false,
+     "tickedByDefault": false
+    }
+   ],
+   "google": [
+    "https://www.googleapis.com/auth/userinfo.email",
+    "https://www.googleapis.com/auth/userinfo.profile",
+    "openid"
+   ],
+   "seen": "2026-12-16"
+  },
+  "convex": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.convex.dev/legal/tos/v2022-03-02",
+      "https://www.convex.dev/legal/privacy/v2024-09-24"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "daytona": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.daytona.io/terms-of-service",
+      "https://www.daytona.io/privacy-policy"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "deepgram": {
+   "agreements": [
+    {
+     "links": [
+      "https://deepgram.com/terms",
+      "https://deepgram.com/privacy"
+     ],
+     "text": "By creating an account using any of the options below, you agree to the Deepgram Terms of Service and have read our Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "deepinfra": {
+   "agreements": [
+    {
+     "links": [
+      "https://deepinfra.com/terms",
+      "https://deepinfra.com/privacy"
+     ],
+     "text": "When signing up, you agree to our Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "doppler": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.doppler.com/legal/terms",
+      "https://www.doppler.com/legal/privacy"
+     ],
+     "text": "By proceeding, you agree to the terms of service and acknowledge you have read the privacy policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "e2b": {
+   "agreements": [
+    {
+     "links": [
+      "https://e2b.dev/terms",
+      "https://e2b.dev/privacy"
+     ],
+     "text": "By signing up, you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "elevenlabs": {
+   "agreements": [
+    {
+     "links": [
+      "https://elevenlabs.io/terms-of-use",
+      "https://elevenlabs.io/privacy-policy"
+     ],
+     "text": "By clicking “Sign up with Google” I agree to the Terms of Service, and acknowledge ElevenLabs’ Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "exa": {
+   "agreements": [
+    {
+     "links": [
+      "https://exa.ai/assets/Exa_Labs_Terms_of_Service.pdf",
+      "https://exa.ai/privacy-policy"
+     ],
+     "text": "By using Exa, you agree to Exa's Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "fal": {
+   "agreements": [
+    {
+     "links": [
+      "https://fal.ai/legal/terms-of-service",
+      "https://fal.ai/legal/privacy-policy"
+     ],
+     "text": "By clicking continue, you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "firecrawl": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.firecrawl.dev/terms-of-service",
+      "https://www.firecrawl.dev/privacy-policy"
+     ],
+     "text": "I agree to Firecrawl’s Terms of Service and acknowledge the Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "google": [
+    "email",
+    "openid",
+    "profile"
+   ],
+   "seen": "2026-12-16"
+  },
+  "fireworks": {
+   "agreements": [
+    {
+     "links": [
+      "https://fireworks.ai/terms-of-service",
+      "https://fireworks.ai/privacy-policy"
+     ],
+     "text": "By signing up, you agree to our Terms of Service and Data Processing Agreement."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "friendli": {
+   "agreements": [
+    {
+     "links": [
+      "https://friendli.ai/terms-of-service",
+      "https://friendli.ai/privacypolicy"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "gnews": {
+   "agreements": [
+    {
+     "links": [
+      "https://gnews.io/legal/terms-of-service",
+      "https://gnews.io/legal/privacy-policy"
+     ],
+     "text": "By creating an account, you accept the Terms of Service (opens in a new tab) and acknowledge the Privacy Policy (opens in a new tab) ."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "godaddy": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.godaddy.com/legal/agreements/universal-terms-of-service-agreement",
+      "https://www.godaddy.com/legal/agreements/privacy-policy"
+     ],
+     "text": "By clicking \"Sign in\" below, you agree to GoDaddy's Universal Terms of Service (updated Nov 25, 2026) and Privacy Policy ."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "groq": {
+   "agreements": [
+    {
+     "links": [
+      "https://console.groq.com/docs/legal/services-agreement",
+      "https://groq.com/privacy-policy"
+     ],
+     "text": "By continuing, I accept the Services Agreement and acknowledge that I have read the Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "google": [
+    "email",
+    "openid",
+    "profile"
+   ],
+   "seen": "2026-12-16"
+  },
+  "honeycomb": {
+   "agreements": [
+    {
+     "links": [
+      "https://honeycomb.io/terms"
+     ],
+     "text": "By signing up, I agree to the Honeycomb Terms of Service."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "hyperbolic": {
+   "agreements": [
+    {
+     "links": [
+      "https://hyperbolic.ai/privacy",
+      "https://hyperbolic.ai/terms"
+     ],
+     "text": "By signing up, you agree to Hyperbolic's privacy policy and terms of use"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "langfuse": {
+   "agreements": [
+    {
+     "links": [
+      "https://clickhouse.com/legal/clickhouse-general-terms-and-conditions",
+      "https://clickhouse.com/legal/langfuse-cloud-addendum",
+      "https://langfuse.com/privacy"
+     ],
+     "text": "By signing in you are agreeing to our ClickHouse General Terms and Conditions, Langfuse Cloud Addendum, and Langfuse Privacy Policy. You also confirm that the entered data is accurate."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "langsmith": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.langchain.com/terms-of-service",
+      "https://www.langchain.com/privacy-policy"
+     ],
+     "text": "By continuing, you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "linear": {
+   "agreements": [
+    {
+     "links": [
+      "https://linear.app/terms",
+      "https://linear.app/privacy",
+      "https://linear.app/dpa"
+     ],
+     "text": "By signing up, you agree to our Terms of Service, Privacy Policy, and Data Processing Agreement."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "llamacloud": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.llamaindex.ai/legal/terms-of-service",
+      "https://www.llamaindex.ai/legal/privacy-notice"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "lumalabs": {
+   "agreements": [
+    {
+     "links": [
+      "https://lumalabs.ai/legal/tos",
+      "https://lumalabs.ai/legal/privacy"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "mixedbread": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.mixedbread.com/pages/terms",
+      "https://www.mixedbread.com/pages/privacy"
+     ],
+     "text": "By continuing, you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "netlify": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.netlify.com/legal/self-serve-subscription-agreement/",
+      "https://www.netlify.com/privacy"
+     ],
+     "text": "By logging in to Netlify, you agree to our terms of service and privacy policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "openrouter": {
+   "agreements": [
+    {
+     "links": [
+      "https://openrouter.ai/terms",
+      "https://openrouter.ai/privacy",
+      "https://openrouter.ai/docs/guides/routing/provider-selection"
+     ],
+     "text": "I agree to the Terms of Service, Privacy Policy, and Model Terms."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "parallel": {
+   "agreements": [
+    {
+     "links": [
+      "https://parallel.ai/terms-of-service",
+      "https://parallel.ai/customer-terms",
+      "https://www.parallel.ai/privacy-policy"
+     ],
+     "text": "By continuing, you agree to the Terms, Customer Terms and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "pinecone": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.pinecone.io/legal/master-subscription-agreement/"
+     ],
+     "text": "By submitting, you accept the Master Subscription Agreement."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "pollinations": {
+   "agreements": [
+    {
+     "links": [
+      "https://pollinations.ai/terms",
+      "https://pollinations.ai/privacy"
+     ],
+     "text": "By continuing, you agree to the Terms of Service and acknowledge the Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "postman": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.postman.com/legal/eula",
+      "https://www.postman.com/legal/privacy-policy"
+     ],
+     "text": "By creating an account, you agree to our terms and privacy policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "qdrant": {
+   "agreements": [
+    {
+     "links": [
+      "https://qdrant.to/cloud-terms",
+      "https://qdrant.to/cloud-privacy"
+     ],
+     "text": "By continuing, I confirm that I accept the Terms and Conditions and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "render": {
+   "agreements": [
+    {
+     "links": [
+      "https://render.com/terms",
+      "https://render.com/privacy"
+     ],
+     "text": "By signing up, you agree to our terms of service and privacy policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "replicate": {
+   "agreements": [
+    {
+     "links": [
+      "https://replicate.com/terms",
+      "https://replicate.com/privacy"
+     ],
+     "text": "By signing in, you agree to our terms of service and privacy policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "resend": {
+   "agreements": [
+    {
+     "links": [
+      "https://resend.com/legal/terms-of-service",
+      "https://resend.com/legal/acceptable-use",
+      "https://resend.com/legal/privacy-policy"
+     ],
+     "text": "By signing up, you agree to our Terms, Acceptable Use, and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "google": [
+    "email",
+    "profile"
+   ],
+   "seen": "2026-12-16"
+  },
+  "runway": {
+   "agreements": [
+    {
+     "links": [
+      "https://runwayml.com/terms-of-use",
+      "https://runwayml.com/privacy-policy"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "sentry": {
+   "agreements": [
+    {
+     "links": [
+      "https://sentry.io/terms/",
+      "https://sentry.io/privacy/"
+     ],
+     "text": "I agree to the Terms of Service and the Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "speechmatics": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.speechmatics.com/legal/terms-of-service",
+      "https://www.speechmatics.com/legal/privacy-policy"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "spider": {
+   "agreements": [
+    {
+     "links": [
+      "https://spider.cloud/eula/",
+      "https://spider.cloud/privacy/"
+     ],
+     "text": "By continuing, you agree to our Terms and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "stability": {
+   "agreements": [
+    {
+     "links": [
+      "https://stability.ai/terms-of-service",
+      "https://stability.ai/privacypolicy"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "supabase": {
+   "agreements": [
+    {
+     "links": [
+      "https://supabase.com/terms",
+      "https://supabase.com/privacy"
+     ],
+     "text": "By continuing, you agree to Supabase’s Terms of Service and Privacy Policy, and to receive periodic emails with updates."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "supabase-publishable": {
+   "agreements": [
+    {
+     "links": [
+      "https://supabase.com/terms",
+      "https://supabase.com/privacy"
+     ],
+     "text": "By continuing, you agree to Supabase’s Terms of Service and Privacy Policy, and to receive periodic emails with updates."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "supabase-secret": {
+   "agreements": [
+    {
+     "links": [
+      "https://supabase.com/terms",
+      "https://supabase.com/privacy"
+     ],
+     "text": "By continuing, you agree to Supabase’s Terms of Service and Privacy Policy, and to receive periodic emails with updates."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "tavily": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.tavily.com/terms"
+     ],
+     "text": "By clicking \"Continue\" you agree to our Terms of Service and Auto-Renew terms."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "together": {
+   "agreements": [
+    {
+     "links": [
+      "https://together.ai/privacy",
+      "https://together.ai/terms-of-service"
+     ],
+     "text": "By signing up, I agree to the Together AI privacy policy and terms of service"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "tokenharbor": {
+   "agreements": [
+    {
+     "links": [
+      "https://tokenharbor.ai/terms",
+      "https://tokenharbor.ai/privacy"
+     ],
+     "text": "By continuing, you agree to Token Harbor's Terms & Privacy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "tomorrowio": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.tomorrow.io/legal/terms-of-service",
+      "https://www.tomorrow.io/legal/product-privacy-policy"
+     ],
+     "text": "I agree to the Terms of Service and Privacy Policy, which may be updated from time to time, or may have been amended by mutual agreement between tomorrow.io and the company subscribed to the service"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "trigger-dev": {
+   "agreements": [
+    {
+     "links": [
+      "https://trigger.dev/legal",
+      "https://trigger.dev/legal/privacy"
+     ],
+     "text": "By signing up you agree to our terms and privacy policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "upstash": {
+   "agreements": [
+    {
+     "links": [
+      "https://upstash.com/trust/terms.pdf",
+      "https://upstash.com/trust/privacy.pdf"
+     ],
+     "text": "By continuing, you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "vercel": {
+   "agreements": [
+    {
+     "links": [
+      "https://vercel.com/legal/terms",
+      "https://vercel.com/legal/privacy-notice"
+     ],
+     "text": "By joining, you agree to our Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "vlmrun": {
+   "agreements": [
+    {
+     "links": [
+      "https://app.termly.io/policy-viewer/policy.html"
+     ],
+     "text": "By signing up, you agree to our Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "weatherapi": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.weatherapi.com/terms",
+      "https://www.weatherapi.com/privacy"
+     ],
+     "text": "No account yet? Continuing with Google or GitHub creates one. By continuing you agree to our T&C's and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "webshare": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.webshare.io/terms",
+      "https://www.webshare.io/privacy-policy"
+     ],
+     "text": "I agree to the Terms of Service and acknowledge that I have read and understood the Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "workos": {
+   "agreements": [
+    {
+     "links": [
+      "https://workos.com/legal/terms-of-service",
+      "https://workos.com/legal/privacy"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "xata": {
+   "agreements": [
+    {
+     "links": [
+      "https://xata.io/terms",
+      "https://xata.io/privacy"
+     ],
+     "text": "By signing in, you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  },
+  "zai": {
+   "agreements": [
+    {
+     "links": [
+      "https://z-cdn.chatglm.cn/z-ai/static/Z.ai_Terms_of_Use.html",
+      "https://z-cdn.chatglm.cn/z-ai/static/Z.ai_Privacy_Policy.html"
+     ],
+     "text": "By logging in, you agree to our Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "from": "page",
+   "google": [],
+   "seen": "2026-12-16"
+  }
+ },
+ "version": 202612170446
 }
