@@ -1,7 +1,7 @@
 {
- "commit": "c7ef27eb5435218c2237df455c55657003790419",
+ "commit": "32c3b90691c03a460ee98fac315865a9525cbe2f",
  "format": 1,
- "generatedAt": "2026-12-17T16:03:00Z",
+ "generatedAt": "2026-12-17T16:07:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1023,6 +1023,96 @@
       "action": "readKey",
       "prefix": "sk-",
       "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "cal": {
+   "hash": "sha256:f59104125aeed4ac38e03ffd7311fac75aeb481a0fbfdd2353cf8fd4d3e50841",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.cal.com/v2/me",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "cal.com"
+    ],
+    "envVar": "CAL_API_KEY",
+    "keysPage": "https://app.cal.com/settings/developer/api-keys",
+    "learnedAt": "2026-12-17T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/signup",
+     "/sign-up",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Revoke this API key",
+     "menuItem": "Delete",
+     "rowButton": "Options for",
+     "rowButtonSelector": "button[aria-label^=\"Options for\"]",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "cal",
+    "startUrl": "https://app.cal.com/settings/developer/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "text": "Set me up"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "text": "Continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "text": "API keys"
+     },
+     {
+      "action": "click",
+      "text": "New"
+     },
+     {
+      "action": "fill",
+      "selector": "#note",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": "cal_"
+     },
+     {
+      "action": "click",
+      "text": "Done"
      }
     ],
     "verified": {
@@ -8785,5 +8875,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171603
+ "version": 202612171607
 }
