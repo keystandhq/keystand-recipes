@@ -1,7 +1,7 @@
 {
- "commit": "2ba10080598ef9a61b35d62f81c2004e460f42fe",
+ "commit": "79d9d67e83bcdacbfcf8dff0aa675497cc3400ba",
  "format": 1,
- "generatedAt": "2026-12-17T17:51:00Z",
+ "generatedAt": "2026-12-17T17:52:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -7013,7 +7013,7 @@
    "verified": "minted"
   },
   "trigger-dev": {
-   "hash": "sha256:ad86c71af0c9fd254b1717f52cd0053681f3a25b5b65234643a9da5a83cb55a3",
+   "hash": "sha256:cbf70fef2b5c6d79156d6ff5b3e4399978b8a7ae4dbf158f923e371f4f2e838f",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -7067,7 +7067,7 @@
      {
       "action": "click",
       "optional": true,
-      "selector": null,
+      "selector": "a[href$=\"/apikeys\"]",
       "text": "API keys"
      },
      {
@@ -7083,8 +7083,7 @@
      {
       "action": "click",
       "mints": true,
-      "pick": "last",
-      "selector": null,
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
       "text": "Create API key"
      },
      {
@@ -9153,5 +9152,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171751
+ "version": 202612171752
 }
