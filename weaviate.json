@@ -17,32 +17,42 @@
       "action": "click",
       "selector": null,
       "text": "Open",
-      "note": "Opens database details from overview"
+      "optional": true,
+      "note": "Overview > Open goes to the one free database's dashboard, where its keys live"
     },
     {
       "action": "click",
       "selector": null,
-      "text": "+ New key",
-      "mints": true,
-      "note": "Opens Create API Key dialog"
+      "text": "+ New key"
     },
     {
       "action": "fill",
-      "selector": "[role='dialog'] input",
-      "value": "{label}",
-      "note": "API key label"
+      "selector": "[role='dialog'] input[type=text]",
+      "value": "{label}"
     },
     {
       "action": "click",
       "selector": null,
-      "text": "admin",
-      "note": "Selects admin role from dropdown"
+      "text": "Select role(s)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "note": "the key's role: admin (read and write) by default; --scope role=viewer for a read-only key",
+      "text": "{scope:role|admin}"
+    },
+    {
+      "action": "click",
+      "selector": "button[aria-haspopup=listbox][aria-expanded=true]",
+      "text": null,
+      "note": "the role list stays open over Create key; its own button closes it"
     },
     {
       "action": "click",
       "selector": null,
       "text": "Create key",
-      "note": "Submits dialog; key is shown once"
+      "mints": true,
+      "note": "key is shown once"
     },
     {
       "action": "readKey",
@@ -66,8 +76,8 @@
   "learnedAt": "2026-12-09T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-10",
-    "notes": "2026-12-17: the revoke and the keys page address changed to what a Playwright run passed with. Full lifecycle live: Google SSO, database created, API key created via dialog (admin role selected from Radix dropdown, name filled, Create key clicked), key shown once in disabled textbox (engine fix for disabled inputs working), delivered to Keychain + .env, revoked via more actions > Delete > type key name > Delete key, row confirmed gone."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps and the viewer role: key made and revoked, check unknown. The default is now the admin role (read and write) and has NOT been run live with these steps; admin was last proven with the earlier steps. Earlier: Full lifecycle live on 2026-12-10 with the admin role."
   },
   "docs": [
     "https://weaviate.io/developers/weaviate/authentication"

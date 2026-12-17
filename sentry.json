@@ -29,9 +29,16 @@
     },
     {
       "action": "click",
-      "selector": "input[id*='org:read']",
+      "selector": "#Organization--permission",
       "text": null,
-      "note": "Sets organization read scope 2026-12-15: this step's selector was Playwright syntax (not CSS), so it could not match in the engine and had no text to fall back on; rewritten without a live run: RE-VERIFY before trusting the level."
+      "note": "Organization permission dropdown; a token needs at least one scope"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": null,
+      "note": "the Organization permission: Read & Write by default; --scope organization=Read for a read-only token",
+      "textRe": "{scope:organization|Read & Write}"
     },
     {
       "action": "click",
@@ -66,8 +73,8 @@
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live: Google SSO on sentry.io, navigated to Account settings > API > Auth Tokens, created token with sntryu_ prefix, delivered to Keychain and .env, verified check against sentry.io/api/0/, revoked via modal Confirm, row confirmed removed."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with Organization set to Read: signed in, key made, check valid, key revoked. The default is now Read & Write, which has NOT been run live (nor has choosing the option by its text). Sign-in often stops before the recipe starts. Earlier: Full lifecycle live: Google SSO on sentry.io, navigated to Account settings > API > Auth Tokens, created token with sntryu_ prefix, delivered to Keychain and .env, verified check against sentry.io/api/0/, revoked via modal Confirm, row confirmed removed."
   },
   "docs": [
     "https://docs.sentry.io/api/"

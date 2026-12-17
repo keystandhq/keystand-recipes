@@ -93,8 +93,8 @@
       "type": "click",
       "selectors": [],
       "keystand": {
-        "textRe": "{scope:preset|Read-only}(?:\\s.*)?",
-        "note": "--scope preset=\"No access\" | \"Read-only\" | \"Full access\" (default Read-only, the least)"
+        "textRe": "{scope:preset|Full access}(?:\\s.*)?",
+        "note": "--scope preset=\"No access\" | \"Read-only\" | \"Full access\" (default Full access, a normal read and write token for the one project)"
       }
     },
     {
@@ -144,7 +144,7 @@
   "verified": {
     "level": "key",
     "at": "2026-12-15",
-    "notes": "Full lifecycle run live 2026-12-15 through the compiled helper: Generate new token > name > expiry (--scope expiry, default 7 days) > org and project from --scope > preset (--scope preset: No access, Read-only, Full access; default Read-only) > Review access > Create token; sbp_ token read from screen; check on api.supabase.com/v1/projects valid; strong mask match (12 head + 4 tail); revoked via More options > Delete token > Delete; row gone. Full access with 24 hours checked on the site's View permissions (read-write, one project, expires in a day)."
+    "notes": "2026-12-17: the default preset is now Full access (read and write); it has NOT been run live at that setting, the runs below are of the earlier Read-only default. Full lifecycle run live 2026-12-15 through the compiled helper: Generate new token > name > expiry (--scope expiry, default 7 days) > org and project from --scope > preset (--scope preset: No access, Read-only, Full access; default Read-only) > Review access > Create token; sbp_ token read from screen; check on api.supabase.com/v1/projects valid; strong mask match (12 head + 4 tail); revoked via More options > Delete token > Delete; row gone. Full access with 24 hours checked on the site's View permissions (read-write, one project, expires in a day)."
   },
   "docs": ["https://supabase.com/docs/guides/platform/access-control"]
 }
