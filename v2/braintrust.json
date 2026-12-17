@@ -85,8 +85,9 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-07T00:00:00Z",
   "verified": {
-    "level": "docs-only",
-    "at": "2026-12-17"
+    "at": "2026-12-17",
+    "level": "key",
+    "notes": "Keystand 1.0.21 alone through Playwright on an existing two-org account: get, check valid, revoke. Revoking the last key deletes it but 1.0.22 cannot yet read the empty state."
   },
   "docs": ["https://www.braintrust.dev/docs/guides/access-control"]
 }
