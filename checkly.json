@@ -1,0 +1,63 @@
+{
+  "site": "checkly",
+  "domains": [
+    "checklyhq.com"
+  ],
+  "envVar": "CHECKLY_API_KEY",
+  "startUrl": "https://app.checklyhq.com/settings/user/api-keys",
+  "keysPage": "https://app.checklyhq.com/settings/user/api-keys",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key"
+    },
+    {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[type=\"text\"], input[placeholder*=\"name\" i]",
+      "value": "{label}"
+    },
+    {
+      "action": "click",
+      "selector": "button[type=\"submit\"]",
+      "text": "Create API key",
+      "mints": true
+    },
+    {
+      "action": "readKey",
+      "prefix": "cu_",
+      "selector": null
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Open actions menu",
+    "menuItem": "Delete",
+    "confirmButton": "Delete API key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: keystand 1.0.21 (Playwright) created ks-test-ea9f (a user API key) and deleted it by name on an existing account; the check was tried with a fresh key (200, bogus key 401). Sign-in is Continue with Google; no onboarding screen was recorded. Not run signed out or as a new account."
+  },
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.checklyhq.com/v1/accounts",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "User key. 200 with a new key, 401 with a bogus one."
+  },
+  "docs": [
+    "https://www.checklyhq.com/docs/"
+  ]
+}
