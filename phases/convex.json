@@ -23,7 +23,7 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-16",
-    "notes": "2026-12-16, Playwright (testaccount, Chrome Profile 3) ran THIS recipe through pw_get on a Google account whose Convex account had been deleted: 9 steps, token minted, read, check valid, delivered. Its revoke does not work yet (the token list is not a table: 'the key list did not load'), so the level stays minted. Separately, the 19 steps of the 2026-12-16 Muse recording (sign-up, terms, create, delete the token, delete the account) replayed from a new sign-up by Playwright alone: that proves the path, not this recipe's revoke or account deletion. No sign-up terms were captured for Convex (no asks.json)."
+    "notes": "2026-12-16, Playwright (a test account, Chrome Profile 3) ran THIS recipe through pw_get on a Google account whose Convex account had been deleted: 9 steps, token minted, read, check valid, delivered. Its revoke does not work yet (the token list is not a table: 'the key list did not load'), so the level stays minted. Separately, the 19 steps of the 2026-12-16 Muse recording (sign-up, terms, create, delete the token, delete the account) replayed from a new sign-up by Playwright alone: that proves the path, not this recipe's revoke or account deletion. No sign-up terms were captured for Convex (no asks.json)."
   },
   "docs": [
     "https://docs.convex.dev/management-api"
@@ -43,7 +43,7 @@
         "dashboard.convex.dev/accept ('Welcome to Convex! We need you to take a look at these before we continue'): tick the 'I've read and accept the Terms of Service' checkbox, then 'Continue'.",
         "Lands on the team dashboard. No questionnaire, organisation or project step was needed before the access-tokens page."
       ],
-      "note": "A NEW sign-up can stop at auth.convex.dev/radar-challenge/send (\"Verify your phone number: You must have a valid mobile phone number to sign up\"). Seen 2026-12-16 for a new Google account (test@example.com) right after the Google consent. It needs a person with a phone; the recipe cannot pass it. An account that already exists signs in without it (testaccount does)."
+      "note": "A NEW sign-up can stop at auth.convex.dev/radar-challenge/send (\"Verify your phone number: You must have a valid mobile phone number to sign up\"). Seen 2026-12-16 for a new Google account (a test account) right after the Google consent. It needs a person with a phone; the recipe cannot pass it. An account that already exists signs in without it (a test account does)."
     },
     "signIn": {
       "sso": [
@@ -118,7 +118,7 @@
       "rowText": "{label}",
       "rowButton": "Delete",
       "confirmButton": "Delete",
-      "note": "The token list shows each token's name with a Delete button; Delete opens a confirm with a second Delete (the Muse recording presses Delete in the row named for the test token, twice). NOT working through this recipe yet: the list is not a table, so the Playwright revoke reads 'the key list did not load' (2026-12-16 run on a new testaccount account); the test token was deleted by a hand-written script. Needs row detection for text-block rows."
+      "note": "The token list shows each token's name with a Delete button; Delete opens a confirm with a second Delete (the Muse recording presses Delete in the row named for the test token, twice). NOT working through this recipe yet: the list is not a table, so the Playwright revoke reads 'the key list did not load' (2026-12-16 run on a new a test account account); the test token was deleted by a hand-written script. Needs row detection for text-block rows."
     }
   }
 }
