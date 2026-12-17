@@ -1,7 +1,7 @@
 {
- "commit": "83f5c860390ccbc127ade8f9f46a9966c8ab9537",
+ "commit": "6ec590521060996a53c51209a05b95ea4d62d36e",
  "format": 1,
- "generatedAt": "2026-12-17T16:37:00Z",
+ "generatedAt": "2026-12-17T16:41:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -2161,7 +2161,7 @@
    "verified": "minted"
   },
   "elevenlabs": {
-   "hash": "sha256:87b2faa64d74321df38fcfe73df27ddb28955a05c6b4c96afedd758ad3f37190",
+   "hash": "sha256:4641721044d98afcd944574c3ab9b72f8883361c27963400bac2a44317d81aa2",
    "minEngine": 4,
    "recipe": {
     "account": {
@@ -2199,6 +2199,11 @@
      "rowButton": "Open menu",
      "rowButtonSelector": "button[aria-haspopup=menu]",
      "rowText": "{label} ({last4})"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
     },
     "site": "elevenlabs",
     "startUrl": "https://elevenlabs.io/app/developers/api-keys",
@@ -2253,7 +2258,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-10",
+     "at": "2026-12-18",
      "level": "lifecycle"
     }
    },
@@ -8989,5 +8994,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171637
+ "version": 202612171641
 }
