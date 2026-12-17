@@ -30,10 +30,28 @@
       }
     },
     {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "A new account's second onboarding screen ('What brings you to Google AI Studio?', four topic choices): Skip, choosing none; skipped when it isn't there. The terms page after it is handled by the runner (accept_terms): its Continue only accepts them, it does not make a key."
+      }
+    },
+    {
       "type": "navigate",
       "url": "https://aistudio.google.com/app/api-keys",
       "keystand": {
-        "note": "Back to the keys page after the welcome screen."
+        "note": "Back to the keys page after the welcome screens. On a new account the runner accepts the terms page here first (only with sign_up and accept_terms on; the 18+/business box alone)."
+      }
+    },
+    {
+      "type": "navigate",
+      "url": "https://aistudio.google.com/app/api-keys",
+      "keystand": {
+        "note": "Once more: a keys page that sent a new account to the terms comes back to the keys page only now."
       }
     },
     {
@@ -44,6 +62,52 @@
       ],
       "keystand": {
         "note": "Opens the Create API key dialog"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create a new project"],
+        ["text/Create a new project"]
+      ],
+      "keystand": {
+        "onlyIf": "No Cloud Projects Available",
+        "note": "A new account has no Cloud project and Create key stays disabled. The first one is made only when the dialog says there is none ('Create a new project' is offered on every account)."
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        ["input[aria-label*='roject name' i], input[placeholder*='roject name' i]"]
+      ],
+      "value": "Independent",
+      "keystand": {
+        "optional": true,
+        "note": "The new project's name, if the dialog asks for one."
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        ["input[aria-label*='rganization' i], input[placeholder*='rganization' i]"]
+      ],
+      "value": "Independent",
+      "keystand": {
+        "optional": true,
+        "note": "An organization name, if the dialog asks for one."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create project"],
+        ["aria/Create Cloud project"],
+        ["text/Create project"],
+        ["text/Create Cloud project"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Confirms the new project; only there when the project dialog opened. Not the mint."
       }
     },
     {
