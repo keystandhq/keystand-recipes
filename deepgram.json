@@ -50,9 +50,14 @@
     },
     {
       "action": "click",
+      "selector": "#key-creation-confirmation",
+      "note": "ticks the box the created-key dialog wants before it can be closed"
+    },
+    {
+      "action": "click",
       "selector": null,
       "text": "Got it",
-      "note": "One-time dialog dismissal; the checkbox before it is clicked by the agent if the button is disabled."
+      "note": "Closes the one-time dialog, after the box is ticked."
     }
   ],
   "check": {
