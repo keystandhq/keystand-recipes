@@ -26,6 +26,17 @@
       ]
     },
     {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue with a personal key"],
+        ["text/Continue with a personal key"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "2026-12-17: Create first asks personal key or service account."
+      }
+    },
+    {
       "type": "customStep",
       "name": "keystand.fill",
       "parameters": {
@@ -73,6 +84,16 @@
       }
     },
     {
+      "type": "click",
+      "selectors": [
+        ["aria/All access"],
+        ["text/All access"]
+      ],
+      "keystand": {
+        "note": "2026-12-17: organization & project access has no default and must be chosen."
+      }
+    },
+    {
       "type": "customStep",
       "name": "keystand.mint",
       "parameters": {
@@ -91,19 +112,19 @@
     }
   ],
   "check": {
-    "url": "https://us.i.posthog.com/api/users/@me/",
+    "url": "https://us.posthog.com/api/projects/@current/",
     "header": "Authorization",
     "value": "Bearer {key}",
-    "note": "GET /api/users/@me/ returns 200 on valid, 401 authentication_error on invalid"
+    "note": "2026-12-17: answers 200 to a key with the recipe preset; users/@me/ needs user:read (403), us.i.posthog.com is ingestion (401)."
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Delete key",
-    "rowButtonSelector": "button[aria-label*='more']",
-    "menuItem": "Delete key",
+    "rowText": "{label}",
+    "rowButton": null,
+    "rowButtonSelector": "td:last-child button",
+    "menuItem": "Delete",
     "nativeConfirm": null,
     "confirmButton": "Permanently delete",
-    "note": "Row action menu reveals 'Delete key' -> confirm dialog 'Permanently delete key' -> button 'Permanently delete'. Row verified gone."
+    "note": "2026-12-17: the row's menu button is icon-only with no aria-label; menu Edit / Roll / Move to service account / Delete, then dialog 'Permanently delete'."
   },
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T00:00:00Z",
