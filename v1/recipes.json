@@ -1,7 +1,7 @@
 {
- "commit": "2c940b47bf75ff021702d9af8842d9ff209e9721",
+ "commit": "2a9553f215efe5f79b9cca490e97f1553f8e9540",
  "format": 1,
- "generatedAt": "2026-12-17T09:55:00Z",
+ "generatedAt": "2026-12-17T10:21:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4012,7 +4012,7 @@
    "verified": "lifecycle"
   },
   "netlify": {
-   "hash": "sha256:6ae13e4ea4dd87907790da1890ec6aae173f4ac6eef51b4f06107e95017ba191",
+   "hash": "sha256:12a6c4f5345a9a415c40b7ba0f03a7aad8e4bb50b56e715d20312ce2041eb0df",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -4042,7 +4042,7 @@
      "nativeConfirm": null,
      "rowButton": "Open menu",
      "rowButtonSelector": "button[aria-label*='Open menu']",
-     "rowText": "{label} ({last4})"
+     "rowText": "{label}"
     },
     "site": "netlify",
     "startUrl": "https://app.netlify.com/user/applications",
@@ -6182,7 +6182,7 @@
    "verified": "minted"
   },
   "trigger-dev": {
-   "hash": "sha256:68d87e9561e0b666d1716cb91e2847716095790a4919c72ea05b371c0fb2b55d",
+   "hash": "sha256:428986602010458564a41de604ef0560fdd3a86fbd348718f611e92edbae4b83",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -6216,6 +6216,18 @@
     "site": "trigger-dev",
     "startUrl": "https://cloud.trigger.dev/",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "form:has(input[name='type'][value='free']) button[type='submit']",
+      "text": null
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "form:has(input[name='intent'][value='skip']) button[type='submit']",
+      "text": null
+     },
      {
       "action": "fill",
       "optional": true,
@@ -8217,5 +8229,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612170955
+ "version": 202612171021
 }
