@@ -1,5 +1,9 @@
 {
-  "site": "runway",
+  "check": {
+    "header": "Authorization",
+    "url": "https://api.dev.runwayml.com/v1/tasks",
+    "value": "Bearer {key}"
+  },
   "domains": [
     "runwayml.com",
     "dev.runwayml.com",
@@ -8,64 +12,72 @@
     "api.dev.runwayml.com"
   ],
   "envVar": "RUNWAYML_API_SECRET",
-  "startUrl": "https://dev.runway.com/",
   "keysPage": "https://dev.runway.com/",
+  "learnedAt": "2026-12-10T00:00:00Z",
+  "learnedBy": "maintainer",
   "loginPatterns": [
     "/login",
     "auth.runwayml.com",
     "accounts.google.com"
   ],
+  "revoke": {
+    "confirmButton": "Delete",
+    "goneStatus": "Deleted",
+    "menuItem": "Delete key",
+    "nativeConfirm": null,
+    "rowButton": "Options for",
+    "rowButtonSelector": "button[aria-label^='Options for']",
+    "rowText": "{label}",
+    "openVia": "API keys",
+    "note": "The list shows no key mask, only Status and Name: the row is pinned by our key's name. A deleted key's row stays with status Deleted."
+  },
+  "site": "runway",
+  "startUrl": "https://dev.runway.com/",
   "steps": [
     {
       "action": "click",
       "selector": null,
-      "text": "New API key",
-      "note": "Opens the Create API key modal on dev.runway.com"
+      "text": "API keys",
+      "optional": true,
+      "note": "A new account lands on the Dev dashboard, which has no New API key button: the sidebar link opens the keys list (its URL has the organization id)."
     },
     {
-      "action": "fill",
-      "selector": "[role='dialog'] input[name='name'], [role='dialog'] input",
-      "value": "{label}",
-      "note": "API key name in modal dialog"
+      "action": "click",
+      "selector": "[role=dialog] button[aria-label='Close']",
+      "text": "Close",
+      "optional": true,
+      "note": "A new account's first visit to the keys list shows a dialog; close it with its own close control. Skipped when it is not there."
     },
     {
       "action": "click",
       "selector": null,
-      "text": "Create",
+      "text": "New API key"
+    },
+    {
+      "action": "fill",
+      "selector": "[role='dialog'] input[name='name'], [role='dialog'] input",
+      "value": "{label}"
+    },
+    {
+      "action": "click",
       "mints": true,
-      "note": "Submits form and reveals the key_ secret once with a Copy button"
+      "selector": null,
+      "text": "Create"
     },
     {
       "action": "readKey",
       "prefix": "key_",
+      "selector": null
+    },
+    {
+      "action": "click",
       "selector": null,
-      "note": "Extracts key_ secret from dialog"
+      "text": "Close",
+      "note": "Close the dialog that showed the key: the list behind it shows the new row only then, and the row is pinned for revoke after the last step."
     }
   ],
-  "check": {
-    "url": "https://api.dev.runwayml.com/v1/tasks",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "GET /v1/tasks with Bearer token; 400 on malformed/invalid"
-  },
-  "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Open menu",
-    "rowButtonSelector": "button",
-    "menuItem": "Delete key",
-    "nativeConfirm": null,
-    "confirmButton": "Delete",
-    "goneStatus": "Deleted",
-    "note": "Row menu button reveals Delete key; confirm dialog confirms deletion."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
-    "level": "key",
     "at": "2026-12-10",
-    "notes": "Full lifecycle live: Google SSO on app.runwayml.com -> dev.runway.com, created key_ token, read to Keychain and .env, revoked via row menu > Delete key > Delete, row confirmed removed from list."
-  },
-  "docs": [
-    "https://docs.dev.runwayml.com/api"
-  ]
+    "level": "lifecycle"
+  }
 }

@@ -1,52 +1,50 @@
 {
-  "site": "workos",
+  "check": {
+    "header": "Authorization",
+    "url": "https://api.workos.com/v1/api-keys",
+    "value": "Bearer {key}"
+  },
   "domains": [
     "workos.com",
     "dashboard.workos.com",
     "api.workos.com"
   ],
   "envVar": "WORKOS_API_KEY",
-  "startUrl": "https://dashboard.workos.com/api-keys",
   "keysPage": "https://dashboard.workos.com/api-keys",
+  "learnedAt": "2026-12-10T00:00:00Z",
+  "learnedBy": "maintainer",
   "loginPatterns": [
+    "signin.workos.com",
     "/login",
     "accounts.google.com"
   ],
+  "revoke": {
+    "menuItem": "Delete",
+    "rowButton": "Menu",
+    "rowButtonSelector": "button[aria-label*='Menu']"
+  },
+  "site": "workos",
+  "startUrl": "https://dashboard.workos.com/api-keys",
   "steps": [
     {
       "action": "click",
-      "selector": null,
-      "text": "Create key",
       "mints": true,
-      "note": "Radix modal blocks in-page fill (focus trap). The name input can't be filled programmatically. Human needs to type the name, then the key is created automatically."
+      "selector": null,
+      "text": "Create key"
     },
     {
       "action": "readKey",
       "prefix": "sk_test_",
-      "selector": "[role='dialog'] input",
-      "note": "Reads the key from the Radix modal dialog. Requires human to type the key name in the dialog."
+      "selector": "[role='dialog'] input"
     }
   ],
-  "check": {
-    "url": "https://api.workos.com/v1/api-keys",
-    "header": "Authorization",
-    "value": "Bearer {key}",
-    "note": "GET /v1/api-keys with Bearer token; 200 on valid, 401 on invalid"
-  },
-  "revoke": {
-    "rowButton": "Menu",
-    "rowButtonSelector": "button[aria-label*='Menu']",
-    "menuItem": "Delete",
-    "note": "Row menu has Delete option; confirm dialog with Delete button."
-  },
-  "learnedBy": "maintainer",
-  "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
-    "level": "minted",
     "at": "2026-12-10",
-    "notes": "Live: Google SSO signed in, API key exists (sk_test_ prefix). Radix modal Create API key dialog blocks in-page fill (focus trap). Human needed for key creation."
+    "level": "minted"
   },
-  "docs": [
-    "https://workos.com/docs/reference/organization-api-keys"
-  ]
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  }
 }
