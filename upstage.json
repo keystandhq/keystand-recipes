@@ -18,6 +18,13 @@
     {
       "action": "click",
       "selector": null,
+      "text": "Build Yourself Integrate via API",
+      "optional": true,
+      "note": "a new account's welcome dialog: the API route ends onboarding (recorded 2026-12-17)"
+    },
+    {
+      "action": "click",
+      "selector": null,
       "text": "Skip →",
       "optional": true,
       "note": "a new account's How would you like to start? card covers the page"
@@ -72,10 +79,16 @@
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-17",
-    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Full lifecycle live via get --new: Google SSO (Cognito) with required terms acceptance, recipe minted key, clipboard reveal (copy full key) captured the real 32-char value, GET /v1/models 200 on the key, revoked via row Revoke + dialog Revoke key, row confirmed gone and API flipped to 401. Note: a fresh signup run mints into a second organization (org-… per siteRecord.listUrl), not the Default Organization the first login lands in."
+    "at": "2026-12-18",
+    "notes": "2026-12-18: Playwright run from this recipe alone on an account made by Google sign-up the day before: key made (copy-full-key reveal scoped to the row), check valid, revoked, API refused the key at once. Sign-up path: signIn google; the welcome dialog's API route and the How would you like to start? Skip are optional steps (recorded on this account's first visit 2026-12-17)."
   },
   "docs": [
     "https://console.upstage.ai/docs/getting-started"
-  ]
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "Continue with Google signs up and signs in (Cognito). A first login shows a required terms form (Accept all, then Complete signup), which Keystand's sign-up routine handles; then a welcome dialog and a How would you like to start? card, both optional steps here."
+  }
 }
