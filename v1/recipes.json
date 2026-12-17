@@ -1,7 +1,7 @@
 {
- "commit": "0aedd4275bea446503dee0af56960afef19ffb2d",
+ "commit": "aa2376553e30bf0b030d2b0d1ad4ee77bcb7854e",
  "format": 1,
- "generatedAt": "2026-12-17T12:33:00Z",
+ "generatedAt": "2026-12-17T12:34:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -2102,7 +2102,7 @@
    "verified": "lifecycle"
   },
   "exa": {
-   "hash": "sha256:766bfb1fc344b136633b3b56bde88998b218143cba049b4f131051a81436eac4",
+   "hash": "sha256:9a8459bb4006832f24a44b6d9aa7f65da1e87ebc65728267da71d33a02aeac55",
    "minEngine": 9,
    "recipe": {
     "check": {
@@ -2129,7 +2129,8 @@
      "confirmButton": "Delete key",
      "menuItem": "Delete",
      "nativeConfirm": null,
-     "rowButton": "Actions for"
+     "rowButton": "Actions for",
+     "rowText": "{label}"
     },
     "signIn": {
      "sso": [
@@ -2146,7 +2147,7 @@
      },
      {
       "action": "fill",
-      "selector": "input[placeholder=\"Project name\"]",
+      "selector": "[placeholder=\"Project name\"]",
       "value": "{label}"
      },
      {
@@ -2157,11 +2158,16 @@
      },
      {
       "action": "readKey",
-      "prefix": "",
+      "prefix": "exa_",
       "reveal": {
        "text": "Show API key"
       },
-      "selector": null
+      "selector": "[role=\"dialog\"] button:has(+ button[aria-label=\"Hide API key\"]) span"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
      }
     ],
     "verified": {
@@ -8210,5 +8216,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171233
+ "version": 202612171234
 }
