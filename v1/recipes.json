@@ -1,7 +1,7 @@
 {
- "commit": "fe8b733923d9019f59a2a90242de0b41a4144341",
+ "commit": "f235cadffe4f3f11a041c6e4dbe6ef32acb01b2a",
  "format": 1,
- "generatedAt": "2026-12-17T14:37:00Z",
+ "generatedAt": "2026-12-17T14:39:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -957,73 +957,6 @@
     ],
     "verified": {
      "at": "2026-12-17",
-     "level": "lifecycle"
-    }
-   },
-   "verified": "lifecycle"
-  },
-  "braintrust": {
-   "hash": "sha256:e71319aeca6425aeb29b89798da596203a311774ab052f9a29c583f5f9900f0a",
-   "minEngine": 4,
-   "recipe": {
-    "check": {
-     "header": "Authorization",
-     "method": "GET",
-     "url": "https://api.braintrust.dev/v1/project?limit=1",
-     "value": "Bearer {key}"
-    },
-    "domains": [
-     "braintrust.dev",
-     "www.braintrust.dev",
-     "api.braintrust.dev"
-    ],
-    "envVar": "BRAINTRUST_API_KEY",
-    "keysPage": "https://www.braintrust.dev/app/settings?subroute=api-keys",
-    "learnedAt": "2026-12-07T00:00:00Z",
-    "learnedBy": "maintainer",
-    "loginPatterns": [
-     "/signin",
-     "/signup",
-     "accounts.google.com"
-    ],
-    "revoke": {
-     "confirmButton": "Delete",
-     "rowButton": "Delete",
-     "rowText": "{label}"
-    },
-    "site": "braintrust",
-    "startUrl": "https://www.braintrust.dev/app/settings?subroute=api-keys",
-    "steps": [
-     {
-      "action": "click",
-      "expect": "#apiKeyName",
-      "selector": null,
-      "textRe": "^API key$"
-     },
-     {
-      "action": "fill",
-      "selector": "#apiKeyName",
-      "value": "{label}"
-     },
-     {
-      "action": "click",
-      "mints": true,
-      "selector": null,
-      "text": "Create"
-     },
-     {
-      "action": "readKey",
-      "prefix": "sk-",
-      "selector": null
-     },
-     {
-      "action": "click",
-      "selector": null,
-      "text": "Close"
-     }
-    ],
-    "verified": {
-     "at": "2026-12-09",
      "level": "lifecycle"
     }
    },
@@ -2005,7 +1938,7 @@
    "verified": "minted"
   },
   "elevenlabs": {
-   "hash": "sha256:8b1040b40a29b3bbd9cdf40694199eb1c7440c7c35275cf60d2a571715b748d7",
+   "hash": "sha256:87b2faa64d74321df38fcfe73df27ddb28955a05c6b4c96afedd758ad3f37190",
    "minEngine": 4,
    "recipe": {
     "account": {
@@ -2039,7 +1972,9 @@
     "revoke": {
      "confirmButton": "Delete",
      "menuItem": "Delete",
+     "nativeConfirm": null,
      "rowButton": "Open menu",
+     "rowButtonSelector": "button[aria-haspopup=menu]",
      "rowText": "{label} ({last4})"
     },
     "site": "elevenlabs",
@@ -2095,7 +2030,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-17",
+     "at": "2026-12-10",
      "level": "lifecycle"
     }
    },
@@ -2765,7 +2700,7 @@
    "verified": "minted"
   },
   "google-ai-studio": {
-   "hash": "sha256:a08c69f8e85a90cedc8d517a85e84971b3de3d6d9d50954feb03cd4c379e2405",
+   "hash": "sha256:c149ebdbad16e4842dabf867308577acc0638bc83e8347cc14d1c4fd5844a1da",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -2795,10 +2730,10 @@
     ],
     "revoke": {
      "confirmButton": "Delete",
-     "menuItem": null,
+     "menuItem": "Delete key",
      "nativeConfirm": null,
-     "rowButton": "Delete key",
-     "rowButtonSelector": "button",
+     "rowButton": "View more actions",
+     "rowButtonSelector": "button[aria-label=\"View more actions\"]",
      "rowText": "{label} ({last4})"
     },
     "site": "google-ai-studio",
@@ -8230,5 +8165,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171437
+ "version": 202612171439
 }
