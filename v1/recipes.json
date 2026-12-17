@@ -1,7 +1,7 @@
 {
- "commit": "1937f706f71a91d39f9a3e24f067b4b512498d5b",
+ "commit": "dfeea80370b93f855c62785175a350b6a39a17a1",
  "format": 1,
- "generatedAt": "2026-12-17T13:03:00Z",
+ "generatedAt": "2026-12-17T13:06:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1261,7 +1261,7 @@
    "verified": "lifecycle"
   },
   "cohere": {
-   "hash": "sha256:0cc840c7e0e966345b23631c298cf9da75bbd7c1fd20c579b4d58a23b2933902",
+   "hash": "sha256:18c000834ee8852c11341d4b69febebf0fbf318aae287343f533010609cf875c",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -1294,7 +1294,7 @@
      "menuItem": null,
      "nativeConfirm": null,
      "rowButton": "Delete",
-     "rowText": "{label} •••••••{last4}"
+     "rowText": "{label}"
     },
     "site": "cohere",
     "startUrl": "https://dashboard.cohere.com/api-keys",
@@ -1302,18 +1302,18 @@
      {
       "action": "click",
       "selector": null,
-      "text": "New Trial key"
+      "text": "Create Trial key"
      },
      {
       "action": "fill",
-      "selector": "input[placeholder^='Add name'], input[name='name']",
+      "selector": "#name",
       "value": "{label}"
      },
      {
       "action": "click",
       "mints": true,
       "selector": null,
-      "text": "Generate Trial Key"
+      "text": "Generate Trial key"
      },
      {
       "action": "readKey",
@@ -1323,7 +1323,7 @@
      {
       "action": "click",
       "selector": null,
-      "text": "Done"
+      "text": "Close"
      }
     ],
     "verified": {
@@ -8219,5 +8219,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171303
+ "version": 202612171306
 }
