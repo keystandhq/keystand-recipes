@@ -1,7 +1,7 @@
 {
- "commit": "dafeb49d3f34d692111d7b7468009b1bfbd6ff00",
+ "commit": "3f4f5f48c7b5e4d12cafabb83917a3aa65d5846f",
  "format": 1,
- "generatedAt": "2026-12-17T09:32:00Z",
+ "generatedAt": "2026-12-17T09:52:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5299,12 +5299,15 @@
    "verified": "lifecycle"
   },
   "runway": {
-   "hash": "sha256:a4e52e399df4e942e923725c3f25359b100d20dde29eacef7625fde570a12797",
+   "hash": "sha256:cf88c6210946bc6704331187ab9edbc4b2d132ec51ac6a30b6f57d5c36de99ca",
    "minEngine": 14,
    "recipe": {
     "check": {
      "header": "Authorization",
-     "url": "https://api.dev.runwayml.com/v1/tasks",
+     "headers": {
+      "X-Runway-Version": "2024-11-06"
+     },
+     "url": "https://api.dev.runwayml.com/v1/organization",
      "value": "Bearer {key}"
     },
     "domains": [
@@ -8214,5 +8217,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612170932
+ "version": 202612170952
 }
