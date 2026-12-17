@@ -1,7 +1,7 @@
 {
- "commit": "8eeca5d45ab8080d2dba91c2508437c06dc6dd48",
+ "commit": "86304fe09f6c29587aa1d4bb6d90280e0b83825d",
  "format": 1,
- "generatedAt": "2026-12-17T15:42:00Z",
+ "generatedAt": "2026-12-17T15:46:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4745,6 +4745,97 @@
    },
    "verified": "lifecycle"
   },
+  "plunk": {
+   "hash": "sha256:96da1249026a974271c4653a33908f7912e4d23543fb41993b54b12a53fff8cc",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://next-api.useplunk.com/contacts",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "useplunk.com"
+    ],
+    "envVar": "PLUNK_API_KEY",
+    "keysPage": "https://next-app.useplunk.com/settings",
+    "learnedAt": "2026-12-17T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/signup",
+     "/sign-up",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Revoke key",
+     "menuItem": "Revoke key",
+     "rowButton": "Actions for",
+     "rowButtonSelector": "button[aria-label^=\"Actions for\"]",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "plunk",
+    "startUrl": "https://next-app.useplunk.com/settings",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[placeholder=\"Northwind Coffee\"]",
+      "value": "My Project"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "text": "Create project"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "text": "Continue to dashboard"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "text": "Create API key"
+     },
+     {
+      "action": "fill",
+      "selector": "input[placeholder=\"Production server\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "text": "Create key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "sk_"
+     },
+     {
+      "action": "click",
+      "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "polar": {
    "hash": "sha256:d520291e7ac0ccced07d17ee740555adfc6411f8e7f762ea5f09212db1fd8ec4",
    "minEngine": 9,
@@ -5609,6 +5700,75 @@
    },
    "verified": "lifecycle"
   },
+  "smallest": {
+   "hash": "sha256:ed72e3dfa603c3608de940b2e513a94a525cfa086760c0b3317d217466b73020",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.smallest.ai/atoms/v1/user",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "smallest.ai"
+    ],
+    "envVar": "SMALLEST_API_KEY",
+    "keysPage": "https://app.smallest.ai/dashboard/api-keys",
+    "learnedAt": "2026-12-17T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "rowButton": "Delete API key",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "smallest",
+    "startUrl": "https://app.smallest.ai/dashboard/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Start Building"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create an API key"
+     },
+     {
+      "action": "fill",
+      "selector": "#api-name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "sk_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "speechmatics": {
    "hash": "sha256:2c19c4f7832c612f004ba3ddfbdc576f23a4fa0bcc9983fb72ae707ac98b96ac",
    "minEngine": 4,
@@ -5793,8 +5953,8 @@
    "verified": "minted"
   },
   "steel": {
-   "hash": "sha256:b82741010b481789a984d3e332057972d773a8b99c59dfd5b8fdea16dd788add",
-   "minEngine": 9,
+   "hash": "sha256:d59df80a225573035be780637a0bee8228ae97578f14fed7a2dd2b53739d1df5",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Steel-Api-Key",
@@ -5815,7 +5975,8 @@
      "/signup",
      "/sign-up",
      "/auth",
-     "accounts.google.com"
+     "accounts.google.com",
+     "auth.steel.dev"
     ],
     "revoke": {
      "confirmButton": "Yes, delete",
@@ -5823,9 +5984,19 @@
      "rowButtonSelector": "button[aria-label^=\"Delete\"]",
      "rowText": "{label}"
     },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
     "site": "steel",
     "startUrl": "https://app.steel.dev/settings/api-keys",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "text": "API Keys"
+     },
      {
       "action": "click",
       "text": [
@@ -6133,8 +6304,8 @@
    "verified": "lifecycle"
   },
   "supermemory": {
-   "hash": "sha256:2b848e83e3f280e22d9f755c7695d2a1f1f416676834781e42756f46890f35e3",
-   "minEngine": 4,
+   "hash": "sha256:84e71630bdc0a89f10ebfeb19db8619bec234c898bb9e8dac72323e8d42bfd70",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -6164,9 +6335,40 @@
      "rowButtonSelector": "button[aria-label=\"Key actions\"]",
      "rowText": "{label}"
     },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
     "site": "supermemory",
     "startUrl": "https://console.supermemory.ai/keys",
     "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "#workspace-name",
+      "value": "Workspace"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "text": "Create workspace"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "text": "Skip"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "text": "Skip for now"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "text": "API Keys"
+     },
      {
       "action": "click",
       "text": "Create key"
@@ -8499,5 +8701,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171542
+ "version": 202612171546
 }
