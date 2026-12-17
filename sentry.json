@@ -29,9 +29,15 @@
     },
     {
       "action": "click",
-      "selector": "input[id*='org:read']",
+      "selector": "#Project--permission",
       "text": null,
-      "note": "Sets organization read scope 2026-12-15: this step's selector was Playwright syntax (not CSS), so it could not match in the engine and had no text to fall back on; rewritten without a live run: RE-VERIFY before trusting the level."
+      "note": "The form needs one permission. Permissions are dropdowns (no scope checkboxes): open Project."
+    },
+    {
+      "action": "click",
+      "selector": "[role=option]",
+      "text": "Read",
+      "note": "Project: Read, the smallest choice that lets Create Token submit. Seen live 2026-12-17."
     },
     {
       "action": "click",
@@ -45,6 +51,12 @@
       "prefix": "sntryu_",
       "selector": null,
       "note": "Extracts sntryu_ personal token from dialog"
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "text": "I've saved it",
+      "note": "Closes the one-time dialog and returns to the token list, so the new row can be pinned for the revoke."
     }
   ],
   "check": {
@@ -66,8 +78,8 @@
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-11",
-    "notes": "Full lifecycle live: Google SSO on sentry.io, navigated to Account settings > API > Auth Tokens, created token with sntryu_ prefix, delivered to Keychain and .env, verified check against sentry.io/api/0/, revoked via modal Confirm, row confirmed removed."
+    "at": "2026-12-17",
+    "notes": "2026-12-17 live: permission step rewritten for the current form (Project dropdown > Read) and the token dialog closed after the read so the row is pinned; installed keystand 1.0.15 get, check, revoke on an existing test account, Playwright."
   },
   "docs": [
     "https://docs.sentry.io/api/"

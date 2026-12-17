@@ -23,9 +23,9 @@
     },
     {
       "action": "fill",
-      "selector": "input[name='name'], [role='dialog'] input[type='text']",
+      "selector": "input[placeholder=\"name\"]",
       "value": "{label}",
-      "note": "API key name in modal dialog"
+      "note": "API key name in the Create an API key dialog. input[name=name] can also match the account form behind the dialog."
     },
     {
       "action": "click",
@@ -36,14 +36,14 @@
     {
       "action": "click",
       "selector": null,
-      "text": "workspace",
-      "note": "Selects the default / current workspace 2026-12-15: this step's selector was Playwright syntax (not CSS), so it could not match in the engine and had no text to fall back on; rewritten without a live run: RE-VERIFY before trusting the level."
+      "text": "Current workspace",
+      "note": "Workspace step: the option marked Current workspace. Seen live 2026-12-17."
     },
     {
       "action": "click",
-      "selector": "[role='dialog'] button[role='switch']",
-      "text": null,
-      "note": "Toggles at least one permission switch (Services Read-Only)"
+      "selector": null,
+      "text": "Read only",
+      "note": "Permission step: Read only, the smallest choice. It is a button, not a switch. Seen live 2026-12-17."
     },
     {
       "action": "click",
@@ -57,6 +57,12 @@
       "prefix": "rnd_",
       "selector": null,
       "note": "Extracts rnd_ secret from dialog"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "Closes the one-time dialog, so the new row can be pinned for the revoke."
     }
   ],
   "check": {
@@ -68,16 +74,18 @@
   "revoke": {
     "rowText": "{label}",
     "rowButton": "Revoke",
-    "rowButtonSelector": "button[aria-label^=\"Revoke \"]",
+    "rowButtonSelector": "button[aria-label^=\"Revoke\"]",
+    "menuItem": null,
+    "nativeConfirm": null,
     "confirmButton": "Revoke API Key",
-    "note": "Row button 'Revoke <name>' opens confirm modal -> button 'Revoke API Key' confirms deletion."
+    "note": "Row button Revoke <name> opens a confirm dialog -> Revoke API Key. The row shows the name and no last4, so the row is found by the name alone."
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-10T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-10",
-    "notes": "2026-12-17: Only the revoke changes here. The passing run's create steps chose a Read only preset and are left out until the permission is decided. Earlier: Full lifecycle live: Google SSO on dashboard.render.com, navigated to Account settings > API Keys, generated scoped key with rnd_ prefix, delivered to Keychain and .env, verified check against api.render.com/v1/owners, revoked via modal and confirmed row gone."
+    "at": "2026-12-17",
+    "notes": "2026-12-17 live: name field, workspace and permission steps rewritten for the current dialog; installed keystand 1.0.15 get, check, revoke on an existing test account, Playwright."
   },
   "docs": [
     "https://render.com/docs/api"
