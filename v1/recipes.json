@@ -1,7 +1,7 @@
 {
- "commit": "5b4e331e5945021e4f28a2507642561808b5da47",
+ "commit": "8eeb986324e41bac6990f0cf37bd4832d224bae4",
  "format": 1,
- "generatedAt": "2026-12-17T06:06:00Z",
+ "generatedAt": "2026-12-17T06:57:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1732,7 +1732,7 @@
    "verified": "lifecycle"
   },
   "deepgram": {
-   "hash": "sha256:5ea9a82d6b8483a712b43a10f0b754368d59a11d43d3313318132fdd9c1e3e0a",
+   "hash": "sha256:e863fe06eae74072b0dea4f19a68135405df2bf646df331b609ff99115c06a95",
    "minEngine": 14,
    "recipe": {
     "check": {
@@ -1793,6 +1793,10 @@
       "action": "readKey",
       "prefix": null,
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": "#key-creation-confirmation"
      },
      {
       "action": "click",
@@ -8161,5 +8165,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612170606
+ "version": 202612170657
 }
