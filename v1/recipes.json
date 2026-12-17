@@ -1,7 +1,7 @@
 {
- "commit": "f72236640326d091d7c839664634ed7104f2c2d7",
+ "commit": "2cf41399732424bd7f35123c79937b5ad5eb9c40",
  "format": 1,
- "generatedAt": "2026-12-17T16:23:00Z",
+ "generatedAt": "2026-12-17T16:31:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -6973,7 +6973,7 @@
    "verified": "minted"
   },
   "upstage": {
-   "hash": "sha256:5b0540214b5f448dccf2843859e3074b50a7e06165ff9d17bc99c80e9db37d5e",
+   "hash": "sha256:2c44ae6afb072e27820fa59c20252099ee256e785d38a455dc9551b3ef90886a",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -7001,9 +7001,20 @@
      "rowButton": "Revoke",
      "rowText": "{label} ({last4})"
     },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
     "site": "upstage",
     "startUrl": "https://console.upstage.ai/api-keys",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Build Yourself Integrate via API"
+     },
      {
       "action": "click",
       "optional": true,
@@ -7041,7 +7052,7 @@
      }
     ],
     "verified": {
-     "at": "2026-12-17",
+     "at": "2026-12-18",
      "level": "lifecycle"
     }
    },
@@ -8880,5 +8891,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171623
+ "version": 202612171631
 }
