@@ -25,15 +25,58 @@
       "note": "A new account's first visit lands on /app/onboarding ('Welcome to Google AI Studio', one Get started button); skipped when it isn't there."
     },
     {
+      "action": "click",
+      "selector": null,
+      "text": "Skip",
+      "optional": true,
+      "note": "A new account's second onboarding screen ('What brings you to Google AI Studio?', four topic choices): Skip, choosing none; skipped when it isn't there. The terms page after it is handled by the runner (accept_terms): its Continue only accepts them, it does not make a key."
+    },
+    {
       "action": "goto",
       "url": "https://aistudio.google.com/app/api-keys",
-      "note": "Back to the keys page after the welcome screen."
+      "note": "Back to the keys page after the welcome screens. On a new account the runner accepts the terms page here first (only with sign_up and accept_terms on; the 18+/business box alone)."
+    },
+    {
+      "action": "goto",
+      "url": "https://aistudio.google.com/app/api-keys",
+      "note": "Once more: a keys page that sent a new account to the terms comes back to the keys page only now."
     },
     {
       "action": "click",
       "selector": null,
       "text": "Create API key",
       "note": "Opens the Create API key dialog"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create a new project",
+      "onlyIf": "No Cloud Projects Available",
+      "note": "A new account has no Cloud project and Create key stays disabled. The first one is made only when the dialog says there is none ('Create a new project' is offered on every account)."
+    },
+    {
+      "action": "fill",
+      "selector": "input[aria-label*='roject name' i], input[placeholder*='roject name' i]",
+      "value": "Independent",
+      "optional": true,
+      "note": "The new project's name, if the dialog asks for one."
+    },
+    {
+      "action": "fill",
+      "selector": "input[aria-label*='rganization' i], input[placeholder*='rganization' i]",
+      "value": "Independent",
+      "optional": true,
+      "note": "An organization name, if the dialog asks for one."
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": [
+        "Create project",
+        "Create Cloud project"
+      ],
+      "optional": true,
+      "note": "Confirms the new project; only there when the project dialog opened. Not the mint."
     },
     {
       "action": "fill",
