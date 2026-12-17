@@ -34,18 +34,22 @@
     {
       "type": "click",
       "selectors": [
-        ["aria/New Trial key"],
-        ["text/New Trial key"]
-      ]
+        ["aria/Create Trial key"],
+        ["text/Create Trial key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (dashboard.cohere.com)"
+      }
     },
     {
       "type": "customStep",
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input[placeholder^='Add name'], input[name='name']"]
+          ["#name"]
         ],
-        "value": "{label}"
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
       }
     },
     {
@@ -53,24 +57,29 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          ["aria/Generate Trial Key"],
-          ["text/Generate Trial Key"]
-        ]
+          ["aria/Generate Trial key"],
+          ["text/Generate Trial key"]
+        ],
+        "note": "the create click (dashboard.cohere.com)"
       }
     },
     {
       "type": "customStep",
       "name": "keystand.readKey",
       "parameters": {
-        "prefix": "cohere_"
+        "prefix": "cohere_",
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
       }
     },
     {
       "type": "click",
       "selectors": [
-        ["aria/Done"],
-        ["text/Done"]
-      ]
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
     }
   ],
   "revoke": {
@@ -78,7 +87,7 @@
     "menuItem": null,
     "nativeConfirm": null,
     "confirmButton": "I understand, delete this key",
-    "note": "Rows: key name + 7 bullets + last 4; buttons Rename / Delete (icon-less). Confirm dialog does NOT name the key; button 'I understand, delete this key'. The site pre-creates a 'default' trial key: never touch it.",
-    "rowText": "{label} •••••••{last4}"
+    "note": "from the recording: button \"Delete\", then button \"I understand, delete this key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet).",
+    "rowText": "{label}"
   }
 }
