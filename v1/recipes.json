@@ -1,7 +1,7 @@
 {
- "commit": "aa2376553e30bf0b030d2b0d1ad4ee77bcb7854e",
+ "commit": "1937f706f71a91d39f9a3e24f067b4b512498d5b",
  "format": 1,
- "generatedAt": "2026-12-17T13:01:00Z",
+ "generatedAt": "2026-12-17T13:03:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4535,7 +4535,7 @@
    "verified": "lifecycle"
   },
   "parallel": {
-   "hash": "sha256:4c090317582383e082d67ecf9d7593f7892adb039378b53d24f4ffd0798b5e1f",
+   "hash": "sha256:31bddfc06f1f598f9333ebbdd478729004373660cb3d8e862de0c06500817bc3",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -4557,11 +4557,9 @@
      "accounts.google.com"
     ],
     "revoke": {
-     "confirmButton": "Delete Key",
-     "menuItem": "Delete Key",
-     "nativeConfirm": null,
-     "rowButton": "Open menu",
-     "rowButtonSelector": "button[aria-label='Open menu']",
+     "confirmButton": "DELETE KEY",
+     "menuItem": "DELETE KEY",
+     "rowButton": "OPEN MENU",
      "rowText": "{label}"
     },
     "site": "parallel",
@@ -4570,23 +4568,28 @@
      {
       "action": "click",
       "selector": null,
-      "text": "Create new API key"
+      "text": "CREATE NEW API KEY"
      },
      {
       "action": "fill",
-      "selector": "input[placeholder*='name'], [role='dialog'] input",
+      "selector": "[placeholder^=\"Give a descriptive\"]",
       "value": "{label}"
      },
      {
       "action": "click",
       "mints": true,
+      "pick": "last",
       "selector": null,
-      "text": "Create API key"
+      "text": "CREATE NEW API KEY"
      },
      {
       "action": "readKey",
-      "prefix": null,
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "I SAVED MY KEY"
      }
     ],
     "verified": {
@@ -8216,5 +8219,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171301
+ "version": 202612171303
 }
