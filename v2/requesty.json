@@ -1,0 +1,87 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "requesty",
+  "domains": ["requesty.ai"],
+  "envVar": "REQUESTY_API_KEY",
+  "startUrl": "https://app.requesty.ai/api-keys",
+  "keysPage": "https://app.requesty.ai/api-keys",
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create key"],
+        ["text/Create key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.requesty.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder^=\"e.g. Production\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create API Key"],
+          ["text/Create API Key"]
+        ],
+        "note": "the create click (app.requesty.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "rqsty-sk-",
+        "selectors": [
+          ["[role=\"dialog\"] input[type=\"text\"], [role=\"dialog\"] input:not([type])"]
+        ],
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Actions for",
+    "menuItem": "Delete key",
+    "confirmButton": "Delete",
+    "note": "from the recording: button \"Actions for ks-muse-461f\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  },
+  "signIn": {
+    "sso": ["google"]
+  },
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: keystand 1.0.21 (Playwright) created ks-test-13b3 and deleted it by name on an existing account. The check was tried with a fresh key: 200, bogus key 403. Sign-up not run by Keystand."
+  },
+  "check": {
+    "url": "https://router.requesty.ai/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "200 with a new key, 403 with a bogus one."
+  },
+  "docs": ["https://docs.requesty.ai"]
+}
