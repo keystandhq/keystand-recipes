@@ -1,7 +1,7 @@
 {
- "commit": "2fd94010a7f8b18449238235caac38af9e0cb662",
+ "commit": "fe8b733923d9019f59a2a90242de0b41a4144341",
  "format": 1,
- "generatedAt": "2026-12-17T13:50:00Z",
+ "generatedAt": "2026-12-17T13:51:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4800,12 +4800,12 @@
    "verified": "lifecycle"
   },
   "posthog": {
-   "hash": "sha256:59db0b7b485e8c85a80e11d0432c2e2f3a35992d5008ed9e7c114da6cec57e7f",
-   "minEngine": 4,
+   "hash": "sha256:49dcae8e919099d8580def0713dde4664b4b7cb0c8abc937ea3af028cfac39b6",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
-     "url": "https://us.i.posthog.com/api/users/@me/",
+     "url": "https://us.posthog.com/api/projects/@current/",
      "value": "Bearer {key}"
     },
     "domains": [
@@ -4830,11 +4830,11 @@
     ],
     "revoke": {
      "confirmButton": "Permanently delete",
-     "menuItem": "Delete key",
+     "menuItem": "Delete",
      "nativeConfirm": null,
-     "rowButton": "Delete key",
-     "rowButtonSelector": "button[aria-label*='more']",
-     "rowText": "{label} ({last4})"
+     "rowButton": null,
+     "rowButtonSelector": "td:last-child button",
+     "rowText": "{label}"
     },
     "site": "posthog",
     "startUrl": "https://us.posthog.com/settings/user-api-keys",
@@ -4843,6 +4843,12 @@
       "action": "click",
       "selector": null,
       "text": "Create personal API key"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Continue with a personal key"
      },
      {
       "action": "fill",
@@ -4868,6 +4874,11 @@
       "action": "click",
       "selector": null,
       "text": "Project & user management"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "All access"
      },
      {
       "action": "click",
@@ -8219,5 +8230,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612171350
+ "version": 202612171351
 }
