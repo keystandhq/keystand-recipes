@@ -55,6 +55,7 @@
     "menuItem": "Delete key",
     "nativeConfirm": null,
     "confirmButton": "Delete",
+    "goneStatus": "Deleted",
     "note": "Row menu button reveals Delete key; confirm dialog confirms deletion."
   },
   "learnedBy": "maintainer",

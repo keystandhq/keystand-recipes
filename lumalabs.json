@@ -49,6 +49,7 @@
     "menuItem": null,
     "nativeConfirm": null,
     "confirmButton": "Revoke Key",
+    "goneStatus": "Revoked",
     "note": "Rows show the key masked as 'luma-api-' + 7 characters + asterisks, so the row is found by display. Row buttons: Edit / Rotate / Revoke <name>. Confirm dialog 'Revoke API Key' names the key; button 'Revoke Key'."
   },
   "learnedBy": "agent",
