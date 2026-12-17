@@ -68,7 +68,8 @@
     }
   ],
   "verified": {
-    "at": "2026-12-08",
-    "level": "minted"
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "Playwright, signed-in profile, runner from branch fix-pin-gnews-linear: create, row pinned, check 200, revoke by label row, check 401. keystand 1.0.18 itself needs that runner fix (it keeps the rewritten /agent address as listUrl)."
   }
 }

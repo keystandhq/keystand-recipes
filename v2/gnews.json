@@ -40,20 +40,13 @@
     "value": "{key}",
     "note": "Key sent in the X-Api-Key header, never in the URL; 401 on a well-formed unknown key, 400 when no key is sent"
   },
-  "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Delete",
-    "menuItem": null,
-    "nativeConfirm": null,
-    "confirmButton": null,
-    "note": "FAILS SAFE: one key per account, no per-key delete UI - revoke means account deletion (human-only)."
-  },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-12T00:00:00Z",
   "verified": {
     "level": "minted",
-    "at": "2026-12-12",
-    "notes": "Google SSO live; the account's single key reveals on click; check verified (401 well-formed-unknown / 400 malformed). Revoke human-only (account-level)."
+    "at": "2026-12-17",
+    "notes": "keystand 1.0.18, signed-in profile: get reveals the account's one key; check valid. Revoke not offered by the site (regenerate only)."
   },
-  "docs": ["https://gnews.io/docs/v4"]
+  "docs": ["https://gnews.io/docs/v4"],
+  "note": "One key per account, shown on the dashboard with no name or id, and no way to delete it: the only controls are 'Generate a new API key' on /account (replaces the key with a new one) and Delete account. No revoke block on purpose; replacing the key is the person's, on https://gnews.io/account."
 }
