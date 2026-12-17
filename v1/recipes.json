@@ -1,7 +1,7 @@
 {
- "commit": "8cfa49eb997cf32dcccbc7dc62a06143bfdc8efc",
+ "commit": "322efb01fa8b34c0cb506a4052628fb0a4d59e49",
  "format": 1,
- "generatedAt": "2026-12-17T08:49:00Z",
+ "generatedAt": "2026-12-17T08:56:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3454,7 +3454,7 @@
    "verified": "lifecycle"
   },
   "linear": {
-   "hash": "sha256:9aa614922e820c7a7c2c85e238d516e0a503c8efb9d000ef0a7ddf20129868c1",
+   "hash": "sha256:8685db99ef8eb9429543704b0a18a5e9dbd9a08ff282558118231ff27340c793",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3478,7 +3478,7 @@
      "accounts.google.com"
     ],
     "revoke": {
-     "confirmButton": null,
+     "confirmButton": "Revoke",
      "menuItem": "Revoke API key",
      "nativeConfirm": null,
      "rowButton": "Open menu",
@@ -3495,7 +3495,7 @@
      },
      {
       "action": "fill",
-      "selector": "input[name=\"name\"]",
+      "selector": "input[name=\"label\"], input[name=\"name\"]",
       "value": "{label}"
      },
      {
@@ -4598,8 +4598,8 @@
    "verified": "lifecycle"
   },
   "pinecone": {
-   "hash": "sha256:fbdab9578a4d496050d3e54d22918a56417b81f7e45c056076f6bfe4fa672041",
-   "minEngine": 9,
+   "hash": "sha256:7020da7b291da5f75a5412e8b7a19a9b183d44887564697c86f5104d2804c121",
+   "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Api-Key",
@@ -4633,6 +4633,12 @@
     "site": "pinecone",
     "startUrl": "https://app.pinecone.io/organizations/-/projects/-/keys",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Close modal"
+     },
      {
       "action": "click",
       "selector": null,
@@ -5293,7 +5299,7 @@
    "verified": "lifecycle"
   },
   "runway": {
-   "hash": "sha256:4957663383ad98ec45f7e995b43ac31de1accb0607398fdd5e9d4b415bfdb9b1",
+   "hash": "sha256:a4e52e399df4e942e923725c3f25359b100d20dde29eacef7625fde570a12797",
    "minEngine": 14,
    "recipe": {
     "check": {
@@ -5322,13 +5328,26 @@
      "goneStatus": "Deleted",
      "menuItem": "Delete key",
      "nativeConfirm": null,
-     "rowButton": "Open menu",
-     "rowButtonSelector": "button",
-     "rowText": "{label} ({last4})"
+     "openVia": "API keys",
+     "rowButton": "Options for",
+     "rowButtonSelector": "button[aria-label^='Options for']",
+     "rowText": "{label}"
     },
     "site": "runway",
     "startUrl": "https://dev.runway.com/",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "API keys"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=dialog] button[aria-label='Close']",
+      "text": "Close"
+     },
      {
       "action": "click",
       "selector": null,
@@ -5349,6 +5368,11 @@
       "action": "readKey",
       "prefix": "key_",
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
      }
     ],
     "verified": {
@@ -6940,7 +6964,7 @@
    "verified": "lifecycle"
   },
   "workos": {
-   "hash": "sha256:bd54f5a62a6d6dea30bd512733fdb4481f6d35650b0b472ff0792410a32ad106",
+   "hash": "sha256:a0825fddf464c25db7abc3dccb12ac33a04bcac89a04688abcd5f66d4e70bc9a",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -6958,6 +6982,7 @@
     "learnedAt": "2026-12-10T00:00:00Z",
     "learnedBy": "maintainer",
     "loginPatterns": [
+     "signin.workos.com",
      "/login",
      "accounts.google.com"
     ],
@@ -6965,6 +6990,11 @@
      "menuItem": "Delete",
      "rowButton": "Menu",
      "rowButtonSelector": "button[aria-label*='Menu']"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
     },
     "site": "workos",
     "startUrl": "https://dashboard.workos.com/api-keys",
@@ -8184,5 +8214,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612170849
+ "version": 202612170856
 }
