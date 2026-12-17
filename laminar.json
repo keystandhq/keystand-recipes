@@ -1,0 +1,70 @@
+{
+  "site": "laminar",
+  "domains": [
+    "laminar.sh"
+  ],
+  "envVar": "LMNR_PROJECT_API_KEY",
+  "startUrl": "https://laminar.sh/projects",
+  "keysPage": "https://laminar.sh/projects",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "text": "Settings"
+    },
+    {
+      "action": "click",
+      "text": "Project API Keys"
+    },
+    {
+      "action": "click",
+      "textRe": "^API Key$",
+      "expect": "input[placeholder=\"API key name\"]"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder=\"API key name\"]",
+      "value": "{label}"
+    },
+    {
+      "action": "click",
+      "text": "Create",
+      "mints": true
+    },
+    {
+      "action": "readKey"
+    },
+    {
+      "action": "click",
+      "text": "Close"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "rowButtonSelector": "button[aria-label=\"Delete\"]",
+    "confirmButton": "Revoke",
+    "openVia": "Project API Keys"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked."
+  },
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "Google signs up and signs in. Keys belong to a project; a new account needs one first."
+  }
+}

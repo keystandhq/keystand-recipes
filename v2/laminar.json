@@ -1,0 +1,91 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "laminar",
+  "domains": ["laminar.sh"],
+  "envVar": "LMNR_PROJECT_API_KEY",
+  "startUrl": "https://laminar.sh/projects",
+  "keysPage": "https://laminar.sh/projects",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Settings"],
+        ["text/Settings"]
+      ]
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Project API Keys"],
+        ["text/Project API Keys"]
+      ]
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "^API Key$",
+        "expect": "input[placeholder=\"API key name\"]"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["input[placeholder=\"API key name\"]"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {}
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ]
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "rowButtonSelector": "button[aria-label=\"Delete\"]",
+    "confirmButton": "Revoke",
+    "openVia": "Project API Keys"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked."
+  },
+  "signIn": {
+    "sso": ["google"],
+    "note": "Google signs up and signs in. Keys belong to a project; a new account needs one first."
+  }
+}
