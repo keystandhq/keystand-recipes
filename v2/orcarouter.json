@@ -47,7 +47,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input[type='text'], input[name='name'], [role='dialog'] input"]
+          ["input[placeholder^='e.g. Chatbot']"]
         ],
         "value": "{label}",
         "note": "Name field"
@@ -80,20 +80,19 @@
     "note": "GET /v1/models; 200 on valid, 401 orcarouter_api_error 'Invalid API key' on bogus"
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
+    "rowText": "{label}",
     "rowButton": "Key actions",
-    "rowButtonSelector": "button",
+    "rowButtonSelector": "td:last-child button",
     "menuItem": "Delete",
-    "nativeConfirm": null,
     "confirmButton": "Delete",
     "note": "Row Key actions menu (Copy key / Usage / Edit / Disable / Connect this key / Try in playground / Delete) > Delete opens 'Delete API key' dialog naming the key; Delete confirms. Confirmed row removed."
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-11T00:00:00Z",
   "verified": {
-    "level": "minted",
-    "at": "2026-12-11",
-    "notes": "Mint verified by manual drive: Google SSO, + Create key > Blank preset > name > Create key, sk-orca- captured from row DOM (raw text holds the key despite visual masking), delivered to Keychain and .env, revoked via Key actions > Delete > dialog, row confirmed removed (only the site's initial token left) and the API flipped to 401 for the deleted key. Check endpoint classification curl-verified (401 on bogus). NOT proven automated: `get` runs fail silently at the create dialog (no key created, no stranded rows) - needs a human re-teach of the dialog steps; heal did not fix it."
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Mint verified by manual drive: Google SSO, + Create key > Blank preset > name > Create key, sk-orca- captured from row DOM (raw text holds the key despite visual masking), delivered to Keychain and .env, revoked via Key actions > Delete > dialog, row confirmed removed (only the site's initial token left) and the API flipped to 401 for the deleted key. Check endpoint classification curl-verified (401 on bogus). NOT proven automated: `get` runs fail silently at the create dialog (no key created, no stranded rows) - needs a human re-teach of the dialog steps; heal did not fix it."
   },
   "docs": ["https://www.orcarouter.ai/docs"]
 }

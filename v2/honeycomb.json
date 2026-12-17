@@ -107,13 +107,20 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "minted",
-    "at": "2026-12-16",
-    "notes": "Google SSO from a new account. Onboarding: 'Create new team' with the site's prefilled name (optional step). Minted and checked valid in the Keystand extension and through Playwright, on separate Chrome profiles. No revoke: rows show only the Key ID, which is the first half of the key, so the row can't be pinned safely; delete by hand."
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. A delete can take a while to reach the API. Earlier: Google SSO from a new account. Onboarding: 'Create new team' with the site's prefilled name (optional step). Minted and checked valid in the Keystand extension and through Playwright, on separate Chrome profiles. No revoke: rows show only the Key ID, which is the first half of the key, so the row can't be pinned safely; delete by hand."
   },
   "docs": [
     "https://docs.honeycomb.io/api/authentication",
     "https://docs.honeycomb.io/configure/environments/manage-api-keys"
   ],
-  "note": "Honeycomb ingest API key. The usable key is ID plus secret joined, which the dialog's Key Secret field shows whole."
+  "note": "Honeycomb ingest API key. The usable key is ID plus secret joined, which the dialog's Key Secret field shows whole.",
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "confirmType": "{label}",
+    "confirmButton": "Delete",
+    "note": "the row's trash button; the dialog names the key and wants its name typed. Deletes can take a minute to reach the API"
+  }
 }

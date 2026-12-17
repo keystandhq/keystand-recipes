@@ -80,18 +80,16 @@
   "revoke": {
     "rowText": "{label} ({last4})",
     "rowButton": "Open menu",
-    "rowButtonSelector": "button[aria-label*='Open menu']",
     "menuItem": "Delete",
-    "nativeConfirm": null,
     "confirmButton": "Delete",
-    "note": "2026-12-10 live: row Open menu has Delete; confirm dialog 'Delete API Key' with Delete button. Proven: both keystand test keys revoked, rows confirmed gone."
+    "note": "2026-12-10 live: row Open menu has Delete; confirm dialog 'Delete API Key' with Delete button. Proven: both keystand test keys revoked, rows confirmed gone. 2026-12-17: the row menu button has no aria-label, only the words Open menu inside it, so it is found by name."
   },
   "learnedBy": "agent",
   "learnedAt": "2026-12-05T02:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-10",
-    "notes": "Full lifecycle live: Google SSO (sso_populas on for popup handling), Create Key dialog with Name and Expire, key shown once in dialog, delivered to Keychain + .env, check endpoint (xi-api-key header), revoked via Open menu > Delete > confirm, both test keys confirmed gone."
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. Earlier: Full lifecycle live: Google SSO (sso_populas on for popup handling), Create Key dialog with Name and Expire, key shown once in dialog, delivered to Keychain + .env, check endpoint (xi-api-key header), revoked via Open menu > Delete > confirm, both test keys confirmed gone."
   },
   "docs": [
     "https://elevenlabs.io/docs/api-reference/authentication"

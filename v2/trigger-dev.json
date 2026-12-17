@@ -15,13 +15,40 @@
   ],
   "steps": [
     {
+      "type": "change",
+      "selectors": [
+        ["input[placeholder=\"Your project name\"]"]
+      ],
+      "value": "keystand-test",
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
       "type": "click",
       "selectors": [
-        ["aria/Generate new key"],
-        ["text/Generate new key"]
+        ["aria/Create"],
+        ["text/Create"]
       ],
       "keystand": {
-        "note": "Opens the New API key modal dialog"
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API keys"],
+        ["text/API keys"]
+      ],
+      "keystand": {
+        "optional": true
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Create API key.*"
       }
     },
     {
@@ -29,10 +56,9 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["[role='dialog'] input[name='name'], [role='dialog'] input"]
+          ["#api-key-name"]
         ],
-        "value": "{label}",
-        "note": "API key name in modal dialog"
+        "value": "{label}"
       }
     },
     {
@@ -40,22 +66,25 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          ["aria/Generate"],
-          ["text/Generate"]
+          ["aria/Create API key"],
+          ["text/Create API key"]
         ],
-        "note": "Submits modal form; reveals token in dialog textbox with Copy button"
+        "pick": "last"
       }
     },
     {
       "type": "customStep",
       "name": "keystand.readKey",
       "parameters": {
-        "prefix": "tr_dev_",
-        "selectors": [
-          ["[role='dialog'] input"]
-        ],
-        "note": "Extracts token from dialog textbox"
+        "prefix": "tr_"
       }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ]
     }
   ],
   "check": {
@@ -65,20 +94,18 @@
     "note": "GET /api/v1/whoami returns 200 on valid, 401 on invalid token"
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
-    "rowButton": "Revoke API key…",
-    "rowButtonSelector": "button[title*='Revoke']",
-    "menuItem": null,
-    "nativeConfirm": null,
+    "rowText": "{label}",
+    "rowButtonSelector": "button",
+    "menuItem": "Revoke API key…",
     "confirmButton": "Revoke API key",
-    "note": "2026-12-09 live: each key row has a 'Revoke API key…' button in the Actions column; confirm dialog with Cancel/Revoke API key. Proven: key revoked, row removed from active list."
+    "openVia": "API keys"
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-08T00:00:00Z",
   "verified": {
-    "level": "docs-only",
-    "at": "2026-12-09",
-    "notes": "The keys page is per account, so this address is only the site's front page and needs relearning before use. Earlier, with an account address: Full lifecycle live: Google SSO, walked onboarding, created dev key (tr_dev_), key revoked via Actions column Revoke button with confirm dialog, row confirmed gone."
+    "level": "key",
+    "at": "2026-12-17",
+    "notes": "2026-12-17: Playwright run with these steps: signed in, key made, check valid, key revoked. A new account's plan choice is not part of these steps. Earlier: The keys page is per account, so this address is only the site's front page and needs relearning before use. Earlier, with an account address: Full lifecycle live: Google SSO, walked onboarding, created dev key (tr_dev_), key revoked via Actions column Revoke button with confirm dialog, row confirmed gone."
   },
   "expiry": {
     "days": 90,
