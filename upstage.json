@@ -25,7 +25,7 @@
     {
       "action": "click",
       "selector": null,
-      "text": "Skip →",
+      "text": "Skip \u2192",
       "optional": true,
       "note": "a new account's How would you like to start? card covers the page"
     },
@@ -70,7 +70,7 @@
     "note": "GET /v1/models is free (200 on valid, 401 on bogus); chat/document endpoints 403 'suspended due to insufficient credit' on the no-card tier"
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
+    "rowText": "{label}",
     "rowButton": "Revoke",
     "confirmButton": "Revoke key",
     "note": "Row 'Revoke' button opens 'Revoke API key' dialog named with the label; 'Revoke key' confirms. Confirmed row removed."
