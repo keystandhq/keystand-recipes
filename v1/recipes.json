@@ -1,7 +1,7 @@
 {
- "commit": "3f4f5f48c7b5e4d12cafabb83917a3aa65d5846f",
+ "commit": "2c940b47bf75ff021702d9af8842d9ff209e9721",
  "format": 1,
- "generatedAt": "2026-12-17T09:52:00Z",
+ "generatedAt": "2026-12-17T09:55:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3454,7 +3454,7 @@
    "verified": "lifecycle"
   },
   "linear": {
-   "hash": "sha256:8685db99ef8eb9429543704b0a18a5e9dbd9a08ff282558118231ff27340c793",
+   "hash": "sha256:049d6935d92434d0b8a68ac5b7694c462817dc3632dd99b5d5868e1ee7d7e324",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3483,7 +3483,7 @@
      "nativeConfirm": null,
      "rowButton": "Open menu",
      "rowButtonSelector": "button[aria-label='Open menu']",
-     "rowText": "{label} ({last4})"
+     "rowText": "{label}"
     },
     "site": "linear",
     "startUrl": "https://linear.app/settings/account/security",
@@ -8217,5 +8217,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612170952
+ "version": 202612170955
 }
