@@ -1,0 +1,132 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "sambanova",
+  "domains": [
+    "sambanova.ai",
+    "cloud.sambanova.ai",
+    "api.sambanova.ai"
+  ],
+  "envVar": "SAMBANOVA_API_KEY",
+  "startUrl": "https://cloud.sambanova.ai/apis",
+  "keysPage": "https://cloud.sambanova.ai/apis",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.sambanova.ai/v1/chat/completions",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "method": "POST",
+    "body": "{\"model\":\"gemma-4-31B-it\",\"messages\":[{\"role\":\"user\",\"content\":\"a\"}],\"max_tokens\":1}",
+    "note": "One-token chat completion (no free auth-only endpoint; /v1/models is public). Bogus key 401 invalid_api_key (2026-12-18)."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "docs": ["https://docs.sambanova.ai/cloud/docs/get-started/overview"],
+  "note": "SambaNova Cloud API key, named on the APIs page. Learned with Muse; create, read and revoke proven by Keystand alone.",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-18",
+    "notes": "Muse-learned on an account Keystand's Google sign-in reached (profile form filled during learning). Keystand alone (Playwright, no Muse): Create API Key -> name -> Create API Key, key read, check valid (one-token chat completion), revoke via the row's Delete key button + type DELETE + Revoke API Key, the API refused the key afterwards (2026-12-18)."
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Reject"],
+        ["text/Reject"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "declines the cookie banner. Skipped when it is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "first-time welcome screens after the profile form (cloud.sambanova.ai). Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Finish"],
+        ["text/Finish"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "first-time welcome screens after the profile form (cloud.sambanova.ai). Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (cloud.sambanova.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"add-api-key\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create API Key"],
+          ["text/Create API Key"]
+        ],
+        "note": "the create click (cloud.sambanova.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete key",
+    "confirmType": "DELETE",
+    "confirmButton": "Revoke API Key",
+    "note": "from the recording: button \"Delete key ks-muse-6869\", then button \"Revoke API Key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  },
+  "signIn": {
+    "sso": ["google"],
+    "note": "cloud.sambanova.ai: Sign in with Google signs up and signs in. A new account then gets a required profile form (first and last name, job title, company): that form is a human step. After it, Continue and Finish welcome screens."
+  }
+}
