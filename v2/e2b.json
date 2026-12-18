@@ -87,11 +87,11 @@
   "verified": {
     "level": "key",
     "at": "2026-12-18",
-    "notes": "Keystand's Playwright runner alone (keystand origin/main) on an EXISTING account (atlas, not a new one): key made, check valid, revoked via the row's 'Delete <name>' button after opening API keys (openVia), key invalid afterwards. Steps and delete learned by Muse + Playwright the same day. No first-visit screen recorded yet."
+    "notes": "Two test accounts, Keystand's Playwright runner alone (dev runner, origin/main, ks-test names): key made, check valid, revoked by the row's 'Delete <name>' button after opening API keys, key invalid afterwards. One of them was signed up by Keystand earlier the same day (new account, sign-up + get + check passed; that run's revoke of a keystand-generated name found no row, see the lane report). Muse + Playwright made and deleted ks-muse keys on both."
   },
   "docs": ["https://docs.e2b.dev/api-key"],
   "signIn": {
     "sso": ["google"],
-    "note": "Google signs up and signs in. The 2026-12-18 Muse run was on an existing account (atlas), so no first-visit screen is recorded yet."
+    "note": "Google signs up and signs in. On 2026-12-18 Keystand itself signed a new test account up with this recipe (published 1.0.31 CLI, local recipe) and went straight to the key: a new account showed no first-visit screen that needed a step."
   }
 }
