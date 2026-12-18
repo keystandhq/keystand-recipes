@@ -1,0 +1,146 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "soniox",
+  "domains": [
+    "soniox.com",
+    "console.soniox.com",
+    "api.soniox.com"
+  ],
+  "envVar": "SONIOX_API_KEY",
+  "startUrl": "https://console.soniox.com/",
+  "keysPage": "https://console.soniox.com/",
+  "loginPatterns": [
+    "/signin",
+    "/login",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-18",
+    "notes": "From one Muse recording of a new account (2026-12-18): Complete sign up, onboarding, a key made and revoked by Muse. Keystand has not made one. Not proven."
+  },
+  "check": {
+    "url": "https://api.soniox.com/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "401 on a made-up key (2026-12-18); a valid key not tried yet"
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "first screen of a new account, as recorded. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        ["[placeholder=\"e.g. Acme Inc\"]"]
+      ],
+      "value": "Independent",
+      "keystand": {
+        "optional": true,
+        "note": "the organization name question: the generic answer Independent, found by the field's placeholder (its id is made up on each load). Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "after the organization name. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/I'll add this later"],
+        ["text/I'll add this later"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "the last onboarding screen, as recorded. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Get API key"],
+        ["text/Get API key"]
+      ],
+      "keystand": {
+        "note": "from the organization's home to the project's API keys, as recorded"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["text/Create API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role=dialog] input[placeholder^=\"Enter a descriptive\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field in the dialog, by its placeholder (its id is made up on each load)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["[role=dialog] button[type=\"submit\"]"]
+        ],
+        "note": "the create click: the dialog's own submit (it reads Create API key, like the button that opened the form)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "selectors": [
+          ["[role=dialog] input, [role=dialog] code"]
+        ],
+        "note": "the key is shown in the dialog after the create click (not proven by a Keystand run)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Okay"],
+        ["text/Okay"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:has(svg)",
+    "confirmButton": "Understood, revoke API key",
+    "note": "from the recording: an icon button with no words in the key's row, then Understood, revoke API key in the dialog. The icon's place in the row is a guess (the last cell): check it on a replay."
+  }
+}

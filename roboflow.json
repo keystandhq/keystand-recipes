@@ -1,0 +1,71 @@
+{
+  "site": "roboflow",
+  "domains": [
+    "roboflow.com",
+    "app.roboflow.com",
+    "api.roboflow.com"
+  ],
+  "envVar": "ROBOFLOW_API_KEY",
+  "startUrl": "https://app.roboflow.com/settings/api",
+  "keysPage": "https://app.roboflow.com/settings/api",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-18",
+    "notes": "From one Muse recording on an existing account (2026-12-18): Muse made and revoked a key; a dev run of Keystand minted one. The revoke dialog has a box that must be ticked before its button works, which no revoke field does yet. Not proven."
+  },
+  "check": {
+    "url": "https://api.roboflow.com/",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "401 on a made-up key in this header, 200 with no key at all (2026-12-18); a valid key not tried yet, so this may need the site's query form instead"
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Generate New Key",
+      "note": "opens the create form (the keys page is the workspace's Settings, API Keys)"
+    },
+    {
+      "action": "fill",
+      "selector": "[placeholder=\"Key Name\"]",
+      "value": "{label}",
+      "note": "the key name field, by its placeholder as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key",
+      "mints": true,
+      "note": "the create click"
+    },
+    {
+      "action": "readKey",
+      "selector": "[role=dialog] input, [role=dialog] code",
+      "note": "the key is shown in the dialog after the create click"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Revoke",
+    "confirmButton": "I Understand, Revoke This API Key",
+    "note": "from the recording: the row's Revoke, then in the dialog a box (I understand what depends on this key) that Muse ticked before I Understand, Revoke This API Key. NOT RUNNABLE YET: a revoke has no way to tick a box in its confirm dialog."
+  }
+}

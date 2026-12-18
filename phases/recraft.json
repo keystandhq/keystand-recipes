@@ -1,0 +1,87 @@
+{
+  "site": "recraft",
+  "domains": [
+    "recraft.ai",
+    "www.recraft.ai",
+    "external.api.recraft.ai",
+    "id.recraft.ai"
+  ],
+  "envVar": "RECRAFT_API_TOKEN",
+  "startUrl": "https://www.recraft.ai/app/api/api-keys",
+  "keysPage": "https://www.recraft.ai/app/api/api-keys",
+  "loginPatterns": [
+    "/realms/",
+    "/login",
+    "/signin",
+    "/sign-in",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-18",
+    "notes": "From one Muse recording on a signed-in account (2026-12-18): Muse made and deleted a token; a dev run of Keystand minted one. The sign-in page (id.recraft.ai) shows a CAPTCHA widget in its email form beside the Google link, so Keystand stops there: a person signs in once. Not proven."
+  },
+  "check": {
+    "url": "https://external.api.recraft.ai/v1/users/me",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "401 on a made-up key (2026-12-18); a valid key not tried yet"
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "id.recraft.ai (a Keycloak page): an email form with a CAPTCHA widget, and links Continue with Google, Discord, Apple. Keystand presses nothing on a page that shows a CAPTCHA.",
+        "A new account is asked what it plans to create (several boxes) before the app."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create token",
+        "note": "opens the create form"
+      },
+      {
+        "action": "fill",
+        "selector": "[placeholder=\"API token\"]",
+        "value": "{label}",
+        "note": "the token name field, by its placeholder as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Generate",
+        "mints": true,
+        "note": "the create click"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the token is read from the page after the create click"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "closes the created-token dialog after the token is read"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Actions for token",
+      "menuItem": "Delete API token",
+      "note": "from the recording: the row's menu button (named Actions for token and the token's name), then the menu item Delete API token"
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "site": "soniox",
+  "domains": [
+    "soniox.com",
+    "console.soniox.com",
+    "api.soniox.com"
+  ],
+  "envVar": "SONIOX_API_KEY",
+  "startUrl": "https://console.soniox.com/",
+  "keysPage": "https://console.soniox.com/",
+  "loginPatterns": [
+    "/signin",
+    "/login",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-18",
+    "notes": "From one Muse recording of a new account (2026-12-18): Complete sign up, onboarding, a key made and revoked by Muse. Keystand has not made one. Not proven."
+  },
+  "check": {
+    "url": "https://api.soniox.com/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "401 on a made-up key (2026-12-18); a valid key not tried yet"
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Skip",
+      "note": "first screen of a new account, as recorded. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "[placeholder=\"e.g. Acme Inc\"]",
+      "value": "Independent",
+      "note": "the organization name question: the generic answer Independent, found by the field's placeholder (its id is made up on each load). Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Continue",
+      "note": "after the organization name. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "I'll add this later",
+      "note": "the last onboarding screen, as recorded. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Get API key",
+      "note": "from the organization's home to the project's API keys, as recorded"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "note": "opens the create form"
+    },
+    {
+      "action": "fill",
+      "selector": "[role=dialog] input[placeholder^=\"Enter a descriptive\"]",
+      "value": "{label}",
+      "note": "the key name field in the dialog, by its placeholder (its id is made up on each load)"
+    },
+    {
+      "action": "click",
+      "selector": "[role=dialog] button[type=\"submit\"]",
+      "text": null,
+      "mints": true,
+      "note": "the create click: the dialog's own submit (it reads Create API key, like the button that opened the form)"
+    },
+    {
+      "action": "readKey",
+      "selector": "[role=dialog] input, [role=dialog] code",
+      "note": "the key is shown in the dialog after the create click (not proven by a Keystand run)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Okay",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:has(svg)",
+    "confirmButton": "Understood, revoke API key",
+    "note": "from the recording: an icon button with no words in the key's row, then Understood, revoke API key in the dialog. The icon's place in the row is a guess (the last cell): check it on a replay."
+  }
+}

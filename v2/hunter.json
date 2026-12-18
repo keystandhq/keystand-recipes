@@ -1,0 +1,107 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "hunter",
+  "domains": ["hunter.io"],
+  "envVar": "HUNTER_API_KEY",
+  "startUrl": "https://hunter.io/api-keys",
+  "keysPage": "https://hunter.io/api-keys",
+  "loginPatterns": [
+    "/users/sign_in",
+    "/users/sign_up",
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-18",
+    "notes": "From one Muse recording on an existing account (2026-12-18): Muse made and deleted a key. Keystand has not made one: a dev run pressed Create and read no key (where the page shows a new key is not known yet). Sign-in and sign-up pages use underscores (/users/sign_in, /users/sign_up). Not proven."
+  },
+  "check": {
+    "url": "https://api.hunter.io/v2/account",
+    "header": "X-API-KEY",
+    "value": "{key}",
+    "note": "401 on a made-up key (2026-12-18); a valid key not tried yet"
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["#intent_discover"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "the goals question of a new account: the first choice (Discover new companies), as recorded. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "^Continue\\b",
+        "optional": true,
+        "note": "after the goals question. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "navigate",
+      "url": "https://hunter.io/api-keys",
+      "keystand": {
+        "note": "the onboarding ends on the dashboard: back to the keys page, as recorded"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/New key"],
+        ["text/New key"]
+      ],
+      "keystand": {
+        "note": "opens the create form"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#new-api-key-name"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, by its own id as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "NOT PROVEN: a dev run read no new key here after the create click. Look at the page after a create and say where the key is shown (a reveal button, the row itself)."
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "confirmButton": "Delete API key",
+    "note": "from the recording: the row's Delete, then Delete API key in the dialog"
+  }
+}

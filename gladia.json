@@ -1,0 +1,94 @@
+{
+  "site": "gladia",
+  "domains": [
+    "gladia.io",
+    "app.gladia.io",
+    "api.gladia.io"
+  ],
+  "envVar": "GLADIA_API_KEY",
+  "startUrl": "https://app.gladia.io/",
+  "keysPage": "https://app.gladia.io/",
+  "loginPatterns": [
+    "/signin",
+    "/signup",
+    "/login",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-18",
+    "notes": "From two Muse recordings on one account (2026-12-18): Muse made and revoked a key twice. Keystand has not made one. A new account must first choose a data region (Europe or United States) on the sign-up page: Keystand does not choose it. The app lives on a region host (eu.app.gladia.io) under a workspace of the account's own. Not proven."
+  },
+  "check": {
+    "url": "https://api.gladia.io/v2/pre-recorded",
+    "header": "x-gladia-key",
+    "value": "{key}",
+    "note": "401 on a made-up key (2026-12-18); a valid key not tried yet"
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Other",
+      "note": "the use-case question of a new account: the generic answer Other. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Other",
+      "note": "the how-did-you-hear question: Other. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API keys",
+      "note": "from the workspace overview to its API keys, as recorded"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "note": "opens the create form"
+    },
+    {
+      "action": "fill",
+      "selector": "#key-name",
+      "value": "{label}",
+      "note": "the key name field, by its own id as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": "[role=dialog] button[type=\"submit\"]",
+      "text": null,
+      "mints": true,
+      "note": "the create click: the dialog's own submit (it reads Create API key, like the button that opened the form)"
+    },
+    {
+      "action": "readKey",
+      "selector": "[role=dialog] input, [role=dialog] code",
+      "note": "the key is shown in the dialog after the create click (not proven by a Keystand run)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Revoke",
+    "confirmType": "revoke API key",
+    "confirmButton": "Revoke",
+    "note": "from the recording: the row's button (named Revoke and the key's name), the dialog asks to type the words revoke API key, then its Revoke"
+  }
+}
