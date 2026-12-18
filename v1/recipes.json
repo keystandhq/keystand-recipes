@@ -1,7 +1,7 @@
 {
- "commit": "65ea34823d0630d1d54ce07cc06fe459e0162a0e",
+ "commit": "bae723017b445cdb406fdd27bf995b5b9e8e6d45",
  "format": 1,
- "generatedAt": "2026-12-18T03:04:00Z",
+ "generatedAt": "2026-12-18T03:08:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -6960,7 +6960,7 @@
    "verified": "minted"
   },
   "tavily": {
-   "hash": "sha256:177d5654477e244f3d0d8118214a18335f8599e759e755cd6200abcc9be5aaea",
+   "hash": "sha256:9350bc447fdce9f3b03d432586e231d0bb6ce950795c77b4dd6580f5abe3438d",
    "minEngine": 13,
    "recipe": {
     "account": {
@@ -7036,11 +7036,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-16",
-     "level": "minted"
+     "at": "2026-12-18",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "tokenharbor": {
    "hash": "sha256:f438f8152613daac86f1fb15b262eeafbe8316bbf90c19648bd0817723b9e7df",
@@ -9316,5 +9316,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612180304
+ "version": 202612180308
 }
