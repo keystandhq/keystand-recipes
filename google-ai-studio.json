@@ -49,15 +49,28 @@
     },
     {
       "action": "click",
+      "selector": "mat-select",
+      "text": null,
+      "note": "Opens the project chooser ('Select a Cloud Project'); Create key stays disabled until one is chosen."
+    },
+    {
+      "action": "click",
+      "selector": "mat-option:not(:has-text('Import project')):not(:has-text('Create project'))",
+      "text": null,
+      "optional": true,
+      "note": "An account that already has a Cloud project: the first one in the chooser. Create key stays disabled until one is chosen."
+    },
+    {
+      "action": "click",
       "selector": null,
-      "text": "Create a new project",
-      "onlyIf": "No Cloud Projects Available",
-      "note": "A new account has no Cloud project and Create key stays disabled. The first one is made only when the dialog says there is none ('Create a new project' is offered on every account)."
+      "text": "Create project",
+      "optional": true,
+      "note": "A new account has no Cloud project: the chooser's own 'Create project' entry opens the new-project dialog (not the mint)."
     },
     {
       "action": "fill",
-      "selector": "input[aria-label*='roject name' i], input[placeholder*='roject name' i]",
-      "value": "Independent",
+      "selector": "mat-dialog-container:has-text('Create a new project') input, [role=dialog]:has-text('Create a new project') input",
+      "value": "ks-gais",
       "optional": true,
       "note": "The new project's name, if the dialog asks for one."
     },
