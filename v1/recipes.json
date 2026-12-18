@@ -1,7 +1,7 @@
 {
- "commit": "2ad66e86549c43fe750e562a4e94928297fc7293",
+ "commit": "2d13eb1cba1379f8f69c852ca19a14e21f43a759",
  "format": 1,
- "generatedAt": "2026-12-18T03:14:00Z",
+ "generatedAt": "2026-12-18T03:23:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -2291,6 +2291,80 @@
     }
    },
    "verified": "minted"
+  },
+  "e2b": {
+   "hash": "sha256:f945b0790d4d45a67c040ec7272920ff2979d791a11dea1e6b989db205ed1723",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "X-API-KEY",
+     "url": "https://api.e2b.dev/sandboxes",
+     "value": "{key}"
+    },
+    "domains": [
+     "e2b.dev",
+     "console.e2b.dev",
+     "api.e2b.dev"
+    ],
+    "envVar": "E2B_API_KEY",
+    "keysPage": "https://console.e2b.dev/",
+    "learnedAt": "2026-12-08T00:00:00Z",
+    "learnedBy": "maintainer",
+    "loginPatterns": [
+     "/sign-in",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "menuItem": null,
+     "nativeConfirm": null,
+     "openVia": "API keys",
+     "rowButton": "Delete",
+     "rowButtonSelector": "button[aria-label^='Delete']",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "e2b",
+    "startUrl": "https://console.e2b.dev/",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "API keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create a key"
+     },
+     {
+      "action": "fill",
+      "selector": "#name, [role='dialog'] input",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": "e2b_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-18",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
   },
   "elevenlabs": {
    "hash": "sha256:4641721044d98afcd944574c3ab9b72f8883361c27963400bac2a44317d81aa2",
@@ -9316,5 +9390,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612180314
+ "version": 202612180323
 }
