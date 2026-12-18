@@ -1,7 +1,7 @@
 {
- "commit": "bae723017b445cdb406fdd27bf995b5b9e8e6d45",
+ "commit": "2ad66e86549c43fe750e562a4e94928297fc7293",
  "format": 1,
- "generatedAt": "2026-12-18T03:08:00Z",
+ "generatedAt": "2026-12-18T03:14:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3459,7 +3459,7 @@
    "verified": "lifecycle"
   },
   "hyperbrowser": {
-   "hash": "sha256:0a6b1d44de51447592fd87015526f26542ede31a3816574d2f309560345c7e15",
+   "hash": "sha256:5fd86b1976fb5ab93be6fb4ea6c31e1c205f27f0b445f389a201ba80ad5d4d15",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -3517,11 +3517,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-15",
-     "level": "minted"
+     "at": "2026-12-18",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "kimi": {
    "hash": "sha256:81c9fc321d07e9d9911cfcb791f1ad49b32631068ab68b404335401754b4d7d4",
@@ -9316,5 +9316,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612180308
+ "version": 202612180314
 }
