@@ -1,7 +1,7 @@
 {
- "commit": "2d13eb1cba1379f8f69c852ca19a14e21f43a759",
+ "commit": "1e5e2c3e85908b5f29f0dccb10ba86b1b4c25b22",
  "format": 1,
- "generatedAt": "2026-12-18T03:23:00Z",
+ "generatedAt": "2026-12-18T03:40:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -168,7 +168,7 @@
    "verified": "lifecycle"
   },
   "airtable": {
-   "hash": "sha256:1389b4e7b4f76e272841f8560e9256ab707019755c262a52c75ddc26421437ab",
+   "hash": "sha256:a45c9dd11afc54081b00092b39c9e3a09a771f04a6fbeebe6c48bd1c682d5f6f",
    "minEngine": 4,
    "recipe": {
     "check": {
@@ -193,8 +193,13 @@
      "menuItem": "Delete token",
      "nativeConfirm": null,
      "rowButton": "Open overflow menu",
-     "rowButtonSelector": "[aria-label='Open overflow menu']",
+     "rowButtonSelector": "[data-testid^=\"token-overflow\"]",
      "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
     },
     "site": "airtable",
     "startUrl": "https://airtable.com/create/tokens",
@@ -206,8 +211,13 @@
      },
      {
       "action": "fill",
-      "selector": "input[name='name'], input",
+      "selector": "input[id$='-Name'], input[name='name']",
       "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Add all resources"
      },
      {
       "action": "click",
@@ -217,12 +227,7 @@
      {
       "action": "click",
       "selector": null,
-      "text": "user.email:read"
-     },
-     {
-      "action": "click",
-      "selector": null,
-      "text": "Add all resources"
+      "text": "data.records:read"
      },
      {
       "action": "click",
@@ -234,10 +239,15 @@
       "action": "readKey",
       "prefix": "pat",
       "selector": "[role='dialog'] input"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close dialog"
      }
     ],
     "verified": {
-     "at": "2026-12-09",
+     "at": "2026-12-18",
      "level": "lifecycle"
     }
    },
@@ -963,7 +973,7 @@
    "verified": "lifecycle"
   },
   "braintrust": {
-   "hash": "sha256:54b94565a175037a7c2a42582df65cde263fc873e6d7b43384a5e2f3ddc3407a",
+   "hash": "sha256:1f3ae9bc878719d393ebc0e154f1cb7f9e360e1a60097073eb791a01b0393f46",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -978,7 +988,7 @@
      "api.braintrust.dev"
     ],
     "envVar": "BRAINTRUST_API_KEY",
-    "keysPage": "https://www.braintrust.dev/app/settings/api-keys",
+    "keysPage": "https://www.braintrust.dev/app/settings?subroute=api-keys",
     "learnedAt": "2026-12-07T00:00:00Z",
     "learnedBy": "maintainer",
     "loginPatterns": [
@@ -990,10 +1000,9 @@
      "confirmButton": "Delete",
      "menuItem": null,
      "nativeConfirm": null,
-     "openVia": "API keys",
      "rowButton": "Delete",
-     "rowButtonSelector": "button[aria-label^=\"Delete\"]",
-     "rowText": "{label} ({last4})"
+     "rowButtonSelector": "button[aria-label^='Delete']",
+     "rowText": "{label}"
     },
     "signIn": {
      "sso": [
@@ -1001,7 +1010,7 @@
      ]
     },
     "site": "braintrust",
-    "startUrl": "https://www.braintrust.dev/app",
+    "startUrl": "https://www.braintrust.dev/app/settings?subroute=api-keys",
     "steps": [
      {
       "action": "fill",
@@ -1024,28 +1033,33 @@
      },
      {
       "action": "click",
+      "optional": true,
       "selector": "a[aria-label=\"Settings\"]",
       "text": "Settings"
      },
      {
       "action": "click",
+      "optional": true,
       "selector": null,
       "text": "Account"
      },
      {
       "action": "fill",
+      "optional": true,
       "selector": "input[name=\"SettingsSearch\"]",
       "value": "API keys"
      },
      {
       "action": "click",
+      "optional": true,
       "selector": "a[href$=\"/keys\"]",
       "text": "API keys"
      },
      {
       "action": "click",
       "selector": null,
-      "text": "API key"
+      "text": "API key",
+      "textRe": "API key"
      },
      {
       "action": "fill",
@@ -9390,5 +9404,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612180323
+ "version": 202612180340
 }
