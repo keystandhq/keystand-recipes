@@ -75,14 +75,15 @@
     "rowText": "{label}",
     "rowButtonSelector": "td:last-child button:has(svg)",
     "confirmButton": "Revoke",
-    "note": "recorded 2026-12-17: the row's icon button opens a confirm with Revoke."
+    "note": "recorded 2026-12-17: the row's icon button opens a confirm with Revoke. 2026-12-18: the keys page address lands on the last project's Getting Started page, whose sidebar 'API Keys' link (openVia) opens the key list; the project address carries the account's workspace name, so it is never written here.",
+    "openVia": "API Keys"
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-08T00:00:00Z",
   "verified": {
     "level": "key",
     "at": "2026-12-18",
-    "notes": "2026-12-18: Playwright run from this recipe alone on an account made by Google sign-up the day before: Open Platform, the only project, API Keys, Create API Key, key made (ak_), check valid, revoked from the project's keys list, API refused the key at once. Keys live inside the project (siteRecord.listUrl). First-visit screens are optional steps."
+    "notes": "2026-12-18, on a new account (published keystand 1.0.32 signed it up, made a key, check valid; its revoke then found no row: match_none, because the keys page address opens the last project's Getting Started page and the revoke had no way to the list). A Muse + Playwright run recorded the path (sidebar 'API Keys' link) and the row's icon button then Revoke. Fix: revoke.openVia 'API Keys'. Proved with the Playwright dev runner on the same account: two keys made, check valid, revoked, the second from the keys page alone through openVia (no saved list address); both keys answered invalid afterwards. Create steps unchanged."
   },
   "docs": [
     "https://docs.composio.dev/"
