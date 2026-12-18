@@ -5,6 +5,18 @@
     "dashboard.mux.com"
   ],
   "envVar": "MUX_TOKEN_SECRET",
+  "keyParts": [
+    {
+      "name": "id",
+      "envVar": "MUX_TOKEN_ID",
+      "near": "Access Token ID",
+      "match": "[0-9a-f-]+"
+    },
+    {
+      "name": "secret",
+      "envVar": "MUX_TOKEN_SECRET"
+    }
+  ],
   "startUrl": "https://dashboard.mux.com/settings/access-tokens",
   "keysPage": "https://dashboard.mux.com/settings/access-tokens",
   "loginPatterns": [
@@ -21,7 +33,13 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and two Muse recordings (re-learn gave the same revoke); not replayed. No check: Mux's API needs a token id and secret as Basic auth, and a recipe key holds the secret only (a made-up pair answers 401, but a single value cannot form it)."
+    "notes": "UNPROVEN as a two-part key: never run on the site. Mux gives a token id and a token secret (keyParts): the id's label words (Access Token ID) and the check (HTTP Basic id:secret on api.mux.com) are from Mux's public docs, and the two Muse recordings did not capture the created-token dialog. Revoke words reviewed 2026-12-19 from the recordings (re-learn gave the same revoke); not replayed. Needs a Keystand that knows keyParts (engine 15)."
+  },
+  "check": {
+    "url": "https://api.mux.com/video/v1/assets",
+    "header": "Authorization",
+    "value": "Basic {b64({part:id}:{key})}",
+    "note": "From Mux's public docs: HTTP Basic, the token id as the username and the token secret as the password. Never replayed with a real pair."
   },
   "phases": {
     "signUp": {
@@ -146,7 +164,7 @@
       {
         "action": "readKey",
         "selector": null,
-        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+        "note": "the token secret is read from the created-token dialog after the create click; the token id is read first, by its label words (keyParts), so the one new key-like string left is the secret"
       },
       {
         "action": "click",
