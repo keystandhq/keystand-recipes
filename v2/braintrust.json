@@ -7,7 +7,7 @@
     "api.braintrust.dev"
   ],
   "envVar": "BRAINTRUST_API_KEY",
-  "startUrl": "https://www.braintrust.dev/app/settings/api-keys",
+  "startUrl": "https://www.braintrust.dev/app",
   "keysPage": "https://www.braintrust.dev/app/settings/api-keys",
   "loginPatterns": [
     "/signin",
@@ -53,11 +53,43 @@
     {
       "type": "click",
       "selectors": [
-        ["aria/API keys"],
-        ["text/API keys"]
+        ["aria/Settings"],
+        ["text/Settings"],
+        ["a[aria-label=\"Settings\"]"]
       ],
       "keystand": {
-        "note": "keysPage redirects into the current org settings; the sidebar link opens the keys list (/app/settings?subroute=api-keys is an organization chooser once the account has two orgs)"
+        "note": "recorded 2026-12-18: /app lands on the new account's setup (organization form) or the organization's project; the sidebar's Settings opens the project configuration"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Account"],
+        ["text/Account"]
+      ],
+      "keystand": {
+        "note": "recorded: the configuration sidebar's Account page"
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        ["input[name=\"SettingsSearch\"]"]
+      ],
+      "value": "API keys",
+      "keystand": {
+        "note": "recorded: the settings search narrows the sidebar to API keys"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API keys"],
+        ["text/API keys"],
+        ["a[href$=\"/keys\"]"]
+      ],
+      "keystand": {
+        "note": "recorded: the API keys page (inside the organization's project; its address names the organization)"
       }
     },
     {
@@ -98,6 +130,16 @@
       "parameters": {
         "prefix": "sk-"
       }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "recorded: closes the API key created dialog after the key is read"
+      }
     }
   ],
   "check": {
@@ -116,13 +158,13 @@
     "confirmButton": "Delete",
     "openVia": "API keys"
   },
-  "note": "Google SSO sign-up lands on a legal-consent checkbox page, then 'Create your organization' (name, region; the Create button needs a second click after the fill) and the org's key page lives under /app/<org>/settings/api-keys, so the generic settings URL may show 'Select an organization'. Keys carry an expiration (1 year default).",
+  "note": "Google SSO sign-up lands on a legal-consent checkbox page, then 'Create your organization' (name, region; the Create button needs a second click after the fill) and the org's key page lives under /app/<org>/settings/api-keys, so the generic settings URL may show 'Select an organization'. Keys carry an expiration (1 year default). 2026-12-18: an account with no organization gets a 404 at /app/settings/api-keys, so the start page is /app, which shows the organization form to a new account.",
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-07T00:00:00Z",
   "verified": {
     "level": "key",
     "at": "2026-12-18",
-    "notes": "Keystand's Playwright runner alone (keystand origin/main) on an account Muse had just signed up and set up: key made, check valid, revoked, key refused afterwards. The organization onboarding steps were learned by Muse on that new account; a sign-up by Keystand itself is not yet proven."
+    "notes": "2026-12-18: learned with Muse naming and Playwright pressing on an account that had signed in but had no organization (its /app/settings/api-keys was a 404): /app showed the organization form; the steps after it (Settings, Account, search API keys, API keys) are from that recording. Then Keystand's Playwright runner alone (origin/main): key made, check valid, revoked, API refused the key after. The organization steps were skipped on that run (the account had its organization by then); a fresh account proves them."
   },
   "docs": ["https://www.braintrust.dev/docs/guides/access-control"],
   "signIn": {
