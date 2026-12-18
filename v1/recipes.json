@@ -1,7 +1,7 @@
 {
- "commit": "f228b2270d5ae2c2efcfbf26ec2250c8150286b1",
+ "commit": "e82150947d3064c1b1f7a14249e44294c87e9df1",
  "format": 1,
- "generatedAt": "2026-12-18T23:41:00Z",
+ "generatedAt": "2026-12-18T23:56:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4125,6 +4125,117 @@
    },
    "verified": "lifecycle"
   },
+  "letta": {
+   "hash": "sha256:0f1762f3568e0034af8a60a252b6a344db9762045465a4b0d245e59fe7a33566",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.letta.com/v1/agents",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "letta.com",
+     "app.letta.com"
+    ],
+    "envVar": "LETTA_API_KEY",
+    "keysPage": "https://app.letta.com/api-keys",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete API Key",
+     "menuItem": "Delete API Key",
+     "rowButton": "Actions",
+     "rowText": "{label}"
+    },
+    "site": "letta",
+    "startUrl": "https://app.letta.com/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Next"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Connect a provider Use your own OpenAI, Anthropic, Google, or other provider account."
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Close"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Buy Letta credits Use Letta-hosted models without setting up a provider."
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Close"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "readKey",
+      "reveal": {
+       "text": "Copy API key"
+      },
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "linear": {
    "hash": "sha256:31e3cf6b7ea49ccf084ac5b4b081014515294b9ef05b5f25772e4bbfd59f463e",
    "minEngine": 4,
@@ -6384,6 +6495,131 @@
     ],
     "verified": {
      "at": "2026-12-18",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "sanity": {
+   "hash": "sha256:1e1f48b0cd86b6535e0e7c8fb6f61ba47650f7fa962479d5ae26aae068403823",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.sanity.io/v2021-06-07/projects",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "sanity.io",
+     "www.sanity.io"
+    ],
+    "envVar": "SANITY_AUTH_TOKEN",
+    "keysPage": "https://www.sanity.io/manage",
+    "learnedAt": "2026-12-18T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "menuItem": "Delete token",
+     "rowButton": "Show actions",
+     "rowText": "{label}"
+    },
+    "site": "sanity",
+    "startUrl": "https://www.sanity.io/manage",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Create new"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Project"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "[name=\"displayName\"]",
+      "value": "ks-project"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "[name=\"organizationName\"]",
+      "value": "Independent"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Create project"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Got it"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Tokens"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Got it"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Add API token"
+     },
+     {
+      "action": "fill",
+      "selector": "#project-token-name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "ViewerRead documents in every dataset."
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Published documents onlyFor production sites and apps."
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Add token"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
      "level": "lifecycle"
     }
    },
@@ -9250,6 +9486,20 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "letta": {
+   "agreements": [
+    {
+     "links": [
+      "https://letta.com/terms-of-service",
+      "https://letta.com/privacy-policy"
+     ],
+     "text": "By creating an account, you agree to the Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-18"
+  },
   "linear": {
    "agreements": [
     {
@@ -9807,5 +10057,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612182341
+ "version": 202612182356
 }
