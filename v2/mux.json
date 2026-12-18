@@ -1,0 +1,227 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "mux",
+  "domains": [
+    "mux.com",
+    "dashboard.mux.com"
+  ],
+  "envVar": "MUX_TOKEN_SECRET",
+  "startUrl": "https://dashboard.mux.com/settings/access-tokens",
+  "keysPage": "https://dashboard.mux.com/settings/access-tokens",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+  },
+  "steps": [
+    {
+      "type": "change",
+      "selectors": [
+        ["[name=\"organizationName\"]"]
+      ],
+      "value": "Independent",
+      "keystand": {
+        "optional": true,
+        "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/What are you planning to do with video?"],
+        ["text/What are you planning to do with video?"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Put marketing videos on my website"],
+        ["text/Put marketing videos on my website"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/How did you learn about Mux?"],
+        ["text/How did you learn about Mux?"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Other"],
+        ["text/Other"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "referral generic question: generic answer Other. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"please_specify\"]"]
+        ],
+        "value": "{label}",
+        "optional": true,
+        "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/CREATE ACCOUNT"],
+        ["text/CREATE ACCOUNT"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "optional": true,
+        "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create"],
+        ["text/Create"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/REMIND ME LATER"],
+        ["text/REMIND ME LATER"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Settings"],
+        ["text/Settings"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (dashboard.mux.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Access Tokens"],
+        ["text/Access Tokens"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (dashboard.mux.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create token"],
+        ["text/Create token"]
+      ],
+      "keystand": {
+        "note": "opens the create form (dashboard.mux.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Mux Video"],
+        ["text/Mux Video"]
+      ],
+      "keystand": {
+        "note": "a choice on the create form, as recorded (dashboard.mux.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Save"],
+          ["text/Save"]
+        ],
+        "note": "the create click (dashboard.mux.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:has(svg)",
+    "menuItem": "Revoke",
+    "confirmButton": "Revoke",
+    "note": "Needs a re-learn: the recording's row button has no text, aria-label or title (only a generated id), so the positional selector is a guess. Menu item Revoke and dialog Revoke are as recorded."
+  }
+}

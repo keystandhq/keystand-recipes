@@ -1,0 +1,99 @@
+{
+  "site": "statsig",
+  "domains": [
+    "statsig.com",
+    "console.statsig.com",
+    "statsigapi.net"
+  ],
+  "envVar": "STATSIG_CONSOLE_API_KEY",
+  "startUrl": "https://console.statsig.com/api_keys",
+  "keysPage": "https://console.statsig.com/api_keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+  },
+  "check": {
+    "url": "https://statsigapi.net/console/v1/gates",
+    "header": "STATSIG-API-KEY",
+    "value": "{key}",
+    "note": "Statsig Console API docs: every request carries the console key in the STATSIG-API-KEY header; GET /console/v1/gates lists gates on statsigapi.net; a made-up key answers 401."
+  },
+  "steps": [
+    {
+      "action": "fill",
+      "selector": "input[type=\"text\"]",
+      "value": "ks-project",
+      "note": "project name question: generic answer ks-project. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create Project",
+      "note": "recorded on console.statsig.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Complete Setup",
+      "note": "recorded on console.statsig.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Settings",
+      "note": "navigation as recorded (console.statsig.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Keys & Environments",
+      "note": "navigation as recorded (console.statsig.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Generate New Key",
+      "note": "opens the create form (console.statsig.com)"
+    },
+    {
+      "action": "fill",
+      "selector": "[placeholder^=\"Add a description\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (textarea) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "the create click (console.statsig.com)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "ThreeDot",
+    "menuItem": "Delete",
+    "confirmButton": "Confirm",
+    "note": "Recording: row button aria-label ThreeDot (in our row), menu item Delete, dialog button Confirm. Not replayed since the dev run left the key on the site; capture the dialog's words on a re-run."
+  }
+}

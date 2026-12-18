@@ -1,0 +1,169 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "letta",
+  "domains": [
+    "letta.com",
+    "app.letta.com"
+  ],
+  "envVar": "LETTA_API_KEY",
+  "startUrl": "https://app.letta.com/api-keys",
+  "keysPage": "https://app.letta.com/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+  },
+  "check": {
+    "url": "https://api.letta.com/v1/agents",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Letta API overview: base https://api.letta.com, Authorization: Bearer <key>; GET /v1/agents lists agents; a made-up key answers 401."
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Next"],
+        ["text/Next"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on chat.letta.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Connect a provider Use your own OpenAI, Anthropic, Google, or other provider account."],
+        ["text/Connect a provider Use your own OpenAI, Anthropic, Google, or other provider account."]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on chat.letta.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on chat.letta.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Buy Letta credits Use Letta-hosted models without setting up a provider."],
+        ["text/Buy Letta credits Use Letta-hosted models without setting up a provider."]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on chat.letta.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on chat.letta.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Settings"],
+        ["text/Settings"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (chat.letta.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (chat.letta.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["text/Create API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (chat.letta.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create API key"],
+          ["text/Create API key"]
+        ],
+        "note": "the create click (chat.letta.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "selectors": [
+          ["[role=dialog] input, [role=dialog] code"]
+        ],
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Actions",
+    "menuItem": "Delete API Key",
+    "confirmButton": "Delete API Key",
+    "note": "Recording: row button 'Actions', menu item 'Delete API Key', dialog 'Delete API Key'."
+  }
+}

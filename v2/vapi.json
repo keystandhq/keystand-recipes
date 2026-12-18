@@ -1,0 +1,134 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "vapi",
+  "domains": [
+    "vapi.ai",
+    "dashboard.vapi.ai"
+  ],
+  "envVar": "VAPI_API_KEY",
+  "startUrl": "https://dashboard.vapi.ai/org/api-keys",
+  "keysPage": "https://dashboard.vapi.ai/org/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+  },
+  "check": {
+    "url": "https://api.vapi.ai/assistant",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Vapi API reference: GET /assistant lists assistants, private key as a bearer token; a made-up key answers 401."
+  },
+  "steps": [
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "optional": true,
+        "note": "question question: generic answer . Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Start Building"],
+        ["text/Start Building"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dashboard.vapi.ai. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip to dashboard"],
+        ["text/Skip to dashboard"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dashboard.vapi.ai. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (dashboard.vapi.ai); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Add Key"],
+        ["text/Add Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (dashboard.vapi.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create Private Token"],
+          ["text/Create Private Token"]
+        ],
+        "note": "the create click (dashboard.vapi.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:has(svg)",
+    "confirmButton": "Delete API Key",
+    "note": "Needs a re-learn: the recording's row button has no text, aria-label or title, so the positional selector is a guess. Dialog 'Delete API Key' is as recorded. Create: in the recording the first Create Private Token press was followed by removing the wildcard allowed-origin chip and pressing Create again (lint refuses a click named Remove outside revoke), so the mint may stall on a new account."
+  }
+}

@@ -28,7 +28,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Fixed 2026-12-19: added a check (no replay yet) and made the IP-security choice optional; not yet replayed."
+    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
   },
   "steps": [
     {
@@ -221,6 +221,6 @@
     "rowText": "{label}",
     "rowButtonSelector": "td:last-child button:has(svg)",
     "confirmButton": "Revoke key",
-    "note": "from the recording: button \"\", then button \"Revoke key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    "note": "Needs a re-learn: the recording's row button has no text, aria-label or title, so the positional selector is a guess. Dialog 'Revoke key' is as recorded."
   }
 }

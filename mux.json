@@ -1,0 +1,153 @@
+{
+  "site": "mux",
+  "domains": [
+    "mux.com",
+    "dashboard.mux.com"
+  ],
+  "envVar": "MUX_TOKEN_SECRET",
+  "startUrl": "https://dashboard.mux.com/settings/access-tokens",
+  "keysPage": "https://dashboard.mux.com/settings/access-tokens",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+  },
+  "steps": [
+    {
+      "action": "fill",
+      "selector": "[name=\"organizationName\"]",
+      "value": "Independent",
+      "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "What are you planning to do with video?",
+      "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Put marketing videos on my website",
+      "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "How did you learn about Mux?",
+      "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Other",
+      "note": "referral generic question: generic answer Other. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"please_specify\"]",
+      "value": "{label}",
+      "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "CREATE ACCOUNT",
+      "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}",
+      "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "REMIND ME LATER",
+      "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Settings",
+      "note": "navigation as recorded (dashboard.mux.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Access Tokens",
+      "note": "navigation as recorded (dashboard.mux.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create token",
+      "note": "opens the create form (dashboard.mux.com)"
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Mux Video",
+      "note": "a choice on the create form, as recorded (dashboard.mux.com)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Save",
+      "mints": true,
+      "note": "the create click (dashboard.mux.com)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:has(svg)",
+    "menuItem": "Revoke",
+    "confirmButton": "Revoke",
+    "note": "Needs a re-learn: the recording's row button has no text, aria-label or title (only a generated id), so the positional selector is a guess. Menu item Revoke and dialog Revoke are as recorded."
+  }
+}

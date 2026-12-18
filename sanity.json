@@ -1,0 +1,138 @@
+{
+  "site": "sanity",
+  "domains": [
+    "sanity.io",
+    "www.sanity.io"
+  ],
+  "envVar": "SANITY_AUTH_TOKEN",
+  "startUrl": "https://www.sanity.io/manage",
+  "keysPage": "https://www.sanity.io/manage",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+  },
+  "check": {
+    "url": "https://api.sanity.io/v2021-06-07/projects",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Sanity HTTP reference: GET /v2021-06-07/projects with a bearer API token; a made-up token answers 401."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create new",
+      "note": "recorded on www.sanity.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Project",
+      "note": "recorded on www.sanity.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"displayName\"]",
+      "value": "ks-project",
+      "note": "project name question: generic answer ks-project. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"organizationName\"]",
+      "value": "Independent",
+      "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create project",
+      "note": "recorded on www.sanity.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Got it",
+      "note": "recorded on www.sanity.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "All organizations",
+      "note": "back to the org list; optional because the run timed out here on a covered page",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API",
+      "note": "navigation as recorded (www.sanity.io); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Tokens",
+      "note": "navigation as recorded (www.sanity.io); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Add API token",
+      "note": "opens the create form (www.sanity.io)"
+    },
+    {
+      "action": "fill",
+      "selector": "#project-token-name",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "ViewerRead documents in every dataset.",
+      "note": "a choice on the create form, as recorded (www.sanity.io)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Published documents onlyFor production sites and apps.",
+      "note": "a choice on the create form, as recorded (www.sanity.io)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Add token",
+      "mints": true,
+      "note": "the create click (www.sanity.io)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Show actions",
+    "menuItem": "Delete token",
+    "confirmButton": "Delete",
+    "note": "Recording: row button 'Show actions', menu item 'Delete token', dialog button 'Delete'. This revoked keys in a real run on 1.0.22."
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "site": "letta",
+  "domains": [
+    "letta.com",
+    "app.letta.com"
+  ],
+  "envVar": "LETTA_API_KEY",
+  "startUrl": "https://app.letta.com/api-keys",
+  "keysPage": "https://app.letta.com/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+  },
+  "check": {
+    "url": "https://api.letta.com/v1/agents",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Letta API overview: base https://api.letta.com, Authorization: Bearer <key>; GET /v1/agents lists agents; a made-up key answers 401."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Next",
+      "note": "recorded on chat.letta.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Connect a provider Use your own OpenAI, Anthropic, Google, or other provider account.",
+      "note": "recorded on chat.letta.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close",
+      "note": "recorded on chat.letta.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Buy Letta credits Use Letta-hosted models without setting up a provider.",
+      "note": "recorded on chat.letta.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close",
+      "note": "recorded on chat.letta.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Settings",
+      "note": "navigation as recorded (chat.letta.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys",
+      "note": "navigation as recorded (chat.letta.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "note": "opens the create form (chat.letta.com)"
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "mints": true,
+      "note": "the create click (chat.letta.com)"
+    },
+    {
+      "action": "readKey",
+      "selector": "[role=dialog] input, [role=dialog] code",
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Actions",
+    "menuItem": "Delete API Key",
+    "confirmButton": "Delete API Key",
+    "note": "Recording: row button 'Actions', menu item 'Delete API Key', dialog 'Delete API Key'."
+  }
+}
