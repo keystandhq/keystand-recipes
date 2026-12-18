@@ -16,6 +16,41 @@
   ],
   "steps": [
     {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#org_name"]
+        ],
+        "value": "org-{label}",
+        "optional": true,
+        "note": "new account: 'Create your organization' (a unique name is required)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create"],
+        ["text/Create"]
+      ],
+      "keystand": {
+        "textRe": "Create",
+        "optional": true,
+        "note": "new account: submits the organization form"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip for now"],
+        ["text/Skip for now"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "new account: the screen after the organization is made"
+      }
+    },
+    {
       "type": "click",
       "selectors": [
         ["aria/API keys"],
@@ -40,7 +75,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input[placeholder=\"Enter API key name\"]"]
+          ["#apiKeyName, input[placeholder=\"Enter API key name\"]"]
         ],
         "value": "{label}",
         "note": "key name field in the dialog"
@@ -85,9 +120,13 @@
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-07T00:00:00Z",
   "verified": {
-    "at": "2026-12-17",
     "level": "key",
-    "notes": "Keystand 1.0.21 alone through Playwright on an existing two-org account: get, check valid, revoke. Revoking the last key deletes it but 1.0.22 cannot yet read the empty state."
+    "at": "2026-12-18",
+    "notes": "Keystand's Playwright runner alone (keystand origin/main) on an account Muse had just signed up and set up: key made, check valid, revoked, key refused afterwards. The organization onboarding steps were learned by Muse on that new account; a sign-up by Keystand itself is not yet proven."
   },
-  "docs": ["https://www.braintrust.dev/docs/guides/access-control"]
+  "docs": ["https://www.braintrust.dev/docs/guides/access-control"],
+  "signIn": {
+    "sso": ["google"],
+    "note": "Google signs up and signs in. A new account passes the legal-consent page (Keystand's sign-up routine), then names its organization and skips the next screen."
+  }
 }
