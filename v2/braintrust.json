@@ -7,8 +7,8 @@
     "api.braintrust.dev"
   ],
   "envVar": "BRAINTRUST_API_KEY",
-  "startUrl": "https://www.braintrust.dev/app",
-  "keysPage": "https://www.braintrust.dev/app/settings/api-keys",
+  "startUrl": "https://www.braintrust.dev/app/settings?subroute=api-keys",
+  "keysPage": "https://www.braintrust.dev/app/settings?subroute=api-keys",
   "loginPatterns": [
     "/signin",
     "/signup",
@@ -58,6 +58,7 @@
         ["a[aria-label=\"Settings\"]"]
       ],
       "keystand": {
+        "optional": true,
         "note": "recorded 2026-12-18: /app lands on the new account's setup (organization form) or the organization's project; the sidebar's Settings opens the project configuration"
       }
     },
@@ -68,6 +69,7 @@
         ["text/Account"]
       ],
       "keystand": {
+        "optional": true,
         "note": "recorded: the configuration sidebar's Account page"
       }
     },
@@ -78,6 +80,7 @@
       ],
       "value": "API keys",
       "keystand": {
+        "optional": true,
         "note": "recorded: the settings search narrows the sidebar to API keys"
       }
     },
@@ -89,7 +92,8 @@
         ["a[href$=\"/keys\"]"]
       ],
       "keystand": {
-        "note": "recorded: the API keys page (inside the organization's project; its address names the organization)"
+        "optional": true,
+        "note": "the settings page with ?subroute=api-keys opens the keys list itself; the sidebar link is only needed if it doesn't"
       }
     },
     {
@@ -99,7 +103,8 @@
         ["text/API key"]
       ],
       "keystand": {
-        "note": "opens the 'Create new API key' dialog (name and an expiration, default 1 year)"
+        "textRe": "API key",
+        "note": "opens the 'Create new API key' dialog (exact label: the sidebar's 'API keys' must not match)"
       }
     },
     {
@@ -150,13 +155,13 @@
     "note": "lists the org's projects; a bogus key returns 401 (seen via curl)"
   },
   "revoke": {
-    "rowText": "{label} ({last4})",
+    "rowText": "{label}",
     "rowButton": "Delete",
-    "rowButtonSelector": "button[aria-label^=\"Delete\"]",
+    "rowButtonSelector": "button[aria-label^='Delete']",
     "menuItem": null,
     "nativeConfirm": null,
     "confirmButton": "Delete",
-    "openVia": "API keys"
+    "note": "2026-12-18 Muse: the row's button is labelled 'Delete <key name>', confirm 'Delete'. The keys list is opened at /app/settings?subroute=api-keys (the old /app/settings/api-keys address no longer loads the list on an account with several organizations)."
   },
   "note": "Google SSO sign-up lands on a legal-consent checkbox page, then 'Create your organization' (name, region; the Create button needs a second click after the fill) and the org's key page lives under /app/<org>/settings/api-keys, so the generic settings URL may show 'Select an organization'. Keys carry an expiration (1 year default). 2026-12-18: an account with no organization gets a 404 at /app/settings/api-keys, so the start page is /app, which shows the organization form to a new account.",
   "learnedBy": "maintainer",
@@ -164,7 +169,7 @@
   "verified": {
     "level": "key",
     "at": "2026-12-18",
-    "notes": "2026-12-18: learned with Muse naming and Playwright pressing on an account that had signed in but had no organization (its /app/settings/api-keys was a 404): /app showed the organization form; the steps after it (Settings, Account, search API keys, API keys) are from that recording. Then Keystand's Playwright runner alone (origin/main): key made, check valid, revoked, API refused the key after. The organization steps were skipped on that run (the account had its organization by then); a fresh account proves them."
+    "notes": "Keystand's Playwright runner alone (dev runner, keystand origin/main) on an EXISTING test account with several organizations, not a new one: key made, check valid, revoked by the row's 'Delete <name>' button, key invalid afterwards. Keys list opened at /app/settings?subroute=api-keys; the navigation steps are optional. Organization onboarding steps kept from the earlier new-account recording."
   },
   "docs": ["https://www.braintrust.dev/docs/guides/access-control"],
   "signIn": {
