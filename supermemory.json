@@ -20,27 +20,32 @@
       "action": "fill",
       "selector": "#workspace-name",
       "value": "Workspace",
-      "optional": true
+      "optional": true,
+      "note": "a new account's first screen on app.supermemory.ai names its workspace; skipped when this screen is not there"
     },
     {
       "action": "click",
       "text": "Create workspace",
-      "optional": true
+      "optional": true,
+      "note": "submits that workspace form; skipped when this screen is not there"
     },
     {
       "action": "click",
       "text": "Skip",
-      "optional": true
+      "optional": true,
+      "note": "a new account's welcome screen after the workspace (app.supermemory.ai); skipped when this screen is not there"
     },
     {
       "action": "click",
       "text": "Skip for now",
-      "optional": true
+      "optional": true,
+      "note": "a new account's next welcome screen (app.supermemory.ai); skipped when this screen is not there"
     },
     {
       "action": "click",
       "text": "API Keys",
-      "optional": true
+      "optional": true,
+      "note": "the API Keys item in the side menu, when the start page is not already the keys page; skipped when it is not there"
     },
     {
       "action": "click",
@@ -79,12 +84,13 @@
   "verified": {
     "level": "key",
     "at": "2026-12-17",
-    "notes": "Recorded with Muse + Playwright, sign-up screens included. Proved by Keystand alone signed in (two keys, both revoked); the signed-out start needs the sign-in routine to wait for this login page to draw its buttons."
+    "notes": "Recorded with Muse + Playwright, sign-up screens included. Proved by Keystand alone signed in (two keys, both revoked); the signed-out start needs the sign-in routine to wait for this login page to draw its buttons. 2026-12-18: check moved to GET /organization (Keystand's own get: check valid; bogus 401)."
   },
   "check": {
-    "url": "https://api.supermemory.ai/v3/settings",
+    "url": "https://api.supermemory.ai/organization",
     "header": "Authorization",
-    "value": "Bearer {key}"
+    "value": "Bearer {key}",
+    "note": "GET /organization (organization settings; GET /v3/settings now answers that it is deprecated and points here): bogus key 401 Unauthorized (2026-12-18)"
   },
   "signIn": {
     "sso": [

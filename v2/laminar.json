@@ -1,7 +1,10 @@
 {
   "format": "keystand.recipe/2",
   "site": "laminar",
-  "domains": ["laminar.sh"],
+  "domains": [
+    "laminar.sh",
+    "api.lmnr.ai"
+  ],
   "envVar": "LMNR_PROJECT_API_KEY",
   "startUrl": "https://laminar.sh/projects",
   "keysPage": "https://laminar.sh/projects",
@@ -15,6 +18,72 @@
     "accounts.google.com"
   ],
   "steps": [
+    {
+      "type": "change",
+      "selectors": [
+        ["#project-name"]
+      ],
+      "value": "ks-project",
+      "keystand": {
+        "optional": true,
+        "note": "a new account's first screen on laminar.sh names its first project (keys belong to a project); a fixed name for our use, not a question about the person. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on laminar.sh. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip for now"],
+        ["text/Skip for now"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on laminar.sh. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on laminar.sh. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip for now"],
+        ["text/Skip for now"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on laminar.sh. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip for now"],
+        ["text/Skip for now"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on laminar.sh. Skipped when this screen is not there."
+      }
+    },
     {
       "type": "click",
       "selectors": [
@@ -82,10 +151,16 @@
   "verified": {
     "level": "key",
     "at": "2026-12-17",
-    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked."
+    "notes": "Recorded with Muse + Playwright; proved by Keystand alone: two keys made, check where there is one, both revoked. 2026-12-18: the published 1.0.29 run on another existing account made a key, then revoked it and cleared both stores. Check was unknown because the published recipe has no check. The new check above has not yet run in Keystand: published 1.0.29 doesn't allow api.lmnr.ai. Level stays as published until keystand check runs it after the release. The first 6 optional steps (first-run project name ks-project, Continue and Skip for now) come from the 2026-12-18 Muse recording on a new account. Keystand hasn't run them on a new account yet."
   },
   "signIn": {
     "sso": ["google"],
     "note": "Google signs up and signs in. Keys belong to a project; a new account needs one first."
+  },
+  "check": {
+    "url": "https://api.lmnr.ai/v1/datasets",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /v1/datasets, a free read of the project's datasets; a bogus project key gets 401. Needs api.lmnr.ai in CHECK_HOSTS (keystand branch check-hosts-laminar)."
   }
 }
