@@ -1,0 +1,249 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "sanity",
+  "domains": [
+    "sanity.io",
+    "www.sanity.io"
+  ],
+  "envVar": "SANITY_AUTH_TOKEN",
+  "startUrl": "https://www.sanity.io/manage",
+  "keysPage": "https://www.sanity.io/manage",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "lifecycle",
+    "at": "2026-12-19",
+    "notes": "Real run on keystand 1.0.42 (desiree test profile, local copy of this recipe): get made a key, check valid, revoke deleted it. Not yet proven from the feed on an account new to the site."
+  },
+  "check": {
+    "url": "https://api.sanity.io/v2021-06-07/projects",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Sanity HTTP reference: GET /v2021-06-07/projects with a bearer API token; a made-up token answers 401."
+  },
+  "note": "Known gap: a returning account lands on its project list, where 'Create new' is always there, so each run makes another ks-project. Fresh accounts only until the recipe can open an existing project.",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        [
+          "aria/Create new"
+        ],
+        [
+          "text/Create new"
+        ]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on www.sanity.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        [
+          "aria/Project"
+        ],
+        [
+          "text/Project"
+        ]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on www.sanity.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        [
+          "[name=\"displayName\"]"
+        ]
+      ],
+      "value": "ks-project",
+      "keystand": {
+        "optional": true,
+        "note": "project name question: generic answer ks-project. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        [
+          "[name=\"organizationName\"]"
+        ]
+      ],
+      "value": "Independent",
+      "keystand": {
+        "optional": true,
+        "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        [
+          "aria/Create project"
+        ],
+        [
+          "text/Create project"
+        ]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on www.sanity.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        [
+          "aria/Got it"
+        ],
+        [
+          "text/Got it"
+        ]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on www.sanity.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        [
+          "aria/API"
+        ],
+        [
+          "text/API"
+        ]
+      ],
+      "keystand": {
+        "note": "the project page's own tab, as recorded (the new project's page opens after Create project)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        [
+          "aria/Tokens"
+        ],
+        [
+          "text/Tokens"
+        ]
+      ],
+      "keystand": {
+        "note": "the project page's own tab, as recorded (the new project's page opens after Create project)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        [
+          "aria/Got it"
+        ],
+        [
+          "text/Got it"
+        ]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "a first-visit tip on the project's API page, shown after Tokens in the recording; skipped when not there"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        [
+          "aria/Add API token"
+        ],
+        [
+          "text/Add API token"
+        ]
+      ],
+      "keystand": {
+        "note": "opens the create form (www.sanity.io)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          [
+            "#project-token-name"
+          ]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        [
+          "aria/ViewerRead documents in every dataset."
+        ],
+        [
+          "text/ViewerRead documents in every dataset."
+        ]
+      ],
+      "keystand": {
+        "note": "a choice on the create form, as recorded (www.sanity.io)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        [
+          "aria/Published documents onlyFor production sites and apps."
+        ],
+        [
+          "text/Published documents onlyFor production sites and apps."
+        ]
+      ],
+      "keystand": {
+        "note": "a choice on the create form, as recorded (www.sanity.io)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          [
+            "aria/Add token"
+          ],
+          [
+            "text/Add token"
+          ]
+        ],
+        "note": "the create click (www.sanity.io)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Show actions",
+    "menuItem": "Delete token",
+    "confirmButton": "Delete",
+    "note": "Recording: row button 'Show actions', menu item 'Delete token', dialog button 'Delete'. This revoked keys in a real run on 1.0.22."
+  }
+}
