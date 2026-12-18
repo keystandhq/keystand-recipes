@@ -22,9 +22,9 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-15T00:00:00Z",
   "verified": {
-    "level": "minted",
-    "at": "2026-12-15",
-    "notes": "Google SSO, basic consent. Minted live through the recipe, key read, check valid (api.hyperbrowser.ai/api/team/credit-info). No revoke yet: the key list loads too slowly for the revoke's 10 second wait (match sees 0 rows); each row has a 'Delete NAME' button, found by the key's name once the wait is longer."
+    "level": "key",
+    "at": "2026-12-18",
+    "notes": "2026-12-18: published keystand 1.0.30 alone (Playwright, generated name, existing account: the run did not start from a new account, so no first-run screens were recorded), unchanged published recipe: get made the key, keystand check valid, keystand revoke deleted its row by name and both stored copies. The revoke pins by the generated name: the Identifier column is not the key's own head. A Muse + Playwright run the same day made and deleted a ks-muse key the same way (Generate key, name, Create key; row Delete, dialog Delete). Unrecorded: a 'Welcome to Hyperbrowser' dialog may show on a new account; no new-account run has recorded it yet."
   },
   "docs": [
     "https://docs.hyperbrowser.ai/"
@@ -35,7 +35,7 @@
       "action": "click",
       "selector": null,
       "text": "Generate key",
-      "note": "Opens the Add a new API key dialog (no key yet). A 'Welcome to Hyperbrowser' dialog can show on a new account: Close it first"
+      "note": "Opens the Add a new API key dialog (no key yet)."
     },
     {
       "action": "fill",
