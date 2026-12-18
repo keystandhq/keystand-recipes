@@ -1,0 +1,105 @@
+{
+  "site": "emailoctopus",
+  "domains": [
+    "emailoctopus.com",
+    "dashboard.emailoctopus.com",
+    "api.emailoctopus.com"
+  ],
+  "envVar": "EMAILOCTOPUS_API_KEY",
+  "startUrl": "https://dashboard.emailoctopus.com/developer/api-keys",
+  "keysPage": "https://dashboard.emailoctopus.com/developer/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.emailoctopus.com/lists",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /lists (https://emailoctopus.com/api-documentation/v2: Authorization: Bearer); a made-up key got 401 (2026-12-18)"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "docs": [
+    "https://emailoctopus.com/api-documentation/v2"
+  ],
+  "note": "Rebuilt from three Muse recordings (2026-12-18); the earlier file was lost.",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-18",
+    "notes": "Dev-runner get minted and check valid (new sign-up, dev runner); revoke never pinned in a Keystand run (mask-fits-none, then needs-human), deleted by Muse each time."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "emailoctopus.com: link 'SIGN UP' goes to dashboard.emailoctopus.com/account/sign-up, then link 'Continue with Google' (data-testid google-sign-up-button).",
+        "dashboard.emailoctopus.com/setup/details: asks last name and website, then a survey with no Skip. Not answered by the recipe: go straight to startUrl (the API keys page), which bypasses both on a new account (seen 2026-12-18)."
+      ],
+      "terms": {
+        "seen": "2026-12-18",
+        "google": [],
+        "agreements": [
+          {
+            "text": "By signing up, you accept our Terms and Anti-Spam Policy",
+            "links": [
+              "https://emailoctopus.com/legal/terms"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Add a key",
+        "note": "link to /developer/api-keys/create"
+      },
+      {
+        "action": "fill",
+        "selector": "#api_key_v2_name",
+        "value": "{label}",
+        "note": "the key name field (Rails form id)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "the create click (#api_key_v2_submit)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "The list page opens with a dialog that shows the key once. No DOM was recorded and the dev run read it fine with the plain candidate rule (check valid), so no selector. The docs state no prefix."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close this dialog",
+        "note": "aria-label of the dialog's close button"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "mode": "page",
+      "rowText": "{label} (ending {last4})",
+      "rowButton": "Delete",
+      "confirmButton": "I'm sure, delete",
+      "note": "The list is not a table (div rows), each row with a 'Delete' link (id api-key-revoke-<position>: never used). The link opens /developer/api-keys/revoke/<id> with one submit button 'I'm sure, delete'. mode page takes the link from the matched row's own href, so the row pin is the whole safety: rowText shows label and the last four. Check the apostrophe on the first replay: it may be a typographic one."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    }
+  }
+}

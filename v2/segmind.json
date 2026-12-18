@@ -1,0 +1,97 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "segmind",
+  "domains": [
+    "segmind.com",
+    "platform.segmind.com",
+    "api.segmind.com"
+  ],
+  "envVar": "SEGMIND_API_KEY",
+  "startUrl": "https://platform.segmind.com/api-keys",
+  "keysPage": "https://platform.segmind.com/api-keys",
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "canary",
+    "at": "2026-12-18",
+    "notes": "One Muse recording (create and delete by Muse); a Keystand get failed at the read for want of a prefix."
+  },
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com",
+    "/auth/login"
+  ],
+  "check": {
+    "url": "https://api.segmind.com/v1/get-user-credits",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "GET returns the credit balance and runs no model; header x-api-key (https://docs.segmind.com/docs/get-started/authentication, read 2026-12-18). Confirm 401 on a made-up key."
+  },
+  "docs": ["https://docs.segmind.com/docs/get-started/authentication"],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (platform.segmind.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#api-key-name"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Confirm"],
+          ["text/Confirm"]
+        ],
+        "note": "the create click (platform.segmind.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "SG_",
+        "note": "Segmind's documented key shape is 'SG_' plus 16 hex characters (19 in all; https://docs.segmind.com/docs/get-started/authentication). That is under the generic 24-character rule, so patterns/segmind.json is needed too (see segmind.pattern.json beside this file). No DOM was recorded: if the dialog shows the key in more than one element, add a structural selector."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete API key",
+    "confirmButton": "Delete",
+    "note": "Recorded: the row's icon button, aria name 'Delete API key <label>' (so the aria name carries our label), then 'Delete' in the dialog. rowButton matches by prefix of the aria name inside our row."
+  }
+}

@@ -67,6 +67,12 @@
       "text": "Key Saved"
     }
   ],
+  "check": {
+    "url": "https://api.hyperbolic.xyz/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /v1/models: bogus key answers 401 (curl, 2026-12-18)"
+  },
   "revoke": {
     "rowButtonSelector": "button",
     "confirmButton": "Revoke API Key",

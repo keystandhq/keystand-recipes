@@ -30,6 +30,10 @@
       "note": "The account's one existing key: the link in the first cell of the keys table's one row (the full 20-character key, in plain text; patterns/maptiler.json gives its shape). The selector must match exactly one element, else nothing is read"
     }
   ],
+  "check": {
+    "url": "https://api.maptiler.com/maps/streets-v2/style.json?key={key}",
+    "note": "key goes in the query string; a bogus key answers 403 (curl, 2026-12-18)"
+  },
   "revoke": {
     "mode": "page",
     "rowButton": "Revoke",

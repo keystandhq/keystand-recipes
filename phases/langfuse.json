@@ -102,5 +102,18 @@
     "deleteAccount": {
       "status": "not-mapped"
     }
+  },
+  "check": {
+    "url": "https://cloud.langfuse.com/api/public/projects",
+    "header": "Authorization",
+    "value": "Basic {b64({var:publicKey}:{key})}",
+    "vars": {
+      "publicKey": {
+        "from": "page",
+        "near": "Public Key",
+        "match": "pk-lf-[A-Za-z0-9-]{20,60}"
+      }
+    },
+    "note": "Basic auth with the public key (read from the created-key dialog) and the secret key; EU cloud host; a bogus pair answers 401 (curl, 2026-12-18)"
   }
 }

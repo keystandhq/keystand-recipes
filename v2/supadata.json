@@ -1,0 +1,163 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "supadata",
+  "domains": [
+    "supadata.ai",
+    "dash.supadata.ai",
+    "api.supadata.ai"
+  ],
+  "envVar": "SUPADATA_API_KEY",
+  "startUrl": "https://dash.supadata.ai",
+  "keysPage": "https://dash.supadata.ai",
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-18",
+    "notes": "From one Muse recording plus a dev-runner get that minted and a Keystand revoke that deleted it (2026-12-18, an existing account). Not a Playwright run of the published version, no check run yet."
+  },
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.supadata.ai/v1/me",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "GET /v1/me returns organizationId, plan and credit usage; header x-api-key (https://docs.supadata.ai/api-reference/endpoint/account/me.md, read 2026-12-18). The page does not say whether the call costs a credit: confirm with a made-up key (expect 401) before shipping."
+  },
+  "docs": [
+    "https://docs.supadata.ai/api-reference/endpoint/account/me.md",
+    "https://docs.supadata.ai/"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dash.supadata.ai. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/I'll do this later"],
+        ["text/I'll do this later"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dash.supadata.ai. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Just exploring / no use case"],
+        ["text/Just exploring / no use case"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dash.supadata.ai. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip for now"],
+        ["text/Skip for now"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dash.supadata.ai. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Maybe later"],
+        ["text/Maybe later"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on dash.supadata.ai. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "sidebar link; the dashboard address carries the account's organization id, so never start from it"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (dash.supadata.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"description\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click (dash.supadata.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "Key is shown once in the create dialog (closed by 'Got it'). The recording holds no DOM, so no selector: replay must show exactly one new key-like string in the dialog. The public docs show no key prefix. If a second candidate appears, look at the dialog once and add a structural selector (dialog input[readonly] or code), never characters of the key."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Got it"],
+        ["text/Got it"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete API key",
+    "confirmButton": "Yes, revoke",
+    "note": "Recorded: the row's button 'Delete API key' (aria name; the row shows our label), then 'Yes, revoke'. A Keystand revoke deleted it in a dev run on 2026-12-18."
+  }
+}

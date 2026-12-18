@@ -40,6 +40,10 @@
       }
     }
   ],
+  "check": {
+    "url": "https://api.maptiler.com/maps/streets-v2/style.json?key={key}",
+    "note": "key goes in the query string; a bogus key answers 403 (curl, 2026-12-18)"
+  },
   "revoke": {
     "mode": "page",
     "rowButton": "Revoke",

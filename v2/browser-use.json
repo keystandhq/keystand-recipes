@@ -1,0 +1,112 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "browser-use",
+  "domains": [
+    "browser-use.com",
+    "cloud.browser-use.com",
+    "api.browser-use.com"
+  ],
+  "envVar": "BROWSER_USE_API_KEY",
+  "startUrl": "https://cloud.browser-use.com/settings",
+  "keysPage": "https://cloud.browser-use.com/settings",
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-18",
+    "notes": "One Muse recording; a dev-runner Keystand get minted a key (no check then); its revoke could not pin the row (mask-fits-none, 9 rows)."
+  },
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com",
+    "/welcome"
+  ],
+  "check": {
+    "url": "https://api.browser-use.com/api/v2/billing/account",
+    "header": "X-Browser-Use-API-Key",
+    "value": "{key}",
+    "note": "GET returns projectId, credit balance and plan; header X-Browser-Use-API-Key (https://docs.browser-use.com/cloud/guides/billing, read 2026-12-18). The page does not say whether the call is free; the API reference calls this the legacy V3 API, so confirm the path with a made-up key (expect 401) before shipping."
+  },
+  "docs": [
+    "https://docs.browser-use.com/cloud/guides/billing",
+    "https://docs.browser-use.com/cloud/api-reference"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip for now"],
+        ["text/Skip for now"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on cloud.browser-use.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (cloud.browser-use.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["input[name=\"label\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click; the button reads 'Create' plus the key hint (recorded as 'Create ⌘ Enter')"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "bu_",
+        "note": "Browser Use keys start with bu_ (https://docs.browser-use.com/cloud/api-reference shows bu_your_key_here). The dialog shows the key once."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "recorded as 'Close Esc'"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "button[aria-label^=\"API key actions for\"]",
+    "menuItem": "Delete API key",
+    "confirmButton": "Delete API key",
+    "note": "mask-fits-none over 9 rows: the keys list shows no masked key to match. What the row does show is our name, twice: the button's aria-label is 'API key actions for <label>' (recorded) and, presumably, a name cell. So pin by rowText {label} (random, unique, set by us before the mint), not by a mask or last4, and click only the actions button inside that row (rowButtonSelector matches by aria-label prefix inside the matched row, one element). Menu item 'Delete API key', then the confirm button of the same name."
+  }
+}

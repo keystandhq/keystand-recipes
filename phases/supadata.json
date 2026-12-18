@@ -1,0 +1,142 @@
+{
+  "site": "supadata",
+  "domains": [
+    "supadata.ai",
+    "dash.supadata.ai",
+    "api.supadata.ai"
+  ],
+  "envVar": "SUPADATA_API_KEY",
+  "startUrl": "https://dash.supadata.ai",
+  "keysPage": "https://dash.supadata.ai",
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-18",
+    "notes": "From one Muse recording plus a dev-runner get that minted and a Keystand revoke that deleted it (2026-12-18, an existing account). Not a Playwright run of the published version, no check run yet."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "dash.supadata.ai: button \"Google\". Sign-up and sign-in are the same button when it leads to Google."
+      ],
+      "terms": {
+        "seen": "2026-12-18",
+        "google": [],
+        "agreements": [
+          {
+            "text": "By continuing you agree to our Terms of Service and Privacy Policy.",
+            "links": [
+              "https://supadata.ai/legal/terms",
+              "https://supadata.ai/legal/privacy"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip",
+        "note": "recorded on dash.supadata.ai. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "I'll do this later",
+        "note": "recorded on dash.supadata.ai. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Just exploring / no use case",
+        "note": "recorded on dash.supadata.ai. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip for now",
+        "note": "recorded on dash.supadata.ai. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Maybe later",
+        "note": "recorded on dash.supadata.ai. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API Keys",
+        "note": "sidebar link; the dashboard address carries the account's organization id, so never start from it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key",
+        "note": "opens the create form (dash.supadata.ai)"
+      },
+      {
+        "action": "fill",
+        "selector": "[name=\"description\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "the create click (dash.supadata.ai)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "Key is shown once in the create dialog (closed by 'Got it'). The recording holds no DOM, so no selector: replay must show exactly one new key-like string in the dialog. The public docs show no key prefix. If a second candidate appears, look at the dialog once and add a structural selector (dialog input[readonly] or code), never characters of the key."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Got it",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Delete API key",
+      "confirmButton": "Yes, revoke",
+      "note": "Recorded: the row's button 'Delete API key' (aria name; the row shows our label), then 'Yes, revoke'. A Keystand revoke deleted it in a dev run on 2026-12-18."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  },
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/sign-up",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.supadata.ai/v1/me",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "GET /v1/me returns organizationId, plan and credit usage; header x-api-key (https://docs.supadata.ai/api-reference/endpoint/account/me.md, read 2026-12-18). The page does not say whether the call costs a credit: confirm with a made-up key (expect 401) before shipping."
+  },
+  "docs": [
+    "https://docs.supadata.ai/api-reference/endpoint/account/me.md",
+    "https://docs.supadata.ai/"
+  ]
+}
