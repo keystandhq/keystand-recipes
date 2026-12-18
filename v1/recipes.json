@@ -1,7 +1,7 @@
 {
- "commit": "756adbc721aa50ff4090473182ef2cb51446cc6e",
+ "commit": "f228b2270d5ae2c2efcfbf26ec2250c8150286b1",
  "format": 1,
- "generatedAt": "2026-12-18T06:42:00Z",
+ "generatedAt": "2026-12-18T11:16:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -328,11 +328,14 @@
    "verified": "lifecycle"
   },
   "anthropic": {
-   "hash": "sha256:8a3c91a399aef868ec7ffef88c31ff7c6f3d9953d343758a7f97c1d654745cb9",
-   "minEngine": 3,
+   "hash": "sha256:b739895c954278b37af9140cb427868e6f29e5c55ec2f1126892c058a5291cae",
+   "minEngine": 9,
    "recipe": {
     "check": {
      "header": "x-api-key",
+     "headers": {
+      "anthropic-version": "2023-06-01"
+     },
      "url": "https://api.anthropic.com/v1/models",
      "value": "{key}"
     },
@@ -1089,6 +1092,88 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "browser-use": {
+   "hash": "sha256:4b51d0bed1f0c1402f5f9f6e062dfa94f29825266660b5954b73ba6a5b15c473",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "X-Browser-Use-API-Key",
+     "url": "https://api.browser-use.com/api/v2/billing/account",
+     "value": "{key}"
+    },
+    "domains": [
+     "browser-use.com",
+     "cloud.browser-use.com",
+     "api.browser-use.com"
+    ],
+    "envVar": "BROWSER_USE_API_KEY",
+    "keysPage": "https://cloud.browser-use.com/settings",
+    "learnedAt": "2026-12-18T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/signup",
+     "/sign-up",
+     "/auth",
+     "accounts.google.com",
+     "/welcome"
+    ],
+    "revoke": {
+     "confirmButton": "Delete API key",
+     "menuItem": "Delete API key",
+     "rowButtonSelector": "button[aria-label^=\"API key actions for\"]",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "browser-use",
+    "startUrl": "https://cloud.browser-use.com/settings",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip for now"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "input[name=\"label\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": "bu_",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-18",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "cal": {
    "hash": "sha256:f59104125aeed4ac38e03ffd7311fac75aeb481a0fbfdd2353cf8fd4d3e50841",
@@ -2485,6 +2570,79 @@
    },
    "verified": "lifecycle"
   },
+  "emailoctopus": {
+   "hash": "sha256:081b41766a3c464fd345358bc5211a5a5edf39ca6a8f58ac57d8543cf53e5064",
+   "minEngine": 12,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.emailoctopus.com/lists",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "emailoctopus.com",
+     "dashboard.emailoctopus.com",
+     "api.emailoctopus.com"
+    ],
+    "envVar": "EMAILOCTOPUS_API_KEY",
+    "keysPage": "https://dashboard.emailoctopus.com/developer/api-keys",
+    "learnedAt": "2026-12-18T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/signup",
+     "/sign-up",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "I'm sure, delete",
+     "mode": "page",
+     "rowButton": "Delete",
+     "rowText": "{label} (ending {last4})"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "emailoctopus",
+    "startUrl": "https://dashboard.emailoctopus.com/developer/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Add a key"
+     },
+     {
+      "action": "fill",
+      "selector": "#api_key_v2_name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close this dialog"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-18",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "exa": {
    "hash": "sha256:9a8459bb4006832f24a44b6d9aa7f65da1e87ebc65728267da71d33a02aeac55",
    "minEngine": 9,
@@ -3474,9 +3632,14 @@
    "verified": "lifecycle"
   },
   "hyperbolic": {
-   "hash": "sha256:51fd31d840c8068a04eea43e5c588aeb711d811bea95d4cedcb6a2f7126237bf",
+   "hash": "sha256:3951437fb3be300fa9ff6d488b1ef3bb079d7483b873420b29427aa82b8a5c4f",
    "minEngine": 13,
    "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.hyperbolic.xyz/v1/models",
+     "value": "Bearer {key}"
+    },
     "domains": [
      "hyperbolic.xyz",
      "hyperbolic.ai"
@@ -3792,9 +3955,21 @@
    "verified": "lifecycle"
   },
   "langfuse": {
-   "hash": "sha256:9443e27b0629b260fac2b44e7a7e9db1995f9a93ce06759a1d31b3051276432e",
+   "hash": "sha256:bb46cea159b43362ae5fd727a2c8bd48cc72e192b46f80c7d68a94e3ccb130ac",
    "minEngine": 9,
    "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://cloud.langfuse.com/api/public/projects",
+     "value": "Basic {b64({var:publicKey}:{key})}",
+     "vars": {
+      "publicKey": {
+       "from": "page",
+       "match": "pk-lf-[A-Za-z0-9-]{20,60}",
+       "near": "Public Key"
+      }
+     }
+    },
     "domains": [
      "langfuse.com"
     ],
@@ -4240,9 +4415,12 @@
    "verified": "lifecycle"
   },
   "maptiler": {
-   "hash": "sha256:529b4d5de36215ca5815d3bb8b93742f3e0706e9e1ec6875b30b716871206dcd",
+   "hash": "sha256:33a4cc3a18c5971e653d6ec9cbd8cebb06936217b72f43ef9f1f19ad4736f097",
    "minEngine": 12,
    "recipe": {
+    "check": {
+     "url": "https://api.maptiler.com/maps/streets-v2/style.json?key={key}"
+    },
     "create": {
      "keySelector": "table tr td:first-child a",
      "nameSelector": "input[name=name]",
@@ -6211,6 +6389,81 @@
    },
    "verified": "lifecycle"
   },
+  "segmind": {
+   "hash": "sha256:e0a514207ced611527b1fa097107da6005c96e5e11e0bd22e47354b915ed7c5c",
+   "minEngine": 4,
+   "recipe": {
+    "check": {
+     "header": "x-api-key",
+     "url": "https://api.segmind.com/v1/get-user-credits",
+     "value": "{key}"
+    },
+    "domains": [
+     "segmind.com",
+     "platform.segmind.com",
+     "api.segmind.com"
+    ],
+    "envVar": "SEGMIND_API_KEY",
+    "keysPage": "https://platform.segmind.com/api-keys",
+    "learnedAt": "2026-12-18T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/signup",
+     "/sign-up",
+     "/auth",
+     "accounts.google.com",
+     "/auth/login"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "rowButton": "Delete API key",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "segmind",
+    "startUrl": "https://platform.segmind.com/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "#api-key-name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Confirm"
+     },
+     {
+      "action": "readKey",
+      "prefix": "SG_",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-18",
+     "level": "canary"
+    }
+   },
+   "verified": "canary"
+  },
   "sentry": {
    "hash": "sha256:e842d9aaf290bdcafde8e43705aff4468e9da8849a85272a8a7a5eca60ded955",
    "minEngine": 4,
@@ -6893,6 +7146,114 @@
    },
    "verified": "lifecycle"
   },
+  "supadata": {
+   "hash": "sha256:84d2957f4c8b903f19149460aa0ef75cdef88182bfc6e4face357f35234865b4",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "x-api-key",
+     "url": "https://api.supadata.ai/v1/me",
+     "value": "{key}"
+    },
+    "domains": [
+     "supadata.ai",
+     "dash.supadata.ai",
+     "api.supadata.ai"
+    ],
+    "envVar": "SUPADATA_API_KEY",
+    "keysPage": "https://dash.supadata.ai",
+    "learnedAt": "2026-12-18T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/signup",
+     "/sign-up",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Yes, revoke",
+     "rowButton": "Delete API key",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "supadata",
+    "startUrl": "https://dash.supadata.ai",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "I'll do this later"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Just exploring / no use case"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip for now"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Maybe later"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "[name=\"description\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Got it"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-18",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "supermemory": {
    "hash": "sha256:ec237c0d12bbbc10dede9bf05d4b408579ef2e0dd381adebe85d3f4ec9c9ed4f",
    "minEngine": 13,
@@ -7568,9 +7929,14 @@
    "verified": "lifecycle"
   },
   "upstash": {
-   "hash": "sha256:0f47fd6daceeeaddf66d6caca312d4e9d2d3a8d8cfd857805983c5f042ca95e9",
+   "hash": "sha256:edd8eaa7a1ef3dbf0f4ceee271a4696054bfa57c78b1a0bc33594d534df7e19d",
    "minEngine": 4,
    "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.upstash.com/v2/redis/databases",
+     "value": "Basic {b64({profileEmail}:{key})}"
+    },
     "domains": [
      "upstash.com"
     ],
@@ -8685,6 +9051,19 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "emailoctopus": {
+   "agreements": [
+    {
+     "links": [
+      "https://emailoctopus.com/legal/terms"
+     ],
+     "text": "By signing up, you accept our Terms and Anti-Spam Policy"
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-18"
+  },
   "exa": {
    "agreements": [
     {
@@ -9101,6 +9480,20 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "segmind": {
+   "agreements": [
+    {
+     "links": [
+      "https://segmind.com/terms",
+      "https://segmind.com/privacy"
+     ],
+     "text": "By signing in, you agree to our Terms and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-18"
+  },
   "sentry": {
    "agreements": [
     {
@@ -9205,6 +9598,20 @@
    "from": "page",
    "google": [],
    "seen": "2026-12-16"
+  },
+  "supadata": {
+   "agreements": [
+    {
+     "links": [
+      "https://supadata.ai/legal/terms",
+      "https://supadata.ai/legal/privacy"
+     ],
+     "text": "By continuing you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-18"
   },
   "tavily": {
    "agreements": [
@@ -9400,5 +9807,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612180642
+ "version": 202612181116
 }
