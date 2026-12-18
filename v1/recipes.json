@@ -1,7 +1,7 @@
 {
- "commit": "e3fef7ea31df55abe926c421b622bb172e1c1525",
+ "commit": "756adbc721aa50ff4090473182ef2cb51446cc6e",
  "format": 1,
- "generatedAt": "2026-12-18T05:47:00Z",
+ "generatedAt": "2026-12-18T05:50:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5461,7 +5461,7 @@
    "verified": "lifecycle"
   },
   "posthog": {
-   "hash": "sha256:49dcae8e919099d8580def0713dde4664b4b7cb0c8abc937ea3af028cfac39b6",
+   "hash": "sha256:86a4fac8b0b34a5ac9af4a070b95ca851544446f56572234775e35b01edef66f",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -5513,18 +5513,8 @@
      },
      {
       "action": "fill",
-      "selector": "input[placeholder*=\"Reports bot\"]",
+      "selector": "input[id$=\"editingKey.label\"]",
       "value": "{label}"
-     },
-     {
-      "action": "click",
-      "selector": null,
-      "text": "Never"
-     },
-     {
-      "action": "click",
-      "selector": null,
-      "text": "30 days"
      },
      {
       "action": "click",
@@ -5534,7 +5524,7 @@
      {
       "action": "click",
       "selector": null,
-      "text": "Project & user management"
+      "text": "Read-only access"
      },
      {
       "action": "click",
@@ -5551,10 +5541,15 @@
       "action": "readKey",
       "prefix": "phx_",
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Okay"
      }
     ],
     "verified": {
-     "at": "2026-12-10",
+     "at": "2026-12-18",
      "level": "lifecycle"
     }
    },
@@ -9405,5 +9400,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612180547
+ "version": 202612180550
 }
