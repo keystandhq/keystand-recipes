@@ -1,7 +1,8 @@
 {
   "site": "algolia",
   "domains": [
-    "algolia.com"
+    "algolia.com",
+    "algolia.net"
   ],
   "envVar": "ALGOLIA_API_KEY",
   "startUrl": "https://dashboard.algolia.com/account/api-keys/restricted",
@@ -51,6 +52,22 @@
       "selector": null
     }
   ],
+  "check": {
+    "url": "https://{var:appId}-dsn.algolia.net/1/keys/{key}",
+    "header": "X-Algolia-API-Key",
+    "value": "{key}",
+    "headers": {
+      "X-Algolia-Application-Id": "{var:appId}"
+    },
+    "vars": {
+      "appId": {
+        "from": "page",
+        "near": "Application ID",
+        "match": "[A-Z0-9]{10}"
+      }
+    },
+    "note": "A key may read its own permissions (GET /1/keys/<itself>); the host needs the application id read from the keys page; an unknown pair answers 403 (docs; no host answers for a made-up app id)"
+  },
   "revoke": {
     "rowButton": "Delete",
     "confirmButton": "Confirm",

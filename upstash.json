@@ -46,6 +46,12 @@
       "selector": null
     }
   ],
+  "check": {
+    "url": "https://api.upstash.com/v2/redis/databases",
+    "header": "Authorization",
+    "value": "Basic {b64({profileEmail}:{key})}",
+    "note": "Developer API, HTTP Basic: the account email (the Chrome profile's) and the API key; a bogus key answers 401 (curl, 2026-12-18)"
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButton": "Delete",

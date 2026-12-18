@@ -1,7 +1,8 @@
 {
   "site": "supabase-publishable",
   "domains": [
-    "supabase.com"
+    "supabase.com",
+    "supabase.co"
   ],
   "envVar": "SUPABASE_PUBLISHABLE_KEY",
   "startUrl": "https://supabase.com/dashboard/organizations",
@@ -59,6 +60,18 @@
       "selector": null
     }
   ],
+  "check": {
+    "url": "https://{var:ref}.supabase.co/auth/v1/settings",
+    "header": "apikey",
+    "value": "{key}",
+    "vars": {
+      "ref": {
+        "from": "url",
+        "match": "/project/([a-z]{20})(?:/|$)"
+      }
+    },
+    "note": "the project's auth settings, public to any valid project key; the project ref comes from the dashboard address the key was made under (docs; no host answers for a made-up ref)"
+  },
   "revoke": {
     "rowButton": "More actions",
     "menuItem": "Delete API key",

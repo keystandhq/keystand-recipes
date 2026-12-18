@@ -60,7 +60,10 @@
     "url": "https://api.anthropic.com/v1/models",
     "header": "x-api-key",
     "value": "{key}",
-    "note": "also needs header anthropic-version: 2023-06-01; bogus key curl returned 401"
+    "headers": {
+      "anthropic-version": "2023-06-01"
+    },
+    "note": "needs header anthropic-version: 2023-06-01 (check.headers); a bogus key answers 401 (curl, 2026-12-18)"
   },
   "revoke": {
     "rowButton": ["More actions"],
