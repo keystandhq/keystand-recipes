@@ -80,9 +80,9 @@
     "note": "Row menu button aria-label 'Actions for <key name>' (substring 'Actions for' inside the one matched row). Menu: Key settings / Delete key. Confirm dialog 'Delete “<name>”?' with Cancel / Delete key (dialog buttons win over the menu item of the same name). Rows show '•••••••• Key ending in XXXX' (the engine reads it as display '••••••••XXXX') and carry data-key-name=<name>."
   },
   "verified": {
-    "level": "minted",
-    "at": "2026-12-16",
-    "notes": "2026-12-16: created a key and checked it valid in both the extension and the Playwright runner, on new accounts, past the sign-up survey (Skip setup, then Skip anyway). Revoke not rerun today; account deletion is not part of this run."
+    "level": "key",
+    "at": "2026-12-18",
+    "notes": "2026-12-18: Muse + Playwright recorded create and delete on an existing account; the recording matched this recipe. Published Keystand 1.0.29 alone, on an account that already existed (not a new account; sign-up not tested): get made a key, check valid, revoke ok (site row gone, .env and Keychain deleted). Sign-up path: Google SSO (signIn.sso), no first-run screens recorded because the account already existed. Earlier: 2026-12-16: created a key and checked it valid in both the extension and the Playwright runner, on new accounts, past the sign-up survey (Skip setup, then Skip anyway). Revoke not rerun today; account deletion is not part of this run."
   },
   "docs": ["https://docs.tavily.com/documentation/api-reference/endpoint/usage"],
   "learnedBy": "agent",
