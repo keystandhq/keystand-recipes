@@ -23,7 +23,10 @@
       "selectors": [
         ["aria/Create personal API key"],
         ["text/Create personal API key"]
-      ]
+      ],
+      "keystand": {
+        "note": "opens the create form (us.posthog.com)"
+      }
     },
     {
       "type": "click",
@@ -33,7 +36,7 @@
       ],
       "keystand": {
         "optional": true,
-        "note": "2026-12-17: Create first asks personal key or service account."
+        "note": "a choice on the create form, as recorded (us.posthog.com)"
       }
     },
     {
@@ -41,27 +44,11 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input[placeholder*=\"Reports bot\"]"]
+          ["input[id$=\"editingKey.label\"]"]
         ],
-        "value": "{label}"
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
       }
-    },
-    {
-      "type": "click",
-      "selectors": [
-        ["aria/Never"],
-        ["text/Never"]
-      ],
-      "keystand": {
-        "note": "Expiration select; options 1 day, 7, 30, 90 days, 1 year."
-      }
-    },
-    {
-      "type": "click",
-      "selectors": [
-        ["aria/30 days"],
-        ["text/30 days"]
-      ]
     },
     {
       "type": "click",
@@ -70,17 +57,17 @@
         ["text/Select preset"]
       ],
       "keystand": {
-        "note": "Scope preset select."
+        "note": "a choice on the create form, as recorded (us.posthog.com)"
       }
     },
     {
       "type": "click",
       "selectors": [
-        ["aria/Project & user management"],
-        ["text/Project & user management"]
+        ["aria/Read-only access"],
+        ["text/Read-only access"]
       ],
       "keystand": {
-        "note": "Preset; scopes otherwise default to none."
+        "note": "a choice on the create form, as recorded (us.posthog.com)"
       }
     },
     {
@@ -90,7 +77,7 @@
         ["text/All access"]
       ],
       "keystand": {
-        "note": "2026-12-17: organization & project access has no default and must be chosen."
+        "note": "a choice on the create form, as recorded (us.posthog.com)"
       }
     },
     {
@@ -100,14 +87,26 @@
         "selectors": [
           ["aria/Create key"],
           ["text/Create key"]
-        ]
+        ],
+        "note": "the create click (us.posthog.com)"
       }
     },
     {
       "type": "customStep",
       "name": "keystand.readKey",
       "parameters": {
-        "prefix": "phx_"
+        "prefix": "phx_",
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Okay"],
+        ["text/Okay"]
+      ],
+      "keystand": {
+        "note": "pressed after the key was made, as recorded (us.posthog.com)"
       }
     }
   ],
@@ -130,8 +129,8 @@
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-10",
-    "notes": "Full lifecycle live: Google SSO, created personal API key with Read-only access, phx_ token delivered to Keychain and .env, verified check against us.i.posthog.com, revoked via menu > Delete key > Permanently delete, row confirmed gone."
+    "at": "2026-12-18",
+    "notes": "2026-12-18: published 1.0.32 get stopped with 'no new key appeared after the create click' (readKey) on a test account. Re-recorded with Muse + Playwright on that existing account (not a new account; sign-up not tested): Create personal API key > name > Select preset > Read-only access > All access > Create key > key read (phx_) > Okay. The name field's id holds dots, so the selector is input[id$=\"editingKey.label\"]. Proven with the dev runner (keystand origin/main, not the published binary): key made, check valid, revoked, key refused afterwards. Earlier: Full lifecycle live: Google SSO, created personal API key with Read-only access, phx_ token delivered to Keychain and .env, verified check against us.i.posthog.com, revoked via menu > Delete key > Permanently delete, row confirmed gone."
   },
   "expiry": {
     "days": 30,

@@ -20,59 +20,58 @@
     {
       "action": "click",
       "selector": null,
-      "text": "Create personal API key"
+      "text": "Create personal API key",
+      "note": "opens the create form (us.posthog.com)"
     },
     {
       "action": "click",
       "selector": null,
       "text": "Continue with a personal key",
-      "optional": true,
-      "note": "2026-12-17: Create first asks personal key or service account."
+      "note": "a choice on the create form, as recorded (us.posthog.com)",
+      "optional": true
     },
     {
       "action": "fill",
-      "selector": "input[placeholder*=\"Reports bot\"]",
-      "value": "{label}"
-    },
-    {
-      "action": "click",
-      "selector": null,
-      "text": "Never",
-      "note": "Expiration select; options 1 day, 7, 30, 90 days, 1 year."
-    },
-    {
-      "action": "click",
-      "selector": null,
-      "text": "30 days"
+      "selector": "input[id$=\"editingKey.label\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
     },
     {
       "action": "click",
       "selector": null,
       "text": "Select preset",
-      "note": "Scope preset select."
+      "note": "a choice on the create form, as recorded (us.posthog.com)"
     },
     {
       "action": "click",
       "selector": null,
-      "text": "Project & user management",
-      "note": "Preset; scopes otherwise default to none."
+      "text": "Read-only access",
+      "note": "a choice on the create form, as recorded (us.posthog.com)"
     },
     {
       "action": "click",
       "selector": null,
       "text": "All access",
-      "note": "2026-12-17: organization & project access has no default and must be chosen."
+      "note": "a choice on the create form, as recorded (us.posthog.com)"
     },
     {
       "action": "click",
       "selector": null,
       "text": "Create key",
-      "mints": true
+      "mints": true,
+      "note": "the create click (us.posthog.com)"
     },
     {
       "action": "readKey",
-      "prefix": "phx_",
-      "selector": null
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button",
+      "prefix": "phx_"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Okay",
+      "note": "pressed after the key was made, as recorded (us.posthog.com)"
     }
   ],
   "check": {
@@ -94,8 +93,8 @@
   "learnedAt": "2026-12-05T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-10",
-    "notes": "Full lifecycle live: Google SSO, created personal API key with Read-only access, phx_ token delivered to Keychain and .env, verified check against us.i.posthog.com, revoked via menu > Delete key > Permanently delete, row confirmed gone."
+    "at": "2026-12-18",
+    "notes": "2026-12-18: published 1.0.32 get stopped with 'no new key appeared after the create click' (readKey) on a test account. Re-recorded with Muse + Playwright on that existing account (not a new account; sign-up not tested): Create personal API key > name > Select preset > Read-only access > All access > Create key > key read (phx_) > Okay. The name field's id holds dots, so the selector is input[id$=\"editingKey.label\"]. Proven with the dev runner (keystand origin/main, not the published binary): key made, check valid, revoked, key refused afterwards. Earlier: Full lifecycle live: Google SSO, created personal API key with Read-only access, phx_ token delivered to Keychain and .env, verified check against us.i.posthog.com, revoked via menu > Delete key > Permanently delete, row confirmed gone."
   },
   "expiry": {
     "days": 30,
