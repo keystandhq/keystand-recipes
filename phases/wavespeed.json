@@ -1,0 +1,94 @@
+{
+  "site": "wavespeed",
+  "domains": [
+    "wavespeed.ai"
+  ],
+  "envVar": "WAVESPEED_API_KEY",
+  "startUrl": "https://wavespeed.ai/accesskey",
+  "keysPage": "https://wavespeed.ai/accesskey",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (create, confirm, delete) and public docs; not replayed by Keystand. The first and second 'Create API key' share a name: the second is the mints click in the form, the engine should prefer the one in the dialog. Sign-in is Google only."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "wavespeed.ai: button \"Sign in with Google\". Sign-up and sign-in are the same button when it leads to Google."
+      ],
+      "terms": {
+        "seen": "2026-12-18",
+        "google": [],
+        "agreements": [
+          {
+            "text": "By signing in, you agree to our Terms of Service and Privacy Policy, and confirm that you are at least 18 years of age.",
+            "links": [
+              "https://wavespeed.ai/static/terms",
+              "https://wavespeed.ai/static/privacy"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API key",
+        "note": "opens the create form (wavespeed.ai)"
+      },
+      {
+        "action": "fill",
+        "selector": "#create-access-key-name",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API key",
+        "mints": true,
+        "note": "the create click (wavespeed.ai)"
+      },
+      {
+        "action": "readKey",
+        "selector": "[role=dialog] input, [role=dialog] code",
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Confirm",
+        "note": "pressed after the key was made, as recorded (wavespeed.ai)"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Delete",
+      "confirmButton": "Delete",
+      "note": "Muse recording: row button 'Delete', then 'Delete' in the dialog. Found by the key's name alone; check on the first replay."
+    }
+  },
+  "check": {
+    "url": "https://api.wavespeed.ai/api/v3/balance",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "WaveSpeed docs (Balance API): GET /api/v3/balance returns the account balance, key as a bearer token; a made-up key answers 401 (curl, 2026-12-19)."
+  }
+}

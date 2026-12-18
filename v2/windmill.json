@@ -1,0 +1,48 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "windmill",
+  "domains": [
+    "app.windmill.dev",
+    "windmill.dev"
+  ],
+  "envVar": "WINDMILL_TOKEN",
+  "startUrl": "https://app.windmill.dev/user/settings",
+  "keysPage": "https://app.windmill.dev/user/settings",
+  "steps": [
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create API key"],
+          ["text/Create API key"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": null
+      }
+    }
+  ],
+  "check": {
+    "url": "https://app.windmill.dev/api/users/whoami",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Windmill OpenAPI: GET /api/users/whoami with a bearer token returns the caller; a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "confirmButton": "Delete"
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Starter only. Muse made and deleted a key on app.windmill.dev but the recipe could not be compiled (the key-name field has no stable selector in the recording), so the steps and revoke words are not recorded. Check is from public docs. Needs a re-learn."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z"
+}

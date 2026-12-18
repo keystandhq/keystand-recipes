@@ -1,0 +1,93 @@
+{
+  "site": "prisma",
+  "domains": [
+    "console.prisma.io",
+    "prisma.io"
+  ],
+  "envVar": "PRISMA_SERVICE_TOKEN",
+  "startUrl": "https://console.prisma.io",
+  "keysPage": "https://console.prisma.io",
+  "check": {
+    "url": "https://api.prisma.io/v1/workspaces",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Prisma Management API: GET /v1/workspaces lists workspaces, service token as a bearer token; a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (sign-up, service token, delete) and public docs; not a counted run (a dev-script get made a real token and check was valid, the dev revoke failed 'no result'). Sign-in route not recorded."
+  },
+  "docs": [
+    "https://api.prisma.io/v1/workspaces"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": []
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip to the dashboard",
+        "note": "recorded on console.prisma.io. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Settings",
+        "note": "navigation as recorded (console.prisma.io); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Service Tokens",
+        "note": "navigation as recorded (console.prisma.io); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "New Service Token",
+        "note": "opens the create form (console.prisma.io)"
+      },
+      {
+        "action": "fill",
+        "selector": "[name=\"displayName\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Service Token",
+        "mints": true,
+        "note": "the create click (console.prisma.io)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Delete",
+      "confirmButton": "Delete Service Token",
+      "confirmType": "{label}",
+      "note": "Muse recording: the row's button 'Delete <name>', then 'Delete Service Token' in a dialog that asks for the name typed (confirmType). Check on the first replay."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

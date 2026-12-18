@@ -22,7 +22,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and two Muse recordings (re-learn gave the same revoke); not replayed. No check: Mux's API needs a token id and secret as Basic auth, and a recipe key holds the secret only (a made-up pair answers 401, but a single value cannot form it)."
   },
   "steps": [
     {
