@@ -1,7 +1,7 @@
 {
- "commit": "dfd84ddc8b7856aa47285d941e181ea3b8fa61cc",
+ "commit": "3f21892ae88e51a70e6b0ceff4c7da75de65b4db",
  "format": 1,
- "generatedAt": "2026-12-18T00:53:00Z",
+ "generatedAt": "2026-12-18T02:06:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -963,7 +963,7 @@
    "verified": "lifecycle"
   },
   "braintrust": {
-   "hash": "sha256:d8707b10815eddde5626d4556fab3547c8425b7a5e50fcdfe04dec552b8fbb9d",
+   "hash": "sha256:54b94565a175037a7c2a42582df65cde263fc873e6d7b43384a5e2f3ddc3407a",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -1001,7 +1001,7 @@
      ]
     },
     "site": "braintrust",
-    "startUrl": "https://www.braintrust.dev/app/settings/api-keys",
+    "startUrl": "https://www.braintrust.dev/app",
     "steps": [
      {
       "action": "fill",
@@ -1024,7 +1024,22 @@
      },
      {
       "action": "click",
+      "selector": "a[aria-label=\"Settings\"]",
+      "text": "Settings"
+     },
+     {
+      "action": "click",
       "selector": null,
+      "text": "Account"
+     },
+     {
+      "action": "fill",
+      "selector": "input[name=\"SettingsSearch\"]",
+      "value": "API keys"
+     },
+     {
+      "action": "click",
+      "selector": "a[href$=\"/keys\"]",
       "text": "API keys"
      },
      {
@@ -1047,6 +1062,11 @@
       "action": "readKey",
       "prefix": "sk-",
       "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
      }
     ],
     "verified": {
@@ -9254,5 +9274,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612180053
+ "version": 202612180206
 }
