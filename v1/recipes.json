@@ -1,7 +1,7 @@
 {
- "commit": "3f21892ae88e51a70e6b0ceff4c7da75de65b4db",
+ "commit": "65ea34823d0630d1d54ce07cc06fe459e0162a0e",
  "format": 1,
- "generatedAt": "2026-12-18T02:06:00Z",
+ "generatedAt": "2026-12-18T02:17:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3588,11 +3588,17 @@
    "verified": "lifecycle"
   },
   "laminar": {
-   "hash": "sha256:b4691e0003c32b20f987b75657eb33b5fc0538462436e32a2b2c711f5f90bf16",
-   "minEngine": 4,
+   "hash": "sha256:1dc71c6a7f1ed765d8973cf449155838558e8f545473bf15daa2c0bfe36a83b6",
+   "minEngine": 13,
    "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.lmnr.ai/v1/datasets",
+     "value": "Bearer {key}"
+    },
     "domains": [
-     "laminar.sh"
+     "laminar.sh",
+     "api.lmnr.ai"
     ],
     "envVar": "LMNR_PROJECT_API_KEY",
     "keysPage": "https://laminar.sh/projects",
@@ -3622,6 +3628,42 @@
     "site": "laminar",
     "startUrl": "https://laminar.sh/projects",
     "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "#project-name",
+      "value": "ks-project"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip for now"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip for now"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip for now"
+     },
      {
       "action": "click",
       "text": "Settings"
@@ -6768,12 +6810,12 @@
    "verified": "lifecycle"
   },
   "supermemory": {
-   "hash": "sha256:84e71630bdc0a89f10ebfeb19db8619bec234c898bb9e8dac72323e8d42bfd70",
+   "hash": "sha256:ec237c0d12bbbc10dede9bf05d4b408579ef2e0dd381adebe85d3f4ec9c9ed4f",
    "minEngine": 13,
    "recipe": {
     "check": {
      "header": "Authorization",
-     "url": "https://api.supermemory.ai/v3/settings",
+     "url": "https://api.supermemory.ai/organization",
      "value": "Bearer {key}"
     },
     "domains": [
@@ -9274,5 +9316,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612180206
+ "version": 202612180217
 }
