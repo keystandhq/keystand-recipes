@@ -1,7 +1,7 @@
 {
  "commit": "65ea34823d0630d1d54ce07cc06fe459e0162a0e",
  "format": 1,
- "generatedAt": "2026-12-18T02:17:00Z",
+ "generatedAt": "2026-12-18T03:04:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -8255,8 +8255,8 @@
   }
  },
  "release": {
-  "cli": "1.0.30",
-  "extension": "1.0.30"
+  "cli": "1.0.31",
+  "extension": "1.0.31"
  },
  "terms": {
   "airtable": {
@@ -9316,5 +9316,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612180217
+ "version": 202612180304
 }
