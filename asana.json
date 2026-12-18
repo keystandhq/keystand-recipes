@@ -1,0 +1,83 @@
+{
+  "site": "asana",
+  "domains": [
+    "asana.com",
+    "app.asana.com"
+  ],
+  "envVar": "ASANA_ACCESS_TOKEN",
+  "startUrl": "https://app.asana.com/0/my-apps",
+  "keysPage": "https://app.asana.com/0/my-apps",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://app.asana.com/api/1.0/users/me",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Asana REST API: GET /users/me with a personal access token as a Bearer token (public docs); a made-up token answers 401."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Fixed 2026-12-19 from a failed dev run (click timeout; Create token is disabled until the terms box is ticked); not yet replayed."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create new token",
+      "note": "opens the create form (app.asana.com)"
+    },
+    {
+      "action": "fill",
+      "selector": "[placeholder^=\"What will this\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": [
+        "I agree to the Asana API Terms",
+        "I agree to the Asana API terms",
+        "I agree to the Asana API"
+      ],
+      "note": "ticks the terms box in the create dialog; Create token stays disabled until it is ticked. Alternatives target the box's own label text (not the link 'Asana API Terms', which opens the terms page). The dialog is new each time, so the box starts unticked."
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create token",
+      "mints": true,
+      "note": "the create click; enabled only once the terms box is ticked (the engine waits for an enabled control)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "reveal": {
+        "text": "View details"
+      },
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "confirmButton": "Delete",
+    "note": "from the recording: button \"Delete\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

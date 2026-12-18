@@ -1,0 +1,107 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "asana",
+  "domains": [
+    "asana.com",
+    "app.asana.com"
+  ],
+  "envVar": "ASANA_ACCESS_TOKEN",
+  "startUrl": "https://app.asana.com/0/my-apps",
+  "keysPage": "https://app.asana.com/0/my-apps",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://app.asana.com/api/1.0/users/me",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Asana REST API: GET /users/me with a personal access token as a Bearer token (public docs); a made-up token answers 401."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Fixed 2026-12-19 from a failed dev run (click timeout; Create token is disabled until the terms box is ticked); not yet replayed."
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create new token"],
+        ["text/Create new token"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.asana.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder^=\"What will this\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/I agree to the Asana API Terms"],
+        ["aria/I agree to the Asana API terms"],
+        ["aria/I agree to the Asana API"],
+        ["text/I agree to the Asana API Terms"],
+        ["text/I agree to the Asana API terms"],
+        ["text/I agree to the Asana API"]
+      ],
+      "keystand": {
+        "note": "ticks the terms box in the create dialog; Create token stays disabled until it is ticked. Alternatives target the box's own label text (not the link 'Asana API Terms', which opens the terms page). The dialog is new each time, so the box starts unticked."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create token"],
+          ["text/Create token"]
+        ],
+        "note": "the create click; enabled only once the terms box is ticked (the engine waits for an enabled control)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "reveal": {
+          "text": "View details"
+        },
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "confirmButton": "Delete",
+    "note": "from the recording: button \"Delete\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

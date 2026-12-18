@@ -1,0 +1,177 @@
+{
+  "site": "valyu",
+  "domains": [
+    "valyu.ai",
+    "platform.valyu.ai"
+  ],
+  "envVar": "VALYU_API_KEY",
+  "startUrl": "https://platform.valyu.ai/",
+  "keysPage": "https://platform.valyu.ai/",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.valyu.ai/v1/datasources",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "note": "Valyu docs: every endpoint takes the key in X-API-Key; GET /v1/datasources is the one documented GET (lists datasources); a made-up key answers 401."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Fixed 2026-12-19: added a check (no replay yet) and made the IP-security choice optional; not yet replayed."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "platform.valyu.ai: textbox \"Ada\". Sign-up and sign-in are the same button when it leads to Google."
+      ],
+      "terms": {
+        "seen": "2026-12-18",
+        "google": [],
+        "agreements": [
+          {
+            "text": "The Services are operated by Valyu.Network Ltd (\"Valyu\", \"we\", \"us\"). By using the Services, you agree to be bound by this Agreement. If you do not agree, do not use the Services.",
+            "links": []
+          },
+          {
+            "text": "By using the Services, you agree to comply with this AUP. Valyu may update this AUP at any time, and your continued use of the Services constitutes acceptance of the updated version.",
+            "links": []
+          },
+          {
+            "text": "You agree to indemnify and hold harmless Valyu, its officers, directors, employees, and agents from and against any claims, damages, losses, liabilities, costs, or expenses (including reasonable legal fees) arising out of or relating to your submission of URLs to the Contents endpoint in violation o",
+            "links": []
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Dismiss",
+        "note": "recorded on platform.valyu.ai. Skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "[name=\"firstName\"]",
+        "value": "{label}",
+        "note": "question question: generic answer . Optional: a later account may not see this screen."
+      },
+      {
+        "action": "fill",
+        "selector": "[name=\"lastName\"]",
+        "value": "{label}",
+        "note": "question question: generic answer . Optional: a later account may not see this screen."
+      },
+      {
+        "action": "fill",
+        "selector": "[name=\"userName\"]",
+        "value": "{label}",
+        "note": "recorded on platform.valyu.ai. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "recorded on platform.valyu.ai. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Search engine Google, Bing",
+        "note": "referral generic question: generic answer Search engine Google, Bing. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "after the referral generic question. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "SCROLL TO BOTTOM",
+        "note": "recorded on platform.valyu.ai. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "I have read and agree to the Platform Service Agreement and Acceptable Use Policy",
+        "note": "recorded on platform.valyu.ai. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Finish setup",
+        "note": "recorded on platform.valyu.ai. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API Keys",
+        "note": "navigation as recorded (platform.valyu.ai); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Generate New Key",
+        "note": "opens the create form (platform.valyu.ai)"
+      },
+      {
+        "action": "fill",
+        "selector": "[name=\"name\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": [
+          "Security Any IP \u00b7 Never expires",
+          "Any IP"
+        ],
+        "note": "a choice on the create form; the default may already be Any IP, so skipped when absent",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Generate",
+        "mints": true,
+        "note": "the create click (platform.valyu.ai)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButtonSelector": "td:last-child button:has(svg)",
+      "confirmButton": "Revoke key",
+      "note": "from the recording: button \"\", then button \"Revoke key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "site": "linkup",
+  "domains": [
+    "linkup.so",
+    "app.linkup.so"
+  ],
+  "envVar": "LINKUP_API_KEY",
+  "startUrl": "https://app.linkup.so",
+  "keysPage": "https://app.linkup.so",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.linkup.so/v1/credits/balance",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Linkup API: GET /v1/credits/balance with the API key as a Bearer token (public docs); a made-up key answers 401."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Fixed 2026-12-19 from a failed dev run (click target not found on an account whose key list was empty); not yet replayed."
+  },
+  "steps": [
+    {
+      "action": "fill",
+      "selector": "#organizationName",
+      "value": "Independent",
+      "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Select a referral source",
+      "note": "recorded on app.linkup.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Other",
+      "note": "referral generic question: generic answer Other. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "#otherReferralSource",
+      "value": "{label}",
+      "note": "recorded on app.linkup.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Select your use case",
+      "note": "recorded on app.linkup.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Other",
+      "note": "referral generic question: generic answer Other. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "#otherUseCase",
+      "value": "{label}",
+      "note": "recorded on app.linkup.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Submit",
+      "note": "recorded on app.linkup.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": [
+        "API keys",
+        "API Keys"
+      ],
+      "note": "navigation to the keys page; the start URL may already be the keys page",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": [
+        "Add API key to default",
+        "Add API key",
+        "Create API key",
+        "New API key"
+      ],
+      "note": "opens the create form. The label varies (an empty list, 'No API keys found', shows a different one); alternatives cover them."
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Submit",
+      "mints": true,
+      "note": "the create click (app.linkup.so)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete API key",
+    "note": "from the recording: button \"Delete API key ks-muse-8be0\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}
