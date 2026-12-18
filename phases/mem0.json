@@ -21,7 +21,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Fixed 2026-12-19 from real runs on 1.0.40 and 1.0.41 (sign-in stopped, no-submit: the new account's questions are served at /login; the welcome answers now take that page, keystand recipe-doctor branch) and a canary (Create API Key covered). Not yet minted."
   },
   "phases": {
     "signUp": {
@@ -31,6 +31,13 @@
     },
     "onboarding": [],
     "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Dismiss",
+        "note": "a first-visit card over the keys page (canary 2026-12-19: Create API Key was covered, with a Dismiss button on the page); skipped when not there",
+        "optional": true
+      },
       {
         "action": "click",
         "selector": null,

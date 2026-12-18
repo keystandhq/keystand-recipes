@@ -22,7 +22,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Fixed 2026-12-19 from real runs on 1.0.39 to 1.0.41 (step 6: create button disabled) and two canary looks: with the name filled the button stayed greyed; after the cursor left the name field it was enabled, with Allowed origins empty. Revoke row button from a Muse re-learn. Not yet minted or revoked by Keystand."
   },
   "check": {
     "url": "https://api.vapi.ai/assistant",
@@ -90,10 +90,20 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["[name=\"name\"]"]
+          ["input[placeholder=\"API Key Name\"]"]
         ],
         "value": "{label}",
-        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+        "note": "the key name field, by its own placeholder (the recording: name=name, placeholder 'API Key Name', in the dialog)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["input[aria-label=\"Allowed origins\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "moves the cursor out of the name field into the next one (nothing is typed, origins stay empty = all). The form marks the name valid only when the field is left; without this Create Private Token stays greyed (canary 2026-12-19; the recording typed here next)."
       }
     },
     {
@@ -127,8 +137,8 @@
   ],
   "revoke": {
     "rowText": "{label}",
-    "rowButtonSelector": "td:last-child button:has(svg)",
+    "rowButton": "Delete API Key",
     "confirmButton": "Delete API Key",
-    "note": "Needs a re-learn: the recording's row button has no text, aria-label or title, so the positional selector is a guess. Dialog 'Delete API Key' is as recorded. Create: in the recording the first Create Private Token press was followed by removing the wildcard allowed-origin chip and pressing Create again (lint refuses a click named Remove outside revoke), so the mint may stall on a new account."
+    "note": "Muse re-learn 2026-12-19: the row's own control is a button named 'Delete API Key'. The first recording pressed a button of the same name inside a dialog afterwards, so the confirm is kept; check on the first replay whether that dialog still comes. Create: the 'Remove *' press in the recordings removed a wildcard origin Muse itself had typed; the recipe types no origin, so there is no chip to remove (canary 2026-12-19: Allowed origins empty and Create Private Token enabled once the name field was left)."
   }
 }

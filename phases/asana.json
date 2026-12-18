@@ -27,7 +27,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Fixed 2026-12-19 from a real run on 1.0.41 (new account: step 0 'Create new token' not found, the page was Asana's first-run setup). Setup steps are from Muse's listing of a new account, then the tokens page is opened by address. Not yet replayed on a new account."
   },
   "phases": {
     "signUp": {
@@ -48,8 +48,62 @@
         "boxes": []
       }
     },
-    "onboarding": [],
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Get started",
+        "note": "Welcome to Asana. first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "What are you planning to use Asana for? (the site's own default stands). first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "What's your job title? (left as it is). first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "a follow-up question (left as it is). first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Start with blank project",
+        "note": "Let's create your first project. first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Go to Asana",
+        "note": "Invite a teammate: nobody is invited. first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "Select a default view. first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Got it",
+        "note": "Explore your project tip. first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      }
+    ],
     "create": [
+      {
+        "action": "goto",
+        "url": "https://app.asana.com/0/my-apps",
+        "note": "the developer console's token page (My apps); the setup above ends inside a project, and an old account is already here"
+      },
       {
         "action": "click",
         "selector": null,

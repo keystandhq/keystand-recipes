@@ -22,7 +22,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Fixed 2026-12-19 from real runs on 1.0.40 and 1.0.41 (sign-in stopped, no-submit: the new account's questions are served at /login; the welcome answers now take that page, keystand recipe-doctor branch) and a canary (Create API Key covered). Not yet minted."
   },
   "check": {
     "url": "https://api.mem0.ai/v1/ping/",
@@ -31,6 +31,17 @@
     "note": "Mem0 docs: Authorization: Token <key>. GET /v1/ping/ is the platform's key-validity call (used by its public SDK; not listed in the API reference); a made-up key answers 401."
   },
   "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Dismiss"],
+        ["text/Dismiss"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "a first-visit card over the keys page (canary 2026-12-19: Create API Key was covered, with a Dismiss button on the page); skipped when not there"
+      }
+    },
     {
       "type": "click",
       "selectors": [

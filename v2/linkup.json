@@ -28,7 +28,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "2026-12-19: a real run on 1.0.41 (new account) ended at step 9, click target not found, on a first-run screen: which screen is not known. The keys-list link is no longer optional. Needs a look at that screen (KEYSTAND_PW_WHERE=1) or a Muse re-learn of the welcome form."
   },
   "steps": [
     {
@@ -130,8 +130,7 @@
         ["text/API Keys"]
       ],
       "keystand": {
-        "optional": true,
-        "note": "navigation to the keys page; the start URL may already be the keys page"
+        "note": "sidebar button to the keys list. Always needed: the start address is Home (whose own 'Create API key' is a quick-start, not the list)"
       }
     },
     {
@@ -139,15 +138,13 @@
       "selectors": [
         ["aria/Add API key to default"],
         ["aria/Add API key"],
-        ["aria/Create API key"],
         ["aria/New API key"],
         ["text/Add API key to default"],
         ["text/Add API key"],
-        ["text/Create API key"],
         ["text/New API key"]
       ],
       "keystand": {
-        "note": "opens the create form. The label varies (an empty list, 'No API keys found', shows a different one); alternatives cover them."
+        "note": "opens the create form on the keys list ('Add API key to default' under Team default, as Muse saw it)"
       }
     },
     {

@@ -27,7 +27,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Get and revoke passed on 1.0.38. On 1.0.41 (second machine, new account) the key was made and the revoke stopped as wrong-key: no site id had been read for the key, and the delete's own request was taken for another key's. Runner fix on keystand recipe-doctor; recipe unchanged."
   },
   "steps": [
     {

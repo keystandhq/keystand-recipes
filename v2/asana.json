@@ -28,9 +28,104 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Fixed 2026-12-19 from a real run on 1.0.41 (new account: step 0 'Create new token' not found, the page was Asana's first-run setup). Setup steps are from Muse's listing of a new account, then the tokens page is opened by address. Not yet replayed on a new account."
   },
   "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Get started"],
+        ["text/Get started"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Welcome to Asana. first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "What are you planning to use Asana for? (the site's own default stands). first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "What's your job title? (left as it is). first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "a follow-up question (left as it is). first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Start with blank project"],
+        ["text/Start with blank project"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Let's create your first project. first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Go to Asana"],
+        ["text/Go to Asana"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Invite a teammate: nobody is invited. first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Select a default view. first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Got it"],
+        ["text/Got it"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Explore your project tip. first-time setup, as Muse walked it on a new account (2026-12-18); skipped when not there"
+      }
+    },
+    {
+      "type": "navigate",
+      "url": "https://app.asana.com/0/my-apps",
+      "keystand": {
+        "note": "the developer console's token page (My apps); the setup above ends inside a project, and an old account is already here"
+      }
+    },
     {
       "type": "click",
       "selectors": [

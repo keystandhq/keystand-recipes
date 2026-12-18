@@ -22,7 +22,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Fixed 2026-12-19 from real runs on 1.0.40 and 1.0.41 (step 6, 'All organizations', left the page as the new project opened: not-attached): that step is removed and 'Got it' moved to where the recording had it. Not yet replayed."
   },
   "check": {
     "url": "https://api.sanity.io/v2021-06-07/projects",
@@ -30,6 +30,7 @@
     "value": "Bearer {key}",
     "note": "Sanity HTTP reference: GET /v2021-06-07/projects with a bearer API token; a made-up token answers 401."
   },
+  "note": "Known gap: a returning account lands on its project list, where 'Create new' is always there, so each run makes another ks-project. Fresh accounts only until the recipe can open an existing project.",
   "steps": [
     {
       "type": "click",
@@ -100,22 +101,11 @@
     {
       "type": "click",
       "selectors": [
-        ["aria/All organizations"],
-        ["text/All organizations"]
-      ],
-      "keystand": {
-        "optional": true,
-        "note": "back to the org list; optional because the run timed out here on a covered page"
-      }
-    },
-    {
-      "type": "click",
-      "selectors": [
         ["aria/API"],
         ["text/API"]
       ],
       "keystand": {
-        "note": "navigation as recorded (www.sanity.io); the start URL may already be the keys page"
+        "note": "the project page's own tab, as recorded (the new project's page opens after Create project)"
       }
     },
     {
@@ -125,7 +115,18 @@
         ["text/Tokens"]
       ],
       "keystand": {
-        "note": "navigation as recorded (www.sanity.io); the start URL may already be the keys page"
+        "note": "the project page's own tab, as recorded (the new project's page opens after Create project)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Got it"],
+        ["text/Got it"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "a first-visit tip on the project's API page, shown after Tokens in the recording; skipped when not there"
       }
     },
     {

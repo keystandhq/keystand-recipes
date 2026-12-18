@@ -21,7 +21,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Get worked on 1.0.40 and 1.0.41 (two machines, new accounts). Revoke fixed 2026-12-19 (openVia 'API Keys'); not yet replayed."
   },
   "phases": {
     "signUp": {
@@ -139,7 +139,8 @@
       "rowButton": "Key options",
       "menuItem": "Revoke",
       "confirmButton": "Revoke key",
-      "note": "Recording: row button 'Key options', menu item 'Revoke', dialog 'Revoke key'."
+      "note": "Recording: row button 'Key options', menu item 'Revoke', dialog 'Revoke key'. The settings address opens on Personal info; the keys table is behind its 'API Keys' tab (openVia). Real runs on 1.0.40 and 1.0.41 made the key and then found no row, because that tab was never opened.",
+      "openVia": "API Keys"
     }
   },
   "check": {

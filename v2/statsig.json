@@ -23,7 +23,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Get worked on 1.0.40 (new account). Revoke failed there (step-failed, which step is not known: our row was pinned by the site's id). A second machine's get stopped at 'Settings' (the control left the page: not-attached), which the runner now looks up again. Revoke needs a watched run."
   },
   "check": {
     "url": "https://statsigapi.net/console/v1/gates",

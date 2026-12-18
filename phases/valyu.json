@@ -27,7 +27,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Fixed 2026-12-19 from a real run on 1.0.41 (step 11 'Generate New Key' not found: a cover with 6 controls was up). The offer and the tip are closed first. Not yet replayed; revoke row button still a guess."
   },
   "phases": {
     "signUp": {
@@ -122,6 +122,20 @@
         "selector": null,
         "text": "API Keys",
         "note": "navigation as recorded (platform.valyu.ai); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Hide offer for now",
+        "note": "the new-member offer over the keys page (Muse's listing); skipped when not there",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Dismiss",
+        "note": "a tip that came up over the keys page in the recording, before Generate New Key could open its form; skipped when not there",
+        "optional": true
       },
       {
         "action": "click",

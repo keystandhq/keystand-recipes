@@ -22,7 +22,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Check and revoke words reviewed 2026-12-19 from public docs and the Muse recording; not replayed."
+    "notes": "Fixed 2026-12-19 from real runs on 1.0.40 and 1.0.41 (step 10: no new key appeared; the starter selector matched nothing in the created dialog). Not yet replayed. Those two runs may have left keys named ks-test-* on the test account."
   },
   "check": {
     "url": "https://api.letta.com/v1/agents",
@@ -142,10 +142,10 @@
       "type": "customStep",
       "name": "keystand.readKey",
       "parameters": {
-        "selectors": [
-          ["[role=dialog] input, [role=dialog] code"]
-        ],
-        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+        "reveal": {
+          "text": "Copy API key"
+        },
+        "note": "The 'API key created' dialog has 'Download API key', 'Copy API key to clipboard' and Close (Muse's listing, 2026-12-19). The copy button is pressed once inside that dialog and the key is read from what it copied, or from the dialog's own text. No prefix is written here: none was seen."
       }
     },
     {
