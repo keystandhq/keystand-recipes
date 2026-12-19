@@ -1,7 +1,7 @@
 {
- "commit": "7af2c1d740f704b18e23d37bf9bd4ab0be8aaa49",
+ "commit": "db9dd977b3a41536db486dfc1aa0394034d65a04",
  "format": 1,
- "generatedAt": "2026-12-19T04:21:00Z",
+ "generatedAt": "2026-12-19T04:52:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -8385,6 +8385,101 @@
    },
    "verified": "minted"
   },
+  "ultravox": {
+   "hash": "sha256:f7360352c58a4776c158248b38ba52edfd42ed8be86990813ad3b93bf25cff4c",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "X-API-Key",
+     "url": "https://api.ultravox.ai/api/agents",
+     "value": "{key}"
+    },
+    "domains": [
+     "ultravox.ai",
+     "app.ultravox.ai"
+    ],
+    "envVar": "ULTRAVOX_API_KEY",
+    "keysPage": "https://app.ultravox.ai/settings",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "openVia": "API Keys",
+     "rowText": "{label}"
+    },
+    "site": "ultravox",
+    "startUrl": "https://app.ultravox.ai/settings",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Continue without saving"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Describe your own"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Create agent"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Generate new key"
+     },
+     {
+      "action": "fill",
+      "selector": "#keyName",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "upstage": {
    "hash": "sha256:06d4e59b2d6fb702189831ceaecb114442a8a92b6cc84c6c15fd31fbf88531d0",
    "minEngine": 13,
@@ -8546,6 +8641,101 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "vapi": {
+   "hash": "sha256:c4d76d40cd2356fd043100652c1292597239d5da2bb9567fef65cf5d4350af29",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.vapi.ai/assistant",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "vapi.ai",
+     "dashboard.vapi.ai"
+    ],
+    "envVar": "VAPI_API_KEY",
+    "keysPage": "https://dashboard.vapi.ai/org/api-keys",
+    "learnedAt": "2026-12-18T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "site": "vapi",
+    "startUrl": "https://dashboard.vapi.ai/org/api-keys",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Start Building"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip to dashboard"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Add Key"
+     },
+     {
+      "action": "fill",
+      "selector": "input[placeholder=\"API Key Name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "input[aria-label=\"Allowed origins\"]",
+      "text": null
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create Private Token"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "vercel": {
    "hash": "sha256:cd7c821d5270d3d15280996d64b94bbbd172c7ddeba7664544c2fd99a4c5fc82",
@@ -10458,5 +10648,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612190421
+ "version": 202612190452
 }
