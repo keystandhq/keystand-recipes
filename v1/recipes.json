@@ -1,7 +1,7 @@
 {
- "commit": "269076cab1068959f3137e0560fe7cafbc01c429",
+ "commit": "2bf029b6c8d73e24a5911d465b81984852bf2642",
  "format": 1,
- "generatedAt": "2026-12-19T22:56:00Z",
+ "generatedAt": "2026-12-19T23:25:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -7000,7 +7000,7 @@
    "verified": "lifecycle"
   },
   "qase": {
-   "hash": "sha256:1ca36ff597a40c78f3ed9d9e2bd13ffacc42ac2144e0b270544fb8b2e559cd13",
+   "hash": "sha256:b5cfe16f4f11dee2f67726d719ca8c21860a65686a8724869c7a04a959677251",
    "minEngine": 15,
    "recipe": {
     "check": {
@@ -7042,6 +7042,18 @@
       "optional": true,
       "selector": null,
       "text": "Sync CI/CD results via API"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[name=\"firstName\"]:placeholder-shown",
+      "value": "Test"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[name=\"lastName\"]:placeholder-shown",
+      "value": "Test"
      },
      {
       "action": "fill",
@@ -7092,6 +7104,28 @@
       "text": "Later"
      },
      {
+      "action": "fill",
+      "optional": true,
+      "selector": "form:has(textarea) input[type=\"text\"][required]:not([aria-describedby])",
+      "value": "Sandbox"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "form:has(textarea) button[type=\"submit\"]",
+      "text": "Create project"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip the setup"
+     },
+     {
+      "action": "goto",
+      "url": "https://app.qase.io/user/api/token"
+     },
+     {
       "action": "click",
       "optional": true,
       "selector": "[role=\"dialog\"] button",
@@ -7125,10 +7159,10 @@
     ],
     "verified": {
      "at": "2026-12-20",
-     "level": "minted"
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "qdrant": {
    "hash": "sha256:6b2fbbb7f88cd077b1454474a243056ff46f192beccb550229f74f048fd42cb6",
@@ -12451,5 +12485,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612192256
+ "version": 202612192325
 }
