@@ -1,0 +1,150 @@
+{
+  "site": "qase",
+  "domains": [
+    "app.qase.io",
+    "qase.io"
+  ],
+  "envVar": "QASE_API_TOKEN",
+  "startUrl": "https://app.qase.io/user/api/token",
+  "keysPage": "https://app.qase.io/user/api/token",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.qase.io/v1/project?limit=1",
+    "header": "Token",
+    "value": "{key}",
+    "note": "Qase API v1: GET /v1/project lists projects and spends nothing; the token goes in a Token header; a made-up token answers 401 Unauthenticated (curl, 2026-12-20)."
+  },
+  "docs": [
+    "https://developers.qase.io/reference/authentication"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real run on 1.0.49 (rehearsal: local copy, non-counting account, Playwright), from a new account: Google SSO signed up; the onboarding screens (goal, job title, company, team, invite Later, welcome Skip) were cleared; the key was made and read; revoke by method auto deleted it (proof: the reloaded list). Check not run: api.qase.io is not a check host in 1.0.49."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.qase.io/login: a cookie dialog (Deny) and 'Continue with Google'. Sign-up and sign-in are the same link.",
+        "first visit: /onboarding asks what you want to do (a choice), a job title, a company name and a team-size select, then offers to invite people (Later); /user/api/token then shows a welcome dialog (Skip)."
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Sync CI/CD results via API",
+        "note": "/onboarding: what you want to do, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "#select-search-job-title-select",
+        "value": "Developer",
+        "note": "/onboarding: job title, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "#job-title-select-option-Developer",
+        "text": "Developer",
+        "note": "/onboarding: the job title option. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "button[type=\"submit\"]",
+        "text": "Continue",
+        "note": "/onboarding: next. Skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "input[name=\"companyName\"]",
+        "value": "Independent",
+        "note": "/onboarding: company name, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "input[placeholder=\"Select value\"]",
+        "text": "Select value",
+        "note": "/onboarding: opens the team select. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "div[aria-label=\"Other\"]",
+        "text": "Other",
+        "note": "/onboarding: team select, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "button[type=\"submit\"]",
+        "text": "Save team information & Continue",
+        "note": "/onboarding: saves the team step. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Later",
+        "note": "/onboarding: invite people later; lands on /user/api/token. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button",
+        "text": "Skip",
+        "note": "a welcome dialog over the keys page. Skipped when it is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create a new API token",
+        "note": "opens the create dialog on /user/api/token"
+      },
+      {
+        "action": "fill",
+        "selector": "[role=\"dialog\"] input[placeholder=\"For example: MyApp\"], input[placeholder=\"For example: MyApp\"]",
+        "value": "{label}",
+        "note": "the token name field in the dialog"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+        "text": "Create",
+        "mints": true,
+        "note": "the dialog's own submit"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the new token is shown once in the dialog after Create"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button",
+        "text": "OK",
+        "note": "closes the created-token dialog after the token is read"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "method": "auto",
+      "rowText": "{label}",
+      "recorded": {
+        "rowButtonSelector": "td:last-child button:has(svg)",
+        "menuItem": "Revoke",
+        "confirmButton": "Delete"
+      },
+      "note": "From the recording: the row's unnamed icon button opens a menu whose Revoke opens a confirm dialog with Delete; the row then goes. method auto (engine 15, Playwright) finds the row's controls itself; the recorded controls are documentation only."
+    }
+  }
+}
