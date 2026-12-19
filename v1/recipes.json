@@ -1,7 +1,7 @@
 {
- "commit": "9c7706013b3235452305419607554a020a8f502f",
+ "commit": "269076cab1068959f3137e0560fe7cafbc01c429",
  "format": 1,
- "generatedAt": "2026-12-19T22:05:00Z",
+ "generatedAt": "2026-12-19T22:56:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -6999,6 +6999,137 @@
    },
    "verified": "lifecycle"
   },
+  "qase": {
+   "hash": "sha256:1ca36ff597a40c78f3ed9d9e2bd13ffacc42ac2144e0b270544fb8b2e559cd13",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Token",
+     "url": "https://api.qase.io/v1/project?limit=1",
+     "value": "{key}"
+    },
+    "domains": [
+     "app.qase.io",
+     "qase.io"
+    ],
+    "envVar": "QASE_API_TOKEN",
+    "keysPage": "https://app.qase.io/user/api/token",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "Delete",
+      "menuItem": "Revoke",
+      "rowButtonSelector": "td:last-child button:has(svg)"
+     },
+     "rowText": "{label}"
+    },
+    "site": "qase",
+    "startUrl": "https://app.qase.io/user/api/token",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Sync CI/CD results via API"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "#select-search-job-title-select",
+      "value": "Developer"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "#job-title-select-option-Developer",
+      "text": "Developer"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Continue"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[name=\"companyName\"]",
+      "value": "Independent"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "input[placeholder=\"Select value\"]",
+      "text": "Select value"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "div[aria-label=\"Other\"]",
+      "text": "Other"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Save team information & Continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Later"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": "Skip"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create a new API token"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[placeholder=\"For example: MyApp\"], input[placeholder=\"For example: MyApp\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": "[role=\"dialog\"] button",
+      "text": "OK"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "qdrant": {
    "hash": "sha256:6b2fbbb7f88cd077b1454474a243056ff46f192beccb550229f74f048fd42cb6",
    "minEngine": 4,
@@ -12320,5 +12451,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612192205
+ "version": 202612192256
 }
