@@ -1,7 +1,7 @@
 {
- "commit": "9f4dd026581350f59d66f873c100da49c78382d4",
+ "commit": "9c7706013b3235452305419607554a020a8f502f",
  "format": 1,
- "generatedAt": "2026-12-19T21:12:00Z",
+ "generatedAt": "2026-12-19T21:43:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -6334,6 +6334,150 @@
    },
    "verified": "lifecycle"
   },
+  "plane": {
+   "hash": "sha256:34ba2b37e0c1795beacb41f1eae914b687dd1d0712a1089772aeb01fcb3bf7b4",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "X-API-Key",
+     "url": "https://api.plane.so/api/v1/users/me/",
+     "value": "{key}"
+    },
+    "domains": [
+     "app.plane.so",
+     "plane.so",
+     "api.plane.so"
+    ],
+    "envVar": "PLANE_API_KEY",
+    "keysPage": "https://app.plane.so/settings/profile/api-tokens",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "next_path=",
+     "/sign-in",
+     "/sign-up",
+     "/accounts/",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "Delete",
+      "menuItem": "Delete",
+      "rowButton": "More actions"
+     },
+     "rowText": "{label}",
+     "verify": [
+      {
+       "action": "goto",
+       "path": "/settings/profile/api-tokens/"
+      },
+      {
+       "action": "reload"
+      },
+      {
+       "action": "wait-list-drawn"
+      },
+      {
+       "action": "expect-absent",
+       "text": "{label}"
+      },
+      {
+       "action": "expect-text",
+       "text": "No Personal token yet"
+      }
+     ]
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "plane",
+    "startUrl": "https://app.plane.so/settings/profile/api-tokens",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "textRe": "Continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "textRe": "Skip"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "textRe": "Skip"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "#name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Just myself"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "form button[type='submit']"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": [
+       "I’ll do it later",
+       "I'll do it later"
+      ]
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Add access token"
+     },
+     {
+      "action": "fill",
+      "selector": "[placeholder=\"Title\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Never expires"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Generate token"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "plunk": {
    "hash": "sha256:d5a1d03cbe550d1829e59737128f8564919ad56822d68e51af684fb67c1cca84",
    "minEngine": 13,
@@ -12176,5 +12320,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612192112
+ "version": 202612192143
 }
