@@ -16,9 +16,9 @@
     "note": "from public docs, unproven"
   },
   "verified": {
-    "level": "docs-only",
+    "level": "minted",
     "at": "2026-12-19",
-    "notes": "starter stub, not proven"
+    "notes": "Real run on 1.0.45 (rehearsal, local copy, non-counting profile): signed in, key made, revoked on the site. Check not run (no registry row yet)."
   },
   "docs": ["https://api.fortytwo.network/v1/models"],
   "learnedBy": "agent",
