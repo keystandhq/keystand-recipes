@@ -1,7 +1,7 @@
 {
- "commit": "db9dd977b3a41536db486dfc1aa0394034d65a04",
+ "commit": "03c5538af9286fce0bae991839377ddb8a92e23b",
  "format": 1,
- "generatedAt": "2026-12-19T04:52:00Z",
+ "generatedAt": "2026-12-19T09:29:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -326,6 +326,83 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "anchorbrowser": {
+   "hash": "sha256:72437924766a9905d0e59daf299420964aeb7313df2efc265a87eeba344a63c9",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "anchor-api-key",
+     "url": "https://api.anchorbrowser.io/v1/profiles",
+     "value": "{key}"
+    },
+    "domains": [
+     "app.anchorbrowser.io",
+     "anchorbrowser.io",
+     "api.anchorbrowser.io"
+    ],
+    "envVar": "ANCHOR_API_KEY",
+    "keysPage": "https://app.anchorbrowser.io/api-keys",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "Delete key",
+      "menuItem": "Delete",
+      "rowButton": "More actions"
+     },
+     "rowText": "{label}",
+     "verify": [
+      {
+       "action": "goto",
+       "path": "/api-keys"
+      },
+      {
+       "action": "reload"
+      },
+      {
+       "action": "wait-list-drawn"
+      },
+      {
+       "action": "expect-absent",
+       "text": "{label}"
+      },
+      {
+       "action": "expect-count-drops"
+      }
+     ]
+    },
+    "site": "anchorbrowser",
+    "startUrl": "https://app.anchorbrowser.io/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Create key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "anthropic": {
    "hash": "sha256:b739895c954278b37af9140cb427868e6f29e5c55ec2f1126892c058a5291cae",
@@ -975,6 +1052,88 @@
    },
    "verified": "lifecycle"
   },
+  "blaxel": {
+   "hash": "sha256:eca90f019927493a41f399ad2deb5f616d175cc6817fcc9bc21f5f1c723d23e5",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.blaxel.ai/v0/workspaces",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "app.blaxel.ai",
+     "blaxel.ai",
+     "api.blaxel.ai"
+    ],
+    "envVar": "BL_API_KEY",
+    "keysPage": "https://app.blaxel.ai/profile/security",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "Confirm",
+      "rowButton": "Revoke API key"
+     },
+     "rowText": "{label}",
+     "verify": [
+      {
+       "action": "goto",
+       "path": "/profile/security"
+      },
+      {
+       "action": "reload"
+      },
+      {
+       "action": "wait-list-drawn"
+      },
+      {
+       "action": "expect-absent",
+       "text": "{label}"
+      },
+      {
+       "action": "expect-text",
+       "text": "No results."
+      }
+     ]
+    },
+    "site": "blaxel",
+    "startUrl": "https://app.blaxel.ai/profile/security",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create personal API key"
+     },
+     {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "braintrust": {
    "hash": "sha256:1f3ae9bc878719d393ebc0e154f1cb7f9e360e1a60097073eb791a01b0393f46",
    "minEngine": 13,
@@ -1332,6 +1491,76 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "chainstack": {
+   "hash": "sha256:f70b8b4beff8ea18399494d0753ec68f9eebdabeebcc3256ef61fe3126aa57f3",
+   "minEngine": 14,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.chainstack.com/v1/organization/",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "console.chainstack.com",
+     "chainstack.com",
+     "api.chainstack.com"
+    ],
+    "envVar": "CHAINSTACK_API_KEY",
+    "keysPage": "https://console.chainstack.com/settings/api-keys",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "after": [
+      {
+       "click": "Delete"
+      },
+      {
+       "click": {
+        "textRe": "^Yes, I.m sure"
+       }
+      }
+     ],
+     "rowOpen": {
+      "selector": "button[aria-label=\"Edit key\"]"
+     },
+     "rowText": "{label}"
+    },
+    "site": "chainstack",
+    "startUrl": "https://console.chainstack.com/settings/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Add API key"
+     },
+     {
+      "action": "fill",
+      "selector": "[placeholder=\" \"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Next"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "checkly": {
    "hash": "sha256:6f9c706cce5d6c3ba61e797c5f3c87a787cb4a1068c721fbffaffb9ba0f0753d",
@@ -6535,6 +6764,92 @@
    },
    "verified": "lifecycle"
   },
+  "rollbar": {
+   "hash": "sha256:4cdd6ba58ecb39b14e43b9cf58e4efeb2276522b92c588047c030091f3cb50f7",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "X-Rollbar-Access-Token",
+     "url": "https://api.rollbar.com/api/1/items/",
+     "value": "{key}"
+    },
+    "domains": [
+     "app.rollbar.com",
+     "rollbar.com"
+    ],
+    "envVar": "ROLLBAR_ACCESS_TOKEN",
+    "keysPage": "https://app.rollbar.com",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Delete",
+     "menuItem": "Delete",
+     "rowButton": "Open options",
+     "rowText": "{label}"
+    },
+    "site": "rollbar",
+    "startUrl": "https://app.rollbar.com",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Continue to frameworks"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Browser JS"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API access tokens"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Add token"
+     },
+     {
+      "action": "fill",
+      "selector": "[data-testid=\"token-name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "read"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create token"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close modal"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "runway": {
    "hash": "sha256:cf88c6210946bc6704331187ab9edbc4b2d132ec51ac6a30b6f57d5c36de99ca",
    "minEngine": 14,
@@ -6839,6 +7154,154 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "scrapegraphai": {
+   "hash": "sha256:77cf0aeb8ce177af9030c2aa500b3a79f551d5743d2b58b4de576bd7f3cdc91b",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "SGAI-APIKEY",
+     "url": "https://v2-api.scrapegraphai.com/api/credits",
+     "value": "{key}"
+    },
+    "domains": [
+     "scrapegraphai.com",
+     "v2-api.scrapegraphai.com"
+    ],
+    "envVar": "SGAI_API_KEY",
+    "keysPage": "https://scrapegraphai.com/dashboard",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "DELETE",
+      "menuItem": "Delete",
+      "rowButtonSelector": "td:last-child button:has(svg)"
+     },
+     "rowText": "{label}",
+     "verify": [
+      {
+       "action": "reload"
+      },
+      {
+       "action": "wait-list-drawn"
+      },
+      {
+       "action": "expect-absent",
+       "text": "{label}"
+      },
+      {
+       "action": "expect-count-drops"
+      }
+     ]
+    },
+    "site": "scrapegraphai",
+    "startUrl": "https://scrapegraphai.com/dashboard",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Select your role"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Other"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Select team size"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Just me"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "What will you use it for?"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Other"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Select a source"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Other"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "CONTINUE →"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "I have read and agree to the Terms of Service and Privacy Policy"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "COMPLETE SETUP →"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "CREATE KEY"
+     },
+     {
+      "action": "fill",
+      "selector": "[placeholder^=\"e.g. Production,\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "CREATE"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "DONE"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "segmind": {
    "hash": "sha256:e0a514207ced611527b1fa097107da6005c96e5e11e0bd22e47354b915ed7c5c",
@@ -7942,6 +8405,214 @@
     ],
     "verified": {
      "at": "2026-12-12",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "sync": {
+   "hash": "sha256:e2ae80e8e295a3b297a3136f0f881ab3a8589b0ebb4cdff3d83bfd63931dbf04",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "x-api-key",
+     "url": "https://api.sync.so/v2/generations?limit=1",
+     "value": "{key}"
+    },
+    "domains": [
+     "sync.so",
+     "api.sync.so"
+    ],
+    "envVar": "SYNC_API_KEY",
+    "keysPage": "https://sync.so/settings/api-keys",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "confirm",
+      "rowButton": "Revoke key"
+     },
+     "rowText": "{label}",
+     "verify": [
+      {
+       "action": "goto",
+       "path": "/settings/api-keys"
+      },
+      {
+       "action": "reload"
+      },
+      {
+       "action": "wait-list-drawn"
+      },
+      {
+       "action": "expect-absent",
+       "text": "{label}"
+      },
+      {
+       "action": "expect-text",
+       "text": "there are no api keys"
+      }
+     ]
+    },
+    "site": "sync",
+    "startUrl": "https://sync.so/settings/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "create new key"
+     },
+     {
+      "action": "fill",
+      "selector": "[data-testid=\"api-key-name-input\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "create key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "close dialog"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "tally": {
+   "hash": "sha256:a323203eaacda324e223a7b2376eb70bae08551b614596c5dd2c2f4414cf1847",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.tally.so/users/me",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "tally.so",
+     "api.tally.so"
+    ],
+    "envVar": "TALLY_API_KEY",
+    "keysPage": "https://tally.so/settings/api-keys",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "rowButtonSelector": "td:last-child button:has(svg)",
+     "rowText": "{label}"
+    },
+    "site": "tally",
+    "startUrl": "https://tally.so/settings/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "What kind of work do you do?"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Engineering"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "What is your role?"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Using Tally just for myself"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "How did you discover Tally?"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Online search (Google, Bing, DuckDuckGo, etc.)"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "#discoveredMoreInfo",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Take me to Tally"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "reveal": {
+       "text": "Show API key"
+      },
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
      "level": "minted"
     }
    },
@@ -10648,5 +11319,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612190452
+ "version": 202612190929
 }
