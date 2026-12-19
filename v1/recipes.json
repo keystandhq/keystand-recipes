@@ -1,7 +1,7 @@
 {
- "commit": "aa596467552c48572295c653f3e24fd8fa07069d",
+ "commit": "5fbe4a0b85a51318f0a283cce9b83c610142a6d1",
  "format": 1,
- "generatedAt": "2026-12-19T12:53:00Z",
+ "generatedAt": "2026-12-19T16:16:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -756,7 +756,7 @@
    "verified": "minted"
   },
   "axiom": {
-   "hash": "sha256:535cb22448e50f4341bb1e984a48153c1586ba75392975bb0c9083b813df1269",
+   "hash": "sha256:d03e36314251def655f27c6e5a6d6e0689beee4c68c075379467be42d6d2aba3",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -805,6 +805,10 @@
       "optional": true,
       "selector": null,
       "text": "Create org"
+     },
+     {
+      "action": "goto",
+      "url": "https://app.axiom.co/settings/api-tokens"
      },
      {
       "action": "click",
@@ -11449,5 +11453,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612191253
+ "version": 202612191616
 }
