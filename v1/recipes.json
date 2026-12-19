@@ -1,7 +1,7 @@
 {
- "commit": "1e1cd89a84fda256c55918e37c448cc81490cb90",
+ "commit": "6c6d2c74460b10cdea91162c34d4ae3a1c80e1b9",
  "format": 1,
- "generatedAt": "2026-12-19T00:10:00Z",
+ "generatedAt": "2026-12-19T01:17:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1940,6 +1940,82 @@
     ],
     "verified": {
      "at": "2026-12-16",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "crowdin": {
+   "hash": "sha256:41bcca847a730a3c40c3a9f945aad834cfbe9823c8b2311a7713b0687ad42d97",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.crowdin.com/api/v2/user",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "crowdin.com",
+     "accounts.crowdin.com"
+    ],
+    "envVar": "CROWDIN_TOKEN",
+    "keysPage": "https://crowdin.com/settings#api-key",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Revoke",
+     "rowButton": "Revoke",
+     "rowText": "{label}"
+    },
+    "site": "crowdin",
+    "startUrl": "https://crowdin.com/settings#api-key",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "API"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "New Token"
+     },
+     {
+      "action": "fill",
+      "selector": "[name=\"token_name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Languages"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Read and Write Read only"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
      "level": "minted"
     }
    },
@@ -9495,6 +9571,20 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "crowdin": {
+   "agreements": [
+    {
+     "links": [
+      "https://support.crowdin.com/terms",
+      "https://support.crowdin.com/privacy-policy"
+     ],
+     "text": "I Agree to the Terms and Conditions and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-18"
+  },
   "daytona": {
    "agreements": [
     {
@@ -10368,5 +10458,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612190010
+ "version": 202612190117
 }
