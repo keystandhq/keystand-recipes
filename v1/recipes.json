@@ -1,7 +1,7 @@
 {
- "commit": "d3fb7bb68765137385b650a09346bb7a14ce5ffb",
+ "commit": "e6bd7273634b3db925f79cbb9e40534c47e0a39a",
  "format": 1,
- "generatedAt": "2026-12-19T10:11:00Z",
+ "generatedAt": "2026-12-19T10:14:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -9056,8 +9056,8 @@
    "verified": "minted"
   },
   "ultravox": {
-   "hash": "sha256:f7360352c58a4776c158248b38ba52edfd42ed8be86990813ad3b93bf25cff4c",
-   "minEngine": 15,
+   "hash": "sha256:36a6eb005ad73803ed42cfc8fd06e6099f747bbdb3e9b6d08b1cefc2fdb75fdd",
+   "minEngine": 14,
    "recipe": {
     "check": {
      "header": "X-API-Key",
@@ -9082,8 +9082,11 @@
      "accounts.google.com"
     ],
     "revoke": {
-     "method": "auto",
+     "confirmButton": "Revoke key",
+     "goneStatus": "Revoked",
+     "menuItem": "Revoke",
      "openVia": "API Keys",
+     "rowButton": "Key options",
      "rowText": "{label}"
     },
     "site": "ultravox",
@@ -11318,5 +11321,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612191011
+ "version": 202612191014
 }
