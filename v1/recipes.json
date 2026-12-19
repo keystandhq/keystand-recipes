@@ -1,7 +1,7 @@
 {
  "commit": "9c7706013b3235452305419607554a020a8f502f",
  "format": 1,
- "generatedAt": "2026-12-19T21:43:00Z",
+ "generatedAt": "2026-12-19T22:05:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -12320,5 +12320,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612192143
+ "version": 202612192205
 }
