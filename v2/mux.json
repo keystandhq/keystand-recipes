@@ -34,7 +34,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "UNPROVEN as a two-part key: never run on the site. Mux gives a token id and a token secret (keyParts): the id's label words (Access Token ID) and the check (HTTP Basic id:secret on api.mux.com) are from Mux's public docs, and the two Muse recordings did not capture the created-token dialog. Revoke words reviewed 2026-12-19 from the recordings (re-learn gave the same revoke); not replayed. Needs a Keystand that knows keyParts (engine 15)."
+    "notes": "UNPROVEN as a two-part key: never run on the site. Mux gives a token id and a token secret (keyParts): the id's label words (Access Token ID) and the check (HTTP Basic id:secret on api.mux.com) are from Mux's public docs, and the two Muse recordings did not capture the created-token dialog. Revoke words reviewed 2026-12-19 from the recordings (re-learn gave the same revoke); not replayed. Needs a Keystand that knows keyParts (engine 15). First dev run 2026-12-19 (engine 15, new account): stopped as needs-login. Google at /login answers 'no account'; the sign-up link then Google leads to Mux's own form at /signup (organization name, two required dropdown questions, CREATE ACCOUNT), which the sign-in routine could not finish, and the steps here never ran because /signup is a login pattern and a run starts by opening the start URL. The engine fix (welcome answers: dropdown questions and the sign-up submit) is on branch mux-gcore-fixes; this recipe needs that engine."
   },
   "check": {
     "url": "https://api.mux.com/video/v1/assets",
@@ -89,13 +89,11 @@
     },
     {
       "type": "click",
-      "selectors": [
-        ["aria/Other"],
-        ["text/Other"]
-      ],
+      "selectors": [],
       "keystand": {
+        "textRe": "other",
         "optional": true,
-        "note": "referral generic question: generic answer Other. Optional: a later account may not see this screen."
+        "note": "referral generic question: generic answer Other. Optional: a later account may not see this screen. Matched as the whole word only (textRe), so nothing else on the keys page that merely contains the word is pressed."
       }
     },
     {
@@ -135,13 +133,11 @@
     },
     {
       "type": "click",
-      "selectors": [
-        ["aria/Create"],
-        ["text/Create"]
-      ],
+      "selectors": [],
       "keystand": {
+        "textRe": "create",
         "optional": true,
-        "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there."
+        "note": "recorded on dashboard.mux.com. First visit only: skipped when this screen is not there. Matched as the whole word only (textRe): a looser match would press 'Create token' on the keys page of an account that no longer sees this screen."
       }
     },
     {
