@@ -1,0 +1,79 @@
+{
+  "site": "nocodb",
+  "domains": [
+    "nocodb.com",
+    "app.nocodb.com"
+  ],
+  "envVar": "NOCODB_API_TOKEN",
+  "startUrl": "https://app.nocodb.com/#/account/tokens",
+  "keysPage": "https://app.nocodb.com/#/account/tokens",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real run on 1.0.48 (rehearsal: local copy, non-counting account, Playwright; the account had been signed up by an earlier session, so no sign-up in this run). Key made from the tokens page; revoke pressed the row's action menu, Delete, Delete Token: the result was 'pressed, unverified' (no check host in 1.0.48, and the reloaded token list gave no decisive answer), but the token list read afterwards no longer showed the key. Check not run (app.nocodb.com is not a check host in 1.0.48)."
+  },
+  "check": {
+    "url": "https://app.nocodb.com/api/v2/meta/bases",
+    "header": "xc-token",
+    "value": "{key}",
+    "note": "NocoDB API: GET /api/v2/meta/bases lists the bases the token can see; token in the xc-token header (public docs, nocodb.com/docs/apis/authentication); a made-up token answers 401 (curl, 2026-12-19)."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Skip",
+      "note": "recorded on app.nocodb.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API Tokens",
+      "note": "the account menu's API Tokens item; the start URL is already the tokens page, so skipped when not there (the menu is opened by a control named with the account email, which no recipe names)",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create New API Token",
+      "note": "opens the create form (app.nocodb.com)"
+    },
+    {
+      "action": "fill",
+      "selector": "[data-testid=\"nc-token-name-input\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create token",
+      "mints": true,
+      "note": "the create click (app.nocodb.com)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "[data-testid^=\"nc-token-row-action\"]",
+    "menuItem": "Delete",
+    "confirmButton": "Delete Token",
+    "note": "from the recording: button \"\", then button \"Delete Token\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

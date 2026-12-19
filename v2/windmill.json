@@ -1,0 +1,123 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "windmill",
+  "domains": [
+    "windmill.dev",
+    "app.windmill.dev"
+  ],
+  "envVar": "WINDMILL_API_TOKEN",
+  "startUrl": "https://app.windmill.dev",
+  "keysPage": "https://app.windmill.dev",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real run on 1.0.48 (rehearsal: local copy, non-counting account, Playwright; the account and its workspace had been made by an earlier session, so no sign-up in this run). First run stopped at the Label fill: the field lost its placeholder; with the drawer's only placeholder-less text input named, run 2 on the same account made a key and revoked it (keystand revoke: ok, method auto). Check not run (app.windmill.dev is not a check host in 1.0.48)."
+  },
+  "check": {
+    "url": "https://app.windmill.dev/api/users/whoami",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Windmill API: GET /api/users/whoami returns the token's user (public OpenAPI, app.windmill.dev/openapi.html); a made-up token answers 401 (curl, 2026-12-19)."
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.windmill.dev. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create workspace"],
+        ["text/Create workspace"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.windmill.dev. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "navigate",
+      "url": "https://app.windmill.dev/#user-settings-tokens",
+      "keystand": {
+        "note": "the user settings drawer, Tokens tab (the recording reached it from Settings and a menu item named with the account email, which no recipe can name; its Tokens link is #user-settings-tokens). Check on a replay."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Tokens"],
+        ["text/Tokens"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "the Tokens tab of user settings; skipped when the drawer already shows it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["input[type=\"text\"]:not([placeholder])"]
+        ],
+        "value": "{label}",
+        "note": "the token's Label field: it has no placeholder or name any more (2026-12-20), and is the drawer's only text input without a placeholder"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/New token"],
+          ["text/New token"]
+        ],
+        "note": "the create click (app.windmill.dev)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Cancel"],
+        ["text/Cancel"]
+      ],
+      "keystand": {
+        "note": "pressed after the key was made, as recorded (app.windmill.dev)"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "recorded": {
+      "rowButtonSelector": "td:last-child button:has(svg)",
+      "note": "button with no name in the row of {label} (no confirm was recorded)"
+    },
+    "note": "method auto: the engine finds the key's row and reads its controls itself (the recording pressed the row's one icon button). `recorded` is documentation only."
+  }
+}
