@@ -1,7 +1,7 @@
 {
- "commit": "03c5538af9286fce0bae991839377ddb8a92e23b",
+ "commit": "d3fb7bb68765137385b650a09346bb7a14ce5ffb",
  "format": 1,
- "generatedAt": "2026-12-19T09:29:00Z",
+ "generatedAt": "2026-12-19T10:11:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -8501,8 +8501,8 @@
    "verified": "minted"
   },
   "tally": {
-   "hash": "sha256:a323203eaacda324e223a7b2376eb70bae08551b614596c5dd2c2f4414cf1847",
-   "minEngine": 13,
+   "hash": "sha256:a507f8ac8cdddab14403620f54ab899f3bde07c971a14515bea9254032e7e9f1",
+   "minEngine": 15,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -8527,8 +8527,7 @@
      "accounts.google.com"
     ],
     "revoke": {
-     "confirmButton": "Delete",
-     "rowButtonSelector": "td:last-child button:has(svg)",
+     "method": "auto",
      "rowText": "{label}"
     },
     "site": "tally",
@@ -11319,5 +11318,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612190929
+ "version": 202612191011
 }
