@@ -7,8 +7,8 @@
     "api.gcore.com"
   ],
   "envVar": "GCORE_API_KEY",
-  "startUrl": "https://portal.gcore.com/accounts/profile/api-tokens",
-  "keysPage": "https://portal.gcore.com/accounts/profile/api-tokens",
+  "startUrl": "https://portal.gcore.com/accounts/settings/api-tokens",
+  "keysPage": "https://portal.gcore.com/accounts/settings/api-tokens",
   "loginPatterns": [
     "/login",
     "/signin",
@@ -30,7 +30,7 @@
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Written from public docs (docs.gcore.com: Profile, API tokens, Create token; row menu Delete API token) and the maintainer's fact that Gcore emails a delete-confirmation LINK from gcore.com. Muse's earlier run (key made, row menu not pressable) left no recording files here. Not a counted run. Needs engine 15 (revoke.method auto and emailConfirm). The host of the emailed link is not known: the registry lists portal.gcore.com and gcore.com, and a link elsewhere is refused."
+    "notes": "Fixed 2026-12-19 after a failed dev run (step 2: click target not found): the old start URL, /accounts/profile/api-tokens, is a retired route that draws an empty page. The live page is /accounts/settings/api-tokens (the portal's own public route table and English strings: 'Create token' opens /create, a form with Name, then 'Create', then a 'New API token created' dialog closed by 'OK, I've copied token'; row menu 'Delete API token', then a 'Warning!' dialog with 'Delete'). Still written from public sources, never replayed: not a counted run. Needs engine 15 (revoke.method auto and emailConfirm). The host of the emailed delete link is not known: the registry lists portal.gcore.com and gcore.com, and a link elsewhere is refused."
   },
   "docs": [
     "https://docs.gcore.com/account-settings/create-use-or-delete-a-permanent-api-token",
@@ -40,33 +40,11 @@
     {
       "type": "click",
       "selectors": [
-        ["aria/Profile"],
-        ["text/Profile"]
-      ],
-      "keystand": {
-        "optional": true,
-        "note": "navigation as documented; optional because the start URL is the API tokens page"
-      }
-    },
-    {
-      "type": "click",
-      "selectors": [
-        ["aria/API tokens"],
-        ["text/API tokens"]
-      ],
-      "keystand": {
-        "optional": true,
-        "note": "navigation as documented; optional because the start URL is the API tokens page"
-      }
-    },
-    {
-      "type": "click",
-      "selectors": [
         ["aria/Create token"],
         ["text/Create token"]
       ],
       "keystand": {
-        "note": "opens the create form"
+        "note": "opens the create form, a page of its own (/accounts/settings/api-tokens/create)"
       }
     },
     {
@@ -74,10 +52,10 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["input[name=\"name\"]"]
+          ["input[name=\"name\"], input[placeholder=\"Token name\"]"]
         ],
         "value": "{label}",
-        "note": "the token name field (selector guessed from the docs; confirm on a first run)"
+        "note": "the token name field: its name attribute, else its placeholder (both from the portal's public form code; confirm on a first run)"
       }
     },
     {
@@ -95,7 +73,21 @@
       "type": "customStep",
       "name": "keystand.readKey",
       "parameters": {
-        "note": "the token is shown once after the create click"
+        "from": "response",
+        "urlPrefix": "https://api.gcore.com/iam/",
+        "note": "the token is shown once, in the 'New API token created' dialog. Read from the create answer (Gcore IAM, api.gcore.com/iam/clients/<id>/tokens) first, because that dialog also prints a made-up example token in its help text; the page read is the fallback."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/OK, I've copied token"],
+        ["aria/OK, I’ve copied token"],
+        ["text/OK, I've copied token"],
+        ["text/OK, I’ve copied token"]
+      ],
+      "keystand": {
+        "note": "closes the created-token dialog after the key is read"
       }
     }
   ],
@@ -121,8 +113,9 @@
       }
     ],
     "recorded": {
-      "menuItem": "Delete API token"
+      "menuItem": "Delete API token",
+      "confirmButton": "Delete"
     },
-    "note": "Needs engine 15. The row's three-dot menu is unnamed, so the method is auto: the menu is opened in our row, then 'Delete API token' is pressed once. The site then mails a link (revoke.emailConfirm); until it is followed the delete is pending."
+    "note": "Needs engine 15. The row's three-dot menu is unnamed, so the method is auto: the menu is opened in our row, then 'Delete API token' is pressed once and the 'Warning!' dialog's Delete confirms it (words from the portal's public English strings; documentation only). The site then mails a link (revoke.emailConfirm); until it is followed the delete is pending."
   }
 }
