@@ -1,0 +1,66 @@
+{
+  "site": "pulumi",
+  "domains": [
+    "pulumi.com",
+    "app.pulumi.com"
+  ],
+  "envVar": "PULUMI_ACCESS_TOKEN",
+  "startUrl": "https://app.pulumi.com/account/tokens",
+  "keysPage": "https://app.pulumi.com/account/tokens",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.pulumi.com/api/user",
+    "header": "Authorization",
+    "value": "token {key}",
+    "note": "Pulumi Cloud REST API: GetCurrentUser; header 'Authorization: token <token>' per the public REST docs; a made-up token answers 401."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "lifecycle",
+    "at": "2026-12-19",
+    "notes": "Real runs on keystand 1.0.38 and 1.0.42 (test profiles, local copy on 1.0.42): get made a key, check valid, revoke deleted it. Not yet proven from the feed on a profile new to the site."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create token",
+      "note": "the page's opener button; opens the create dialog"
+    },
+    {
+      "action": "fill",
+      "selector": "#description",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create token",
+      "mints": true,
+      "note": "the dialog's own submit. The page opener and the dialog's submit are both named 'Create token' and the opener is covered once the dialog is open, so pick the last match (the dialog, drawn after the page).",
+      "pick": "last"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "View more",
+    "menuItem": "Delete token",
+    "confirmButton": "Delete",
+    "note": "Recording and a real run (1.0.38, revoke ok): row button 'View more', menu item 'Delete token', dialog 'Delete'."
+  }
+}
