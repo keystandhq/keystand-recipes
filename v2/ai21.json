@@ -1,0 +1,174 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "ai21",
+  "domains": [
+    "ai21.com",
+    "studio.ai21.com",
+    "app.ai21.com",
+    "api.ai21.com"
+  ],
+  "envVar": "AI21_API_KEY",
+  "startUrl": "https://app.ai21.com/",
+  "keysPage": "https://app.ai21.com/",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.ai21.com/studio/v1/library/files",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "AI21 Studio API: GET /studio/v1/library/files lists the workspace's library files, no model call (public docs, docs.ai21.com reference manage-library-ref); a made-up key answers 401 (curl, 2026-12-19). /studio/v1/models answers 200 to any key, so it is not a check."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and deleted on app.ai21.com; studio.ai21.com now redirects to the marketing site, so the start is app.ai21.com); check from public docs (made-up key answers 401); revoke is method auto with Muse's verify steps and needs engine 15 (unreleased). Not a counted run: a dev-script get failed with 'error'."
+  },
+  "docs": [
+    "https://docs.ai21.com/reference/manage-library-ref/list-library-files",
+    "https://docs.ai21.com/docs/create-api-key"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Claude Code"],
+        ["text/Claude Code"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "first option survey question: generic answer Claude Code. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "after the first option survey question. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Configure manually instead"],
+        ["text/Configure manually instead"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.ai21.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Key"],
+        ["text/API Key"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "navigation as recorded; optional because the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Open user menu"],
+        ["text/Open user menu"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.ai21.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API keys"],
+        ["text/API keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.ai21.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create key"],
+        ["text/Create key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.ai21.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder=\"e.g. CI pipeline\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create key"],
+          ["text/Create key"]
+        ],
+        "note": "the create click (app.ai21.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      }
+    ],
+    "recorded": {
+      "rowButton": "Revoke key"
+    },
+    "note": "revoke.method auto needs engine 15 (built on dev, unreleased until the next release): until then the feed skips this recipe and publishGate refuses it, and it runs only from ~/.keystand/recipes/ on the Playwright runner. The recording pressed the row button named Revoke key; kept under recorded. verify is Muse's own list from the recording."
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "site": "respan",
+  "domains": [
+    "respan.ai",
+    "platform.respan.ai",
+    "gateway.respan.ai"
+  ],
+  "envVar": "RESPAN_API_KEY",
+  "check": {
+    "url": "https://gateway.respan.ai/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Respan gateway: GET /v1/models with the key as a bearer token (public docs, gateway.respan.ai); a made-up key answers 403 (curl, 2026-12-19)."
+  },
+  "startUrl": "https://platform.respan.ai/platform/api/api-keys",
+  "keysPage": "https://platform.respan.ai/platform/api/api-keys",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and deleted); check from public docs (made-up key answers 403); revoke is method auto with Muse's verify steps and needs engine 15 (unreleased). The account existed, so sign-up was not tested; a dev-script get minted a key, check valid, dev revoke revoked (dev scripts do not count)."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "docs": [
+    "https://docs.respan.ai"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "New key",
+      "note": "opens the create form (platform.respan.ai)"
+    },
+    {
+      "action": "fill",
+      "selector": "[placeholder=\"Add a name for key\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "the create click (platform.respan.ai)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-count-drops"
+      }
+    ],
+    "recorded": {
+      "rowButton": "More actions",
+      "menuItem": "Revoke key",
+      "confirmButton": "Confirm"
+    },
+    "note": "revoke.method auto needs engine 15 (built on dev, unreleased until the next release): until then the feed skips this recipe and publishGate refuses it, and it runs only from ~/.keystand/recipes/ on the Playwright runner. The recording pressed the row's More actions menu, the menu item Revoke key, then Confirm; kept under recorded. verify is Muse's own list without its goto step (the recipe's keys page is /platform/api/api-keys while Muse went to another settings path; the reload keeps the keys page). If a revoked key stays listed as disabled, expect-absent holds only once the row is gone: the stored key's 401 then decides."
+  }
+}

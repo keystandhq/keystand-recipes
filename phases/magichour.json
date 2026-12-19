@@ -1,0 +1,157 @@
+{
+  "site": "magichour",
+  "domains": [
+    "magichour.ai",
+    "api.magichour.ai"
+  ],
+  "envVar": "MAGICHOUR_API_KEY",
+  "startUrl": "https://magichour.ai/developer?tab=api-keys",
+  "keysPage": "https://magichour.ai/developer?tab=api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.magichour.ai/v1/account",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Magic Hour API: GET /v1/account returns the credit balance and plan of the key's account and spends no credits (public docs, docs.magichour.ai/api-reference/account/get-account-details); a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (sign-up with Google, key made and deleted); check from public docs (made-up key answers 401); revoke is method auto with Muse's verify steps and needs engine 15 (unreleased). Not a counted run: a dev-script get minted a key, a dev revoke ended 'key list did not load'."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "magichour.ai: button \"Sign Up - It's Free\". Sign-up and sign-in are the same button when it leads to Google."
+      ],
+      "terms": {
+        "seen": "2026-12-19",
+        "google": [],
+        "agreements": [
+          {
+            "text": "By registering, you agree to Magic Hour's Terms of Service and Privacy Policy",
+            "links": [
+              "https://magichour.ai/terms-of-service",
+              "https://magichour.ai/privacy-policy"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "recorded on magichour.ai. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Not sure yet",
+        "note": "recorded on magichour.ai. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue with Free Plan",
+        "note": "recorded on magichour.ai. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Account menu",
+        "note": "navigation as recorded; optional because the start URL may already be the keys page",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API",
+        "note": "navigation as recorded; optional because the start URL may already be the keys page",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API Keys",
+        "note": "navigation as recorded; optional because the start URL may already be the keys page",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create new API Key",
+        "note": "opens the create form (magichour.ai)"
+      },
+      {
+        "action": "fill",
+        "selector": "#api-key-name",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create key",
+        "mints": true,
+        "note": "the create click (magichour.ai)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "method": "auto",
+      "rowText": "{label}",
+      "verify": [
+        {
+          "action": "reload"
+        },
+        {
+          "action": "wait-list-drawn"
+        },
+        {
+          "action": "expect-absent",
+          "text": "{label}"
+        },
+        {
+          "action": "expect-count-drops"
+        }
+      ],
+      "recorded": {
+        "rowButton": "Delete API Key",
+        "confirmButton": "Delete key"
+      },
+      "note": "revoke.method auto needs engine 15 (built on dev, unreleased until the next release): until then the feed skips this recipe and publishGate refuses it, and it runs only from ~/.keystand/recipes/ on the Playwright runner. The recording pressed the row button named Delete API Key, then Delete key; kept under recorded. verify is Muse's own list from the recording without its goto step (the path lost its ?tab=api-keys query, so a goto would land on another tab); the reload keeps the keys page. A named-controls revoke on the published engine ended 'key list did not load' in a dev run."
+    }
+  },
+  "docs": [
+    "https://docs.magichour.ai/api-reference/account/get-account-details",
+    "https://docs.magichour.ai/get-started/authentication"
+  ]
+}

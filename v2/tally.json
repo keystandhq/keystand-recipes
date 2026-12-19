@@ -1,0 +1,186 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "tally",
+  "domains": [
+    "tally.so",
+    "api.tally.so"
+  ],
+  "envVar": "TALLY_API_KEY",
+  "startUrl": "https://tally.so/settings/api-keys",
+  "keysPage": "https://tally.so/settings/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.tally.so/users/me",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Tally API: GET /users/me returns the key's user (public docs, developers.tally.so); a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (sign-up with Google, key made and deleted); check from public docs (made-up key answers 401). Onboarding is the recording's working path (the failed free-text tries are dropped). Not a counted run: a dev revoke matched 0 rows for the recorded selector."
+  },
+  "docs": [
+    "https://developers.tally.so/api-reference/endpoint/users/me/get",
+    "https://developers.tally.so/api-reference/api-keys"
+  ],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/What kind of work do you do?"],
+        ["text/What kind of work do you do?"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on tally.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Engineering"],
+        ["text/Engineering"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on tally.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/What is your role?"],
+        ["text/What is your role?"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on tally.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Using Tally just for myself"],
+        ["text/Using Tally just for myself"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on tally.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/How did you discover Tally?"],
+        ["text/How did you discover Tally?"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on tally.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Online search (Google, Bing, DuckDuckGo, etc.)"],
+        ["text/Online search (Google, Bing, DuckDuckGo, etc.)"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on tally.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#discoveredMoreInfo"]
+        ],
+        "value": "{label}",
+        "optional": true,
+        "note": "the how-did-you-discover free text; the recording typed the key's name here. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Take me to Tally"],
+        ["text/Take me to Tally"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on tally.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["text/Create API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (tally.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#name"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click (tally.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "reveal": {
+          "text": "Show API key"
+        },
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:has(svg)",
+    "confirmButton": "Delete",
+    "note": "from the recording: an unnamed icon button at the end of the row, then button \"Delete\". Kept as recorded; a dev revoke matched 0 rows with this selector, so the row is probably not a table: when a replay shows that, the fix is revoke.method auto (needs engine 15, unreleased; there is no recorded verify list for Tally)."
+  }
+}

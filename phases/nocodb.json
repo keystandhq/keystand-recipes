@@ -1,0 +1,107 @@
+{
+  "site": "nocodb",
+  "domains": [
+    "nocodb.com",
+    "app.nocodb.com"
+  ],
+  "envVar": "NOCODB_API_TOKEN",
+  "startUrl": "https://app.nocodb.com/#/account/tokens",
+  "keysPage": "https://app.nocodb.com/#/account/tokens",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://app.nocodb.com/api/v2/meta/bases",
+    "header": "xc-token",
+    "value": "{key}",
+    "note": "NocoDB API: GET /api/v2/meta/bases lists the bases the token can see; token in the xc-token header (public docs, nocodb.com/docs/apis/authentication); a made-up token answers 401 (curl, 2026-12-19)."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (sign-up with Google, token made and deleted); check from public docs (made-up token answers 401). The recording reached the tokens page through the account menu (a control named with an email, dropped), so the start is the account tokens address instead: unproven. Not a counted run."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.nocodb.com: button \"Continue with Google\". Sign-up and sign-in are the same button when it leads to Google."
+      ],
+      "terms": {
+        "seen": "2026-12-18",
+        "google": [],
+        "agreements": [
+          {
+            "text": "By signing up, you agree to the Terms of Service",
+            "links": [
+              "https://nocodb.com/terms-of-service"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip",
+        "note": "recorded on app.nocodb.com. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API Tokens",
+        "note": "the Account settings sidebar item. Optional: the start URL is the account tokens page. The recording reached it through the account menu, a control named with the person's email, which is left out (it has another name on every account).",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create New API Token",
+        "note": "opens the create form (app.nocodb.com)"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=\"nc-token-name-input\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create token",
+        "mints": true,
+        "note": "the create click (app.nocodb.com)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButtonSelector": "[data-testid^=\"nc-token-row\"]",
+      "menuItem": "Delete",
+      "confirmButton": "Delete Token",
+      "note": "from the recording: an unnamed button in the token row, then menu item Delete, then Delete Token. The row selector is the recorded test-id prefix; check it on a replay. No recorded verify list, so the usual proof routes decide."
+    }
+  },
+  "docs": [
+    "https://nocodb.com/docs/apis/authentication",
+    "https://nocodb.com/docs/product-docs/account-settings/api-tokens"
+  ]
+}

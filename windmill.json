@@ -1,41 +1,92 @@
 {
   "site": "windmill",
   "domains": [
-    "app.windmill.dev",
-    "windmill.dev"
+    "windmill.dev",
+    "app.windmill.dev"
   ],
-  "envVar": "WINDMILL_TOKEN",
-  "startUrl": "https://app.windmill.dev/user/settings",
-  "keysPage": "https://app.windmill.dev/user/settings",
-  "steps": [
-    {
-      "action": "click",
-      "selector": null,
-      "text": "Create API key",
-      "mints": true
-    },
-    {
-      "action": "readKey",
-      "prefix": null,
-      "selector": null
-    }
+  "envVar": "WINDMILL_API_TOKEN",
+  "startUrl": "https://app.windmill.dev",
+  "keysPage": "https://app.windmill.dev",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
   ],
   "check": {
     "url": "https://app.windmill.dev/api/users/whoami",
     "header": "Authorization",
     "value": "Bearer {key}",
-    "note": "Windmill OpenAPI: GET /api/users/whoami with a bearer token returns the caller; a made-up key answers 401 (curl, 2026-12-19)."
+    "note": "Windmill API: GET /api/users/whoami returns the token's user (public OpenAPI, app.windmill.dev/openapi.html); a made-up token answers 401 (curl, 2026-12-19)."
   },
-  "revoke": {
-    "rowText": "{label}",
-    "rowButton": "Delete",
-    "confirmButton": "Delete"
-  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
   "verified": {
     "level": "docs-only",
     "at": "2026-12-19",
-    "notes": "Starter only. Muse made and deleted a key on app.windmill.dev but the recipe could not be compiled (the key-name field has no stable selector in the recording), so the steps and revoke words are not recorded. Check is from public docs. Needs a re-learn."
+    "notes": "From a Muse recording (sign-up with Google, workspace created, token made and deleted); check from public docs (made-up token answers 401). The account-menu control is named with an email and was left out; the workspace name field of the onboarding was not captured. Not replayed, not a counted run."
   },
-  "learnedBy": "agent",
-  "learnedAt": "2026-12-19T00:00:00.000Z"
+  "docs": [
+    "https://app.windmill.dev/openapi.html"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Skip",
+      "note": "recorded on app.windmill.dev. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create workspace",
+      "note": "recorded on app.windmill.dev. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Settings",
+      "note": "navigation as recorded (app.windmill.dev); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": "a[href*=\"tokens\"]",
+      "text": "Tokens",
+      "note": "the Tokens item of the account menu, found by its link (the recording's own element). The menu opens from a control named with the person's email, which is left out of the recipe: check on a replay that the Settings click opens it."
+    },
+    {
+      "action": "fill",
+      "selector": "[placeholder=\"Label (optional)\"]",
+      "value": "{label}",
+      "note": "the key name field. SELECTOR GUESSED from the textbox's name \"Label (optional)\": check it on a replay"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "New token",
+      "mints": true,
+      "note": "the create click (app.windmill.dev)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Cancel",
+      "note": "pressed after the key was made, as recorded (app.windmill.dev)"
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "note": "revoke.method auto needs engine 15 (built on dev, unreleased until the next release): until then the feed skips this recipe and publishGate refuses it, and it runs only from ~/.keystand/recipes/ on the Playwright runner. The recording pressed one unnamed icon button in the token's row, with no confirm dialog; nothing is kept under recorded because the control had no name. No verify list was recorded."
+  }
 }

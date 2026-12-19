@@ -1,0 +1,178 @@
+{
+  "site": "scrapegraphai",
+  "domains": [
+    "scrapegraphai.com",
+    "v2-api.scrapegraphai.com"
+  ],
+  "envVar": "SGAI_API_KEY",
+  "check": {
+    "url": "https://v2-api.scrapegraphai.com/api/credits",
+    "header": "SGAI-APIKEY",
+    "value": "{key}",
+    "note": "ScrapeGraphAI v2 API: GET /api/credits returns the account's credits and spends none (public docs); header SGAI-APIKEY; a made-up key answers 403 auth_invalid_key (curl, 2026-12-19)."
+  },
+  "startUrl": "https://scrapegraphai.com/dashboard",
+  "keysPage": "https://scrapegraphai.com/dashboard",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (sign-up with Google, key made and deleted) and a dev-script get that minted a real key (check valid); check from public docs (made-up key answers 403); revoke is method auto with Muse's verify steps and needs engine 15 (unreleased). Not a counted run: dev scripts, and the dev revoke failed 'no result'."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "scrapegraphai.com: button \"CONTINUE WITH GOOGLE\". Sign-up and sign-in are the same button when it leads to Google."
+      ],
+      "terms": {
+        "seen": "2026-12-19",
+        "google": [],
+        "agreements": [
+          {
+            "text": "These Terms of Service govern your access to and use of the ScrapeGraphAI website, dashboard, APIs, SDKs, documentation, integrations, and related services provided by ScrapeGraphAI, Inc. By creating an account, using an API key, accessing the dashboard, or otherwise using the service, you agree to ",
+            "links": []
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Select your role",
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Other",
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Select team size",
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Just me",
+        "note": "team size question: generic answer Just me. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "What will you use it for?",
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Other",
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Select a source",
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Other",
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "CONTINUE \u2192",
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "I have read and agree to the Terms of Service and Privacy Policy",
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "COMPLETE SETUP \u2192",
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API Keys",
+        "note": "navigation as recorded (scrapegraphai.com); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "CREATE KEY",
+        "note": "opens the create form (scrapegraphai.com)"
+      },
+      {
+        "action": "fill",
+        "selector": "[placeholder^=\"e.g. Production,\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "CREATE",
+        "mints": true,
+        "note": "the create click (scrapegraphai.com)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "DONE",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "revoke": {
+      "method": "auto",
+      "rowText": "{label}",
+      "verify": [
+        {
+          "action": "reload"
+        },
+        {
+          "action": "wait-list-drawn"
+        },
+        {
+          "action": "expect-absent",
+          "text": "{label}"
+        },
+        {
+          "action": "expect-count-drops"
+        }
+      ],
+      "recorded": {
+        "rowButtonSelector": "td:last-child button:has(svg)",
+        "menuItem": "Delete",
+        "confirmButton": "DELETE"
+      },
+      "note": "revoke.method auto needs engine 15 (built on dev, unreleased until the next release): until then the feed skips this recipe and publishGate refuses it, and it runs only from ~/.keystand/recipes/ on the Playwright runner. The recording pressed an unnamed icon button at the end of the row, then DELETE; kept under recorded. The named version failed in a dev run ('no result'). verify is Muse's own list without its goto step (its path carried the account's id)."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  },
+  "docs": [
+    "https://docs.scrapegraphai.com"
+  ]
+}
