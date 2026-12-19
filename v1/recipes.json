@@ -1,7 +1,7 @@
 {
- "commit": "bbeb8221fd072d520a9da1d7f00ce0adcdb0a529",
+ "commit": "9f4dd026581350f59d66f873c100da49c78382d4",
  "format": 1,
- "generatedAt": "2026-12-19T20:25:00Z",
+ "generatedAt": "2026-12-19T21:12:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -9608,6 +9608,160 @@
    },
    "verified": "minted"
   },
+  "twelvelabs": {
+   "hash": "sha256:b34bcd35f7111e29d75ac363ce17205f2d5f83d1269bbf459debf12365f2cfdf",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "x-api-key",
+     "url": "https://api.twelvelabs.io/v1.3/indexes?page_limit=1",
+     "value": "{key}"
+    },
+    "domains": [
+     "twelvelabs.io",
+     "playground.twelvelabs.io",
+     "auth.twelvelabs.io"
+    ],
+    "envVar": "TWELVELABS_API_KEY",
+    "keysPage": "https://playground.twelvelabs.io/dashboard/api-keys",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com",
+     "auth.twelvelabs.io"
+    ],
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "Delete",
+      "menuItem": "Delete",
+      "rowButton": "API key actions"
+     },
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "twelvelabs",
+    "startUrl": "https://playground.twelvelabs.io/dashboard/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Select a role"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Other"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "[name=\"other_occupation\"]",
+      "value": "Developer"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Select an industry"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Other"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Next"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Complete"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Next"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Next"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Next"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Got It"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Expand sidebar"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "ultravox": {
    "hash": "sha256:36a6eb005ad73803ed42cfc8fd06e6099f747bbdb3e9b6d08b1cefc2fdb75fdd",
    "minEngine": 14,
@@ -12022,5 +12176,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612192025
+ "version": 202612192112
 }
