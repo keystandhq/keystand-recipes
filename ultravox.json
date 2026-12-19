@@ -1,0 +1,102 @@
+{
+  "site": "ultravox",
+  "domains": [
+    "ultravox.ai",
+    "app.ultravox.ai"
+  ],
+  "envVar": "ULTRAVOX_API_KEY",
+  "startUrl": "https://app.ultravox.ai/settings",
+  "keysPage": "https://app.ultravox.ai/settings",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-19",
+    "notes": "Real run on keystand 1.0.43 (desiree test profile, local copy of this recipe): get made a key and the check answered valid. Delete (method auto) failed on 1.0.43; fix is in 1.0.44. Not yet proven from the feed on an account new to the site."
+  },
+  "check": {
+    "url": "https://api.ultravox.ai/api/agents",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "note": "Ultravox API reference: GET /api/agents, key in the X-API-Key header; a made-up key answers 403."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Continue without saving",
+      "note": "recorded on app.ultravox.ai. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Describe your own",
+      "note": "recorded on app.ultravox.ai. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create agent",
+      "note": "recorded on app.ultravox.ai. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Settings",
+      "note": "navigation as recorded (app.ultravox.ai); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys",
+      "note": "navigation as recorded (app.ultravox.ai); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Generate new key",
+      "note": "opens the create form (app.ultravox.ai)"
+    },
+    {
+      "action": "fill",
+      "selector": "#keyName",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "the create click (app.ultravox.ai)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "openVia": "API Keys"
+  }
+}
