@@ -82,7 +82,7 @@
       },
       {
         "action": "click",
-        "selector": "button[data-testid=\"onboarding.skip.button\"]",
+        "selector": "[data-testid^=\"onboarding.skip\"]",
         "text": "Skip",
         "note": "first-visit onboarding page; Skip lands on the Sandbox application. Skipped when this screen is not there."
       },

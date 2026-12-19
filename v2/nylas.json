@@ -1,0 +1,155 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "nylas",
+  "domains": [
+    "dashboard-v3.nylas.com",
+    "nylas.com"
+  ],
+  "envVar": "NYLAS_API_KEY",
+  "startUrl": "https://dashboard-v3.nylas.com/register",
+  "keysPage": "https://dashboard-v3.nylas.com",
+  "loginPatterns": [
+    "/login",
+    "/register",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.us.nylas.com/v3/grants?limit=1",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Nylas v3: GET /v3/grants lists the application's grants and spends nothing (public docs); Bearer API key; a made-up key answers 401 (curl, 2026-12-20). US region only: an EU application's key lives on api.eu.nylas.com."
+  },
+  "docs": ["https://developer.nylas.com/docs/api/v3/admin/#tag/manage-grants"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs on 1.0.47 (rehearsal: local copy, non-counting account, Playwright). Run 1 signed up with Google from /register (terms ticked), then stopped: the Ketch privacy dialog was over the page and the account landed on 'All apps', not inside the Sandbox app. With the Ketch decline steps and the Sandbox click added, run 2 on that account made a key and revoked it (keystand revoke: ok). Check not run: api.us.nylas.com is not a check host in 1.0.47. A revoked key stays listed as Revoked."
+  },
+  "note": "startUrl is /register: Muse's recording (2026-12-19) showed 'Continue with Google' on /login returns a Google account new to Nylas to /login; /register's 'Sign up with Google' made the account. A signed-in browser leaves /register for the dashboard.",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Manage Preferences"],
+        ["text/Manage Preferences"],
+        ["#ketch-banner-button-secondary"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Ketch 'Your Privacy' dialog: its first layer offers only Manage Preferences and I understand (an accept); declining goes through Manage Preferences (1.0.47 rehearsal: the engine stopped on this banner). Skipped when the banner is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Reject All"],
+        ["text/Reject All"],
+        ["button[aria-label=\"Reject All\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Ketch preferences: reject every optional cookie. Skipped when the banner is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Save choices"],
+        ["text/Save choices"],
+        ["button[aria-label=\"Save choices\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Ketch preferences: save the rejection. Skipped when the banner is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"],
+        ["[data-testid^=\"onboarding.skip\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "first-visit onboarding page; Skip lands on the Sandbox application. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Sandbox"],
+        ["text/Sandbox"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "an account that lands on the organisation's 'All apps' list opens its Sandbox application (1.0.47 rehearsal); skipped when already inside an application."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API keys"],
+        ["text/API keys"]
+      ],
+      "keystand": {
+        "note": "the application's sidebar link to /applications/<app id>/api-keys"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Generate new key"],
+        ["text/Generate new key"]
+      ],
+      "keystand": {
+        "note": "opens the create page /applications/<app id>/api-keys/create"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["input[name=\"apikey-name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field (placeholder 'Name for your API key'); expiry left at its default"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Generate key"],
+          ["text/Generate key"],
+          ["button[type=\"submit\"]"]
+        ],
+        "note": "the create page's submit; returns to the keys list"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "nyk_",
+        "note": "the new key is shown once after Generate key (Nylas v3 keys start nyk_)"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Open menu for",
+    "menuItem": "Revoke API key",
+    "confirmButton": "revoke-api-key-modal confirm button",
+    "note": "From the recording: row button 'Open menu for <name> API key', menu item 'Revoke API key', then the modal's confirm button (aria-label 'revoke-api-key-modal confirm button'). A revoked key stays listed as a 'Revoked' tombstone under a generated name (our name no longer shows); its menu then has only Edit."
+  }
+}
