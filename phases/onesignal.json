@@ -1,0 +1,118 @@
+{
+  "site": "onesignal",
+  "domains": [
+    "dashboard.onesignal.com",
+    "onesignal.com"
+  ],
+  "envVar": "ONESIGNAL_ORG_KEY",
+  "startUrl": "https://dashboard.onesignal.com/",
+  "keysPage": "https://dashboard.onesignal.com/",
+  "check": {
+    "url": "https://api.onesignal.com/apps",
+    "header": "Authorization",
+    "value": "Key {key}",
+    "note": "OneSignal REST API: GET /apps lists the org's apps, Organization API key sent as 'Authorization: Key <key>' (public docs, documentation.onesignal.com keys-and-ids). A made-up key in the org-key format answers 401 (a short junk key answers 400); both are non-2xx (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and deleted) and public docs; not a counted run: a dev-script get failed with 'error'. The recorded onboarding answered questions about the person (name, company, role); those steps are removed, so the human answers that form once (CLAUDE.md: questions about the person stay the human's). The organization click uses the name the recorder typed ('Independent'), so it is optional; a different organization name needs a re-capture. A leftover test key may exist on the recorder's account. Sign-in route not recorded."
+  },
+  "docs": [
+    "https://documentation.onesignal.com/docs/en/keys-and-ids"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": []
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "after the role question. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "No, we don't use any currently",
+        "note": "recorded on dashboard.onesignal.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "recorded on dashboard.onesignal.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "In-AppMessages within your app",
+        "note": "recorded on dashboard.onesignal.com. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Organizations",
+        "note": "navigation as recorded (dashboard.onesignal.com); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Independent",
+        "note": "the organization row by the name the recorder typed; skipped when absent. A different name needs a re-capture.",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Security",
+        "note": "navigation as recorded (dashboard.onesignal.com); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Add key",
+        "note": "opens the create form (dashboard.onesignal.com)"
+      },
+      {
+        "action": "fill",
+        "selector": "#name",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "the create click (dashboard.onesignal.com)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Actions",
+      "confirmButton": "Delete key",
+      "menuItem": "Delete",
+      "note": "from the recording: button \"Actions\", then button \"Delete key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

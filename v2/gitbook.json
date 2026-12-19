@@ -1,0 +1,83 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "gitbook",
+  "domains": [
+    "app.gitbook.com",
+    "gitbook.com"
+  ],
+  "envVar": "GITBOOK_API_KEY",
+  "startUrl": "https://app.gitbook.com/account/developer",
+  "keysPage": "https://app.gitbook.com/account/developer",
+  "check": {
+    "url": "https://api.gitbook.com/v1/user",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GitBook API: GET /v1/user returns the token's user (public docs, developer.gitbook.com authentication); a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (token made and deleted) and public docs; not a counted run: a dev-script get made a real token and check was valid, the dev revoke said the key list did not load (the token list is not a table, so the row is found by its name alone and the Token actions menu: check on a replay). The account cannot be deleted from the site (a checkbox blocks it), so no from-sign-up run was possible. Sign-in route not recorded."
+  },
+  "docs": ["https://developer.gitbook.com/gitbook-api/authentication"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create new API token"],
+        ["text/Create new API token"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.gitbook.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder^=\"e.g. 'My Test\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click (app.gitbook.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Token actions",
+    "confirmButton": "Delete",
+    "menuItem": "Delete",
+    "note": "from the recording: button \"Token actions\", then button \"Delete\" (a menu item), then the confirm. Found by the key's name alone; the list is not a table, so the row finder may not read it (dev revoke said the key list did not load). Kept as recorded."
+  }
+}

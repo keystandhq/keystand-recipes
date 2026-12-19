@@ -1,0 +1,82 @@
+{
+  "site": "prefect",
+  "domains": [
+    "app.prefect.cloud",
+    "api.prefect.cloud",
+    "prefect.cloud",
+    "prefect.io"
+  ],
+  "envVar": "PREFECT_API_KEY",
+  "startUrl": "https://app.prefect.cloud/",
+  "keysPage": "https://app.prefect.cloud/",
+  "check": {
+    "url": "https://api.prefect.cloud/api/me/workspaces",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Prefect Cloud: GET /api/me/workspaces lists the workspaces the API key can reach (the path Prefect's own client uses; the public REST docs show account-scoped paths that need an account id). A made-up key answers 401 (curl, 2026-12-19). Unproven with a real key."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and deleted) and the public API docs; not a counted run: a dev-script get stopped at 'needs login' (the first run's from-sign-up left no key). The name field selector is a guess from the textbox name; check on a replay. Sign-in route not recorded."
+  },
+  "docs": [
+    "https://docs.prefect.io/v3/api-ref/rest-api"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": []
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Home",
+        "note": "navigation as recorded (app.prefect.cloud); the start URL may already be the keys page",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key",
+        "note": "opens the create form (app.prefect.cloud)"
+      },
+      {
+        "action": "fill",
+        "selector": "[placeholder=\"Name\"]",
+        "value": "{label}",
+        "note": "the key name field. SELECTOR GUESSED from the textbox's name \"Name\": check it on a replay"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "the create click (app.prefect.cloud)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Delete",
+      "confirmButton": "Delete",
+      "note": "from the recording: button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "site": "tolgee",
+  "domains": [
+    "tolgee.io",
+    "app.tolgee.io"
+  ],
+  "envVar": "TOLGEE_API_KEY",
+  "startUrl": "https://app.tolgee.io/account/personal-access-tokens",
+  "keysPage": "https://app.tolgee.io/account/personal-access-tokens",
+  "check": {
+    "url": "https://app.tolgee.io/v2/projects",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "note": "Tolgee API: GET /v2/projects lists the projects the personal access token can see, token sent as X-API-Key (public docs, docs.tolgee.io/api); a made-up key answers 401 invalid_pat (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (sign-up with Google, personal access token made and deleted) and public docs; not a counted run: a dev-script get stopped at sign-in because the recorder's account was already deleted. Needs a fresh account to test."
+  },
+  "docs": [
+    "https://docs.tolgee.io/api"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Skip for now",
+      "note": "recorded on app.tolgee.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "CREATE NEW TOKEN",
+      "note": "opens the create form (app.tolgee.io)"
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"description\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "GENERATE",
+      "mints": true,
+      "note": "the create click (app.tolgee.io)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "DELETE",
+    "confirmButton": "DELETE",
+    "note": "from the recording: button \"DELETE\", then button \"DELETE\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

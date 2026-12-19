@@ -1,0 +1,135 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "rollbar",
+  "domains": [
+    "app.rollbar.com",
+    "rollbar.com"
+  ],
+  "envVar": "ROLLBAR_ACCESS_TOKEN",
+  "startUrl": "https://app.rollbar.com",
+  "keysPage": "https://app.rollbar.com",
+  "check": {
+    "url": "https://api.rollbar.com/api/1/items/",
+    "header": "X-Rollbar-Access-Token",
+    "value": "{key}",
+    "note": "Rollbar API: GET /api/1/items/ lists the project's items and works with a project token that has the read scope (public docs, docs.rollbar.com/reference). /api/1/projects needs an account token, so it is not used; a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (sign-up, project token made and deleted) and public docs; not a counted run: the draft never compiled and was never run by Keystand. The 'read' click on the create form is a scope choice as recorded; if the box is already ticked on a new project, the click would clear it, so check on a replay. Sign-in route not recorded."
+  },
+  "docs": ["https://docs.rollbar.com/reference/list-all-items"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue to frameworks"],
+        ["text/Continue to frameworks"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.rollbar.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Browser JS"],
+        ["text/Browser JS"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.rollbar.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Settings"],
+        ["text/Settings"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.rollbar.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API access tokens"],
+        ["text/API access tokens"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.rollbar.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Add token"],
+        ["text/Add token"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.rollbar.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[data-testid=\"token-name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/read"],
+        ["text/read"]
+      ],
+      "keystand": {
+        "note": "a choice on the create form, as recorded (app.rollbar.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create token"],
+          ["text/Create token"]
+        ],
+        "note": "the create click (app.rollbar.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close modal"],
+        ["text/Close modal"]
+      ],
+      "keystand": {
+        "note": "pressed after the key was made, as recorded (app.rollbar.com)"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Open options",
+    "confirmButton": "Delete",
+    "menuItem": "Delete",
+    "note": "from the recording: button \"Open options\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "site": "crowdin",
+  "domains": [
+    "crowdin.com",
+    "accounts.crowdin.com"
+  ],
+  "envVar": "CROWDIN_TOKEN",
+  "startUrl": "https://crowdin.com/settings#api-key",
+  "keysPage": "https://crowdin.com/settings#api-key",
+  "check": {
+    "url": "https://api.crowdin.com/api/v2/user",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Crowdin API v2: GET /user returns the token's user (public docs, developer.crowdin.com); a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (sign-up with Google, token made and deleted, account deleted) and public docs; not a counted run: a dev-script get failed with 'error' after the account was gone. The two scope clicks on the create form are optional (recorded as 'Languages' then 'Read and Write Read only'; their exact control is unclear, so a token without them is still made). Sign-up needs the Terms and Privacy box."
+  },
+  "docs": [
+    "https://developer.crowdin.com/api/v2/"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "accounts.crowdin.com: button \"Reject All\". Sign-up and sign-in are the same button when it leads to Google."
+      ],
+      "terms": {
+        "seen": "2026-12-18",
+        "google": [],
+        "agreements": [
+          {
+            "text": "I Agree to the Terms and Conditions and Privacy Policy",
+            "links": [
+              "https://support.crowdin.com/terms",
+              "https://support.crowdin.com/privacy-policy"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API",
+        "note": "navigation as recorded (crowdin.com); the start URL may already be the keys page",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "New Token",
+        "note": "opens the create form (crowdin.com)"
+      },
+      {
+        "action": "fill",
+        "selector": "[name=\"token_name\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Languages",
+        "note": "a scope choice on the create form as recorded; optional because the control is a combined label (unclear). Check on a replay.",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Read and Write Read only",
+        "note": "a scope choice on the create form as recorded; optional because the control is a combined label (unclear). Check on a replay.",
+        "optional": true
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "the create click (crowdin.com)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Revoke",
+      "confirmButton": "Revoke",
+      "note": "from the recording: link \"Revoke\", then button \"Revoke\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}
