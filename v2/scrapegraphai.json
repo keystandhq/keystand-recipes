@@ -1,0 +1,232 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "scrapegraphai",
+  "domains": [
+    "scrapegraphai.com",
+    "v2-api.scrapegraphai.com"
+  ],
+  "envVar": "SGAI_API_KEY",
+  "check": {
+    "url": "https://v2-api.scrapegraphai.com/api/credits",
+    "header": "SGAI-APIKEY",
+    "value": "{key}",
+    "note": "ScrapeGraphAI v2 API: GET /api/credits returns the account's credits and spends none (public docs); header SGAI-APIKEY; a made-up key answers 403 auth_invalid_key (curl, 2026-12-19)."
+  },
+  "startUrl": "https://scrapegraphai.com/dashboard",
+  "keysPage": "https://scrapegraphai.com/dashboard",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-19",
+    "notes": "Real run on keystand 1.0.44 (neelkasm2 test profile, local copy): get made a key, the check answered valid and revoke deleted it. Not yet proven from the feed on an account new to the site."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "docs": ["https://docs.scrapegraphai.com"],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select your role"],
+        ["text/Select your role"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Other"],
+        ["text/Other"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select team size"],
+        ["text/Select team size"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Just me"],
+        ["text/Just me"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "team size question: generic answer Just me. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/What will you use it for?"],
+        ["text/What will you use it for?"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Other"],
+        ["text/Other"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select a source"],
+        ["text/Select a source"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Other"],
+        ["text/Other"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/CONTINUE →"],
+        ["text/CONTINUE →"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/I have read and agree to the Terms of Service and Privacy Policy"],
+        ["text/I have read and agree to the Terms of Service and Privacy Policy"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/COMPLETE SETUP →"],
+        ["text/COMPLETE SETUP →"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on scrapegraphai.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (scrapegraphai.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/CREATE KEY"],
+        ["text/CREATE KEY"]
+      ],
+      "keystand": {
+        "note": "opens the create form (scrapegraphai.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder^=\"e.g. Production,\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/CREATE"],
+          ["text/CREATE"]
+        ],
+        "note": "the create click (scrapegraphai.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/DONE"],
+        ["text/DONE"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-count-drops"
+      }
+    ],
+    "recorded": {
+      "rowButtonSelector": "td:last-child button:has(svg)",
+      "menuItem": "Delete",
+      "confirmButton": "DELETE"
+    },
+    "note": "revoke.method auto needs engine 15 (built on dev, unreleased until the next release): until then the feed skips this recipe and publishGate refuses it, and it runs only from ~/.keystand/recipes/ on the Playwright runner. The recording pressed an unnamed icon button at the end of the row, then DELETE; kept under recorded. The named version failed in a dev run ('no result'). verify is Muse's own list without its goto step (its path carried the account's id)."
+  }
+}
