@@ -1,0 +1,201 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "plane",
+  "domains": [
+    "app.plane.so",
+    "plane.so",
+    "api.plane.so"
+  ],
+  "envVar": "PLANE_API_KEY",
+  "startUrl": "https://app.plane.so/settings/profile/api-tokens",
+  "keysPage": "https://app.plane.so/settings/profile/api-tokens",
+  "loginPatterns": [
+    "next_path=",
+    "/sign-in",
+    "/sign-up",
+    "/accounts/",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.plane.so/api/v1/users/me/",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "note": "Plane API: GET /api/v1/users/me/ returns the key's user (public docs); header X-API-Key; a made-up key answers 403 'Given API token is not valid' (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Rehearsal on 1.0.48, Playwright runner, a test account (signed up on Plane by Keystand in an earlier 1.0.48 run through Google; that run created the workspace and stopped on 'Add access token' under the invite-teammates screen). This run did not start from a new account: onboarding was already done, so its steps were skipped except that the 'Skip' textRe also pressed the page's 'Skip to main content' link (harmless; the runner matches textRe unanchored). keystand get made the key (Add access token, title, Never expires, Generate token), the check could not run (api.plane.so was not yet a helper check host on 1.0.48), and keystand revoke <id> --yes deleted it (method auto, proof: the delete request). The invite-teammates dismiss and the form-pinned Create workspace were not exercised by a new account yet."
+  },
+  "docs": ["https://developers.plane.so/api-reference/introduction"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Continue",
+        "optional": true,
+        "note": "profile screen: exactly 'Continue'. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Skip",
+        "optional": true,
+        "note": "role and use-case questions: exactly 'Skip' (anchored, so the page's 'Skip to main content' link never matches). First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "Skip",
+        "optional": true,
+        "note": "role and use-case questions: exactly 'Skip' (anchored, so the page's 'Skip to main content' link never matches). First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#name"]
+        ],
+        "value": "{label}",
+        "optional": true,
+        "note": "workspace name question: Plane wants a name and a URL slug unique across Plane (the recording looped on a taken name), so the key's random label is used. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Just myself"],
+        ["text/Just myself"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["form button[type='submit']"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "the workspace form's own submit ('Create workspace', type=submit in apps/web/components/onboarding/steps/workspace/create.tsx). Pinned to the form because an onboarded account's settings sidebar has a 'Create workspace' link: a 1.0.48 rehearsal pressed it and stopped on the create-workspace page. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/I’ll do it later"],
+        ["aria/I'll do it later"],
+        ["text/I’ll do it later"],
+        ["text/I'll do it later"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "after Create workspace, Plane's onboarding shows 'Invite your teammates' over the app (apps/web/components/onboarding/invite-members.tsx: 'I’ll do it later'); a 1.0.48 rehearsal stopped on step 'Add access token' because this screen still covered the page (engine: blocked-by-cover). Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Add access token"],
+        ["text/Add access token"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.plane.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder=\"Title\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Never expires"],
+        ["text/Never expires"]
+      ],
+      "keystand": {
+        "note": "the expiry choice the form wanted before Generate (the first Generate press was refused without it)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Generate token"],
+          ["text/Generate token"]
+        ],
+        "note": "the create click (app.plane.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"],
+    "note": "A signed-out visit to app.plane.so lands on its sign-in page at app.plane.so/?next_path=...; Continue with Google signs up and signs in."
+  },
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "goto",
+        "path": "/settings/profile/api-tokens/"
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-text",
+        "text": "No Personal token yet"
+      }
+    ],
+    "recorded": {
+      "rowButton": "More actions",
+      "menuItem": "Delete",
+      "confirmButton": "Delete"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}
