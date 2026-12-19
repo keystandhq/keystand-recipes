@@ -33,7 +33,14 @@
       ],
       "keystand": {
         "optional": true,
-        "note": "then Axiom asks two required survey questions (role, company size) on /<org>/onboarding: the human's, once"
+        "note": "then a new org lands on /<org>/onboarding with two survey questions (role, company size); they are not required: the sidebar's Settings link leaves them (Muse 2026-12-16)"
+      }
+    },
+    {
+      "type": "navigate",
+      "url": "https://app.axiom.co/settings/api-tokens",
+      "keystand": {
+        "note": "the current org's API tokens page (app.axiom.co/settings/api-tokens redirects to /<org>/settings/api-tokens, seen on eve's set-up org 2026-12-19); replaces the optional sidebar Settings click, which on a set-up account left the tokens page and stopped the run (1.0.46: 'step 2: the link was pressed and its page never opened'), and leaves a new org's onboarding survey the same way"
       }
     },
     {
