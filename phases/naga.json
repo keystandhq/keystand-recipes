@@ -1,0 +1,89 @@
+{
+  "site": "naga",
+  "domains": [
+    "naga.ac",
+    "api.naga.ac"
+  ],
+  "envVar": "NAGA_API_KEY",
+  "startUrl": "https://naga.ac/dashboard/api-keys",
+  "keysPage": "https://naga.ac/dashboard/api-keys",
+  "check": {
+    "url": "https://api.naga.ac/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "starter stub, not proven"
+  },
+  "docs": [
+    "https://api.naga.ac/v1/models"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": [
+        "naga.ac: button \"Continue with Google\". Sign-up and sign-in are the same button when it leads to Google."
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API key",
+        "note": "recorded on naga.ac. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close",
+        "note": "recorded on naga.ac. Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API key",
+        "note": "opens the create form (naga.ac)"
+      },
+      {
+        "action": "fill",
+        "selector": "#keyName",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "the create click (naga.ac)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Actions for",
+      "confirmButton": "Delete",
+      "menuItem": "Delete",
+      "note": "from the recording: button \"Actions for ks-muse-7053\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

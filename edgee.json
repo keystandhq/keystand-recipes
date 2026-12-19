@@ -1,0 +1,113 @@
+{
+  "site": "edgee",
+  "domains": [
+    "edgee.ai",
+    "edgee.io"
+  ],
+  "envVar": "EDGEE_API_KEY",
+  "startUrl": "https://edgee.ai",
+  "keysPage": "https://edgee.ai",
+  "check": {
+    "url": "https://edgee.io/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "starter stub, not proven"
+  },
+  "docs": [
+    "https://edgee.io/v1/models"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create organization",
+      "note": "recorded on www.edgee.ai. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "Independent",
+      "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Continue",
+      "note": "after the organization name question. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create organization",
+      "note": "recorded on www.edgee.ai. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}",
+      "note": "organization name question: generic answer Independent-8bf4. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Continue",
+      "note": "after the organization name question. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys",
+      "note": "navigation as recorded (www.edgee.ai); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "note": "opens the create form (www.edgee.ai)"
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create key",
+      "mints": true,
+      "note": "the create click (www.edgee.ai)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Actions for",
+    "confirmButton": "Delete key",
+    "menuItem": "Delete",
+    "note": "from the recording: button \"Actions for ks-muse-8bf4\", then button \"Delete key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

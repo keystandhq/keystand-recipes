@@ -1,0 +1,145 @@
+{
+  "site": "theirstack",
+  "domains": [
+    "app.theirstack.com",
+    "theirstack.com",
+    "api.theirstack.com"
+  ],
+  "envVar": "THEIRSTACK_API_KEY",
+  "startUrl": "https://app.theirstack.com/settings/api-key",
+  "keysPage": "https://app.theirstack.com/settings/api-key",
+  "check": {
+    "url": "https://api.theirstack.com/v0/billing/credit-balance",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "starter stub, not proven"
+  },
+  "docs": [
+    "https://api.theirstack.com/v0/billing/credit-balance"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Skip",
+      "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Skip",
+      "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Continue",
+      "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Find or enrich companies to sell to Build a list of new prospects, or add signals to the c",
+      "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Find new companies to sell to Build a prospect list from the signals that show a company n",
+      "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "They use a specific technology Target companies running the tool you sell around, or a riv",
+      "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Microsoft Excel, not selected",
+      "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Settings",
+      "note": "navigation as recorded (app.theirstack.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "General",
+      "note": "navigation as recorded (app.theirstack.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Settings",
+      "note": "navigation as recorded (app.theirstack.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API",
+      "note": "navigation as recorded (app.theirstack.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys",
+      "note": "navigation as recorded (app.theirstack.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "note": "opens the create form (app.theirstack.com)"
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "mints": true,
+      "note": "the create click (app.theirstack.com)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Open menu",
+    "confirmButton": "Revoke",
+    "menuItem": "Revoke",
+    "note": "from the recording: button \"Open menu\", then button \"Revoke\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

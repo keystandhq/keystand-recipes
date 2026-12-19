@@ -1,0 +1,75 @@
+{
+  "site": "speechify",
+  "domains": [
+    "platform.speechify.ai",
+    "speechify.ai",
+    "api.speechify.ai"
+  ],
+  "envVar": "SPEECHIFY_API_KEY",
+  "startUrl": "https://platform.speechify.ai/api-keys",
+  "keysPage": "https://platform.speechify.ai/api-keys",
+  "check": {
+    "url": "https://api.speechify.ai/v1/voices",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "starter stub, not proven"
+  },
+  "docs": [
+    "https://api.speechify.ai/v1/voices"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": []
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "New API key",
+        "note": "opens the create form (platform.speechify.ai)"
+      },
+      {
+        "action": "fill",
+        "selector": "[placeholder=\"API key name\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Key",
+        "mints": true,
+        "note": "the create click (platform.speechify.ai)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "I've saved it, close",
+        "note": "pressed after the key was made, as recorded (platform.speechify.ai)"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Delete key",
+      "confirmButton": "Delete",
+      "confirmType": "{label}",
+      "note": "from the recording: button \"Delete key\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}
