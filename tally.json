@@ -1,0 +1,133 @@
+{
+  "site": "tally",
+  "domains": [
+    "tally.so",
+    "api.tally.so"
+  ],
+  "envVar": "TALLY_API_KEY",
+  "startUrl": "https://tally.so/settings/api-keys",
+  "keysPage": "https://tally.so/settings/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.tally.so/users/me",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Tally API: GET /users/me returns the key's user (public docs, developers.tally.so); a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-19",
+    "notes": "Real run on keystand 1.0.44 (neelkasm2 test profile, local copy): get made a key and the check answered valid. Delete failed on that run (row button selector matched nothing). Not yet proven from the feed on an account new to the site."
+  },
+  "docs": [
+    "https://developers.tally.so/api-reference/endpoint/users/me/get",
+    "https://developers.tally.so/api-reference/api-keys"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "What kind of work do you do?",
+      "note": "recorded on tally.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Engineering",
+      "note": "recorded on tally.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "What is your role?",
+      "note": "recorded on tally.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Using Tally just for myself",
+      "note": "recorded on tally.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "How did you discover Tally?",
+      "note": "recorded on tally.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Online search (Google, Bing, DuckDuckGo, etc.)",
+      "note": "recorded on tally.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "#discoveredMoreInfo",
+      "value": "{label}",
+      "note": "the how-did-you-discover free text; the recording typed the key's name here. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Take me to Tally",
+      "note": "recorded on tally.so. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "note": "opens the create form (tally.so)"
+    },
+    {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "the create click (tally.so)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "reveal": {
+        "text": "Show API key"
+      },
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:has(svg)",
+    "confirmButton": "Delete",
+    "note": "from the recording: an unnamed icon button at the end of the row, then button \"Delete\". Kept as recorded; a dev revoke matched 0 rows with this selector, so the row is probably not a table: when a replay shows that, the fix is revoke.method auto (needs engine 15, unreleased; there is no recorded verify list for Tally)."
+  }
+}
