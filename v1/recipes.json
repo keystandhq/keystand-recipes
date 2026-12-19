@@ -1,7 +1,7 @@
 {
- "commit": "8280eba59bd32aaa6d21bdf2cd94f4a15452d6a6",
+ "commit": "f3ba0b7dcf32d7974735960a78ead7600af8821c",
  "format": 1,
- "generatedAt": "2026-12-19T17:47:00Z",
+ "generatedAt": "2026-12-19T18:25:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4298,6 +4298,110 @@
    },
    "verified": "lifecycle"
   },
+  "knock": {
+   "hash": "sha256:cecc01e3a0737fa2e221eff14d3d37215c804ece4234756001148d9cc50dd93f",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.knock.app/v1/users?page_size=1",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "dashboard.knock.app",
+     "knock.app"
+    ],
+    "envVar": "KNOCK_API_KEY",
+    "keysPage": "https://dashboard.knock.app",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Revoke key",
+     "rowButton": null,
+     "rowButtonSelector": "button:has(svg.lucide-trash-2)",
+     "rowText": "{label}"
+    },
+    "site": "knock",
+    "startUrl": "https://dashboard.knock.app",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Continue"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[name=\"accountName\"]",
+      "value": "Independent"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[name=\"slug\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Create account"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip to dashboard"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": "sk_",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "laminar": {
    "hash": "sha256:1dc71c6a7f1ed765d8973cf449155838558e8f545473bf15daa2c0bfe36a83b6",
    "minEngine": 13,
@@ -5664,6 +5768,106 @@
     ],
     "verified": {
      "at": "2026-12-15",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "nylas": {
+   "hash": "sha256:fd08b6d6cf25d5a4c01609101ac4c4e5f928c71bc7d802ab241ed079bb0c4af5",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.us.nylas.com/v3/grants?limit=1",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "dashboard-v3.nylas.com",
+     "nylas.com"
+    ],
+    "envVar": "NYLAS_API_KEY",
+    "keysPage": "https://dashboard-v3.nylas.com",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/register",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "revoke-api-key-modal confirm button",
+     "menuItem": "Revoke API key",
+     "rowButton": "Open menu for",
+     "rowText": "{label}"
+    },
+    "site": "nylas",
+    "startUrl": "https://dashboard-v3.nylas.com/register",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "#ketch-banner-button-secondary",
+      "text": "Manage Preferences"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[aria-label=\"Reject All\"]",
+      "text": "Reject All"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[aria-label=\"Save choices\"]",
+      "text": "Save choices"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[data-testid=\"onboarding.skip.button\"]",
+      "text": "Skip"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Sandbox"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Generate new key"
+     },
+     {
+      "action": "fill",
+      "selector": "input[name=\"apikey-name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Generate key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "nyk_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
      "level": "minted"
     }
    },
@@ -10993,6 +11197,20 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "knock": {
+   "agreements": [
+    {
+     "links": [
+      "https://knock.app/legal/terms-of-service",
+      "https://knock.app/legal/privacy-policy"
+     ],
+     "text": "By signing in, you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-19"
+  },
   "langfuse": {
    "agreements": [
     {
@@ -11113,6 +11331,27 @@
    "from": "page",
    "google": [],
    "seen": "2026-12-16"
+  },
+  "nylas": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.nylas.com/documents/Nylas-PAYG-Order-Form-Terms.pdf",
+      "https://www.nylas.com/privacy-policy/"
+     ],
+     "text": "By signing in, you agree to our Terms and Privacy Policy"
+    },
+    {
+     "links": [
+      "https://www.nylas.com/documents/Nylas-Order-Form-Terms.pdf",
+      "https://www.nylas.com/privacy-policy/"
+     ],
+     "text": "I accept the Nylas Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-19"
   },
   "openrouter": {
    "agreements": [
@@ -11609,5 +11848,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612191747
+ "version": 202612191825
 }
