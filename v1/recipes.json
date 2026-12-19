@@ -1,7 +1,7 @@
 {
- "commit": "dd9f04c637e48c932a702d4b187458650849bbc3",
+ "commit": "bbeb8221fd072d520a9da1d7f00ce0adcdb0a529",
  "format": 1,
- "generatedAt": "2026-12-19T19:41:00Z",
+ "generatedAt": "2026-12-19T20:25:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5626,6 +5626,81 @@
    },
    "verified": "lifecycle"
   },
+  "nocodb": {
+   "hash": "sha256:7008bcefbcd7361bcb81237b946ac14309f9ed84c893ff3c0d34e95390dfd996",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "xc-token",
+     "url": "https://app.nocodb.com/api/v2/meta/bases",
+     "value": "{key}"
+    },
+    "domains": [
+     "nocodb.com",
+     "app.nocodb.com"
+    ],
+    "envVar": "NOCODB_API_TOKEN",
+    "keysPage": "https://app.nocodb.com/#/account/tokens",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete Token",
+     "menuItem": "Delete",
+     "rowButtonSelector": "[data-testid^=\"nc-token-row-action\"]",
+     "rowText": "{label}"
+    },
+    "site": "nocodb",
+    "startUrl": "https://app.nocodb.com/#/account/tokens",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "API Tokens"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create New API Token"
+     },
+     {
+      "action": "fill",
+      "selector": "[data-testid=\"nc-token-name-input\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create token"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "novita": {
    "hash": "sha256:fb47a7485927371ac26f7e5db75008b4d17d75edbf62081ac5bfcb12ac4266b6",
    "minEngine": 13,
@@ -10465,6 +10540,92 @@
    },
    "verified": "lifecycle"
   },
+  "windmill": {
+   "hash": "sha256:1382bcbe0a553aa081b2da380764eef0049873bc8cbf14a6ad121a9a6e3b331d",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://app.windmill.dev/api/users/whoami",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "windmill.dev",
+     "app.windmill.dev"
+    ],
+    "envVar": "WINDMILL_API_TOKEN",
+    "keysPage": "https://app.windmill.dev",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "rowButtonSelector": "td:last-child button:has(svg)"
+     },
+     "rowText": "{label}"
+    },
+    "site": "windmill",
+    "startUrl": "https://app.windmill.dev",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Create workspace"
+     },
+     {
+      "action": "goto",
+      "url": "https://app.windmill.dev/#user-settings-tokens"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Tokens"
+     },
+     {
+      "action": "fill",
+      "selector": "input[type=\"text\"]:not([placeholder])",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "New token"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Cancel"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "workos": {
    "hash": "sha256:a0825fddf464c25db7abc3dccb12ac33a04bcac89a04688abcd5f66d4e70bc9a",
    "minEngine": 4,
@@ -11332,6 +11493,19 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "nocodb": {
+   "agreements": [
+    {
+     "links": [
+      "https://nocodb.com/terms-of-service"
+     ],
+     "text": "By signing up, you agree to the Terms of Service"
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-18"
+  },
   "nylas": {
    "agreements": [
     {
@@ -11848,5 +12022,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612191941
+ "version": 202612192025
 }
