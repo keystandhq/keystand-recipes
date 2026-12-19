@@ -39,7 +39,8 @@
     "value": "Bearer {key}",
     "method": "POST",
     "body": "{\"query\":\"query { me { id } }\"}",
-    "note": "GraphQL viewer check; 200 on valid, 200 with Not Authorized error on bogus"
+    "rejectedIf": "Not Authorized",
+    "note": "GraphQL viewer check: 200 with data.me on a valid token; a deleted, made-up or missing token also gets 200, with errors[].message 'Not Authorized' (never 401), so rejectedIf reads that as rejected. Without it a deleted key looked valid and every revoke ended key_still_valid (2026-12-19, 1.0.46)."
   },
   "revoke": {
     "rowText": "{label} Account rlwy_acct_****{last4}",
