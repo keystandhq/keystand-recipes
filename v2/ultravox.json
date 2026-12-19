@@ -135,8 +135,12 @@
     }
   ],
   "revoke": {
-    "method": "auto",
     "rowText": "{label}",
-    "openVia": "API Keys"
+    "openVia": "API Keys",
+    "rowButton": "Key options",
+    "menuItem": "Revoke",
+    "confirmButton": "Revoke key",
+    "goneStatus": "Revoked",
+    "note": "From the recording: the row's Key options menu offers Revoke on a live key (confirm dialog button Revoke key); the revoked key's row stays on the list (its menu then offers Delete), so the row is proven ended by its status, not by its absence. Method auto ended at still-there for that reason. goneStatus Revoked is the expected badge word: confirm it on the first real revoke."
   }
 }
