@@ -125,9 +125,8 @@
     }
   ],
   "revoke": {
+    "method": "auto",
     "rowText": "{label}",
-    "rowButtonSelector": "td:last-child button:has(svg)",
-    "confirmButton": "Delete",
-    "note": "from the recording: an unnamed icon button at the end of the row, then button \"Delete\". Kept as recorded; a dev revoke matched 0 rows with this selector, so the row is probably not a table: when a replay shows that, the fix is revoke.method auto (needs engine 15, unreleased; there is no recorded verify list for Tally)."
+    "note": "Method auto: the row's one control is an unnamed icon button (its tooltip says Delete API key), so no selector is written; it opens a confirm dialog whose button is Delete. The rowButtonSelector this replaced (td:last-child button:has(svg)) matched nothing on a real revoke on 1.0.44 (opener-not-found): the list is not a table."
   }
 }
