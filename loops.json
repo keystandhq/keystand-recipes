@@ -14,7 +14,8 @@
     "/sign-up",
     "/signup",
     "/auth",
-    "accounts.google.com"
+    "accounts.google.com",
+    "nextUrl="
   ],
   "learnedBy": "agent",
   "learnedAt": "2026-12-18T00:00:00Z",
@@ -175,6 +176,12 @@
       "note": "closes the created-key dialog after the key is read"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "A signed-out visit lands on app.loops.so/?nextUrl=...; Sign in with Google signs up and signs in."
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButton": "API key options for",

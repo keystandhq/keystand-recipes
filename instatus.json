@@ -110,6 +110,12 @@
       "note": "closes the created-key dialog after the key is read"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "dashboard.instatus.com/login offers Continue with Google; it signs up and signs in."
+  },
   "revoke": {
     "rowText": "{label}",
     "rowOpen": {

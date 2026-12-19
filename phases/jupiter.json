@@ -41,6 +41,12 @@
         "boxes": []
       }
     },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "developers.jup.ag/sign-in offers Continue with Google; it signs up and signs in."
+    },
     "onboarding": [
       {
         "action": "click",

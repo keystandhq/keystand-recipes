@@ -29,6 +29,12 @@
         "dashboard.instatus.com: button \"Continue with Google\". Sign-up and sign-in are the same button when it leads to Google."
       ]
     },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "dashboard.instatus.com/login offers Continue with Google; it signs up and signs in."
+    },
     "onboarding": [
       {
         "action": "click",
@@ -57,7 +63,7 @@
       {
         "action": "click",
         "selector": null,
-        "text": "Let’s go",
+        "text": "Let\u2019s go",
         "note": "recorded on dashboard.instatus.com. First visit only: skipped when this screen is not there."
       }
     ],

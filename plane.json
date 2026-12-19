@@ -8,6 +8,13 @@
   "envVar": "PLANE_API_KEY",
   "startUrl": "https://app.plane.so/settings/profile/api-tokens",
   "keysPage": "https://app.plane.so/settings/profile/api-tokens",
+  "loginPatterns": [
+    "next_path=",
+    "/sign-in",
+    "/sign-up",
+    "/accounts/",
+    "accounts.google.com"
+  ],
   "check": {
     "url": "https://api.plane.so/api/v1/users/me/",
     "header": "X-API-Key",
@@ -104,6 +111,12 @@
       "note": "closes the created-key dialog after the key is read"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "A signed-out visit to app.plane.so lands on its sign-in page at app.plane.so/?next_path=...; Continue with Google signs up and signs in."
+  },
   "revoke": {
     "method": "auto",
     "rowText": "{label}",

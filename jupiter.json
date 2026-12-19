@@ -123,6 +123,12 @@
       "note": "closes the created-key dialog after the key is read"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "developers.jup.ag/sign-in offers Continue with Google; it signs up and signs in."
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButtonSelector": "td:last-child button:has(svg)",

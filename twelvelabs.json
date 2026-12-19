@@ -2,7 +2,8 @@
   "site": "twelvelabs",
   "domains": [
     "twelvelabs.io",
-    "playground.twelvelabs.io"
+    "playground.twelvelabs.io",
+    "auth.twelvelabs.io"
   ],
   "envVar": "TWELVELABS_API_KEY",
   "startUrl": "https://playground.twelvelabs.io/dashboard/api-keys",
@@ -14,7 +15,8 @@
     "/sign-up",
     "/signup",
     "/auth",
-    "accounts.google.com"
+    "accounts.google.com",
+    "auth.twelvelabs.io"
   ],
   "learnedBy": "agent",
   "learnedAt": "2026-12-19T00:00:00Z",
@@ -150,6 +152,12 @@
       "note": "closes the created-key dialog after the key is read"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "playground.twelvelabs.io sends a signed-out visitor to auth.twelvelabs.io (Auth0); Continue with Google signs up and signs in."
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButton": "API key actions",

@@ -55,6 +55,12 @@
       "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "goldrush.dev/platform/auth/login offers Continue with Google; it signs up and signs in."
+  },
   "revoke": {
     "rowText": "{label}",
     "rowButton": "Delete key",

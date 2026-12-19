@@ -3,11 +3,18 @@
   "domains": [
     "platform.parasail.io",
     "parasail.io",
-    "api.parasail.io"
+    "api.parasail.io",
+    "login.parasail.io"
   ],
   "envVar": "PARASAIL_API_KEY",
   "startUrl": "https://platform.parasail.io/api-keys",
   "keysPage": "https://platform.parasail.io/api-keys",
+  "loginPatterns": [
+    "/login",
+    "login.parasail.io",
+    "/sign-up",
+    "accounts.google.com"
+  ],
   "check": {
     "url": "https://api.parasail.io/v1/models",
     "header": "Authorization",
@@ -104,6 +111,12 @@
       "note": "closes the created-key dialog after the key is read"
     }
   ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "platform.parasail.io/login has one Sign in button that opens WorkOS AuthKit on login.parasail.io; Continue with Google signs up and signs in."
+  },
   "revoke": {
     "method": "auto",
     "rowText": "{label}",

@@ -29,6 +29,12 @@
         "goldrush.dev: button \"Continue with Google\". Sign-up and sign-in are the same button when it leads to Google."
       ]
     },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "goldrush.dev/platform/auth/login offers Continue with Google; it signs up and signs in."
+    },
     "onboarding": [],
     "create": [
       {
