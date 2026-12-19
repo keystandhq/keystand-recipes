@@ -1,0 +1,82 @@
+{
+  "site": "goldrush",
+  "domains": [
+    "goldrush.dev",
+    "covalenthq.com",
+    "api.covalenthq.com"
+  ],
+  "envVar": "GOLDRUSH_API_KEY",
+  "startUrl": "https://goldrush.dev/platform/apikey/",
+  "keysPage": "https://goldrush.dev/platform/apikey/",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse run that made and deleted a key (Google sign-in). No recording was kept, so the delete controls are the named form from the draft, with no verify list. Not replayed by Keystand."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "goldrush.dev: button \"Continue with Google\". Sign-up and sign-in are the same button when it leads to Google."
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create a new API key",
+        "note": "opens the create form (goldrush.dev)"
+      },
+      {
+        "action": "fill",
+        "selector": "[placeholder=\"Enter key name\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "the create click (goldrush.dev)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "method": "auto",
+      "rowText": "{label}",
+      "recorded": {
+        "rowButton": "Delete key",
+        "confirmButton": "Confirm"
+      },
+      "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+    }
+  },
+  "check": {
+    "url": "https://api.covalenthq.com/v1/chains/",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GoldRush API: GET /v1/chains/ lists supported chains and needs only a key (public docs); Authorization: Bearer; a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "docs": [
+    "https://goldrush.dev/docs/api-reference/foundational-api/overview"
+  ]
+}

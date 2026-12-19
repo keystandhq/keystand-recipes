@@ -1,0 +1,110 @@
+{
+  "site": "courier",
+  "domains": [
+    "courier.com",
+    "app.courier.com",
+    "api.courier.com"
+  ],
+  "envVar": "COURIER_API_KEY",
+  "startUrl": "https://app.courier.com/settings/api-keys",
+  "keysPage": "https://app.courier.com/settings/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, key made and deleted); check from public docs, a made-up key answers 403 (curl). Revoke is method auto with Muse's verify list (the recording's goto path carried workspace ids, dropped). Needs engine 15. No Keystand run, not proven."
+  },
+  "check": {
+    "url": "https://api.courier.com/brands",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Courier REST API: GET /brands lists the workspace's brands and changes nothing (public docs); Authorization: Bearer; a made-up key answers 403 with status 401 in the body (curl, 2026-12-19)."
+  },
+  "docs": [
+    "https://www.courier.com/docs/reference/brands/list"
+  ],
+  "steps": [
+    {
+      "action": "fill",
+      "selector": "#name",
+      "value": "Independent",
+      "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "note": "recorded on app.courier.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys",
+      "note": "navigation as recorded (app.courier.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Add",
+      "note": "opens the create form (app.courier.com)"
+    },
+    {
+      "action": "fill",
+      "selector": "#add-api-key-name",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create key",
+      "mints": true,
+      "note": "the create click (app.courier.com)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      }
+    ],
+    "recorded": {
+      "rowButton": "Delete",
+      "confirmButton": "Delete key",
+      "confirmType": "{label}"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}

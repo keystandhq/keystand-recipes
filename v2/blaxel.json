@@ -1,0 +1,106 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "blaxel",
+  "domains": [
+    "app.blaxel.ai",
+    "blaxel.ai",
+    "api.blaxel.ai"
+  ],
+  "envVar": "BL_API_KEY",
+  "startUrl": "https://app.blaxel.ai/profile/security",
+  "keysPage": "https://app.blaxel.ai/profile/security",
+  "check": {
+    "url": "https://api.blaxel.ai/v0/workspaces",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Blaxel API: a personal API key goes as 'Authorization: Bearer' (public docs); GET /v0/workspaces lists the user's workspaces and needs no workspace header; a made-up key answers 401 (curl, 2026-12-19). /v0/models, the stub's endpoint, came back invalid for a real key in the dev run."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and revoked). The dev get made a key whose check on /v0/models came back invalid; the check now uses /v0/workspaces (personal keys are workspace-wide). Not confirmed with a real key. Revoke is method auto with Muse's verify list."
+  },
+  "docs": ["https://docs.blaxel.ai/auth.md"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create personal API key"],
+        ["text/Create personal API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.blaxel.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click (app.blaxel.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "goto",
+        "path": "/profile/security"
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-text",
+        "text": "No results."
+      }
+    ],
+    "recorded": {
+      "rowButton": "Revoke API key",
+      "confirmButton": "Confirm"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}

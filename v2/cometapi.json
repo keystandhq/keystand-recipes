@@ -1,0 +1,114 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "cometapi",
+  "domains": [
+    "cometapi.com",
+    "api.cometapi.com"
+  ],
+  "envVar": "COMETAPI_KEY",
+  "startUrl": "https://www.cometapi.com/console/token",
+  "keysPage": "https://www.cometapi.com/console/token",
+  "check": {
+    "url": "https://api.cometapi.com/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "CometAPI (OpenAI-compatible): GET /v1/models spends nothing (public docs); a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and deleted). The delete dialog asked 'Verify with Google' and Muse needed several tries, so a Keystand revoke may stop for a person. The dev get found no account (needs-login), so the create steps are unproven. Not proven."
+  },
+  "docs": ["https://apidoc.cometapi.com"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on www.cometapi.com. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (www.cometapi.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#name"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/confirm"],
+          ["text/confirm"]
+        ],
+        "note": "the create click (www.cometapi.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "goto",
+        "path": "/console/token"
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      }
+    ],
+    "recorded": {
+      "rowButton": "Delete",
+      "rowButtonSelector": "td:last-child button:has(svg)",
+      "menuItem": "Delete",
+      "confirmButton": "confirm"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}

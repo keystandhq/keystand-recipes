@@ -1,0 +1,85 @@
+{
+  "site": "chainstack",
+  "domains": [
+    "console.chainstack.com",
+    "chainstack.com",
+    "api.chainstack.com"
+  ],
+  "envVar": "CHAINSTACK_API_KEY",
+  "startUrl": "https://console.chainstack.com/settings/api-keys",
+  "keysPage": "https://console.chainstack.com/settings/api-keys",
+  "check": {
+    "url": "https://api.chainstack.com/v1/organization/",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Chainstack Platform API: GET /v1/organization/ with Authorization: Bearer (public docs); a made-up key answers 401 authentication_failed (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and deleted). The converter marked the last click, Done, as the mint; the key is made by Next (the dialog then shows it), so Next is the mint and Done closes. The delete runs through the row's Edit key button, a dialog Delete and a 'Yes, I'm sure' confirm (rowOpen/after, engine 14). The dev get failed 'error' before the fix. Not replayed after the fix."
+  },
+  "docs": [
+    "https://docs.chainstack.com/reference/platform-api-getting-started"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": []
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Add API key",
+        "note": "opens the create form (console.chainstack.com)"
+      },
+      {
+        "action": "fill",
+        "selector": "[placeholder=\" \"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Next",
+        "note": "the create click: Next makes the key and the dialog then shows it",
+        "mints": true
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "closes the dialog after the key is read"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowOpen": {
+        "selector": "button[aria-label=\"Edit key\"]"
+      },
+      "after": [
+        {
+          "click": "Delete"
+        },
+        {
+          "click": {
+            "textRe": "^Yes, I.m sure"
+          }
+        }
+      ],
+      "note": "from the recording: the row's Edit key button opens a dialog with Delete, then a 'Yes, I'm sure' confirm. Engine 14 (several pages), Playwright only. Muse's verify list (reload, list drawn, our key absent) is not part of this form: the helper proves the delete by the request or a reloaded list."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

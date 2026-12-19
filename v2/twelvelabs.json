@@ -1,0 +1,237 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "twelvelabs",
+  "domains": [
+    "twelvelabs.io",
+    "playground.twelvelabs.io",
+    "api.twelvelabs.io"
+  ],
+  "envVar": "TWELVELABS_API_KEY",
+  "startUrl": "https://playground.twelvelabs.io/dashboard/api-keys",
+  "keysPage": "https://playground.twelvelabs.io/dashboard/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse run that made and deleted a key (Google sign-in). No recording was kept, so the delete is the named form from the draft with no verify list. Not replayed by Keystand."
+  },
+  "check": {
+    "url": "https://api.twelvelabs.io/v1.3/indexes?page_limit=1",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "Twelve Labs API: GET /v1.3/indexes lists indexes and spends nothing (public docs); header x-api-key; a made-up key answers 401 api_key_invalid (curl, 2026-12-19)."
+  },
+  "docs": ["https://docs.twelvelabs.io/api-reference"],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select a role"],
+        ["text/Select a role"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Other"],
+        ["text/Other"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "role question: generic answer Other. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        ["[name=\"other_occupation\"]"]
+      ],
+      "value": "Developer",
+      "keystand": {
+        "optional": true,
+        "note": "role question: generic answer Developer. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select an industry"],
+        ["text/Select an industry"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Other"],
+        ["text/Other"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "role question: generic answer Other. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Next"],
+        ["text/Next"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "after the role question. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Complete"],
+        ["text/Complete"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Next"],
+        ["text/Next"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Next"],
+        ["text/Next"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Next"],
+        ["text/Next"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Got It"],
+        ["text/Got It"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Expand sidebar"],
+        ["text/Expand sidebar"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (playground.twelvelabs.io); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (playground.twelvelabs.io); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (playground.twelvelabs.io)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#name"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click (playground.twelvelabs.io)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "recorded": {
+      "rowButton": "API key actions",
+      "menuItem": "Delete",
+      "confirmButton": "Delete"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}

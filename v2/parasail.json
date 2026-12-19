@@ -1,0 +1,182 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "parasail",
+  "domains": [
+    "platform.parasail.io",
+    "parasail.io",
+    "api.parasail.io"
+  ],
+  "envVar": "PARASAIL_API_KEY",
+  "startUrl": "https://platform.parasail.io/api-keys",
+  "keysPage": "https://platform.parasail.io/api-keys",
+  "check": {
+    "url": "https://api.parasail.io/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Parasail API (OpenAI-compatible): GET /v1/models (public docs); a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, key made and revoked). The sign-up question 'I don't have an invite link' is now clicked by its second sentence, which the lint accepts. Revoke is method auto with Muse's verify list. Not replayed by Keystand."
+  },
+  "docs": ["https://docs.parasail.io"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Dismiss"],
+        ["text/Dismiss"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on platform.parasail.io. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Start a new organization on Parasail"],
+        ["text/Start a new organization on Parasail"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "sign-up question: start a new organization (no invite). First visit only."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Back to sign in"],
+        ["text/Back to sign in"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on platform.parasail.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Decline"],
+        ["text/Decline"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "first option product question question: generic answer Decline. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Start a new organization on Parasail"],
+        ["text/Start a new organization on Parasail"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "sign-up question: start a new organization (no invite). First visit only."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on platform.parasail.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (platform.parasail.io); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create key"],
+        ["text/Create key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (platform.parasail.io)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder=\"e.g. Production Key\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create key"],
+          ["text/Create key"]
+        ],
+        "note": "the create click (platform.parasail.io)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "goto",
+        "path": "/api-keys"
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-text",
+        "text": "No API keys yet."
+      }
+    ],
+    "recorded": {
+      "rowButton": "Revoke key",
+      "confirmButton": "Revoke key"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}

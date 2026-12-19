@@ -1,0 +1,82 @@
+{
+  "site": "anchorbrowser",
+  "domains": [
+    "app.anchorbrowser.io",
+    "anchorbrowser.io",
+    "api.anchorbrowser.io"
+  ],
+  "envVar": "ANCHOR_API_KEY",
+  "startUrl": "https://app.anchorbrowser.io/api-keys",
+  "keysPage": "https://app.anchorbrowser.io/api-keys",
+  "check": {
+    "url": "https://api.anchorbrowser.io/v1/profiles",
+    "header": "anchor-api-key",
+    "value": "{key}",
+    "note": "Anchor Browser API: GET /v1/profiles lists saved profiles and spends nothing (public docs); header anchor-api-key; a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and deleted). The dev get failed 'error' at the create step: two buttons are named 'Create key' (page and dialog) and the name field selector was a guess; the mint click now names the dialog's submit button and the field is the dialog's input. Revoke is method auto with Muse's verify list. Not replayed after the fix."
+  },
+  "docs": [
+    "https://docs.anchorbrowser.io"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create key",
+      "note": "opens the create form (app.anchorbrowser.io)"
+    },
+    {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input",
+      "value": "{label}",
+      "note": "the key name field: the one input in the create dialog (the recording's own id is generated)"
+    },
+    {
+      "action": "click",
+      "selector": "button[type=\"submit\"]",
+      "text": "Create key",
+      "mints": true,
+      "note": "the create click: the dialog's submit button (the page's own button has the same name, 'Create key')"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "goto",
+        "path": "/api-keys"
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-count-drops"
+      }
+    ],
+    "recorded": {
+      "rowButton": "More actions",
+      "menuItem": "Delete",
+      "confirmButton": "Delete key"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}

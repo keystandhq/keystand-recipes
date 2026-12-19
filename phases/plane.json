@@ -1,0 +1,154 @@
+{
+  "site": "plane",
+  "domains": [
+    "app.plane.so",
+    "plane.so",
+    "api.plane.so"
+  ],
+  "envVar": "PLANE_API_KEY",
+  "startUrl": "https://app.plane.so/settings/profile/api-tokens",
+  "keysPage": "https://app.plane.so/settings/profile/api-tokens",
+  "check": {
+    "url": "https://api.plane.so/api/v1/users/me/",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "note": "Plane API: GET /api/v1/users/me/ returns the key's user (public docs); header X-API-Key; a made-up key answers 403 'Given API token is not valid' (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and deleted). Onboarding is cut to the screens that worked (the recording looped on a taken workspace name); the expiry choice 'Never expires' comes before Generate, because the first Generate press needed it. Revoke is method auto with Muse's verify list. Not replayed by Keystand."
+  },
+  "docs": [
+    "https://developers.plane.so/api-reference/introduction"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": [],
+      "terms": {
+        "seen": "2026-12-19",
+        "google": [],
+        "agreements": [
+          {
+            "text": "I agree to Plane marketing communications You may unsubscribe anytime. Read our privacy policy.",
+            "links": [
+              "https://plane.so/legals/privacy-policy"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip",
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip",
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "#name",
+        "value": "{label}",
+        "note": "organization name question: generic answer Independent-c731. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Just myself",
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create workspace",
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Add access token",
+        "note": "opens the create form (app.plane.so)"
+      },
+      {
+        "action": "fill",
+        "selector": "[placeholder=\"Title\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Never expires",
+        "note": "the expiry choice the form wanted before Generate (the first Generate press was refused without it)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Generate token",
+        "mints": true,
+        "note": "the create click (app.plane.so)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "revoke": {
+      "method": "auto",
+      "rowText": "{label}",
+      "verify": [
+        {
+          "action": "goto",
+          "path": "/settings/profile/api-tokens/"
+        },
+        {
+          "action": "reload"
+        },
+        {
+          "action": "wait-list-drawn"
+        },
+        {
+          "action": "expect-absent",
+          "text": "{label}"
+        },
+        {
+          "action": "expect-text",
+          "text": "No Personal token yet"
+        }
+      ],
+      "recorded": {
+        "rowButton": "More actions",
+        "menuItem": "Delete",
+        "confirmButton": "Delete"
+      },
+      "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

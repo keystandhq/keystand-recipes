@@ -1,0 +1,114 @@
+{
+  "site": "nscale",
+  "domains": [
+    "console.nscale.com",
+    "nscale.com",
+    "inference.api.nscale.com"
+  ],
+  "envVar": "NSCALE_API_KEY",
+  "startUrl": "https://console.nscale.com",
+  "keysPage": "https://console.nscale.com",
+  "check": {
+    "url": "https://inference.api.nscale.com/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Nscale inference API (OpenAI-compatible): GET /v1/models lists models and spends nothing (public docs); a made-up service token answers 401 (curl, 2026-12-19). A dev-script get saw this check answer valid for a real token."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, service token made and deleted) and a dev-script get that made a real token (check valid). Revoke is method auto with Muse's verify list (the dev revoke on the named form failed 'no result'); needs engine 15. Not a counted run."
+  },
+  "docs": [
+    "https://docs.nscale.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": []
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": "[data-testid^=\"organization-menu\"]",
+        "text": null,
+        "note": "opens the organization menu (recorded by its test id; the stub clicked the organization's name, which is the account's own)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Settings G S",
+        "note": "navigation as recorded (console.nscale.com); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Service tokens",
+        "note": "navigation as recorded (console.nscale.com); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Add Service Token",
+        "note": "opens the create form (console.nscale.com)"
+      },
+      {
+        "action": "fill",
+        "selector": "#service-token-name",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create Service Token",
+        "mints": true,
+        "note": "the create click (console.nscale.com)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "revoke": {
+      "method": "auto",
+      "rowText": "{label}",
+      "verify": [
+        {
+          "action": "reload"
+        },
+        {
+          "action": "wait-list-drawn"
+        },
+        {
+          "action": "expect-absent",
+          "text": "{label}"
+        },
+        {
+          "action": "expect-text",
+          "text": "No service tokens yet."
+        }
+      ],
+      "recorded": {
+        "rowButton": "Delete",
+        "rowButtonSelector": "[data-testid^=\"resource-actions\"]",
+        "menuItem": "Delete Service Token",
+        "confirmButton": "Delete",
+        "confirmType": "{label}"
+      },
+      "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

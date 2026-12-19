@@ -1,0 +1,114 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "sync",
+  "domains": [
+    "sync.so",
+    "api.sync.so"
+  ],
+  "envVar": "SYNC_API_KEY",
+  "startUrl": "https://sync.so/settings/api-keys",
+  "keysPage": "https://sync.so/settings/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, key made and revoked); check from public docs, a made-up key answers 401 (curl). Revoke is method auto with Muse's verify list; needs engine 15. No Keystand run, not proven."
+  },
+  "check": {
+    "url": "https://api.sync.so/v2/generations?limit=1",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "sync. API: GET /v2/generations lists generations and spends nothing (public docs); header x-api-key; a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "docs": ["https://docs.sync.so/api-reference"],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/create new key"],
+        ["text/create new key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (sync.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[data-testid=\"api-key-name-input\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/create key"],
+          ["text/create key"]
+        ],
+        "note": "the create click (sync.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/close dialog"],
+        ["text/close dialog"]
+      ],
+      "keystand": {
+        "note": "pressed after the key was made, as recorded (sync.so)"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "goto",
+        "path": "/settings/api-keys"
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-text",
+        "text": "there are no api keys"
+      }
+    ],
+    "recorded": {
+      "rowButton": "Revoke key",
+      "confirmButton": "confirm"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}

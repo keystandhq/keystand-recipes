@@ -1,0 +1,115 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "notte",
+  "domains": [
+    "console.notte.cc",
+    "notte.cc",
+    "api.notte.cc"
+  ],
+  "envVar": "NOTTE_API_KEY",
+  "startUrl": "https://console.notte.cc/apikeys",
+  "keysPage": "https://console.notte.cc/apikeys",
+  "check": {
+    "url": "https://api.notte.cc/sessions",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Notte API: GET /sessions lists sessions (public docs); a made-up key answers 401 (curl, 2026-12-19). A dev-script get saw it answer valid for a real key."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "NOT PROVEN: in a dev-script run the console said the key was revoked but the key still worked afterwards (the check kept answering valid). Until that is explained (a cache delay or a delete that does not revoke), a Keystand revoke here would report 'check still 2xx' and keep the stored copy. Revoke is method auto with Muse's verify list."
+  },
+  "docs": ["https://docs.notte.cc"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create new API key"],
+        ["text/Create new API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (console.notte.cc)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#name"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create New Key"],
+          ["text/Create New Key"]
+        ],
+        "note": "the create click (console.notte.cc)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close anyway"],
+        ["text/Close anyway"]
+      ],
+      "keystand": {
+        "note": "pressed after the key was made, as recorded (console.notte.cc)"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "goto",
+        "path": "/apikeys"
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-count-drops"
+      }
+    ],
+    "recorded": {
+      "rowButton": "Revoke API key",
+      "confirmButton": "Revoke key"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}
