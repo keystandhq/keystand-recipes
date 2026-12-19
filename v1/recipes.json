@@ -1,7 +1,7 @@
 {
- "commit": "5fbe4a0b85a51318f0a283cce9b83c610142a6d1",
+ "commit": "cf22bc9ea3295cc3cbfa000fbfbd181a49ebc0c8",
  "format": 1,
- "generatedAt": "2026-12-19T16:16:00Z",
+ "generatedAt": "2026-12-19T16:30:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -6503,13 +6503,14 @@
    "verified": "minted"
   },
   "railway": {
-   "hash": "sha256:5cb5de1355e485ff40ed8a728a728b55d67a4e5cbab6e926ddedf1fbe88f6719",
+   "hash": "sha256:7b75836ed874eeb607a7fabe7ac3d8b2848a2951b5ada729a3f369abdaf7b1fd",
    "minEngine": 4,
    "recipe": {
     "check": {
      "body": "{\"query\":\"query { me { id } }\"}",
      "header": "Authorization",
      "method": "POST",
+     "rejectedIf": "Not Authorized",
      "url": "https://backboard.railway.app/graphql/v2",
      "value": "Bearer {key}"
     },
@@ -11453,5 +11454,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612191616
+ "version": 202612191630
 }
