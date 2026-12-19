@@ -1,7 +1,7 @@
 {
- "commit": "f3ba0b7dcf32d7974735960a78ead7600af8821c",
+ "commit": "dd9f04c637e48c932a702d4b187458650849bbc3",
  "format": 1,
- "generatedAt": "2026-12-19T18:25:00Z",
+ "generatedAt": "2026-12-19T19:41:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5774,7 +5774,7 @@
    "verified": "minted"
   },
   "nylas": {
-   "hash": "sha256:fd08b6d6cf25d5a4c01609101ac4c4e5f928c71bc7d802ab241ed079bb0c4af5",
+   "hash": "sha256:11cfd22339e2ccb65ec3eb0b037382beadf5cba8e0efdc57a701eb5fe7af7c0e",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -5830,7 +5830,7 @@
      {
       "action": "click",
       "optional": true,
-      "selector": "button[data-testid=\"onboarding.skip.button\"]",
+      "selector": "[data-testid^=\"onboarding.skip\"]",
       "text": "Skip"
      },
      {
@@ -11848,5 +11848,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612191825
+ "version": 202612191941
 }
