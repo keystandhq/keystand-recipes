@@ -1,0 +1,138 @@
+{
+  "site": "knock",
+  "domains": [
+    "dashboard.knock.app",
+    "knock.app"
+  ],
+  "envVar": "KNOCK_API_KEY",
+  "startUrl": "https://dashboard.knock.app",
+  "keysPage": "https://dashboard.knock.app",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.knock.app/v1/users?page_size=1",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Knock API: GET /v1/users lists the environment's users and spends nothing (public docs); Bearer secret key; a made-up key answers 401 (curl, 2026-12-20)."
+  },
+  "docs": [
+    "https://docs.knock.app/reference#authentication"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs on 1.0.47 (rehearsal: local copy, non-counting account, Playwright). Run 1 signed up with Google and stopped on /create-account: the account name 'Independent' gives the slug 'independent', already taken. Run 2 (account name = label) made the account and a key, but the account switcher then showed our label and the revoke saw two rows. Run 3 on that account: key made; revoke by method auto matched the row but found no delete control (opener-not-found); with the trash named by selector the revoke deleted both keys (proof: the delete request; matched by name, mask). Check not run: api.knock.app is not a check host in 1.0.47. The onboarding as written now (name Independent, URL slug = label) has not run on a new account yet."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "dashboard.knock.app/login: button \"Sign in with Google\". Sign-up and sign-in are the same button.",
+        "first visit: a survey page (Continue), /create-account (Account name, Create account), /signup/setup/intent (Skip to dashboard)."
+      ],
+      "terms": {
+        "seen": "2026-12-19",
+        "google": [],
+        "agreements": [
+          {
+            "text": "By signing in, you agree to our Terms of Service and Privacy Policy.",
+            "links": [
+              "https://knock.app/legal/terms-of-service",
+              "https://knock.app/legal/privacy-policy"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": "button[type=\"submit\"]",
+        "text": "Continue",
+        "note": "first-visit survey page: Continue with no answer chosen (recorded on dashboard.knock.app). Skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "input[name=\"accountName\"]",
+        "value": "Independent",
+        "note": "/create-account: the account name, a generic answer. It is shown in the account switcher on every page, so it must not be our key label (1.0.47 rehearsal: a label here made the revoke finder see two rows with our name). Skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "input[name=\"slug\"]",
+        "value": "{label}",
+        "note": "/create-account: the Account URL (dashboard.knock.app/<slug>), unique on all of Knock; the name's own slug ('independent') is taken, so the form stays on /create-account (1.0.47 rehearsal). Our unique label goes here: it shows only in URLs, never in a row. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "button[type=\"submit\"]",
+        "text": "Create account",
+        "note": "/create-account submit. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip to dashboard",
+        "note": "/signup/setup/intent. Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API keys",
+        "note": "sidebar link to /<account>/production/api-keys (the account slug comes from the account name)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API key",
+        "note": "opens the create dialog"
+      },
+      {
+        "action": "fill",
+        "selector": "[role=\"dialog\"] input[name=\"name\"]",
+        "value": "{label}",
+        "note": "the key name field in the dialog (placeholder 'e.g., Production Server')"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+        "text": "Create",
+        "mints": true,
+        "note": "the dialog's own submit, not the page's Create API key behind it"
+      },
+      {
+        "action": "readKey",
+        "prefix": "sk_",
+        "selector": null,
+        "note": "the created-key dialog shows the secret key once (sk_...; the list later shows it masked as sk_••••<last 4>)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": null,
+      "rowButtonSelector": "button:has(svg.lucide-trash-2)",
+      "confirmButton": "Revoke key",
+      "note": "The keys list is plain boxes: each row is name, type (Secret/Public), sk_••••<last 4>, date, an unnamed copy button and an unnamed trash button (lucide trash-2 icon); the trash opens a dialog whose 'Revoke key' deletes the key and the row goes (Muse recording 2026-12-19; page read 2026-12-20). method auto on 1.0.47 matched the row (name-whole) but stopped with opener-not-found, so the trash is named here."
+    }
+  }
+}
