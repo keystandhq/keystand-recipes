@@ -19,9 +19,9 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-19T00:00:00Z",
   "verified": {
-    "level": "docs-only",
-    "at": "2026-12-19",
-    "notes": "From a Muse recording (Google sign-in, token made and deleted); compiled offline, starting on the tokens page (the account menu is named with the account email). Not replayed by Keystand."
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real run on 1.0.48 (rehearsal: local copy, non-counting account, Playwright; the account had been signed up by an earlier session, so no sign-up in this run). Key made from the tokens page; revoke pressed the row's action menu, Delete, Delete Token: the result was 'pressed, unverified' (no check host in 1.0.48, and the reloaded token list gave no decisive answer), but the token list read afterwards no longer showed the key. Check not run (app.nocodb.com is not a check host in 1.0.48)."
   },
   "phases": {
     "signUp": {

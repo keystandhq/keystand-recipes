@@ -39,23 +39,47 @@
     },
     {
       "action": "click",
-      "selector": null,
+      "selector": "[role=\"combobox\"]:not(.MuiSelect-multiple):has(> span.notranslate)",
+      "note": "Pinata's 'Define your project' screen (MUI selects, no labels): open the first unanswered single select (role)",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"option\"]",
       "text": "Developer",
-      "note": "role question: generic answer Developer. Optional: a later account may not see this screen.",
+      "note": "role question: generic answer Developer",
       "optional": true
     },
     {
       "action": "click",
-      "selector": null,
-      "text": "Personal",
-      "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there.",
+      "selector": "[role=\"combobox\"]:not(.MuiSelect-multiple):has(> span.notranslate)",
+      "note": "Pinata's 'Define your project' screen (MUI selects, no labels): open the next unanswered single select (how did you discover Pinata)",
       "optional": true
     },
     {
       "action": "click",
-      "selector": null,
+      "selector": "[role=\"option\"]",
       "text": "Other",
-      "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there.",
+      "note": "discovery question: generic answer Other (its 'Specify Other' box can stay empty)",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"combobox\"].MuiSelect-multiple",
+      "note": "Pinata's 'Define your project' screen (MUI selects, no labels): open the project-type multi select",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"option\"]",
+      "text": "Personal",
+      "note": "project type: generic answer Personal",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": ".MuiBackdrop-root",
+      "note": "close the multi select's list (it stays open after a pick) by its backdrop",
       "optional": true
     },
     {
@@ -63,6 +87,13 @@
       "selector": null,
       "text": "Start Building",
       "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Hide and not show again",
+      "note": "the Onboarding Checklist panel that covers the API Keys page on a new account: dismissed",
       "optional": true
     },
     {

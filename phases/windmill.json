@@ -19,9 +19,9 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-19T00:00:00Z",
   "verified": {
-    "level": "docs-only",
-    "at": "2026-12-19",
-    "notes": "From a Muse recording (Google sign-in, workspace created, token made and deleted); compiled offline. The way to Tokens is a goto to the settings drawer's own link (the menu item is named with the account email); revoke is method auto. Not replayed by Keystand."
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real run on 1.0.48 (rehearsal: local copy, non-counting account, Playwright; the account and its workspace had been made by an earlier session, so no sign-up in this run). First run stopped at the Label fill: the field lost its placeholder; with the drawer's only placeholder-less text input named, run 2 on the same account made a key and revoked it (keystand revoke: ok, method auto). Check not run (app.windmill.dev is not a check host in 1.0.48)."
   },
   "phases": {
     "signUp": {
@@ -58,9 +58,9 @@
       },
       {
         "action": "fill",
-        "selector": "[placeholder=\"Label (optional)\"]",
+        "selector": "input[type=\"text\"]:not([placeholder])",
         "value": "{label}",
-        "note": "the key name field. SELECTOR GUESSED from the textbox's name \"Label (optional)\": check it on a replay"
+        "note": "the token's Label field: it has no placeholder or name any more (2026-12-20), and is the drawer's only text input without a placeholder"
       },
       {
         "action": "click",
