@@ -19,21 +19,15 @@
     "at": "2026-12-19",
     "notes": "Real run on keystand 1.0.42 (desiree test profile, local copy): get made a key, revoke deleted it; check answered unknown. Not yet proven from the feed on a profile new to the site."
   },
-  "docs": [
-    "https://developer.crowdin.com/api/v2/"
-  ],
+  "docs": ["https://developer.crowdin.com/api/v2/"],
   "learnedBy": "agent",
   "learnedAt": "2026-12-19T00:00:00.000Z",
   "steps": [
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/API"
-        ],
-        [
-          "text/API"
-        ]
+        ["aria/API"],
+        ["text/API"]
       ],
       "keystand": {
         "optional": true,
@@ -43,12 +37,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/New Token"
-        ],
-        [
-          "text/New Token"
-        ]
+        ["aria/New Token"],
+        ["text/New Token"]
       ],
       "keystand": {
         "note": "opens the create form (crowdin.com)"
@@ -59,9 +49,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          [
-            "[name=\"token_name\"]"
-          ]
+          ["[name=\"token_name\"]"]
         ],
         "value": "{label}",
         "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
@@ -70,12 +58,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Languages"
-        ],
-        [
-          "text/Languages"
-        ]
+        ["aria/Languages"],
+        ["text/Languages"]
       ],
       "keystand": {
         "optional": true,
@@ -85,12 +69,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Read and Write Read only"
-        ],
-        [
-          "text/Read and Write Read only"
-        ]
+        ["aria/Read and Write Read only"],
+        ["text/Read and Write Read only"]
       ],
       "keystand": {
         "optional": true,
@@ -102,12 +82,8 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          [
-            "aria/Create"
-          ],
-          [
-            "text/Create"
-          ]
+          ["aria/Create"],
+          ["text/Create"]
         ],
         "note": "the create click (crowdin.com)"
       }
@@ -122,12 +98,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Close"
-        ],
-        [
-          "text/Close"
-        ]
+        ["aria/Close"],
+        ["text/Close"]
       ],
       "keystand": {
         "note": "closes the created-key dialog after the key is read"

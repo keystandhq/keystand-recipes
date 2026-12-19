@@ -35,9 +35,7 @@
     {
       "type": "change",
       "selectors": [
-        [
-          "input[type=\"text\"]"
-        ]
+        ["input[type=\"text\"]"]
       ],
       "value": "ks-project",
       "keystand": {
@@ -48,12 +46,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Create Project"
-        ],
-        [
-          "text/Create Project"
-        ]
+        ["aria/Create Project"],
+        ["text/Create Project"]
       ],
       "keystand": {
         "optional": true,
@@ -63,12 +57,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Complete Setup"
-        ],
-        [
-          "text/Complete Setup"
-        ]
+        ["aria/Complete Setup"],
+        ["text/Complete Setup"]
       ],
       "keystand": {
         "optional": true,
@@ -78,12 +68,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Settings"
-        ],
-        [
-          "text/Settings"
-        ]
+        ["aria/Settings"],
+        ["text/Settings"]
       ],
       "keystand": {
         "note": "navigation as recorded (console.statsig.com); the start URL may already be the keys page"
@@ -92,12 +78,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Keys & Environments"
-        ],
-        [
-          "text/Keys & Environments"
-        ]
+        ["aria/Keys & Environments"],
+        ["text/Keys & Environments"]
       ],
       "keystand": {
         "note": "navigation as recorded (console.statsig.com); the start URL may already be the keys page"
@@ -106,12 +88,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Generate New Key"
-        ],
-        [
-          "text/Generate New Key"
-        ]
+        ["aria/Generate New Key"],
+        ["text/Generate New Key"]
       ],
       "keystand": {
         "note": "opens the create form (console.statsig.com)"
@@ -122,9 +100,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          [
-            "[placeholder^=\"Add a description\"]"
-          ]
+          ["[placeholder^=\"Add a description\"]"]
         ],
         "value": "{label}",
         "note": "the key name field, from the page's own attributes (textarea) as Playwright pressed it"
@@ -135,12 +111,8 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          [
-            "aria/Create"
-          ],
-          [
-            "text/Create"
-          ]
+          ["aria/Create"],
+          ["text/Create"]
         ],
         "note": "the create click (console.statsig.com)"
       }

@@ -1,9 +1,7 @@
 {
   "format": "keystand.recipe/2",
   "site": "wavespeed",
-  "domains": [
-    "wavespeed.ai"
-  ],
+  "domains": ["wavespeed.ai"],
   "envVar": "WAVESPEED_API_KEY",
   "startUrl": "https://wavespeed.ai/accesskey",
   "keysPage": "https://wavespeed.ai/accesskey",
@@ -33,12 +31,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Create API key"
-        ],
-        [
-          "text/Create API key"
-        ]
+        ["aria/Create API key"],
+        ["text/Create API key"]
       ],
       "keystand": {
         "note": "opens the create form (wavespeed.ai)"
@@ -49,9 +43,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          [
-            "#create-access-key-name"
-          ]
+          ["#create-access-key-name"]
         ],
         "value": "{label}",
         "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
@@ -62,12 +54,8 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          [
-            "aria/Create API key"
-          ],
-          [
-            "text/Create API key"
-          ]
+          ["aria/Create API key"],
+          ["text/Create API key"]
         ],
         "note": "the create click (wavespeed.ai)"
       }
@@ -77,9 +65,7 @@
       "name": "keystand.readKey",
       "parameters": {
         "selectors": [
-          [
-            "[role=dialog] input, [role=dialog] code"
-          ]
+          ["[role=dialog] input, [role=dialog] code"]
         ],
         "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
       }
@@ -87,12 +73,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Confirm"
-        ],
-        [
-          "text/Confirm"
-        ]
+        ["aria/Confirm"],
+        ["text/Confirm"]
       ],
       "keystand": {
         "note": "pressed after the key was made, as recorded (wavespeed.ai)"

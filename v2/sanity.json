@@ -35,12 +35,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Create new"
-        ],
-        [
-          "text/Create new"
-        ]
+        ["aria/Create new"],
+        ["text/Create new"]
       ],
       "keystand": {
         "optional": true,
@@ -50,12 +46,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Project"
-        ],
-        [
-          "text/Project"
-        ]
+        ["aria/Project"],
+        ["text/Project"]
       ],
       "keystand": {
         "optional": true,
@@ -65,9 +57,7 @@
     {
       "type": "change",
       "selectors": [
-        [
-          "[name=\"displayName\"]"
-        ]
+        ["[name=\"displayName\"]"]
       ],
       "value": "ks-project",
       "keystand": {
@@ -78,9 +68,7 @@
     {
       "type": "change",
       "selectors": [
-        [
-          "[name=\"organizationName\"]"
-        ]
+        ["[name=\"organizationName\"]"]
       ],
       "value": "Independent",
       "keystand": {
@@ -91,12 +79,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Create project"
-        ],
-        [
-          "text/Create project"
-        ]
+        ["aria/Create project"],
+        ["text/Create project"]
       ],
       "keystand": {
         "optional": true,
@@ -106,12 +90,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Got it"
-        ],
-        [
-          "text/Got it"
-        ]
+        ["aria/Got it"],
+        ["text/Got it"]
       ],
       "keystand": {
         "optional": true,
@@ -121,12 +101,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/API"
-        ],
-        [
-          "text/API"
-        ]
+        ["aria/API"],
+        ["text/API"]
       ],
       "keystand": {
         "note": "the project page's own tab, as recorded (the new project's page opens after Create project)"
@@ -135,12 +111,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Tokens"
-        ],
-        [
-          "text/Tokens"
-        ]
+        ["aria/Tokens"],
+        ["text/Tokens"]
       ],
       "keystand": {
         "note": "the project page's own tab, as recorded (the new project's page opens after Create project)"
@@ -149,12 +121,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Got it"
-        ],
-        [
-          "text/Got it"
-        ]
+        ["aria/Got it"],
+        ["text/Got it"]
       ],
       "keystand": {
         "optional": true,
@@ -164,12 +132,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Add API token"
-        ],
-        [
-          "text/Add API token"
-        ]
+        ["aria/Add API token"],
+        ["text/Add API token"]
       ],
       "keystand": {
         "note": "opens the create form (www.sanity.io)"
@@ -180,9 +144,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          [
-            "#project-token-name"
-          ]
+          ["#project-token-name"]
         ],
         "value": "{label}",
         "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
@@ -191,12 +153,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/ViewerRead documents in every dataset."
-        ],
-        [
-          "text/ViewerRead documents in every dataset."
-        ]
+        ["aria/ViewerRead documents in every dataset."],
+        ["text/ViewerRead documents in every dataset."]
       ],
       "keystand": {
         "note": "a choice on the create form, as recorded (www.sanity.io)"
@@ -205,12 +163,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Published documents onlyFor production sites and apps."
-        ],
-        [
-          "text/Published documents onlyFor production sites and apps."
-        ]
+        ["aria/Published documents onlyFor production sites and apps."],
+        ["text/Published documents onlyFor production sites and apps."]
       ],
       "keystand": {
         "note": "a choice on the create form, as recorded (www.sanity.io)"
@@ -221,12 +175,8 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          [
-            "aria/Add token"
-          ],
-          [
-            "text/Add token"
-          ]
+          ["aria/Add token"],
+          ["text/Add token"]
         ],
         "note": "the create click (www.sanity.io)"
       }

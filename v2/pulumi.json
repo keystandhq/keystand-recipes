@@ -34,12 +34,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Create token"
-        ],
-        [
-          "text/Create token"
-        ]
+        ["aria/Create token"],
+        ["text/Create token"]
       ],
       "keystand": {
         "note": "the page's opener button; opens the create dialog"
@@ -50,9 +46,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          [
-            "#description"
-          ]
+          ["#description"]
         ],
         "value": "{label}",
         "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
@@ -63,12 +57,8 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          [
-            "aria/Create token"
-          ],
-          [
-            "text/Create token"
-          ]
+          ["aria/Create token"],
+          ["text/Create token"]
         ],
         "pick": "last",
         "note": "the dialog's own submit. The page opener and the dialog's submit are both named 'Create token' and the opener is covered once the dialog is open, so pick the last match (the dialog, drawn after the page)."

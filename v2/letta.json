@@ -34,12 +34,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Next"
-        ],
-        [
-          "text/Next"
-        ]
+        ["aria/Next"],
+        ["text/Next"]
       ],
       "keystand": {
         "optional": true,
@@ -49,12 +45,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Connect a provider Use your own OpenAI, Anthropic, Google, or other provider account."
-        ],
-        [
-          "text/Connect a provider Use your own OpenAI, Anthropic, Google, or other provider account."
-        ]
+        ["aria/Connect a provider Use your own OpenAI, Anthropic, Google, or other provider account."],
+        ["text/Connect a provider Use your own OpenAI, Anthropic, Google, or other provider account."]
       ],
       "keystand": {
         "optional": true,
@@ -64,12 +56,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Close"
-        ],
-        [
-          "text/Close"
-        ]
+        ["aria/Close"],
+        ["text/Close"]
       ],
       "keystand": {
         "optional": true,
@@ -79,12 +67,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Buy Letta credits Use Letta-hosted models without setting up a provider."
-        ],
-        [
-          "text/Buy Letta credits Use Letta-hosted models without setting up a provider."
-        ]
+        ["aria/Buy Letta credits Use Letta-hosted models without setting up a provider."],
+        ["text/Buy Letta credits Use Letta-hosted models without setting up a provider."]
       ],
       "keystand": {
         "optional": true,
@@ -94,12 +78,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Close"
-        ],
-        [
-          "text/Close"
-        ]
+        ["aria/Close"],
+        ["text/Close"]
       ],
       "keystand": {
         "optional": true,
@@ -109,12 +89,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Settings"
-        ],
-        [
-          "text/Settings"
-        ]
+        ["aria/Settings"],
+        ["text/Settings"]
       ],
       "keystand": {
         "note": "navigation as recorded (chat.letta.com); the start URL may already be the keys page"
@@ -123,12 +99,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/API Keys"
-        ],
-        [
-          "text/API Keys"
-        ]
+        ["aria/API Keys"],
+        ["text/API Keys"]
       ],
       "keystand": {
         "note": "navigation as recorded (chat.letta.com); the start URL may already be the keys page"
@@ -137,12 +109,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Create API key"
-        ],
-        [
-          "text/Create API key"
-        ]
+        ["aria/Create API key"],
+        ["text/Create API key"]
       ],
       "keystand": {
         "note": "opens the create form (chat.letta.com)"
@@ -153,9 +121,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          [
-            "[name=\"name\"]"
-          ]
+          ["[name=\"name\"]"]
         ],
         "value": "{label}",
         "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
@@ -166,12 +132,8 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          [
-            "aria/Create API key"
-          ],
-          [
-            "text/Create API key"
-          ]
+          ["aria/Create API key"],
+          ["text/Create API key"]
         ],
         "note": "the create click (chat.letta.com)"
       }
@@ -189,12 +151,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Close"
-        ],
-        [
-          "text/Close"
-        ]
+        ["aria/Close"],
+        ["text/Close"]
       ],
       "keystand": {
         "note": "closes the created-key dialog after the key is read"

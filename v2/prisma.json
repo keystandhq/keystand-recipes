@@ -19,21 +19,15 @@
     "at": "2026-12-19",
     "notes": "Real run on keystand 1.0.42 (desiree test profile, local copy): get made a key, check valid, revoke deleted it. Not yet proven from the feed on a profile new to the site."
   },
-  "docs": [
-    "https://api.prisma.io/v1/workspaces"
-  ],
+  "docs": ["https://api.prisma.io/v1/workspaces"],
   "learnedBy": "agent",
   "learnedAt": "2026-12-19T00:00:00.000Z",
   "steps": [
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Skip to the dashboard"
-        ],
-        [
-          "text/Skip to the dashboard"
-        ]
+        ["aria/Skip to the dashboard"],
+        ["text/Skip to the dashboard"]
       ],
       "keystand": {
         "optional": true,
@@ -43,12 +37,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Settings"
-        ],
-        [
-          "text/Settings"
-        ]
+        ["aria/Settings"],
+        ["text/Settings"]
       ],
       "keystand": {
         "note": "navigation as recorded (console.prisma.io); the start URL may already be the keys page"
@@ -57,12 +47,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Service Tokens"
-        ],
-        [
-          "text/Service Tokens"
-        ]
+        ["aria/Service Tokens"],
+        ["text/Service Tokens"]
       ],
       "keystand": {
         "note": "navigation as recorded (console.prisma.io); the start URL may already be the keys page"
@@ -71,12 +57,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/New Service Token"
-        ],
-        [
-          "text/New Service Token"
-        ]
+        ["aria/New Service Token"],
+        ["text/New Service Token"]
       ],
       "keystand": {
         "note": "opens the create form (console.prisma.io)"
@@ -87,9 +69,7 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          [
-            "[name=\"displayName\"]"
-          ]
+          ["[name=\"displayName\"]"]
         ],
         "value": "{label}",
         "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
@@ -100,12 +80,8 @@
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
-          [
-            "aria/Create Service Token"
-          ],
-          [
-            "text/Create Service Token"
-          ]
+          ["aria/Create Service Token"],
+          ["text/Create Service Token"]
         ],
         "note": "the create click (console.prisma.io)"
       }
@@ -120,12 +96,8 @@
     {
       "type": "click",
       "selectors": [
-        [
-          "aria/Close"
-        ],
-        [
-          "text/Close"
-        ]
+        ["aria/Close"],
+        ["text/Close"]
       ],
       "keystand": {
         "note": "closes the created-key dialog after the key is read"
