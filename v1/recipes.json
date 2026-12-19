@@ -1,7 +1,7 @@
 {
- "commit": "e82150947d3064c1b1f7a14249e44294c87e9df1",
+ "commit": "1e1cd89a84fda256c55918e37c448cc81490cb90",
  "format": 1,
- "generatedAt": "2026-12-18T23:56:00Z",
+ "generatedAt": "2026-12-19T00:10:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5919,6 +5919,145 @@
    },
    "verified": "lifecycle"
   },
+  "prisma": {
+   "hash": "sha256:4f09579b4306f40c8eca30e92a01c38b936fd2f5aeae14a959437c617fc1e5d2",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.prisma.io/v1/workspaces",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "console.prisma.io",
+     "prisma.io"
+    ],
+    "envVar": "PRISMA_SERVICE_TOKEN",
+    "keysPage": "https://console.prisma.io",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Delete Service Token",
+     "confirmType": "{label}",
+     "rowButton": "Delete",
+     "rowText": "{label}"
+    },
+    "site": "prisma",
+    "startUrl": "https://console.prisma.io",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip to the dashboard"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Service Tokens"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "New Service Token"
+     },
+     {
+      "action": "fill",
+      "selector": "[name=\"displayName\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create Service Token"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "pulumi": {
+   "hash": "sha256:d770996cc078020a46c2cb066498eeb6d7ac190affd2027ae3c7cf66d0e2ee34",
+   "minEngine": 4,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.pulumi.com/api/user",
+     "value": "token {key}"
+    },
+    "domains": [
+     "pulumi.com",
+     "app.pulumi.com"
+    ],
+    "envVar": "PULUMI_ACCESS_TOKEN",
+    "keysPage": "https://app.pulumi.com/account/tokens",
+    "learnedAt": "2026-12-18T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "menuItem": "Delete token",
+     "rowButton": "View more",
+     "rowText": "{label}"
+    },
+    "site": "pulumi",
+    "startUrl": "https://app.pulumi.com/account/tokens",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create token"
+     },
+     {
+      "action": "fill",
+      "selector": "#description",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "pick": "last",
+      "selector": null,
+      "text": "Create token"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "qdrant": {
    "hash": "sha256:6b2fbbb7f88cd077b1454474a243056ff46f192beccb550229f74f048fd42cb6",
    "minEngine": 4,
@@ -7026,6 +7165,98 @@
     ],
     "verified": {
      "at": "2026-12-15",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "statsig": {
+   "hash": "sha256:3a04e08bc87dd900cc915fb42e2ed1def55736c534bc6092ae16edce5da98026",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "STATSIG-API-KEY",
+     "url": "https://statsigapi.net/console/v1/gates",
+     "value": "{key}"
+    },
+    "domains": [
+     "statsig.com",
+     "console.statsig.com",
+     "statsigapi.net"
+    ],
+    "envVar": "STATSIG_CONSOLE_API_KEY",
+    "keysPage": "https://console.statsig.com/api_keys",
+    "learnedAt": "2026-12-18T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Confirm",
+     "menuItem": "Delete",
+     "rowButton": "ThreeDot",
+     "rowText": "{label}"
+    },
+    "site": "statsig",
+    "startUrl": "https://console.statsig.com/api_keys",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[type=\"text\"]",
+      "value": "ks-project"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Create Project"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Complete Setup"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Keys & Environments"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Generate New Key"
+     },
+     {
+      "action": "fill",
+      "selector": "[placeholder^=\"Add a description\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
      "level": "minted"
     }
    },
@@ -8549,6 +8780,72 @@
    },
    "verified": "lifecycle"
   },
+  "wavespeed": {
+   "hash": "sha256:11ce27c32eccdddb749e12937d8f00dd05ee1fae068cb6814c8e21ba8686f87e",
+   "minEngine": 4,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.wavespeed.ai/api/v3/balance",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "wavespeed.ai"
+    ],
+    "envVar": "WAVESPEED_API_KEY",
+    "keysPage": "https://wavespeed.ai/accesskey",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "rowButton": "Delete",
+     "rowText": "{label}"
+    },
+    "site": "wavespeed",
+    "startUrl": "https://wavespeed.ai/accesskey",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "fill",
+      "selector": "#create-access-key-name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "readKey",
+      "selector": "[role=dialog] input, [role=dialog] code"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Confirm"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "weatherapi": {
    "hash": "sha256:3a4f1ed51665b116bd87dc34569c8f19621bda7195563025d4a10918e2e314d5",
    "minEngine": 9,
@@ -9981,6 +10278,20 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "wavespeed": {
+   "agreements": [
+    {
+     "links": [
+      "https://wavespeed.ai/static/terms",
+      "https://wavespeed.ai/static/privacy"
+     ],
+     "text": "By signing in, you agree to our Terms of Service and Privacy Policy, and confirm that you are at least 18 years of age."
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-18"
+  },
   "weatherapi": {
    "agreements": [
     {
@@ -10057,5 +10368,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612182356
+ "version": 202612190010
 }
