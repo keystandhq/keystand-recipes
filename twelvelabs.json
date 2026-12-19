@@ -1,0 +1,171 @@
+{
+  "site": "twelvelabs",
+  "domains": [
+    "twelvelabs.io",
+    "playground.twelvelabs.io",
+    "auth.twelvelabs.io"
+  ],
+  "envVar": "TWELVELABS_API_KEY",
+  "startUrl": "https://playground.twelvelabs.io/dashboard/api-keys",
+  "keysPage": "https://playground.twelvelabs.io/dashboard/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com",
+    "auth.twelvelabs.io"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real run on 1.0.48 (rehearsal: local copy, non-counting account, Playwright, Google sign-in; whether that run itself signed the account up is not recorded, so it is not counted as a sign-up). Key made from the API keys page. The first revoke (explicit rowButton 'API key actions') failed: the menu button takes pointer events only while its row is hovered and the press timed out. With revoke.method auto the revoke pressed the row's menu, Delete, and the confirm's Delete: the result was 'pressed, unverified' (the reloaded list gave no decisive answer), but the keys list read afterwards showed 'No API keys yet' and a second revoke found no row (row-not-found). Check not run (1.0.48 has no check host for twelvelabs)."
+  },
+  "check": {
+    "url": "https://api.twelvelabs.io/v1.3/indexes?page_limit=1",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "Twelve Labs API: GET /v1.3/indexes lists indexes and spends nothing (public docs); header x-api-key; a made-up key answers 401 api_key_invalid (curl, 2026-12-19)."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Select a role",
+      "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Other",
+      "note": "role question: generic answer Other. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"other_occupation\"]",
+      "value": "Developer",
+      "note": "role question: generic answer Developer. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Select an industry",
+      "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Other",
+      "note": "role question: generic answer Other. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Next",
+      "note": "after the role question. Optional: a later account may not see this screen.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Complete",
+      "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Next",
+      "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Next",
+      "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Next",
+      "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Got It",
+      "note": "recorded on playground.twelvelabs.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Expand sidebar",
+      "note": "navigation as recorded (playground.twelvelabs.io); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API Keys",
+      "note": "navigation as recorded (playground.twelvelabs.io); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key",
+      "note": "opens the create form (playground.twelvelabs.io)"
+    },
+    {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "the create click (playground.twelvelabs.io)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "playground.twelvelabs.io sends a signed-out visitor to auth.twelvelabs.io (Auth0); Continue with Google signs up and signs in."
+  },
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "recorded": {
+      "rowButton": "API key actions",
+      "menuItem": "Delete",
+      "confirmButton": "Delete"
+    },
+    "note": "The row's 'API key actions' button (a Radix menu) takes pointer events only while the row is hovered; method auto hovers the row right before its one press, the explicit rowButton path moved the pointer away and the press timed out (1.0.48). The menu's Delete opens a confirm whose button is Delete. revoke.method auto needs engine 15 (Playwright). The recorded controls are documentation only."
+  }
+}
