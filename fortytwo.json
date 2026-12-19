@@ -1,0 +1,75 @@
+{
+  "site": "fortytwo",
+  "domains": [
+    "fortytwo.network",
+    "platform.fortytwo.network",
+    "api.fortytwo.network"
+  ],
+  "envVar": "FORTYTWO_API_KEY",
+  "startUrl": "https://platform.fortytwo.network/api-keys",
+  "keysPage": "https://platform.fortytwo.network/api-keys",
+  "check": {
+    "url": "https://api.fortytwo.network/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-19",
+    "notes": "Real run on 1.0.45 (rehearsal, local copy, non-counting profile): signed in, key made, revoked on the site. Check not run (no registry row yet)."
+  },
+  "docs": [
+    "https://api.fortytwo.network/v1/models"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API keys",
+      "note": "navigation as recorded (platform.fortytwo.network); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "note": "opens the create form (platform.fortytwo.network)"
+    },
+    {
+      "action": "fill",
+      "selector": "[placeholder=\"e.g., Agent\u2019s key\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "mints": true,
+      "note": "the create click (platform.fortytwo.network)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "reveal": {
+        "text": "Show API key"
+      },
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "I have saved this key",
+      "note": "pressed after the key was made, as recorded (platform.fortytwo.network)"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Key actions",
+    "confirmButton": "Revoke key",
+    "menuItem": "Revoke",
+    "note": "from the recording: button \"Key actions\", then button \"Revoke key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

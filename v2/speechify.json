@@ -1,0 +1,84 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "speechify",
+  "domains": [
+    "platform.speechify.ai",
+    "speechify.ai",
+    "api.speechify.ai"
+  ],
+  "envVar": "SPEECHIFY_API_KEY",
+  "startUrl": "https://platform.speechify.ai/api-keys",
+  "keysPage": "https://platform.speechify.ai/api-keys",
+  "check": {
+    "url": "https://api.speechify.ai/v1/voices",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-19",
+    "notes": "Real run on 1.0.45 (rehearsal, local copy, non-counting profile): signed in, key made, revoked on the site. Check not run (no registry row yet)."
+  },
+  "docs": ["https://api.speechify.ai/v1/voices"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/New API key"],
+        ["text/New API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (platform.speechify.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder=\"API key name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create Key"],
+          ["text/Create Key"]
+        ],
+        "note": "the create click (platform.speechify.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/I've saved it, close"],
+        ["text/I've saved it, close"]
+      ],
+      "keystand": {
+        "note": "pressed after the key was made, as recorded (platform.speechify.ai)"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete key",
+    "confirmButton": "Delete",
+    "confirmType": "{label}",
+    "note": "from the recording: button \"Delete key\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}
