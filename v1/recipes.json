@@ -1,7 +1,7 @@
 {
- "commit": "e6bd7273634b3db925f79cbb9e40534c47e0a39a",
+ "commit": "aa596467552c48572295c653f3e24fd8fa07069d",
  "format": 1,
- "generatedAt": "2026-12-19T10:14:00Z",
+ "generatedAt": "2026-12-19T11:22:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3313,6 +3313,74 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "fortytwo": {
+   "hash": "sha256:44e51da6a234d6000f77aeed8230f3105a422e32f7c2f0847915b34afdaf9c6e",
+   "minEngine": 9,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.fortytwo.network/v1/models",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "fortytwo.network",
+     "platform.fortytwo.network",
+     "api.fortytwo.network"
+    ],
+    "envVar": "FORTYTWO_API_KEY",
+    "keysPage": "https://platform.fortytwo.network/api-keys",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Revoke key",
+     "menuItem": "Revoke",
+     "rowButton": "Key actions",
+     "rowText": "{label}"
+    },
+    "site": "fortytwo",
+    "startUrl": "https://platform.fortytwo.network/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "fill",
+      "selector": "[placeholder=\"e.g., Agent’s key\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "readKey",
+      "reveal": {
+       "text": "Show API key"
+      },
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "I have saved this key"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "friendli": {
    "hash": "sha256:c66442423b797bddaf37a615bcceaa572c72659771d6921bfc44d16e3e7c24cc",
@@ -7526,6 +7594,66 @@
    },
    "verified": "lifecycle"
   },
+  "speechify": {
+   "hash": "sha256:1550d94b71f8c18c26691e9e9204ba3bb403e54994aa767767b329bd9b8caa59",
+   "minEngine": 7,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.speechify.ai/v1/voices",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "platform.speechify.ai",
+     "speechify.ai",
+     "api.speechify.ai"
+    ],
+    "envVar": "SPEECHIFY_API_KEY",
+    "keysPage": "https://platform.speechify.ai/api-keys",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Delete",
+     "confirmType": "{label}",
+     "rowButton": "Delete key",
+     "rowText": "{label}"
+    },
+    "site": "speechify",
+    "startUrl": "https://platform.speechify.ai/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "New API key"
+     },
+     {
+      "action": "fill",
+      "selector": "[placeholder=\"API key name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create Key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "I've saved it, close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "speechmatics": {
    "hash": "sha256:2c19c4f7832c612f004ba3ddfbdc576f23a4fa0bcc9983fb72ae707ac98b96ac",
    "minEngine": 4,
@@ -11321,5 +11449,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612191014
+ "version": 202612191122
 }
