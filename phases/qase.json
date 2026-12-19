@@ -28,15 +28,18 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-20T00:00:00Z",
   "verified": {
-    "level": "minted",
+    "level": "key",
     "at": "2026-12-20",
-    "notes": "Real run on 1.0.49 (rehearsal: local copy, non-counting account, Playwright), from a new account: Google SSO signed up; the onboarding screens (goal, job title, company, team, invite Later, welcome Skip) were cleared; the key was made and read; revoke by method auto deleted it (proof: the reloaded list). Check not run: api.qase.io is not a check host in 1.0.49."
+    "notes": "Real runs on 1.0.49, Playwright, Google SSO. Rehearsal (local copy, non-counting account, new): sign-up, onboarding (goal, job title, company, team, invite Later, welcome Skip), key made and read, revoked by method auto (proof: the reloaded list). Counting attempt on a second new account from the feed (2026-12-20) stopped at onboarding: its Google profile had no surname, the required Last name stayed empty and Continue stayed disabled; then a required first-project screen (/onboarding/setup, 'Demo' is a reserved code) and an import guide (Skip the setup). Fixed with generic answers; on that same account (sign-up already done, so not a counting pass) a local copy of this recipe cleared the rest of onboarding, made the key and revoked it (proof: the reloaded list). Check not run: api.qase.io is not a check host in 1.0.49."
   },
   "phases": {
     "signUp": {
       "screens": [
         "app.qase.io/login: a cookie dialog (Deny) and 'Continue with Google'. Sign-up and sign-in are the same link.",
-        "first visit: /onboarding asks what you want to do (a choice), a job title, a company name and a team-size select, then offers to invite people (Later); /user/api/token then shows a welcome dialog (Skip)."
+        "/onboarding step 1: what you want to do (a choice), first and last name (prefilled from Google; no surname leaves Last name empty and Continue disabled), a job title.",
+        "/onboarding step 2: a company name and a team-size select; step 3 offers to invite people (Later).",
+        "/onboarding/setup on some accounts: a required first project (title; the code fills itself; 'Demo' is reserved), then an import guide (Skip the setup).",
+        "/user/api/token then shows a welcome dialog (Skip)."
       ]
     },
     "onboarding": [
@@ -45,6 +48,18 @@
         "selector": null,
         "text": "Sync CI/CD results via API",
         "note": "/onboarding: what you want to do, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "input[name=\"firstName\"]:placeholder-shown",
+        "value": "Test",
+        "note": "/onboarding: first name, only when the Google account gave none (an empty box); names come from the email, a generic one when it has none. Skipped when the box is filled or the screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "input[name=\"lastName\"]:placeholder-shown",
+        "value": "Test",
+        "note": "/onboarding: last name is required and a Google account with no surname leaves it empty, which keeps Continue disabled; a generic surname. Skipped when the box is filled or the screen is not there."
       },
       {
         "action": "fill",
@@ -95,13 +110,37 @@
         "note": "/onboarding: invite people later; lands on /user/api/token. Skipped when this screen is not there."
       },
       {
+        "action": "fill",
+        "selector": "form:has(textarea) input[type=\"text\"][required]:not([aria-describedby])",
+        "value": "Sandbox",
+        "note": "/onboarding/setup: a first project is required before the workspace opens ('Create your project first'); a generic title (the project code fills itself from it; Demo is reserved by the site). Skipped when this screen is not there."
+      },
+      {
         "action": "click",
-        "selector": "[role=\"dialog\"] button",
-        "text": "Skip",
-        "note": "a welcome dialog over the keys page. Skipped when it is not there."
+        "selector": "form:has(textarea) button[type=\"submit\"]",
+        "text": "Create project",
+        "note": "/onboarding/setup: creates that first project (not a key). Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip the setup",
+        "note": "/onboarding/setup after the first project: an 'import your suite' guide; skipping it costs nothing. Skipped when this screen is not there."
       }
     ],
     "create": [
+      {
+        "action": "goto",
+        "url": "https://app.qase.io/user/api/token",
+        "note": "back to the keys page: after the first project is created the site opens that project, not the keys page; harmless when already there."
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button",
+        "text": "Skip",
+        "note": "a welcome dialog over the keys page. Skipped when it is not there.",
+        "optional": true
+      },
       {
         "action": "click",
         "selector": null,
