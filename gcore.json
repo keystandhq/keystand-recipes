@@ -1,0 +1,104 @@
+{
+  "site": "gcore",
+  "domains": [
+    "gcore.com",
+    "portal.gcore.com",
+    "api.gcore.com"
+  ],
+  "envVar": "GCORE_API_KEY",
+  "startUrl": "https://portal.gcore.com/accounts/profile/api-tokens",
+  "keysPage": "https://portal.gcore.com/accounts/profile/api-tokens",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com",
+    "github.com/login"
+  ],
+  "check": {
+    "url": "https://api.gcore.com/iam/clients/me",
+    "header": "Authorization",
+    "value": "APIKey {key}",
+    "note": "Gcore IAM: GET /iam/clients/me returns the token's own client, no product call (public docs, api.gcore.com/docs/iam). A made-up key answers 401 'Token is invalid or expired' (curl, 2026-12-19)."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "Written from public docs (docs.gcore.com: Profile, API tokens, Create token; row menu Delete API token) and the maintainer's fact that Gcore emails a delete-confirmation LINK from gcore.com. Muse's earlier run (key made, row menu not pressable) left no recording files here. Not a counted run. Needs engine 15 (revoke.method auto and emailConfirm). The host of the emailed link is not known: the registry lists portal.gcore.com and gcore.com, and a link elsewhere is refused."
+  },
+  "docs": [
+    "https://docs.gcore.com/account-settings/create-use-or-delete-a-permanent-api-token",
+    "https://api.gcore.com/docs/iam"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Profile",
+      "note": "navigation as documented; optional because the start URL is the API tokens page",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API tokens",
+      "note": "navigation as documented; optional because the start URL is the API tokens page",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create token",
+      "note": "opens the create form"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=\"name\"]",
+      "value": "{label}",
+      "note": "the token name field (selector guessed from the docs; confirm on a first run)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "the create click; expiration and per-product roles are left at the form's defaults (the human sets narrower ones if wanted)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the token is shown once after the create click"
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "emailConfirm": {
+      "from": "gcore.com",
+      "kind": "link",
+      "since": "press",
+      "note": "Gcore emails a delete confirmation from its notifications sender with one link to click (maintainer, 2026-12-19)."
+    },
+    "verify": [
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      }
+    ],
+    "recorded": {
+      "menuItem": "Delete API token"
+    },
+    "note": "Needs engine 15. The row's three-dot menu is unnamed, so the method is auto: the menu is opened in our row, then 'Delete API token' is pressed once. The site then mails a link (revoke.emailConfirm); until it is followed the delete is pending."
+  }
+}
