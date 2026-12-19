@@ -1,0 +1,273 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "loops",
+  "domains": [
+    "loops.so",
+    "app.loops.so"
+  ],
+  "envVar": "LOOPS_API_KEY",
+  "startUrl": "https://app.loops.so/settings?page=api",
+  "keysPage": "https://app.loops.so/settings?page=api",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, onboarding, key made and removed); compiled offline. Not replayed by Keystand."
+  },
+  "check": {
+    "url": "https://app.loops.so/api/v1/api-key",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Loops API docs: 'Test your API key' (GET /api/v1/api-key); unproven"
+  },
+  "steps": [
+    {
+      "type": "change",
+      "selectors": [
+        ["#company"]
+      ],
+      "value": "Independent",
+      "keystand": {
+        "optional": true,
+        "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Get set up"],
+        ["text/Get set up"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#domain"]
+        ],
+        "value": "{label}",
+        "optional": true,
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        ["#address"]
+      ],
+      "value": "Independent",
+      "keystand": {
+        "optional": true,
+        "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "after the organization name question. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#domain"]
+        ],
+        "value": "{label}",
+        "optional": true,
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Set up later"],
+        ["text/Set up later"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip and do this later"],
+        ["text/Skip and do this later"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [],
+      "keystand": {
+        "textRe": "^Skip and send\\b",
+        "optional": true,
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there. Matched by its first words (the rest names the invite screen it skips, which the v2 lint refuses)."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Let's go!"],
+        ["text/Let's go!"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/I Independent"],
+        ["text/I Independent"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.loops.so); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Settings"],
+        ["text/Settings"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.loops.so); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API"],
+        ["text/API"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.loops.so); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Generate key"],
+        ["text/Generate key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.loops.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#new-api-key-name"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Choose an expiration"],
+        ["text/Choose an expiration"]
+      ],
+      "keystand": {
+        "note": "a choice on the create form, as recorded (app.loops.so)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/30 days"],
+        ["text/30 days"]
+      ],
+      "keystand": {
+        "note": "the expiry chosen on the create form, as recorded (app.loops.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create key"],
+          ["text/Create key"]
+        ],
+        "note": "the create click (app.loops.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "API key options for",
+    "menuItem": "Remove",
+    "confirmButton": "Yes",
+    "note": "from the recording: the row's 'API key options for {label}' button, its Remove item, then Yes. Found by the key's name alone; check it on a replay."
+  }
+}

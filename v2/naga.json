@@ -1,0 +1,105 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "naga",
+  "domains": [
+    "naga.ac",
+    "api.naga.ac"
+  ],
+  "envVar": "NAGA_API_KEY",
+  "startUrl": "https://naga.ac/dashboard/api-keys",
+  "keysPage": "https://naga.ac/dashboard/api-keys",
+  "check": {
+    "url": "https://api.naga.ac/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "starter stub, not proven"
+  },
+  "docs": ["https://api.naga.ac/v1/models"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["text/Create API key"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on naga.ac. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on naga.ac. Skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["text/Create API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (naga.ac)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#keyName"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click (naga.ac)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Actions for",
+    "confirmButton": "Delete",
+    "menuItem": "Delete",
+    "note": "from the recording: button \"Actions for {label}\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

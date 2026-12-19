@@ -74,6 +74,6 @@
     "rowButton": "Actions for",
     "confirmButton": "Delete",
     "menuItem": "Delete",
-    "note": "from the recording: button \"Actions for ks-muse-7053\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    "note": "from the recording: button \"Actions for {label}\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
   }
 }

@@ -1,0 +1,103 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "nocodb",
+  "domains": [
+    "nocodb.com",
+    "app.nocodb.com"
+  ],
+  "envVar": "NOCODB_API_TOKEN",
+  "startUrl": "https://app.nocodb.com/#/account/tokens",
+  "keysPage": "https://app.nocodb.com/#/account/tokens",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, token made and deleted); compiled offline, starting on the tokens page (the account menu is named with the account email). Not replayed by Keystand."
+  },
+  "check": {
+    "url": "https://app.nocodb.com/api/v2/meta/bases",
+    "header": "xc-token",
+    "value": "{key}",
+    "note": "NocoDB API: GET /api/v2/meta/bases lists the bases the token can see; token in the xc-token header (public docs, nocodb.com/docs/apis/authentication); a made-up token answers 401 (curl, 2026-12-19)."
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.nocodb.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Tokens"],
+        ["text/API Tokens"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "the account menu's API Tokens item; the start URL is already the tokens page, so skipped when not there (the menu is opened by a control named with the account email, which no recipe names)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create New API Token"],
+        ["text/Create New API Token"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.nocodb.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[data-testid=\"nc-token-name-input\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create token"],
+          ["text/Create token"]
+        ],
+        "note": "the create click (app.nocodb.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "[data-testid^=\"nc-token-row-action\"]",
+    "menuItem": "Delete",
+    "confirmButton": "Delete Token",
+    "note": "from the recording: button \"\", then button \"Delete Token\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "site": "jupiter",
+  "domains": [
+    "jup.ag",
+    "developers.jup.ag"
+  ],
+  "envVar": "JUPITER_API_KEY",
+  "startUrl": "https://developers.jup.ag/portal",
+  "keysPage": "https://developers.jup.ag/portal",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, organization and team created, key made and deleted); compiled offline, its look around (Members, Settings, Toggle) cut and the first-time screens put back in recorded order. Not replayed by Keystand."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [],
+      "terms": {
+        "seen": "2026-12-19",
+        "google": [],
+        "agreements": [
+          {
+            "text": "JUPITER Developer Portal Sign in to Jupiter Continue with Google, GitHub, or your email and password. Continue with Google Continue with GitHub or Email Password Forgot password? Sign in New to Jupiter? Create an account By continuing, you agree to our Terms of Service and Privacy Policy.",
+            "links": [
+              "https://developers.jup.ag/forgot-password",
+              "https://developers.jup.ag/sign-up"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create organization",
+        "note": "recorded on developers.jup.ag. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "#org-name",
+        "value": "Independent",
+        "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "note": "recorded on developers.jup.ag. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "View all",
+        "note": "opens the API keys area from the organization portal (recorded on developers.jup.ag). Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API Keys",
+        "note": "the sidebar link to the team API keys page (recorded on developers.jup.ag). Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create team",
+        "note": "recorded on developers.jup.ag. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "#team-name",
+        "value": "Independent",
+        "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create team",
+        "note": "submits the new team dialog (a first API key needs a team). Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "a[href$=\"/api-keys\"]:not(:has(~ a[href$=\"/api-keys\"])):not(a[href$=\"/api-keys\"] ~ a)",
+        "note": "opens the account's only project (developers.jup.ag): its card is named after the account, so it is found by where it leads, and only when no sibling leads there too. Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key",
+        "note": "opens the create form (developers.jup.ag)"
+      },
+      {
+        "action": "fill",
+        "selector": "#name",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Publishable key",
+        "note": "the key kind, as recorded: Publishable (keyless rate limits, attribution only)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "the create click (developers.jup.ag)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButtonSelector": "td:last-child button:has(svg)",
+      "menuItem": "Delete",
+      "confirmButton": "Delete",
+      "note": "from the recording: button \"\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    }
+  }
+}

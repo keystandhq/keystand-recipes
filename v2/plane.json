@@ -1,0 +1,184 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "plane",
+  "domains": [
+    "app.plane.so",
+    "plane.so",
+    "api.plane.so"
+  ],
+  "envVar": "PLANE_API_KEY",
+  "startUrl": "https://app.plane.so/settings/profile/api-tokens",
+  "keysPage": "https://app.plane.so/settings/profile/api-tokens",
+  "check": {
+    "url": "https://api.plane.so/api/v1/users/me/",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "note": "Plane API: GET /api/v1/users/me/ returns the key's user (public docs); header X-API-Key; a made-up key answers 403 'Given API token is not valid' (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and deleted). Onboarding is cut to the screens that worked (the recording looped on a taken workspace name); the expiry choice 'Never expires' comes before Generate, because the first Generate press needed it. Revoke is method auto with Muse's verify list. Not replayed by Keystand."
+  },
+  "docs": ["https://developers.plane.so/api-reference/introduction"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#name"]
+        ],
+        "value": "{label}",
+        "optional": true,
+        "note": "organization name question: generic answer Independent-c731. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Just myself"],
+        ["text/Just myself"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create workspace"],
+        ["text/Create workspace"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.plane.so. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Add access token"],
+        ["text/Add access token"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.plane.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder=\"Title\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Never expires"],
+        ["text/Never expires"]
+      ],
+      "keystand": {
+        "note": "the expiry choice the form wanted before Generate (the first Generate press was refused without it)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Generate token"],
+          ["text/Generate token"]
+        ],
+        "note": "the create click (app.plane.so)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "goto",
+        "path": "/settings/profile/api-tokens/"
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-text",
+        "text": "No Personal token yet"
+      }
+    ],
+    "recorded": {
+      "rowButton": "More actions",
+      "menuItem": "Delete",
+      "confirmButton": "Delete"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "goldrush",
+  "domains": [
+    "goldrush.dev",
+    "covalenthq.com"
+  ],
+  "envVar": "GOLDRUSH_API_KEY",
+  "startUrl": "https://goldrush.dev/platform/apikey/",
+  "keysPage": "https://goldrush.dev/platform/apikey/",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording; Muse said done but its key was never seen listed, so this needs a first replay before anything else. Not replayed by Keystand."
+  },
+  "check": {
+    "url": "https://api.covalenthq.com/v1/chains/",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GoldRush API: GET /v1/chains/ lists supported chains and needs only a key (public docs); Authorization: Bearer; a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create a new API key"],
+        ["text/Create a new API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (goldrush.dev)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder=\"Enter key name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click (goldrush.dev)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete key",
+    "confirmButton": "Confirm",
+    "note": "from the recording: button \"Delete key\", then button \"Confirm\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

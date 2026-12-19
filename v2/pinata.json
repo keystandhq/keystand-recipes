@@ -1,0 +1,166 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "pinata",
+  "domains": [
+    "pinata.cloud",
+    "app.pinata.cloud"
+  ],
+  "envVar": "PINATA_API_TOKEN",
+  "startUrl": "https://app.pinata.cloud/developers/api-keys",
+  "keysPage": "https://app.pinata.cloud/developers/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, onboarding, key made and revoked); compiled offline. The key is read as the JWT (eyJ...), envVar PINATA_API_TOKEN because the lint takes only *_KEY/_TOKEN/_SECRET. Not replayed by Keystand."
+  },
+  "check": {
+    "url": "https://api.pinata.cloud/data/testAuthentication",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Pinata's documented auth test endpoint; unproven"
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Start building for free"],
+        ["text/Start building for free"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Developer"],
+        ["text/Developer"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "role question: generic answer Developer. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Personal"],
+        ["text/Personal"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Other"],
+        ["text/Other"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Start Building"],
+        ["text/Start Building"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.pinata.cloud); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/New Key"],
+        ["text/New Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.pinata.cloud)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#key-name"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Read"],
+        ["text/Read"]
+      ],
+      "keystand": {
+        "note": "a choice on the create form, as recorded (app.pinata.cloud)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the create click (app.pinata.cloud)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "eyJ",
+        "note": "the dialog shows the API key, the secret and the JWT: the JWT (eyJ...) is the one read; check it on a replay"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:has(svg)",
+    "confirmButton": "Revoke Key",
+    "note": "from the recording: button \"\", then button \"Revoke Key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

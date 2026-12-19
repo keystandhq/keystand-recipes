@@ -1,0 +1,125 @@
+{
+  "site": "pinata",
+  "domains": [
+    "pinata.cloud",
+    "app.pinata.cloud"
+  ],
+  "envVar": "PINATA_API_TOKEN",
+  "startUrl": "https://app.pinata.cloud/developers/api-keys",
+  "keysPage": "https://app.pinata.cloud/developers/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, onboarding, key made and revoked); compiled offline. The key is read as the JWT (eyJ...), envVar PINATA_API_TOKEN because the lint takes only *_KEY/_TOKEN/_SECRET. Not replayed by Keystand."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.pinata.cloud: button \"Google\". Sign-up and sign-in are the same button when it leads to Google."
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Start building for free",
+        "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Developer",
+        "note": "role question: generic answer Developer. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Personal",
+        "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Other",
+        "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Start Building",
+        "note": "recorded on app.pinata.cloud. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API Keys",
+        "note": "navigation as recorded (app.pinata.cloud); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "New Key",
+        "note": "opens the create form (app.pinata.cloud)"
+      },
+      {
+        "action": "fill",
+        "selector": "#key-name",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Read",
+        "note": "a choice on the create form, as recorded (app.pinata.cloud)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "the create click (app.pinata.cloud)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the dialog shows the API key, the secret and the JWT: the JWT (eyJ...) is the one read; check it on a replay",
+        "prefix": "eyJ"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButtonSelector": "td:last-child button:has(svg)",
+      "confirmButton": "Revoke Key",
+      "note": "from the recording: button \"\", then button \"Revoke Key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    }
+  },
+  "check": {
+    "url": "https://api.pinata.cloud/data/testAuthentication",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Pinata's documented auth test endpoint; unproven"
+  }
+}

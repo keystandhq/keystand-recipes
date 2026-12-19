@@ -1,0 +1,160 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "edgee",
+  "domains": [
+    "edgee.ai",
+    "edgee.io"
+  ],
+  "envVar": "EDGEE_API_KEY",
+  "startUrl": "https://edgee.ai",
+  "keysPage": "https://edgee.ai",
+  "check": {
+    "url": "https://edgee.io/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "starter stub, not proven"
+  },
+  "docs": ["https://edgee.io/v1/models"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create organization"],
+        ["text/Create organization"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on www.edgee.ai. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        ["[name=\"name\"]"]
+      ],
+      "value": "Independent",
+      "keystand": {
+        "optional": true,
+        "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "after the organization name question. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create organization"],
+        ["text/Create organization"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on www.edgee.ai. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "optional": true,
+        "note": "organization name question: generic answer Independent-8bf4. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "after the organization name question. Optional: a later account may not see this screen."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (www.edgee.ai); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["text/Create API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (www.edgee.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create key"],
+          ["text/Create key"]
+        ],
+        "note": "the create click (www.edgee.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Actions for",
+    "confirmButton": "Delete key",
+    "menuItem": "Delete",
+    "note": "from the recording: button \"Actions for {label}\", then button \"Delete key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

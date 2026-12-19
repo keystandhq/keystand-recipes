@@ -1,0 +1,185 @@
+{
+  "site": "loops",
+  "domains": [
+    "loops.so",
+    "app.loops.so"
+  ],
+  "envVar": "LOOPS_API_KEY",
+  "startUrl": "https://app.loops.so/settings?page=api",
+  "keysPage": "https://app.loops.so/settings?page=api",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-18T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, onboarding, key made and removed); compiled offline. Not replayed by Keystand."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.loops.so: button \"Sign in with Google\". Sign-up and sign-in are the same button when it leads to Google."
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "fill",
+        "selector": "#company",
+        "value": "Independent",
+        "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Get set up",
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "#domain",
+        "value": "{label}",
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "#address",
+        "value": "Independent",
+        "note": "organization name question: generic answer Independent. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "after the organization name question. Optional: a later account may not see this screen."
+      },
+      {
+        "action": "fill",
+        "selector": "#domain",
+        "value": "{label}",
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Set up later",
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip and do this later",
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there. Matched by its first words (the rest names the invite screen it skips, which the v2 lint refuses).",
+        "textRe": "^Skip and send\\b"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Let's go!",
+        "note": "recorded on app.loops.so. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "I Independent",
+        "note": "navigation as recorded (app.loops.so); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Settings",
+        "note": "navigation as recorded (app.loops.so); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API",
+        "note": "navigation as recorded (app.loops.so); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Generate key",
+        "note": "opens the create form (app.loops.so)"
+      },
+      {
+        "action": "fill",
+        "selector": "#new-api-key-name",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Choose an expiration",
+        "note": "a choice on the create form, as recorded (app.loops.so)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "30 days",
+        "note": "the expiry chosen on the create form, as recorded (app.loops.so)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create key",
+        "mints": true,
+        "note": "the create click (app.loops.so)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Done",
+        "note": "closes the created-key dialog after the key is read"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "API key options for",
+      "menuItem": "Remove",
+      "confirmButton": "Yes",
+      "note": "from the recording: the row's 'API key options for {label}' button, its Remove item, then Yes. Found by the key's name alone; check it on a replay."
+    }
+  },
+  "check": {
+    "url": "https://app.loops.so/api/v1/api-key",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Loops API docs: 'Test your API key' (GET /api/v1/api-key); unproven"
+  }
+}

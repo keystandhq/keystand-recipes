@@ -1,0 +1,97 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "fortytwo",
+  "domains": [
+    "fortytwo.network",
+    "platform.fortytwo.network",
+    "api.fortytwo.network"
+  ],
+  "envVar": "FORTYTWO_API_KEY",
+  "startUrl": "https://platform.fortytwo.network/api-keys",
+  "keysPage": "https://platform.fortytwo.network/api-keys",
+  "check": {
+    "url": "https://api.fortytwo.network/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "starter stub, not proven"
+  },
+  "docs": ["https://api.fortytwo.network/v1/models"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API keys"],
+        ["text/API keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (platform.fortytwo.network); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["text/Create API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (platform.fortytwo.network)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[placeholder=\"e.g., Agent’s key\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create API key"],
+          ["text/Create API key"]
+        ],
+        "note": "the create click (platform.fortytwo.network)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "reveal": {
+          "text": "Show API key"
+        },
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/I have saved this key"],
+        ["text/I have saved this key"]
+      ],
+      "keystand": {
+        "note": "pressed after the key was made, as recorded (platform.fortytwo.network)"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Key actions",
+    "confirmButton": "Revoke key",
+    "menuItem": "Revoke",
+    "note": "from the recording: button \"Key actions\", then button \"Revoke key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

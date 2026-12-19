@@ -1,0 +1,128 @@
+{
+  "site": "instatus",
+  "domains": [
+    "instatus.com",
+    "dashboard.instatus.com"
+  ],
+  "envVar": "INSTATUS_API_KEY",
+  "startUrl": "https://dashboard.instatus.com/developer",
+  "keysPage": "https://dashboard.instatus.com/developer",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (Google sign-in, onboarding, key made and revoked); compiled offline. The delete opens the key's details and confirms by a second press, written by hand as rowOpen + after. Not replayed by Keystand."
+  },
+  "check": {
+    "url": "https://api.instatus.com/v2/pages",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Instatus API docs (list status pages); unproven"
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Uptime monitoring",
+      "note": "recorded on dashboard.instatus.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Get started",
+      "note": "recorded on dashboard.instatus.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Skip this step",
+      "note": "recorded on dashboard.instatus.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Skip this step",
+      "note": "recorded on dashboard.instatus.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Let’s go",
+      "note": "recorded on dashboard.instatus.com. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Account",
+      "note": "navigation as recorded (account menu, Developer); the start URL is already the keys page, so skipped when not there",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Developer",
+      "note": "navigation as recorded (account menu, Developer); the start URL is already the keys page, so skipped when not there",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create key",
+      "note": "opens the create form (dashboard.instatus.com); recorded name \"Create key\" plus the form's hidden Close"
+    },
+    {
+      "action": "fill",
+      "selector": "[placeholder^=\"GitHub Actions\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create key",
+      "mints": true,
+      "note": "the create click (dashboard.instatus.com)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowOpen": {
+      "selector": "button[aria-label^=\"Details for\"]"
+    },
+    "after": [
+      {
+        "click": "Revoke"
+      },
+      {
+        "click": "Click again to revoke"
+      }
+    ],
+    "note": "from the recording: the row's 'Details for {label}' button opens the key's details; Revoke there turns into 'Click again to revoke' (a second press confirms). Written by hand as rowOpen + after; check it on a replay."
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "theirstack",
+  "domains": [
+    "app.theirstack.com",
+    "theirstack.com",
+    "api.theirstack.com"
+  ],
+  "envVar": "THEIRSTACK_API_KEY",
+  "startUrl": "https://app.theirstack.com/settings/api-key",
+  "keysPage": "https://app.theirstack.com/settings/api-key",
+  "check": {
+    "url": "https://api.theirstack.com/v0/billing/credit-balance",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "starter stub, not proven"
+  },
+  "docs": ["https://api.theirstack.com/v0/billing/credit-balance"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Find or enrich companies to sell to Build a list of new prospects, or add signals to the c"],
+        ["text/Find or enrich companies to sell to Build a list of new prospects, or add signals to the c"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Find new companies to sell to Build a prospect list from the signals that show a company n"],
+        ["text/Find new companies to sell to Build a prospect list from the signals that show a company n"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/They use a specific technology Target companies running the tool you sell around, or a riv"],
+        ["text/They use a specific technology Target companies running the tool you sell around, or a riv"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Microsoft Excel, not selected"],
+        ["text/Microsoft Excel, not selected"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on app.theirstack.com. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Settings"],
+        ["text/Settings"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.theirstack.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/General"],
+        ["text/General"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.theirstack.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Settings"],
+        ["text/Settings"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.theirstack.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API"],
+        ["text/API"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.theirstack.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (app.theirstack.com); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["text/Create API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (app.theirstack.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create API key"],
+          ["text/Create API key"]
+        ],
+        "note": "the create click (app.theirstack.com)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Open menu",
+    "confirmButton": "Revoke",
+    "menuItem": "Revoke",
+    "note": "from the recording: button \"Open menu\", then button \"Revoke\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

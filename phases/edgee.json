@@ -124,7 +124,7 @@
       "rowButton": "Actions for",
       "confirmButton": "Delete key",
       "menuItem": "Delete",
-      "note": "from the recording: button \"Actions for ks-muse-8bf4\", then button \"Delete key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+      "note": "from the recording: button \"Actions for {label}\", then button \"Delete key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
     },
     "deleteAccount": {
       "status": "not-mapped"
