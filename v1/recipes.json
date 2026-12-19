@@ -1,7 +1,7 @@
 {
- "commit": "cf22bc9ea3295cc3cbfa000fbfbd181a49ebc0c8",
+ "commit": "8280eba59bd32aaa6d21bdf2cd94f4a15452d6a6",
  "format": 1,
- "generatedAt": "2026-12-19T16:30:00Z",
+ "generatedAt": "2026-12-19T17:43:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -2775,6 +2775,88 @@
    },
    "verified": "lifecycle"
   },
+  "edgee": {
+   "hash": "sha256:a9e3bf284518c48e8d3486484b8a2e923141cd461c33f52ffae848e1fefe900b",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://edgee.io/v1/models",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "edgee.ai",
+     "edgee.io"
+    ],
+    "envVar": "EDGEE_API_KEY",
+    "keysPage": "https://www.edgee.ai/~/me",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Delete key",
+     "menuItem": "Delete",
+     "rowButton": "Actions for",
+     "rowText": "{label}"
+    },
+    "site": "edgee",
+    "startUrl": "https://www.edgee.ai/~/me",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Create organization"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Continue"
+     },
+     {
+      "action": "click",
+      "selector": "a[href$='/apikeys']",
+      "text": "API Keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "elevenlabs": {
    "hash": "sha256:4641721044d98afcd944574c3ab9b72f8883361c27963400bac2a44317d81aa2",
    "minEngine": 4,
@@ -5110,6 +5192,65 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "naga": {
+   "hash": "sha256:a634f44cbd0cbdedb614ce8ed78ab7aa188b22a020d4b5807e3745a4da3f6d66",
+   "minEngine": 4,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.naga.ac/v1/models",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "naga.ac",
+     "api.naga.ac"
+    ],
+    "envVar": "NAGA_API_KEY",
+    "keysPage": "https://naga.ac/dashboard/workspaces/default/api-keys",
+    "learnedAt": "2026-12-19T00:00:00.000Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Delete",
+     "menuItem": "Delete",
+     "rowButton": "Actions for",
+     "rowText": "{label}"
+    },
+    "site": "naga",
+    "startUrl": "https://naga.ac/dashboard/workspaces/default/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key"
+     },
+     {
+      "action": "fill",
+      "selector": "#keyName",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": "[role='dialog'] div:has(> button[aria-label='Copy API key']) > code"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "neon": {
    "hash": "sha256:f46a4c67d5f62156ef7f18bce4506da75c2daf3893850b7032914be39b8e8e85",
@@ -10655,6 +10796,20 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "edgee": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.edgee.ai/terms",
+      "https://www.edgee.ai/privacy"
+     ],
+     "text": "By continuing, you agree to our Terms and Privacy Policy ."
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-19"
+  },
   "elevenlabs": {
    "agreements": [
     {
@@ -11454,5 +11609,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612191630
+ "version": 202612191743
 }
