@@ -1,0 +1,129 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "edgee",
+  "domains": [
+    "edgee.ai",
+    "edgee.io"
+  ],
+  "envVar": "EDGEE_API_KEY",
+  "startUrl": "https://www.edgee.ai/~/me",
+  "keysPage": "https://www.edgee.ai/~/me",
+  "check": {
+    "url": "https://edgee.io/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-19",
+    "notes": "Real runs on 1.0.46 (rehearsal, local copy, non-counting account): signed in, key made, revoked on the site (ledger: ok after a retried delete; earlier delete attempts ended still-there). Check not run (edgee.io was not a check host yet)."
+  },
+  "docs": ["https://edgee.io/v1/models"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "note": "The console is www.edgee.ai/~/ (/~/ redirects to /~/me, the signed-in home; signed out it goes to /login?r=...). edgee.ai alone is the marketing site: on 1.0.45 the run signed in, stayed there and pressed a marketing 'API Keys' (2026-12-19). Keys live per organization at /~/<org>/apikeys; a set-up account with several orgs may need the org picked by hand (not expressible: the org's name is the account's own).",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create organization"],
+        ["text/Create organization"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "a new account's console (/~/me) has no organization yet: Create organization. Skipped when the account has one."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "optional": true,
+        "note": "organization name: {label}, unique (the recording's first try with a plain name was repeated with a unique one; an org's address is its name)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "after the organization name"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API Keys"],
+        ["text/API Keys"],
+        ["a[href$='/apikeys']"]
+      ],
+      "keystand": {
+        "note": "the organization's API Keys link (/~/<org>/apikeys, the path Muse's revoke check used)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["text/Create API key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (www.edgee.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create key"],
+          ["text/Create key"]
+        ],
+        "note": "the create click (www.edgee.ai)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Actions for",
+    "confirmButton": "Delete key",
+    "menuItem": "Delete",
+    "note": "from the recording: button \"Actions for ks-muse-8bf4\", then button \"Delete key\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

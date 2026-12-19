@@ -1,0 +1,66 @@
+{
+  "site": "naga",
+  "domains": [
+    "naga.ac",
+    "api.naga.ac"
+  ],
+  "envVar": "NAGA_API_KEY",
+  "startUrl": "https://naga.ac/dashboard/workspaces/default/api-keys",
+  "keysPage": "https://naga.ac/dashboard/workspaces/default/api-keys",
+  "check": {
+    "url": "https://api.naga.ac/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "from public docs, unproven"
+  },
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-19",
+    "notes": "Real run on 1.0.46 (rehearsal, local copy, non-counting account): signed in, key made, revoked on the site (proof: list). Check not run (api.naga.ac was not a check host yet)."
+  },
+  "docs": [
+    "https://api.naga.ac/v1/models"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "note": "The keys live under a workspace: /dashboard/workspaces/default/api-keys (Muse's own revoke check used that path). /dashboard/api-keys is not that page: the 1.0.45 run found no Create API key there (2026-12-19). The recording's leading Create API key + Close (open the form and close it again) were exploration, not onboarding, and are dropped.",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API key",
+      "note": "opens the create form on the default workspace's API keys page (naga.ac)"
+    },
+    {
+      "action": "fill",
+      "selector": "#keyName",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "the create click (naga.ac)"
+    },
+    {
+      "action": "readKey",
+      "selector": "[role='dialog'] div:has(> button[aria-label='Copy API key']) > code",
+      "note": "the 'API key created' dialog shows the key alone in a <code> beside its 'Copy API key' button; the same dialog's 'first request' samples (Python, cURL) and a free model's id are other key-like strings (1.0.46 run: 3 new key-like strings), so the read is pinned to that one element (naga.ac page code, 2026-12-19)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Actions for",
+    "confirmButton": "Delete",
+    "menuItem": "Delete",
+    "note": "from the recording: button \"Actions for ks-muse-7053\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}
