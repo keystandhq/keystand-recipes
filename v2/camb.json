@@ -1,0 +1,100 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "camb",
+  "domains": [
+    "studio.camb.ai",
+    "client.camb.ai",
+    "camb.ai"
+  ],
+  "envVar": "CAMB_API_KEY",
+  "startUrl": "https://studio.camb.ai/",
+  "keysPage": "https://studio.camb.ai/",
+  "loginPatterns": [
+    "/accounts/login",
+    "/public/onboarding",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, installed 1.0.62 (engine 16), a local copy of this recipe, one non-counting Google account new to CAMB.AI (a rehearsal). A first run signed up with Google (no onboarding screen; a personal workspace with free credits, no card) and stopped on purpose before any create control. A second run: keystand get opened Platform > API, typed the name, kept the Standard 6-month expiry and made a key, stored it; keystand check said unknown (client.camb.ai is not a check host in 1.0.62, added on dev); the revoke found no list (keysPage is the home page: the keys page carries a workspace id), so the recipe gained openVia API; the revoke alone, rerun on the same key, matched the row by our name and deleted it (proof: the reloaded list). Not a counting pass: non-counting account, sign-up and the key in separate runs, check did not run."
+  },
+  "check": {
+    "url": "https://client.camb.ai/apis/source-languages",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "the source languages list; spends nothing"
+  },
+  "docs": ["https://docs.camb.ai/"],
+  "expiry": {
+    "days": 182,
+    "note": "the dialog's Standard expiration (6 months) is preselected and kept"
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API"],
+        ["text/API"],
+        ["a[href$=\"/api-keys\"]"]
+      ],
+      "keystand": {
+        "note": "sidebar Platform > API (/workspace/<id>/api-keys)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create new API key"],
+        ["aria/Create API key"],
+        ["text/Create new API key"],
+        ["text/Create API key"],
+        ["button"]
+      ],
+      "keystand": {
+        "note": "opens 'Create new secret key': Name, Expiration (Standard, 6 months, preselected and kept; Custom; No expiry)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role=\"dialog\"] input[name=\"api-key-name\"]"]
+        ],
+        "value": "{label}",
+        "note": "Name"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create secret key"],
+          ["text/Create secret key"],
+          ["[role=\"dialog\"] button"]
+        ],
+        "note": "the dialog's own submit (greyed until a name is typed)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the full key is shown once after creation"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "method": "auto",
+    "openVia": "API",
+    "note": "the keys list is /workspace/<id>/api-keys, reached from the sidebar's Platform > API link (the workspace id is not known in advance, so keysPage is the home page). A table: API key name, Key (masked), Created date, Expiry date, and one button per row whose aria-label is 'Delete API key <name>'."
+  }
+}
