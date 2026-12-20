@@ -1,7 +1,7 @@
 {
- "commit": "bfc9b852285dfeb0615d163e48a382df167fba3d",
+ "commit": "62f5990d7c707e4e8fac4099670e53171381e7b3",
  "format": 1,
- "generatedAt": "2026-12-20T06:37:00Z",
+ "generatedAt": "2026-12-20T07:18:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -8798,6 +8798,203 @@
    },
    "verified": "lifecycle"
   },
+  "schematichq": {
+   "hash": "sha256:bba8e31872239dd4fce034b6ce20dcba7e08232b2d5175efe6ef0aedea3d8ef8",
+   "minEngine": 16,
+   "recipe": {
+    "check": {
+     "header": "X-Schematic-Api-Key",
+     "url": "https://api.schematichq.com/api-keys?require_environment=false",
+     "value": "{key}"
+    },
+    "domains": [
+     "app.schematichq.com",
+     "api.schematichq.com",
+     "schematichq.com"
+    ],
+    "envVar": "SCHEMATIC_API_KEY",
+    "keysPage": "https://app.schematichq.com/",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/sign-in",
+     "/sign-up",
+     "/login",
+     "clerk",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "openVia": [
+      "Settings",
+      "API Keys"
+     ],
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "schematichq",
+    "startUrl": "https://app.schematichq.com/",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "#companyName",
+      "value": "Personal"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "#companyUrl",
+      "value": "example.com"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": ":has(> input[name=\"role\"]) .tw-select__control"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"option\"], .tw-select__option",
+      "text": "Engineering"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "#checkbox-subscribeToNewsletter:checked"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Create account"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": [
+       "API Keys",
+       "API keys"
+      ]
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "button[type=\"submit\"]",
+      "text": [
+       "Create API Key",
+       "Create API key"
+      ]
+     },
+     {
+      "action": "readKey",
+      "prefix": null,
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "scrapecreators": {
+   "hash": "sha256:57aba91427b1686cec2a7639687c65be13dcb9b1412379de8b27aa43a39b22cb",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "x-api-key",
+     "url": "https://api.scrapecreators.com/v1/account/credit-balance",
+     "value": "{key}"
+    },
+    "domains": [
+     "app.scrapecreators.com",
+     "api.scrapecreators.com",
+     "scrapecreators.com"
+    ],
+    "envVar": "SCRAPECREATORS_API_KEY",
+    "keysPage": "https://app.scrapecreators.com/keys",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/signup",
+     "/login",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "scrapecreators",
+    "startUrl": "https://app.scrapecreators.com/keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": [
+       "Create New API Key",
+       "Create API Key",
+       "New API Key"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[type=\"text\"], [role=\"dialog\"] input:not([type])",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": [
+       "Create",
+       "Create key",
+       "Create API key"
+      ]
+     },
+     {
+      "action": "readKey",
+      "prefix": null,
+      "reveal": {
+       "scope": "row",
+       "text": "Copy API Key"
+      },
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "scrapegraphai": {
    "hash": "sha256:77cf0aeb8ce177af9030c2aa500b3a79f551d5743d2b58b4de576bd7f3cdc91b",
    "minEngine": 15,
@@ -13543,5 +13740,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200637
+ "version": 202612200718
 }
