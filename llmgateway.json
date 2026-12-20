@@ -5,7 +5,7 @@
     "api.llmgateway.io"
   ],
   "envVar": "LLM_GATEWAY_API_KEY",
-  "startUrl": "https://llmgateway.io/dashboard",
+  "startUrl": "https://llmgateway.io/signup",
   "keysPage": "https://llmgateway.io/dashboard",
   "loginPatterns": [
     "/login",
@@ -24,9 +24,9 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-20T00:00:00Z",
   "verified": {
-    "level": "minted",
+    "level": "start-to-revoke",
     "at": "2026-12-20",
-    "notes": "Real runs, Playwright, installed Keystand (1.0.59 for the sign-up, 1.0.60 for the key), this recipe as a local copy, one non-counting Google account new to LLM Gateway. Run 1 (1.0.59): Keystand signed up with Google (chooser and consent pressed, account and its Default Organization / Default Project made) but the sign-in then stopped (no-link) instead of landing on the dashboard. Run 2 (1.0.60, same account): keystand get opened the project's API Keys, filled API Key Name, pressed the dialog's Create API Key and stored the key; keystand check said unknown (api.llmgateway.io is not a check host in 1.0.60; added on dev). The first revoke stopped (row-not-seen: /dashboard holds no key list); with revoke.openVia the revoke of that same key was retried alone and deleted it on the site (matched by the site's id and our name, proof: the delete request; the ledger row is revoked, the result said partial). Not a counting pass."
+    "notes": "Real runs, Playwright, installed Keystand, Google accounts new to LLM Gateway. First recipe (start at /dashboard, so sign-in on /login): on one account the run stopped (no-link) after Google; on a second account (2026-12-20, 1.0.60) Google on /login came back with error=signup_disabled twice, no account made, then the sign-up fallback found no link (its words missed 'Don't have an account? Sign up' as one link; engine fix on branch signin-fallback-label). This version starts at /signup: on that same account (still new to LLM Gateway) Keystand pressed Google on /signup, the account and its Default Organization / Default Project were made, keystand get (1.0.60) opened API Keys, filled API Key Name, pressed the dialog's Create API Key and stored the key; keystand check said unknown (api.llmgateway.io is not a check host in 1.0.60; it is on dev). The revoke right after (1.0.60) stopped before any press (list-not-loaded); retried alone on 1.0.61 it deleted the key on the site (matched by id+name+mask, proof: the delete request, result partial) and the row is gone from the list. Sign-up, key and delete seen; check not proven, revoke needed a second run: not a strict counting pass."
   },
   "steps": [
     {
@@ -68,7 +68,7 @@
     "sso": [
       "google"
     ],
-    "note": "llmgateway.io/login: email and password, GitHub, Google, passkey, SSO; Google is used."
+    "note": "Google on llmgateway.io/login refuses an account it does not know: it comes back to /login?error=signup_disabled and drops the error at once, so a new account is made only from /signup, whose Google button also signs an existing account in. The run therefore starts at /signup. /login offers email and password, GitHub, Google, passkey and SSO; /signup offers GitHub, Google, or name/email/password (its 'Subscribe to product updates' switch, on by default, belongs to that form, not to Google)."
   },
   "revoke": {
     "rowText": "{label}",
