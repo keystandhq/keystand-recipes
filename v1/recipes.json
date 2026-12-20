@@ -1,7 +1,7 @@
 {
- "commit": "eb60733b9ffd2e99a39a1a96fa21623242defa4c",
+ "commit": "c09f2be7ad71f335f58ee60f797a7a59234ccf15",
  "format": 1,
- "generatedAt": "2026-12-20T05:10:00Z",
+ "generatedAt": "2026-12-20T06:01:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1703,6 +1703,104 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "clearml": {
+   "hash": "sha256:229b2e217b389394dfc24a794597315aa4d6657d9fdf84881979d4da53832614",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.clear.ml/auth.login",
+     "value": "Basic {b64({part:id}:{key})}"
+    },
+    "domains": [
+     "app.clear.ml",
+     "clear.ml"
+    ],
+    "envVar": "CLEARML_API_SECRET_KEY",
+    "expiry": {
+     "days": 90
+    },
+    "keyParts": [
+     {
+      "envVar": "CLEARML_API_ACCESS_KEY",
+      "match": "[A-Z0-9]+",
+      "name": "id",
+      "near": "Access key"
+     },
+     {
+      "envVar": "CLEARML_API_SECRET_KEY",
+      "name": "secret"
+     }
+    ],
+    "keysPage": "https://app.clear.ml/settings/workspace-configuration",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "clearml",
+    "startUrl": "https://app.clear.ml/settings/workspace-configuration",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": [
+       "GET STARTED",
+       "Get started"
+      ]
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": [
+       "CREATE NEW CREDENTIALS",
+       "Create new credentials"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input:not([type=\"number\"]):not([type=\"checkbox\"])",
+      "value": "{label}"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[type=\"number\"]",
+      "value": "90"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": "CREATE"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "clerk": {
    "hash": "sha256:2a418e738fde33dab2ece288dafd1526e02936ca38aa32e66f64b52d18fc5490",
@@ -3784,6 +3882,79 @@
    },
    "verified": "lifecycle"
   },
+  "glitchtip": {
+   "hash": "sha256:35840ff83c15d80a0cc0df782438da1f3858c5fac75fbbb54c907111372a1cd2",
+   "minEngine": 4,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://app.glitchtip.com/api/0/organizations/",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "glitchtip.com",
+     "app.glitchtip.com"
+    ],
+    "envVar": "GLITCHTIP_AUTH_TOKEN",
+    "keysPage": "https://app.glitchtip.com/profile/auth-tokens",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/register",
+     "/auth/",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "rowButton": "Delete",
+     "rowButtonSelector": "button[aria-label^=\"Delete \"]",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "glitchtip",
+    "startUrl": "https://app.glitchtip.com/profile/auth-tokens",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": [
+       "New token",
+       "Create New Token"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "input[formcontrolname=\"label\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": "input[aria-label=\"Organization: read\"]"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create token"
+     },
+     {
+      "action": "readKey",
+      "prefix": null,
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "gnews": {
    "hash": "sha256:11be8e2c02cf5e1520faef141996acc48a52e411f5d2e4f5d23ca32eac971140",
    "minEngine": 2,
@@ -5496,6 +5667,81 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "logflare": {
+   "hash": "sha256:8abeeb849ba8efe4e004d6eb5dfb282c5b6f3da158a010d625e0835b3dcf03aa",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.logflare.app/api/sources",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "logflare.app",
+     "api.logflare.app"
+    ],
+    "envVar": "LOGFLARE_API_KEY",
+    "keysPage": "https://logflare.app/access-tokens",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/auth/login",
+     "/auth/google",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "nativeConfirm": "Are you sure? This cannot be undone.",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "logflare",
+    "startUrl": "https://logflare.app/access-tokens",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": [
+       "Create access token",
+       "New access token"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "#access_token_description",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": "#scopesmainingest"
+     },
+     {
+      "action": "click",
+      "selector": "#access_token_private"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": null,
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "lumalabs": {
    "hash": "sha256:a867687bf0788e943282f80fb98db6f92f0484234fb9e93dec34506b7f66e4ca",
@@ -8849,6 +9095,150 @@
    },
    "verified": "lifecycle"
   },
+  "singlestore": {
+   "hash": "sha256:2adbf5e40fe894972ff1286493af3dcf10798cc43d10343cb7180d927603f5a6",
+   "minEngine": 16,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.singlestore.com/v1/organizations/current",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "portal.singlestore.com",
+     "singlestore.com"
+    ],
+    "envVar": "SINGLESTORE_API_KEY",
+    "expiry": {
+     "days": 90
+    },
+    "keysPage": "https://portal.singlestore.com/",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "authsvc.singlestore.com",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "openVia": [
+      "Configuration",
+      "API Keys"
+     ],
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "singlestore",
+    "startUrl": "https://portal.singlestore.com/",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[placeholder*=\"company\"]",
+      "value": "Independent"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Personal"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Slow Queries"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Slow Ingestion"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Next"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Exploring, no immediate project"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "View my Cluster"
+     },
+     {
+      "action": "goto",
+      "url": "https://portal.singlestore.com/"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Configuration"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": [
+       "API Keys",
+       "API keys"
+      ]
+     },
+     {
+      "action": "click",
+      "pick": "first",
+      "selector": null,
+      "text": [
+       "Create API Key",
+       "Create API key"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "input#name[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "pick": "last",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "smallest": {
    "hash": "sha256:ed72e3dfa603c3608de940b2e513a94a525cfa086760c0b3317d217466b73020",
    "minEngine": 13,
@@ -12050,6 +12440,19 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "clearml": {
+   "agreements": [
+    {
+     "links": [
+      "https://clear.ml/legal/community/"
+     ],
+     "text": "By proceeding with registration, you acknowledge that you have read and agree to ClearML's Privacy Policy and Terms of Use."
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-19"
+  },
   "clerk": {
    "agreements": [
     {
@@ -13129,5 +13532,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200510
+ "version": 202612200601
 }
