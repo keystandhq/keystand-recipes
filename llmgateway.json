@@ -1,0 +1,81 @@
+{
+  "site": "llmgateway",
+  "domains": [
+    "llmgateway.io",
+    "api.llmgateway.io"
+  ],
+  "envVar": "LLM_GATEWAY_API_KEY",
+  "startUrl": "https://llmgateway.io/dashboard",
+  "keysPage": "https://llmgateway.io/dashboard",
+  "loginPatterns": [
+    "/login",
+    "/signup",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.llmgateway.io/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "the OpenAI-style model list; a made-up key answers 401. Spends nothing."
+  },
+  "docs": [
+    "https://docs.llmgateway.io"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, installed Keystand (1.0.59 for the sign-up, 1.0.60 for the key), this recipe as a local copy, one non-counting Google account new to LLM Gateway. Run 1 (1.0.59): Keystand signed up with Google (chooser and consent pressed, account and its Default Organization / Default Project made) but the sign-in then stopped (no-link) instead of landing on the dashboard. Run 2 (1.0.60, same account): keystand get opened the project's API Keys, filled API Key Name, pressed the dialog's Create API Key and stored the key; keystand check said unknown (api.llmgateway.io is not a check host in 1.0.60; added on dev). The first revoke stopped (row-not-seen: /dashboard holds no key list); with revoke.openVia the revoke of that same key was retried alone and deleted it on the site (matched by the site's id and our name, proof: the delete request; the ledger row is revoked, the result said partial). Not a counting pass."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": [
+        "API Keys",
+        "API keys"
+      ],
+      "note": "the project's API Keys page (left navigation, the first 'API Keys'; /dashboard/<org>/<project>/api-keys)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key",
+      "note": "opens the 'Create API Key' dialog (Project: Default Project; API Key Name; expiration and usage-limit boxes unticked)"
+    },
+    {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}",
+      "note": "API Key Name"
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"dialog\"] button",
+      "text": "Create API Key",
+      "mints": true,
+      "note": "the dialog's own Create API Key (the page's opener has the same words)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "prefix": null,
+      "note": "the key is shown once after create"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "llmgateway.io/login: email and password, GitHub, Google, passkey, SSO; Google is used."
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "method": "auto",
+    "openVia": [
+      "API Keys"
+    ],
+    "note": "the key list lives at a per-project address (/dashboard/<org>/<project>/api-keys), reached from the dashboard by API Keys. Each row has an actions menu with delete; a bulk control sits beside the list and is never used."
+  }
+}
