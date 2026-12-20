@@ -1,7 +1,7 @@
 {
- "commit": "cd39ae080c0d7ebee9fec1c710d4cfbe05e85803",
+ "commit": "9494946684da605fc7a1b1ccf7024e716eaa53b7",
  "format": 1,
- "generatedAt": "2026-12-20T02:32:00Z",
+ "generatedAt": "2026-12-20T02:46:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4376,6 +4376,130 @@
      {
       "action": "readKey",
       "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "instatus": {
+   "hash": "sha256:954b0772a573e23c7d1563d1719d4bb23785eaed928fab59e2f4dcd9dea507eb",
+   "minEngine": 16,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.instatus.com/v2/pages",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "instatus.com",
+     "dashboard.instatus.com"
+    ],
+    "envVar": "INSTATUS_API_KEY",
+    "keysPage": "https://dashboard.instatus.com/developer",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "after": [
+      {
+       "click": "Revoke"
+      },
+      {
+       "click": "Click again to revoke"
+      }
+     ],
+     "panel": true,
+     "rowOpen": {
+      "selector": "button[aria-label^=\"Details for\"]"
+     },
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "instatus",
+    "startUrl": "https://dashboard.instatus.com/developer",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Uptime monitoring"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Get started"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip this step"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip this step"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Let’s go"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Account"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Developer"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create key"
+     },
+     {
+      "action": "fill",
+      "selector": "[placeholder^=\"GitHub Actions\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
      }
     ],
     "verified": {
@@ -12890,5 +13014,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200232
+ "version": 202612200246
 }
