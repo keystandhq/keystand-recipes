@@ -1,7 +1,7 @@
 {
- "commit": "73ac0a2d851906b710a2e42a00fa4ac8b52dab3e",
+ "commit": "5bd6b90b4050837f4e3ed16335cf69550d0f2501",
  "format": 1,
- "generatedAt": "2026-12-20T09:12:00Z",
+ "generatedAt": "2026-12-20T09:31:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4989,6 +4989,99 @@
       "action": "click",
       "selector": null,
       "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "ionet": {
+   "hash": "sha256:3bf2be032516a04030bd9d7591ed312476414e998010cb70597c0aeea4ffa189",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.intelligence.io.solutions/api/v1/models",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "ai.io.net",
+     "io.net",
+     "api.intelligence.io.solutions",
+     "intelligence.io.solutions"
+    ],
+    "envVar": "IOINTELLIGENCE_API_KEY",
+    "expiry": {
+     "days": 30
+    },
+    "keysPage": "https://ai.io.net/ai/api-keys",
+    "learnedAt": "2026-12-20T09:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signup",
+     "/sign-up",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": [
+      "Revoke",
+      "Revoke API Key",
+      "Revoke Key",
+      "Yes, revoke",
+      "Confirm"
+     ],
+     "menuItem": "Revoke",
+     "rowButtonSelector": "button[aria-haspopup=\"menu\"]",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "ionet",
+    "startUrl": "https://ai.io.net/login?r=%2Fai%2Fapi-keys",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip for now"
+     },
+     {
+      "action": "goto",
+      "url": "https://ai.io.net/ai/api-keys"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip for now"
+     },
+     {
+      "action": "click",
+      "selector": "main button",
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[name=\"description\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": "Create API Key"
+     },
+     {
+      "action": "readKey",
+      "prefix": null,
+      "selector": null
      }
     ],
     "verified": {
@@ -14186,5 +14279,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200912
+ "version": 202612200931
 }
