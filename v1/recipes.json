@@ -1,7 +1,7 @@
 {
- "commit": "c68f5cfb148c43e9f75ff8a9606cb73675781ee2",
+ "commit": "73ac0a2d851906b710a2e42a00fa4ac8b52dab3e",
  "format": 1,
- "generatedAt": "2026-12-20T09:02:00Z",
+ "generatedAt": "2026-12-20T09:12:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -2498,6 +2498,159 @@
     ],
     "verified": {
      "at": "2026-12-19",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "currents": {
+   "hash": "sha256:b1f03a447ec8d67a8d8ba51b574ced83b1b6924562ada76274aa2adf13e74808",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.currents.dev/v1/projects",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "app.currents.dev",
+     "api.currents.dev",
+     "currents.dev"
+    ],
+    "envVar": "CURRENTS_API_KEY",
+    "keysPage": "https://app.currents.dev/",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signup",
+     "/sign-in",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "openVia": "API keys",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "currents",
+    "startUrl": "https://app.currents.dev/",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "main input[name=\"name\"]",
+      "value": "Personal"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "#userName",
+      "value": "Test User"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "pick": "first",
+      "selector": "button",
+      "text": "Select..."
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"menuitem\"]",
+      "text": "less than 100 tests"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "pick": "first",
+      "selector": "button",
+      "text": "Select..."
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"menuitem\"]",
+      "text": "1 to 5 people"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "pick": "first",
+      "selector": "button",
+      "text": "Select..."
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"menuitem\"]",
+      "text": "Other"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button",
+      "text": "Create Organization"
+     },
+     {
+      "action": "click",
+      "pick": "first",
+      "selector": "[data-slot=\"body\"] > button[aria-haspopup=\"menu\"]"
+     },
+     {
+      "action": "click",
+      "selector": "a[role=\"menuitem\"][href$=\"/keys\"]",
+      "text": [
+       "API & Record Keys",
+       "API and Record Keys"
+      ]
+     },
+     {
+      "action": "click",
+      "selector": "[role=\"tab\"]",
+      "text": [
+       "API keys",
+       "API Keys"
+      ]
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "iframe[name^=\"intercom-launcher\"][title^=\"Close Intercom\"]"
+     },
+     {
+      "action": "click",
+      "selector": "button",
+      "text": [
+       "Create API key",
+       "Create API Key"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[name=\"keyName\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": null,
+      "selector": "[role=\"dialog\"] input[readonly]"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
      "level": "minted"
     }
    },
@@ -14033,5 +14186,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200902
+ "version": 202612200912
 }
