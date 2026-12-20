@@ -35,9 +35,16 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-20",
-    "notes": "Keystand 1.0.55 (installed binary, Playwright runner), a local copy of this recipe, on a non-counting rehearsal account. That account's Google step and SingleStore's terms page and onboarding questions (company, use, challenges, goals) were done before the run (an earlier attempt and a by-hand walk), so Keystand did not sign up here; the onboarding steps are written from that walk and not yet replayed. Two runs: the first made and read the key, its revoke had no list address (fixed: keysPage is the portal root and revoke.openVia presses Configuration, API Keys, because the list's address carries the organization id), then deleted it by method auto (proof: the reloaded list). The second run made the key and revoked it in one go (proof: the reloaded list). Check not run: singlestore is not in the registry baked into 1.0.55, so the stored key read as validity unknown; api.singlestore.com/v1/organizations/current answers 401 to a made-up key (curl). A new account's workload-type screen (Create Shared Cluster) is left alone: the portal root opens the organization's home page."
+    "notes": "Keystand 1.0.56 (installed binary, Playwright runner). Counting run from the feed (recipe cb1f9bc) on an account new to SingleStore: Keystand signed up with Google, then stopped after about 5 minutes on /onboarding 'Complete your profile', which asked for a required Last Name (the Google account has no surname) that the recipe did not fill, so Continue stayed disabled; the stop was reported as cookie-banner (a misread: no banner was on that page when looked at afterwards). Fix: an optional first step fills a generic surname when the box is empty. Run 2, same account (sign-up already done, so not a counting pass), local copy of this recipe: onboarding cleared, key made and read, keystand check valid, revoked by method auto (proof: check 401). Earlier, on a non-counting rehearsal account (1.0.55): two keys made and revoked (proof: the reloaded list); there the onboarding asked for a company name. A new account's workload-type screen (Create Shared Cluster) is left alone: the portal root opens the organization's home page."
   },
   "steps": [
+    {
+      "action": "fill",
+      "selector": "input[placeholder*=\"last name\" i]:placeholder-shown",
+      "value": "Test",
+      "note": "/onboarding 'Complete your profile': Last Name is required and a Google account with no surname leaves it empty, which keeps Continue disabled; a generic surname. Skipped when the box is filled or the screen is not there.",
+      "optional": true
+    },
     {
       "action": "fill",
       "selector": "input[placeholder*=\"company\"]",
