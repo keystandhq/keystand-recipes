@@ -1,7 +1,7 @@
 {
- "commit": "2095ac4d149464b3268245ee32bbd2da7ee28c50",
+ "commit": "154c49e0c8296c95116afbd2cc005ddf7bbf8b16",
  "format": 1,
- "generatedAt": "2026-12-20T07:43:00Z",
+ "generatedAt": "2026-12-20T07:57:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1132,7 +1132,7 @@
    "verified": "lifecycle"
   },
   "bitrise": {
-   "hash": "sha256:32c108e097609d10e8a4db74a9667f8deca767bd59487b706fd78cc1b134f770",
+   "hash": "sha256:1b334253da1da9249ea09e42f2bf9314080399e3f94624c2d0e90c6dc16ec09b",
    "minEngine": 15,
    "recipe": {
     "check": {
@@ -1160,6 +1160,7 @@
     ],
     "revoke": {
      "method": "auto",
+     "openVia": "Got it",
      "rowText": "{label}"
     },
     "signIn": {
@@ -13810,5 +13811,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200743
+ "version": 202612200757
 }
