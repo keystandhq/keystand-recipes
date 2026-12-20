@@ -1,7 +1,7 @@
 {
- "commit": "e4ef880a8f0b3ad6bbaa2ecfdfc9fa624dc8b971",
+ "commit": "eb60733b9ffd2e99a39a1a96fa21623242defa4c",
  "format": 1,
- "generatedAt": "2026-12-20T05:01:00Z",
+ "generatedAt": "2026-12-20T05:10:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -682,6 +682,81 @@
     ],
     "verified": {
      "at": "2026-12-17",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "atlascloud": {
+   "hash": "sha256:04513bbfd5881cc08a6c7dd775da653b9603950a11873ce39b7734860c871825",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.atlascloud.ai/v1/models",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "atlascloud.ai"
+    ],
+    "envVar": "ATLASCLOUD_API_KEY",
+    "keysPage": "https://www.atlascloud.ai/console/api-keys",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "Delete",
+      "menuItem": "Delete",
+      "rowButtonSelector": "[id^=\"base-ui-\"]"
+     },
+     "rowText": "{label}"
+    },
+    "site": "atlascloud",
+    "startUrl": "https://www.atlascloud.ai/console/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[placeholder=\"Enter key name\"], input[placeholder=\"Enter key name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": "[role=\"dialog\"] input[type=\"checkbox\"]",
+      "text": "I've saved this key somewhere safe"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
      "level": "lifecycle"
     }
    },
@@ -11859,6 +11934,32 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "atlascloud": {
+   "agreements": [
+    {
+     "links": [
+      "https://www.atlascloud.ai/privacy",
+      "https://www.atlascloud.ai/acceptable-use",
+      "https://www.atlascloud.ai/model-api-service-agreement"
+     ],
+     "text": "By continuing, you agree to our Privacy & Terms, Acceptable Use Policy and API Service Agreement"
+    }
+   ],
+   "asked": {
+    "card": false,
+    "phone": false
+   },
+   "boxes": [
+    {
+     "links": [],
+     "question": "By continuing, you agree to our",
+     "required": false,
+     "tickedByDefault": false
+    }
+   ],
+   "google": [],
+   "seen": "2026-12-20"
+  },
   "atlassian": {
    "agreements": [
     {
@@ -13028,5 +13129,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200501
+ "version": 202612200510
 }
