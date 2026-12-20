@@ -1,0 +1,129 @@
+{
+  "site": "theirstack",
+  "domains": [
+    "app.theirstack.com",
+    "account.theirstack.com",
+    "theirstack.com",
+    "api.theirstack.com"
+  ],
+  "envVar": "THEIRSTACK_API_KEY",
+  "startUrl": "https://app.theirstack.com/settings/api-key",
+  "keysPage": "https://app.theirstack.com/settings/api-key",
+  "loginPatterns": [
+    "account.theirstack.com",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.theirstack.com/v0/billing/credit-balance",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "the workspace's credit balance; spends no credits. Without a key or with a made-up key it answers 401 (curl, 2026-12-20)."
+  },
+  "docs": [
+    "https://theirstack.com/en/docs/api-reference/authentication"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T11:15:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, installed 1.0.65 (engine 16), a local copy of this recipe, one non-counting Google account (a rehearsal; an earlier 1.0.45 run on it stopped at the Google sign-in with no account made). The first keystand get signed up with Google on TheirStack's sign-in page (account.theirstack.com, Kinde) and reached the API Keys page of the new workspace (Free plan, 350 credits, no card asked for); that run was an exploration copy that stopped before any create control, so it made no key. The second keystand get, on the same account, opened Create API key, typed the name, chose Expires: Never and made a key; keystand check said valid; keystand revoke found the row by our name and revoked it (status ok). The onboarding steps (Skip, Skip, Continue) come from a Muse recording of a sign-up on another account; whether this account saw them is not recorded. Not a counting pass: non-counting account."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "account.theirstack.com 'Sign up to TheirStack' (Kinde): Continue with Google, or first name, last name and email. 'By continuing, you agree to our policies': Terms of use and Privacy Policy.",
+        "A Muse recording of a sign-up on another account saw first-time screens with Skip, Skip and Continue, then a use-case picker; the Keystand sign-up run here reached the API Keys page with only the optional Skip/Continue steps below."
+      ],
+      "terms": {
+        "seen": "2026-12-19",
+        "google": [],
+        "agreements": [
+          {
+            "text": "By continuing, you agree to our policies Terms of use \u00b7 Privacy Policy",
+            "links": [
+              "https://theirstack.com/en/docs/legal/terms-and-conditions",
+              "https://theirstack.com/en/docs/legal/privacy-policy"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "Google is the route Keystand uses (Kinde sign-in page on account.theirstack.com)."
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Skip",
+        "note": "first-time screen after sign-up (from a Muse recording): Skip. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Skip",
+        "note": "the next first-time screen (from a Muse recording): Skip. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Continue",
+        "note": "the next first-time screen (from a Muse recording): Continue. Skipped when the screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "goto",
+        "url": "https://app.theirstack.com/settings/api-key",
+        "note": "Settings > API Keys of the workspace (the app adds /workspace/<id>/)"
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": [
+          "Create API key",
+          "Create API Key"
+        ],
+        "note": "opens the 'Create API key' dialog"
+      },
+      {
+        "action": "fill",
+        "selector": "[role=\"dialog\"] input[name=\"name\"]",
+        "value": "{label}",
+        "note": "Name (required)"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button",
+        "text": "Never",
+        "optional": true,
+        "note": "Expires: Never instead of a specific date. Skipped when the dialog has no expiry choice."
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+        "text": "Create API key",
+        "mints": true,
+        "note": "the dialog's own Create API key (Close beside it)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "shown after create"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "method": "auto",
+      "note": "API Keys table under the Active filter: name, key, dates; the row's menu has Revoke and a confirm Revoke. A revoked key moves to the Revoked filter."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}
