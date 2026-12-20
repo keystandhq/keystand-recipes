@@ -1,7 +1,7 @@
 {
- "commit": "2bf029b6c8d73e24a5911d465b81984852bf2642",
+ "commit": "096e1f7a6f7f0c3598d61b0b2568e3972f56b497",
  "format": 1,
- "generatedAt": "2026-12-20T00:04:00Z",
+ "generatedAt": "2026-12-20T00:15:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4233,6 +4233,76 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "imagerouter": {
+   "hash": "sha256:d15dd439133d526edee3f82999b4c82a73811c96aa82bda2a54f46933a71db63",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.imagerouter.io/v1/credits",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "imagerouter.io",
+     "api.imagerouter.io",
+     "backend.imagerouter.io"
+    ],
+    "envVar": "IMAGEROUTER_API_KEY",
+    "keysPage": "https://imagerouter.io/api-keys",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "nativeConfirm": "Are you sure you want to delete this API key?",
+      "rowButton": "Delete"
+     },
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "imagerouter",
+    "startUrl": "https://imagerouter.io/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "input[placeholder^=\"Enter a descriptive\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Generate Key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "kimi": {
    "hash": "sha256:81c9fc321d07e9d9911cfcb791f1ad49b32631068ab68b404335401754b4d7d4",
@@ -12485,5 +12555,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200004
+ "version": 202612200015
 }
