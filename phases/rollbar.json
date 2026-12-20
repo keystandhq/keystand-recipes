@@ -1,0 +1,109 @@
+{
+  "site": "rollbar",
+  "domains": [
+    "app.rollbar.com",
+    "rollbar.com"
+  ],
+  "envVar": "ROLLBAR_ACCESS_TOKEN",
+  "startUrl": "https://app.rollbar.com",
+  "keysPage": "https://app.rollbar.com",
+  "check": {
+    "url": "https://api.rollbar.com/api/1/items/",
+    "header": "X-Rollbar-Access-Token",
+    "value": "{key}",
+    "note": "Rollbar API: GET /api/1/items/ lists the project's items and works with a project token that has the read scope (public docs, docs.rollbar.com/reference). /api/1/projects needs an account token, so it is not used; a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Run on the installed keystand 1.0.51 (engine 16), Playwright runner, local copy of this recipe, eve test profile (account signed up on an earlier run, already signed in). keystand get made the key, keystand check answered valid, keystand revoke <id> --yes opened the key list through revoke.openVia (Settings, then API access tokens), matched the row by our whole name and deleted it with no question; status ok, stored copies removed. Earlier dev-build runs proved two deletes by the key's own check answering 401."
+  },
+  "docs": [
+    "https://docs.rollbar.com/reference/list-all-items"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00.000Z",
+  "phases": {
+    "signUp": {
+      "screens": []
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue to frameworks",
+        "note": "recorded on app.rollbar.com. First visit only: skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Browser JS",
+        "note": "recorded on app.rollbar.com. First visit only: skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Settings",
+        "note": "navigation as recorded (app.rollbar.com); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "API access tokens",
+        "note": "navigation as recorded (app.rollbar.com); the start URL may already be the keys page"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Add token",
+        "note": "opens the create form (app.rollbar.com)"
+      },
+      {
+        "action": "fill",
+        "selector": "[data-testid=\"token-name\"]",
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "read",
+        "note": "a choice on the create form, as recorded (app.rollbar.com)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create token",
+        "mints": true,
+        "note": "the create click (app.rollbar.com)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Close modal",
+        "note": "pressed after the key was made, as recorded (app.rollbar.com)"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Open options",
+      "confirmButton": "Delete",
+      "menuItem": "Delete",
+      "note": "from the recording: button \"Open options\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet).",
+      "openVia": [
+        "Settings",
+        "API access tokens"
+      ]
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

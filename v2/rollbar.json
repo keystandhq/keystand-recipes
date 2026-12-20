@@ -16,8 +16,8 @@
   },
   "verified": {
     "level": "minted",
-    "at": "2026-12-19",
-    "notes": "Real run on keystand 1.0.44 (neelkasm2 test profile, local copy): get made a key and the check answered valid. Delete needed a person on that run. Not yet proven from the feed on an account new to the site."
+    "at": "2026-12-20",
+    "notes": "Run on the installed keystand 1.0.51 (engine 16), Playwright runner, local copy of this recipe, eve test profile (account signed up on an earlier run, already signed in). keystand get made the key, keystand check answered valid, keystand revoke <id> --yes opened the key list through revoke.openVia (Settings, then API access tokens), matched the row by our whole name and deleted it with no question; status ok, stored copies removed. Earlier dev-build runs proved two deletes by the key's own check answering 401."
   },
   "docs": ["https://docs.rollbar.com/reference/list-all-items"],
   "learnedBy": "agent",
@@ -130,6 +130,10 @@
     "rowButton": "Open options",
     "confirmButton": "Delete",
     "menuItem": "Delete",
-    "note": "from the recording: button \"Open options\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    "note": "from the recording: button \"Open options\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet).",
+    "openVia": [
+      "Settings",
+      "API access tokens"
+    ]
   }
 }
