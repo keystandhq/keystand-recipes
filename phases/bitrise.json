@@ -1,0 +1,88 @@
+{
+  "site": "bitrise",
+  "domains": [
+    "bitrise.io",
+    "app.bitrise.io",
+    "api.bitrise.io"
+  ],
+  "envVar": "BITRISE_TOKEN",
+  "startUrl": "https://app.bitrise.io/me/account/security",
+  "keysPage": "https://app.bitrise.io/me/account/security",
+  "loginPatterns": [
+    "/users/sign_in",
+    "/users/sign_up",
+    "/users/sign-up",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.bitrise.io/v0.1/me",
+    "header": "Authorization",
+    "value": "{key}",
+    "note": "Bitrise API v0.1: the current user; the token goes bare in the Authorization header (no Bearer). Spends nothing."
+  },
+  "expiry": {
+    "days": 90,
+    "note": "Bitrise's new-token dialog defaults to a 3-month expiration"
+  },
+  "docs": [
+    "https://docs.bitrise.io/en/bitrise-platform/accounts/personal-access-tokens.html"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, local copy of this recipe, one non-counting Google account. Sign-up was done earlier on installed 1.0.57: Keystand signed up with Google (the post-Google /users/sign-up/finalize form: Username from the email, terms box). Get, check and revoke then ran on installed 1.0.59 on that same account: keystand get made a token (Name filled, expiry left at the 3-month default) and stored it; keystand check said unknown because api.bitrise.io is not a check host in 1.0.59 (added on dev for the next release); keystand revoke (method auto) pressed the row's remove control and its Remove token confirm, and proved the token gone from the reloaded list (proof=list). Not a counting pass: the sign-up and the key were in separate runs and check did not run."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.bitrise.io/users/sign_in: Continue with GitHub, Bitbucket, GitLab, Email, SSO, Google; a link to /users/sign_up.",
+        "After Google: /users/sign-up/finalize asks a required Username and a terms box; 1.0.57 fills the Username from the email and ticks the box (accept_terms). Then the workspace dashboard."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": [
+          "New token",
+          "Create new token"
+        ],
+        "note": "Account settings > Security > Personal access tokens: opens the new-token form"
+      },
+      {
+        "action": "fill",
+        "selector": "input[name=\"description\"]",
+        "value": "{label}",
+        "note": "the dialog's Name (step 1 of 2); Expiration is left at its default (3 months) and 'Notify me before this token expires' stays ticked"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create token",
+        "mints": true,
+        "note": "the dialog's own Create token (disabled until the Name is filled); the page's opener is 'New token'"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "step 2 of 2 shows the token once (Copy and close)"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "method": "auto",
+      "note": "each token row has a remove icon; its dialog confirms with Remove token. The empty list says 'No tokens yet'."
+    }
+  }
+}
