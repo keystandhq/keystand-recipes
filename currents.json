@@ -1,0 +1,171 @@
+{
+  "site": "currents",
+  "domains": [
+    "app.currents.dev",
+    "api.currents.dev",
+    "currents.dev"
+  ],
+  "envVar": "CURRENTS_API_KEY",
+  "startUrl": "https://app.currents.dev/",
+  "keysPage": "https://app.currents.dev/",
+  "loginPatterns": [
+    "/login",
+    "/signup",
+    "/sign-in",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, installed 1.0.61 (engine 16), a local copy of this recipe, one non-counting Google account (a rehearsal). Sign-up was done earlier on that account in a separate run (Google, Create Organization with generic answers, a 14-day free trial with no card); this run did not sign up. keystand get made a key from the API keys tab (Read Only scope kept) and stored it, keystand check said valid (api.currents.dev/v1/projects), keystand revoke (method auto) matched the row by our name and deleted it; the reloaded API keys tab, read separately, no longer lists it. Not a counting pass: no sign-up in this run, and the account is not new to Currents. Two earlier keys from this account were refused before storing (the generic key shape; fixed by patterns/currents.json in 1.0.60) and were deleted by hand from their rows."
+  },
+  "check": {
+    "url": "https://api.currents.dev/v1/projects",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "lists the organization's projects (a read-only key may read); a made-up key answers 401 (curl, 2026-12-20)"
+  },
+  "docs": [
+    "https://docs.currents.dev/api/api-endpoints"
+  ],
+  "steps": [
+    {
+      "action": "fill",
+      "selector": "main input[name=\"name\"]",
+      "value": "Personal",
+      "note": "Create Organization (app.currents.dev/ for a new account): Organization Name, a generic answer",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "#userName",
+      "value": "Test User",
+      "note": "Create Organization: Your Name, a generic name (no real data)",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "text": "Select...",
+      "pick": "first",
+      "note": "Create Organization: opens the first menu still showing Select... (test suite volume)",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"menuitem\"]",
+      "text": "less than 100 tests",
+      "note": "Create Organization: expected test suite volume, a generic answer",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "text": "Select...",
+      "pick": "first",
+      "note": "Create Organization: opens the first menu still showing Select... (people who need access)",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"menuitem\"]",
+      "text": "1 to 5 people",
+      "note": "Create Organization: people who need access, a generic answer",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "text": "Select...",
+      "pick": "first",
+      "note": "Create Organization: opens the first menu still showing Select... (where you heard about Currents)",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"menuitem\"]",
+      "text": "Other",
+      "note": "Create Organization: where you heard about Currents, a generic answer",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "text": "Create Organization",
+      "note": "Create Organization: submit (enabled once every field is answered)",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "[data-slot=\"body\"] > button[aria-haspopup=\"menu\"]",
+      "pick": "first",
+      "note": "the organization menu (sidebar, top: the organization's name); works on the 'Create your first project' page, so no project is made"
+    },
+    {
+      "action": "click",
+      "selector": "a[role=\"menuitem\"][href$=\"/keys\"]",
+      "text": [
+        "API & Record Keys",
+        "API and Record Keys"
+      ],
+      "note": "organization menu > API & Record Keys (/organizations/<id>/keys)"
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"tab\"]",
+      "text": [
+        "API keys",
+        "API Keys"
+      ],
+      "note": "the API keys tab (?section=api); Record keys is the default tab"
+    },
+    {
+      "action": "click",
+      "selector": "iframe[name^=\"intercom-launcher\"][title^=\"Close Intercom\"]",
+      "optional": true,
+      "note": "a new account's Intercom 'Onboarding Checklist' opens over the right of the page (it covers Create API key and the rows' controls); its launcher, titled Close Intercom Messenger only while open, closes it, and it stays closed on later visits"
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "text": [
+        "Create API key",
+        "Create API Key"
+      ],
+      "note": "opens the 'Create API key' dialog: Key Name, Scope (preset to Read Only, kept)"
+    },
+    {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[name=\"keyName\"]",
+      "value": "{label}",
+      "note": "Key Name"
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+      "text": "Create",
+      "mints": true,
+      "note": "the dialog's own submit"
+    },
+    {
+      "action": "readKey",
+      "selector": "[role=\"dialog\"] input[readonly]",
+      "prefix": null,
+      "note": "'API key created': the key is the value of the dialog's read-only API key field (shown once; Currents keeps only a hash), not page text"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "method": "auto",
+    "openVia": "API keys",
+    "note": "the list is the API keys tab of /organizations/<id>/keys (Name, Key, Scope, Created, Last used); Record keys is the default tab, so the API keys tab is pressed first"
+  }
+}
