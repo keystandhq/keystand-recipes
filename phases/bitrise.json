@@ -32,7 +32,7 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-20",
-    "notes": "Real runs, Playwright, local copy of this recipe, one non-counting Google account. Sign-up was done earlier on installed 1.0.57: Keystand signed up with Google (the post-Google /users/sign-up/finalize form: Username from the email, terms box). Get, check and revoke then ran on installed 1.0.59 on that same account: keystand get made a token (Name filled, expiry left at the 3-month default) and stored it; keystand check said unknown because api.bitrise.io is not a check host in 1.0.59 (added on dev for the next release); keystand revoke (method auto) pressed the row's remove control and its Remove token confirm, and proved the token gone from the reloaded list (proof=list). Not a counting pass: the sign-up and the key were in separate runs and check did not run."
+    "notes": "Real runs, Playwright, local copy of this recipe, one non-counting Google account. Sign-up was done earlier on installed 1.0.57: Keystand signed up with Google (the post-Google /users/sign-up/finalize form: Username from the email, terms box). Get, check and revoke then ran on installed 1.0.59 on that same account: keystand get made a token (Name filled, expiry left at the 3-month default) and stored it; keystand check said unknown because api.bitrise.io is not a check host in 1.0.59 (added on dev for the next release); keystand revoke (method auto) pressed the row's remove control and its Remove token confirm, and proved the token gone from the reloaded list (proof=list). Not a counting pass: the sign-up and the key were in separate runs and check did not run. 2026-12-20, installed 1.0.59, Playwright, a second Google account new to Bitrise (a counting run): Keystand signed up and keystand get made a token, but keystand revoke stopped with nothing pressed: the new account's Security page had a 'Connect the Bitrise MCP' tour whose backdrop took the click on the row's Remove. With revoke.openVia 'Got it' (local copy of this recipe), a second keystand revoke of that same token pressed the tour's Got it, then Remove and Remove token, and proved it gone (proof=list); the page then said 'No tokens yet'. Not a counting pass: the delete took a second, fixed run."
   },
   "phases": {
     "signUp": {
@@ -82,7 +82,8 @@
     "revoke": {
       "rowText": "{label}",
       "method": "auto",
-      "note": "each token row has a remove icon; its dialog confirms with Remove token. The empty list says 'No tokens yet'."
+      "openVia": "Got it",
+      "note": "each token row has a remove icon; its dialog confirms with Remove token. The empty list says 'No tokens yet'. A new account's Security page opens a 'Connect the Bitrise MCP' tour (an aria-modal dialog whose backdrop takes every click, so the row's Remove could not be pressed): openVia presses its 'Got it' first, and is passed over when the tour is not shown."
     }
   }
 }
