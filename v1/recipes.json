@@ -1,7 +1,7 @@
 {
- "commit": "0fdf1fb2f6b7b2977d84f7202247b92f6eea9046",
+ "commit": "97eaf2696592f16c864ae5046000a819635a17db",
  "format": 1,
- "generatedAt": "2026-12-20T10:07:00Z",
+ "generatedAt": "2026-12-20T10:37:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -98,6 +98,111 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "agentset": {
+   "hash": "sha256:cab1134c623a9ead6a1a73aa5d24ca2420992d6aadfaaf9f7a0bfdfe06264a12",
+   "minEngine": 16,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.agentset.ai/v1/namespace",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "app.agentset.ai",
+     "api.agentset.ai",
+     "agentset.ai"
+    ],
+    "envVar": "AGENTSET_API_KEY",
+    "keysPage": "https://app.agentset.ai/",
+    "learnedAt": "2026-12-20T10:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": [
+      "Delete"
+     ],
+     "menuItem": "Delete",
+     "openVia": [
+      "Settings",
+      "API Keys"
+     ],
+     "rowButtonSelector": "button[aria-haspopup=\"menu\"]",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "agentset",
+    "startUrl": "https://app.agentset.ai/",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[name=\"name\"]",
+      "value": "Personal"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[name=\"slug\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "form button[type=\"submit\"]",
+      "text": "Create"
+     },
+     {
+      "action": "click",
+      "selector": "[data-sidebar=\"menu-button\"]",
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "selector": "a[href$=\"/settings/api-keys\"]",
+      "text": [
+       "API Keys",
+       "API keys"
+      ]
+     },
+     {
+      "action": "click",
+      "selector": "button",
+      "text": [
+       "New API key",
+       "New API Key"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input#label",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": "agentset_",
+      "selector": "[role=\"dialog\"] pre"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "agnes": {
    "hash": "sha256:12340e595131fb4f3a4a6073bff93d38313f992c882c245b6400b0cf38847b47",
@@ -14354,5 +14459,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612201007
+ "version": 202612201037
 }
