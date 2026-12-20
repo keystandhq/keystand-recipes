@@ -1,7 +1,7 @@
 {
- "commit": "f3a05bdf4ddbb772e37f78985eb3b03871c9df9f",
+ "commit": "48e455a9a8ad94721f27825595014e09fb95e5d7",
  "format": 1,
- "generatedAt": "2026-12-20T11:18:00Z",
+ "generatedAt": "2026-12-20T11:55:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3410,6 +3410,153 @@
    },
    "verified": "minted"
   },
+  "dovetail": {
+   "hash": "sha256:5e34421e0ed6b099fb87d1b4b494382da2f1e88d9118f2eacac8cbd79bd58b7c",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://dovetail.com/api/v1/token/info",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "dovetail.com"
+    ],
+    "envVar": "DOVETAIL_API_KEY",
+    "expiry": {
+     "days": 30
+    },
+    "keysPage": "https://dovetail.com/settings/user/account",
+    "learnedAt": "2026-12-20T11:10:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/u/login",
+     "auth.dovetail.com",
+     "/auth/login",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "openVia": "Independent",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "dovetail",
+    "startUrl": "https://dovetail.com/settings/user/account",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[placeholder=\"Acme Inc.\"]",
+      "value": "Independent"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Next"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[placeholder=\"Jane Doe\"]",
+      "value": "Developer"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[placeholder^=\"e.g. Product\"]",
+      "value": "Developer"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Select…"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"option\"]",
+      "text": "Other"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Select…"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"option\"]",
+      "text": "Search engine (e.g. Google, Bing)"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "User Research"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[placeholder^=\"e.g. Product\"]",
+      "value": "Developer"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Save and continue"
+     },
+     {
+      "action": "goto",
+      "url": "https://dovetail.com/settings/user/account"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "a[href$=\"/user/account\"]"
+     },
+     {
+      "action": "click",
+      "selector": "button",
+      "text": "Create key"
+     },
+     {
+      "action": "fill",
+      "selector": "input[placeholder^=\"Label e.g.\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "e2b": {
    "hash": "sha256:f945b0790d4d45a67c040ec7272920ff2979d791a11dea1e6b989db205ed1723",
    "minEngine": 13,
@@ -5515,6 +5662,90 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "kernel": {
+   "hash": "sha256:62b4d19e2dcbc9d379fb59e509b82c63a51cf4b57ae340e3478c32650dbc17a0",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.onkernel.com/browsers",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "dashboard.onkernel.com",
+     "onkernel.com",
+     "clerk.onkernel.com",
+     "accounts.onkernel.com",
+     "api.onkernel.com"
+    ],
+    "envVar": "KERNEL_API_KEY",
+    "expiry": {
+     "days": 30
+    },
+    "keysPage": "https://dashboard.onkernel.com/api-keys",
+    "learnedAt": "2026-12-20T20:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/sign-in",
+     "/sign-up",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "kernel",
+    "startUrl": "https://dashboard.onkernel.com/api-keys",
+    "steps": [
+     {
+      "action": "goto",
+      "url": "https://dashboard.onkernel.com/api-keys"
+     },
+     {
+      "action": "click",
+      "selector": "button",
+      "text": "Create API Key"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": [
+       "Continue with an API key",
+       "continue with an api key"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input#key-name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": [
+       "Create",
+       "create"
+      ]
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "kimi": {
    "hash": "sha256:81c9fc321d07e9d9911cfcb791f1ad49b32631068ab68b404335401754b4d7d4",
@@ -13776,6 +14007,20 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "dovetail": {
+   "agreements": [
+    {
+     "links": [
+      "https://dovetail.com/help/master-subscription-agreement/",
+      "https://dovetail.com/help/privacy-policy/"
+     ],
+     "text": "By clicking Continue, you accept our Master Subscription Agreement and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-19"
+  },
   "e2b": {
    "agreements": [
     {
@@ -14694,5 +14939,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612201118
+ "version": 202612201155
 }
