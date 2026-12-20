@@ -1,0 +1,116 @@
+{
+  "site": "agentset",
+  "domains": [
+    "app.agentset.ai",
+    "api.agentset.ai",
+    "agentset.ai"
+  ],
+  "envVar": "AGENTSET_API_KEY",
+  "startUrl": "https://app.agentset.ai/",
+  "keysPage": "https://app.agentset.ai/",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.agentset.ai/v1/namespace",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "lists the organization's namespaces (empty for a new account); a made-up key answers 401 (curl, 2026-12-20). EU keys (agentset_eu_) live on api.eu.agentset.ai and are not covered"
+  },
+  "docs": [
+    "https://docs.agentset.ai/api-reference/tokens"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T10:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, installed 1.0.64 (engine 16), a local copy of this recipe, one non-counting Google account new to Agentset (a rehearsal). One keystand get signed up with Google (one account chooser and consent click), passed the new account's create-organization screen and made a key from Settings > API Keys (label typed, Scope All kept; no card asked for), and stored it; keystand check said valid (api.agentset.ai/v1/namespace). The first revoke found no list (keysPage is the home page: the keys page carries the organization slug), so the recipe gained openVia Settings, API Keys; the revoke alone, rerun on the same key, matched the row by our name and deleted it (proof: the stored key's check answered as revoked). Not a counting pass: non-counting account, and the revoke ran a second time after a recipe change."
+  },
+  "steps": [
+    {
+      "action": "fill",
+      "selector": "input[name=\"name\"]",
+      "value": "Personal",
+      "note": "Create your first organization (/create-organization, a new account only): Name, a generic answer",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "input[name=\"slug\"]",
+      "value": "{label}",
+      "note": "Create your first organization: Slug (filled from the name, but slugs are unique across Agentset, so our unique label is used)",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "form button[type=\"submit\"]",
+      "text": "Create",
+      "note": "Create your first organization: submit",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "[data-sidebar=\"menu-button\"]",
+      "text": "Settings",
+      "note": "sidebar: Settings opens its group (General, API Keys, Danger)"
+    },
+    {
+      "action": "click",
+      "selector": "a[href$=\"/settings/api-keys\"]",
+      "text": [
+        "API Keys",
+        "API keys"
+      ],
+      "note": "sidebar: Settings > API Keys (/<slug>/settings/api-keys)"
+    },
+    {
+      "action": "click",
+      "selector": "button",
+      "text": [
+        "New API key",
+        "New API Key"
+      ],
+      "note": "opens the 'Create API key' dialog: Label, Scope (All, the only choice, preset)"
+    },
+    {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input#label",
+      "value": "{label}",
+      "note": "Label"
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+      "text": "Create",
+      "mints": true,
+      "note": "the dialog's own submit"
+    },
+    {
+      "action": "readKey",
+      "selector": "[role=\"dialog\"] pre",
+      "prefix": "agentset_",
+      "note": "'Here is your API Key': the key is the text of the dialog's pre block, beside its copy button (shown once)"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "app.agentset.ai/login offers Google, GitHub and an emailed magic link or code; Google is used."
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "openVia": [
+      "Settings",
+      "API Keys"
+    ],
+    "rowButtonSelector": "button[aria-haspopup=\"menu\"]",
+    "menuItem": "Delete",
+    "confirmButton": [
+      "Delete"
+    ],
+    "note": "the keys list is /<org slug>/settings/api-keys (the slug is not known in advance, so keysPage is the home page and the revoke opens the list through the sidebar: Settings, then API Keys). Settings > API Keys lists Label, Scope, Created At and a row menu (an unnamed ellipsis button) holding Delete; Delete opens 'Delete API Key' (names the label, Cancel and Delete, no typed name)"
+  }
+}
