@@ -1,7 +1,7 @@
 {
- "commit": "154c49e0c8296c95116afbd2cc005ddf7bbf8b16",
+ "commit": "23a71bcf88da075fabfd7413da77c75eb949baf3",
  "format": 1,
- "generatedAt": "2026-12-20T07:57:00Z",
+ "generatedAt": "2026-12-20T08:31:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5683,6 +5683,80 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "llmgateway": {
+   "hash": "sha256:e865dbcc385a87a36bc122cd54e7a13fcd0c8f5680dd84a1f078411f68977d48",
+   "minEngine": 16,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.llmgateway.io/v1/models",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "llmgateway.io",
+     "api.llmgateway.io"
+    ],
+    "envVar": "LLM_GATEWAY_API_KEY",
+    "keysPage": "https://llmgateway.io/dashboard",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signup",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "openVia": [
+      "API Keys"
+     ],
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "llmgateway",
+    "startUrl": "https://llmgateway.io/dashboard",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": [
+       "API Keys",
+       "API keys"
+      ]
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": "Create API Key"
+     },
+     {
+      "action": "readKey",
+      "prefix": null,
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "llmkiwi": {
    "hash": "sha256:be2ef96c7ab3e9d2d32581931f27c6ce4155017802901bd6b80db7696ffef65d",
@@ -13811,5 +13885,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200757
+ "version": 202612200831
 }
