@@ -1,0 +1,101 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "logflare",
+  "domains": [
+    "logflare.app",
+    "api.logflare.app"
+  ],
+  "envVar": "LOGFLARE_API_KEY",
+  "startUrl": "https://logflare.app/access-tokens",
+  "keysPage": "https://logflare.app/access-tokens",
+  "loginPatterns": [
+    "/auth/login",
+    "/auth/google",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, 1.0.55 (engine 16), local copy of this recipe, one non-counting Google account new to Logflare. Keystand signed up with Google (one link, no onboarding screens; it lands on the dashboard). The first key was made and its delete stopped at the native confirm (no nativeConfirm then); with nativeConfirm the delete of that same key was retried alone and went through (proof: the reloaded list). A second full pass on the same account made a key and deleted it (ok, proof: the list). Check not run on a real key: api.logflare.app is not a check host in 1.0.55 (a made-up token answers 401). Sign-up terms not collected (no local sign-up record). Not a counting pass."
+  },
+  "check": {
+    "url": "https://api.logflare.app/api/sources",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Logflare management API (list sources); needs the Private scope, which the create steps tick. A made-up token answers 401 (curl, 2026-12-20); not yet run on a real key"
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create access token"],
+        ["aria/New access token"],
+        ["text/Create access token"],
+        ["text/New access token"]
+      ],
+      "keystand": {
+        "note": "opens the New Access Token form (logflare.app/access-tokens/new)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#access_token_description"]
+        ],
+        "value": "{label}",
+        "note": "Description: the token's name"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["#scopesmainingest"]
+      ],
+      "keystand": {
+        "note": "untick Ingest (ticked by default, set to 'Selected sources' with none chosen)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["#access_token_private"]
+      ],
+      "keystand": {
+        "note": "tick Private ('For account management, has all privileges'): the management API (the check) needs it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"]
+        ],
+        "note": "the form's Create button (beside Cancel)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": null,
+        "note": "no prefix; read from the page after the create click"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"],
+    "note": "logflare.app/auth/login offers Continue with Google; it signs up and signs in."
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "method": "auto",
+    "nativeConfirm": "Are you sure? This cannot be undone.",
+    "note": "each token row (Description, Scope, Created on, Last authenticated, Actions) has one Revoke button (tooltip 'Revoke access token forever'); it opens the native confirm 'Are you sure? This cannot be undone.', answered OK"
+  }
+}

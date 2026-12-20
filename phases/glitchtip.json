@@ -1,0 +1,89 @@
+{
+  "site": "glitchtip",
+  "domains": [
+    "glitchtip.com",
+    "app.glitchtip.com"
+  ],
+  "envVar": "GLITCHTIP_AUTH_TOKEN",
+  "startUrl": "https://app.glitchtip.com/profile/auth-tokens",
+  "keysPage": "https://app.glitchtip.com/profile/auth-tokens",
+  "loginPatterns": [
+    "/login",
+    "/register",
+    "/auth/",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, 1.0.55 (engine 16), local copy of this recipe, one non-counting Google account new to GlitchTip. Keystand signed up with Google ('Log in with Google'; no onboarding screens before the token page, which works without an organization). The first key was made; its delete tied with method auto (two-rows) and then, by rowButton without a confirm, left the 'Delete <label>?' dialog unanswered; with confirmButton Delete the delete of that same key was retried alone and went through (proof: the reloaded list). A second full pass on the same account made a key and deleted it (ok, proof: the list). Check not run on a real key: app.glitchtip.com is not a check host in 1.0.55 (a made-up token answers 401). Sign-up terms not collected (no local sign-up record). Not a counting pass."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.glitchtip.com/login: 'Log in to GlitchTip', Email and Password, buttons \"Log in with Google\" (also GitHub, GitLab, Microsoft), 'New to GlitchTip? Sign up'. Log in with Google also signs up.",
+        "After Google: the app with a 'Create Organization' prompt; the auth-tokens page works without one (no onboarding step needed, 2026-12-20)."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "app.glitchtip.com/login offers Log in with Google; it signs up and signs in."
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": [
+          "New token",
+          "Create New Token"
+        ],
+        "note": "app.glitchtip.com/profile/auth-tokens: the 'New token' link opens /profile/auth-tokens/new"
+      },
+      {
+        "action": "fill",
+        "selector": "input[formcontrolname=\"label\"]",
+        "value": "{label}",
+        "note": "Label: the token's name"
+      },
+      {
+        "action": "click",
+        "selector": "input[aria-label=\"Organization: read\"]",
+        "note": "Scopes grid (Projects, Teams, Events, Organization, Members x read/write/admin): tick Organization read only, which the check needs"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create token",
+        "mints": true,
+        "note": "the form's Create token button (beside Cancel)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "prefix": null,
+        "note": "no prefix; read from the page after the create click"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButton": "Delete",
+      "rowButtonSelector": "button[aria-label^=\"Delete \"]",
+      "confirmButton": "Delete",
+      "note": "each token is a list row (gt-list-row: label, scopes, the token itself, one Delete button whose aria-label is 'Delete <label>'). Delete opens a dialog 'Delete <label>?' ('Anything using this token loses access to the API. This cannot be undone.') whose Delete confirms. method auto tied on 1.0.55 (the label and the button's aria-label were taken as two places our key is drawn), so the row is found from its Delete button."
+    }
+  },
+  "check": {
+    "url": "https://app.glitchtip.com/api/0/organizations/",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GlitchTip API (list organizations; an empty list for a new account); needs org:read, which the create steps tick. A made-up token answers 401 (curl, 2026-12-20); not yet run on a real key"
+  }
+}
