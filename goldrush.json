@@ -19,9 +19,9 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-19T00:00:00Z",
   "verified": {
-    "level": "docs-only",
-    "at": "2026-12-19",
-    "notes": "From a Muse recording; Muse said done but its key was never seen listed, so this needs a first replay before anything else. Not replayed by Keystand."
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "1.0.53, Playwright, local copy, account neelkasm2 (signed up 2026-12-19, not counting): signed in, made a key and read it (cqt_ prefix) via the Quick start tab. Not proven: the check answered 403 'API key paused for inactivity' for the new key (a made-up key answers 401), and revoke refused after the row press because the site capitalises the key's name (runner fix pending). Not on main."
   },
   "check": {
     "url": "https://api.covalenthq.com/v1/chains/",
@@ -51,8 +51,12 @@
     },
     {
       "action": "readKey",
-      "selector": null,
-      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      "prefix": "cqt_",
+      "selector": "[role='tabpanel'] code",
+      "reveal": {
+        "text": "Quick start"
+      },
+      "note": "after Create the new key's panel opens on its 'Security (review)' tab and shows no key; the key is the code block in its 'Quick start' tab, so that tab is pressed first (navigation only)"
     }
   ],
   "signIn": {
@@ -63,8 +67,21 @@
   },
   "revoke": {
     "rowText": "{label}",
-    "rowButton": "Delete key",
-    "confirmButton": "Confirm",
-    "note": "from the recording: button \"Delete key\", then button \"Confirm\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    "rowOpen": {
+      "selector": "button"
+    },
+    "after": [
+      {
+        "click": "Details"
+      },
+      {
+        "click": "Delete key"
+      },
+      {
+        "click": "Confirm"
+      }
+    ],
+    "panel": true,
+    "note": "each key is a button in the 'API keys' list (the site shows the name with a capital first letter); pressing it fills the panel beside the list, whose Details tab holds 'Delete key', then a Confirm dialog. Panel revoke, Playwright only; the capitalised name needs the runner fix on keystand branch pw-label-case"
   }
 }
