@@ -26,7 +26,7 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-20",
-    "notes": "Real runs, Playwright, installed 1.0.65 (engine 16), a local copy of this recipe, one non-counting Google account (a rehearsal) that already had a Dovetail workspace from an earlier attempt, so sign-up and onboarding were not exercised here: a sign-in only. The first keystand get opened /auth/workspaces, pressed the workspace's link and made a personal API key (label typed, Full access and the 30-day lifetime kept); its revoke stopped (list-not-loaded: keysPage shows the workspace chooser). With revoke.openVia added, a second revoke of that key deleted it. A last run of this exact recipe (selectors shortened, expiry added) made a key and revoked it in one go: the row matched by our name, proof the delete request. keystand check said unknown both times: dovetail is not in the registry on 1.0.65 (added on dev). Not a counting pass: non-counting account, no sign-up, the check did not run."
+    "notes": "Real runs, Playwright, installed 1.0.65 (engine 16), a local copy of this recipe, one non-counting Google account (a rehearsal) that already had a Dovetail workspace from an earlier attempt, so sign-up and onboarding were not exercised here: a sign-in only. The first keystand get opened /auth/workspaces, pressed the workspace's link and made a personal API key (label typed, Full access and the 30-day lifetime kept); its revoke stopped (list-not-loaded: keysPage shows the workspace chooser). With revoke.openVia added, a second revoke of that key deleted it. A last run of this exact recipe (selectors shortened, expiry added) made a key and revoked it in one go: the row matched by our name, proof the delete request. keystand check said unknown both times: dovetail is not in the registry on 1.0.65 (added on dev). Not a counting pass: non-counting account, no sign-up, the check did not run. 2026-12-20, installed 1.0.65 then 1.0.66, Playwright, a Google account new to Dovetail (a counting run): Keystand signed up (its workspace kept Dovetail's default name 'Team workspace', not 'Independent') and keystand get made a key, but keystand revoke stopped with nothing pressed (list-not-loaded: openVia 'Independent' was not on the workspaces page). With openVia ['Independent', 'Team workspace'] (local copy of this recipe, installed 1.0.66), the revoke alone, rerun on that same key, deleted it (proof: the delete request); the account page then listed no personal API keys. Not a counting pass: the delete took a second, fixed run, and check said unknown."
   },
   "steps": [
     {
@@ -231,7 +231,10 @@
   "revoke": {
     "method": "auto",
     "rowText": "{label}",
-    "openVia": "Independent",
-    "note": "keysPage opens /auth/workspaces ('Your workspaces'); openVia presses the workspace Keystand's onboarding named 'Independent', which opens <workspace>.dovetail.com/settings/user/account. Personal API keys: each row's Revoke opens a popover whose Revoke deletes the key and the row goes."
+    "openVia": [
+      "Independent",
+      "Team workspace"
+    ],
+    "note": "keysPage opens /auth/workspaces ('Your workspaces'), whose links open each workspace's own <workspace>.dovetail.com/settings/user/account. openVia presses the workspace a Keystand sign-up leaves: 'Independent' when the create-workspace steps named it, 'Team workspace' when Dovetail's default name stayed (a fresh Google sign-up, 2026-12-20); a name not drawn is passed over. Personal API keys: each row's Revoke opens a popover whose Revoke deletes the key and the row goes."
   }
 }
