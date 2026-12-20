@@ -1,7 +1,7 @@
 {
- "commit": "c8812024529f6692cdd15419a034c567663e3472",
+ "commit": "dece13028935fe7e29777db45bf95a94b728d1eb",
  "format": 1,
- "generatedAt": "2026-12-20T12:20:00Z",
+ "generatedAt": "2026-12-20T16:14:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -9731,7 +9731,7 @@
    "verified": "lifecycle"
   },
   "schematichq": {
-   "hash": "sha256:bba8e31872239dd4fce034b6ce20dcba7e08232b2d5175efe6ef0aedea3d8ef8",
+   "hash": "sha256:7c0e29157e0310f591ee25b768b06e87f4bf5f5146c15c2b8771212b73297b9e",
    "minEngine": 16,
    "recipe": {
     "check": {
@@ -9776,12 +9776,6 @@
       "optional": true,
       "selector": "#companyName",
       "value": "Personal"
-     },
-     {
-      "action": "fill",
-      "optional": true,
-      "selector": "#companyUrl",
-      "value": "example.com"
      },
      {
       "action": "click",
@@ -14942,5 +14936,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612201220
+ "version": 202612201614
 }
