@@ -43,9 +43,9 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-20T00:00:00Z",
   "verified": {
-    "level": "minted",
+    "level": "start-to-revoke",
     "at": "2026-12-20",
-    "notes": "Keystand 1.0.55 (installed binary, Playwright runner), a local copy of this recipe, on a non-counting rehearsal account that an earlier Muse attempt had signed up (2026-12-19), so Keystand only signed in here. One run: it opened Settings > Workspace, made credentials (label, 90-day expiry), read both parts (the access key by its 'Access key' label, the secret key), stored both, then revoked them by method auto (proof: the reloaded list) and deleted both stored copies. Check not run: clearml is not in the registry baked into 1.0.55, so the stored key read as validity unknown; api.clear.ml/auth.login answers 401 to a made-up pair (curl). Not yet shown from a new account: ClearML's sign-up form after Google (/login/signup: company, job type, ML interest, project stage, SIGN UP) sits inside the sign-in pages, and the sign-in routine stops on a form with empty required fields (Bitrise's username form stopped the same way on 1.0.55)."
+    "notes": "Two runs on an account new to ClearML, installed Keystand 1.0.57 (Playwright runner, worker.py: get --new, check, revoke --yes). Run 1 (published recipe cb1f9bc): Keystand signed up through Google and filled the post-Google sign-up form (generic answers, the 1.0.57 sign-up-form route), then stopped at CREATE NEW CREDENTIALS: covered by ClearML's 'tip of the day' dialog; no key made. Run 2 (this recipe as a local copy, same account, already signed in): the new optional step closed the tip dialog, the key was made (label, 90-day expiry, both parts read and stored), keystand check said valid, and revoke deleted it on the site (proof: the check answered 401) and removed the stored copies. Sign-up and the key came from separate runs, and run 2 used a local recipe. Earlier (1.0.55): minted on a rehearsal account Muse had signed up."
   },
   "steps": [
     {
@@ -59,6 +59,16 @@
       "keystand": {
         "optional": true,
         "note": "/settings/workspace-configuration: a new account's welcome dialog (Muse recording 2026-12-19). Skipped when it is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["sm-tip-of-the-day-modal button[data-id=\"Cross\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "a 'tip of the day' dialog (n / 17, with Don't show again) opens over Settings about a second after the page draws, on every visit of a new account, and covers CREATE NEW CREDENTIALS: its close (X), the dialog's only button. Don't show again is left alone. Skipped when it is not there."
       }
     },
     {
