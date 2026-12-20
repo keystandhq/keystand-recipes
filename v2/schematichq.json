@@ -43,17 +43,6 @@
       }
     },
     {
-      "type": "change",
-      "selectors": [
-        ["#companyUrl"]
-      ],
-      "value": "example.com",
-      "keystand": {
-        "optional": true,
-        "note": "/onboard: Company URL, a generic answer"
-      }
-    },
-    {
       "type": "click",
       "selectors": [
         [":has(> input[name=\"role\"]) .tw-select__control"]

@@ -40,13 +40,6 @@
       "optional": true
     },
     {
-      "action": "fill",
-      "selector": "#companyUrl",
-      "value": "example.com",
-      "note": "/onboard: Company URL, a generic answer",
-      "optional": true
-    },
-    {
       "action": "click",
       "selector": ":has(> input[name=\"role\"]) .tw-select__control",
       "note": "/onboard: opens the 'What is your role?' menu",
