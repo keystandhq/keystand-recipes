@@ -1,7 +1,7 @@
 {
- "commit": "5bd6b90b4050837f4e3ed16335cf69550d0f2501",
+ "commit": "0fdf1fb2f6b7b2977d84f7202247b92f6eea9046",
  "format": 1,
- "generatedAt": "2026-12-20T09:31:00Z",
+ "generatedAt": "2026-12-20T10:07:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1573,6 +1573,81 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "camb": {
+   "hash": "sha256:f3560080ef24db0c3a5d1318bb5413afef755f57e039dcc83ea69abbc29571ff",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "x-api-key",
+     "url": "https://client.camb.ai/apis/source-languages",
+     "value": "{key}"
+    },
+    "domains": [
+     "studio.camb.ai",
+     "client.camb.ai",
+     "camb.ai"
+    ],
+    "envVar": "CAMB_API_KEY",
+    "expiry": {
+     "days": 182
+    },
+    "keysPage": "https://studio.camb.ai/",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/accounts/login",
+     "/public/onboarding",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "openVia": "API",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "camb",
+    "startUrl": "https://studio.camb.ai/",
+    "steps": [
+     {
+      "action": "click",
+      "selector": "a[href$=\"/api-keys\"]",
+      "text": "API"
+     },
+     {
+      "action": "click",
+      "selector": "button",
+      "text": [
+       "Create new API key",
+       "Create API key"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[name=\"api-key-name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": "Create secret key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "cartesia": {
    "hash": "sha256:9196b9e03e534f633956e8dcbf8df5a163b3489c79b889dcec7dbaffdee39520",
@@ -14279,5 +14354,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200931
+ "version": 202612201007
 }
