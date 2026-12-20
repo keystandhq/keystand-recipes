@@ -1,0 +1,116 @@
+{
+  "site": "flagsmith",
+  "domains": [
+    "app.flagsmith.com",
+    "flagsmith.com",
+    "api.flagsmith.com"
+  ],
+  "envVar": "FLAGSMITH_API_KEY",
+  "startUrl": "https://app.flagsmith.com/organisation-settings?tab=keys",
+  "keysPage": "https://app.flagsmith.com/organisation-settings?tab=keys",
+  "loginPatterns": [
+    "/login",
+    "/signup",
+    "/sign-up",
+    "/oauth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.flagsmith.com/api/v1/organisations/",
+    "header": "Authorization",
+    "value": "Api-Key {key}",
+    "note": "Flagsmith Admin API: GET /api/v1/organisations/ lists the key's organisation and spends nothing; 'Api-Key' scheme; a made-up key answers 401 (curl, 2026-12-20)."
+  },
+  "docs": [
+    "https://docs.flagsmith.com/integrating-with-flagsmith/flagsmith-api-overview/admin-api"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Rehearsal on the installed keystand 1.0.51 (engine 16), Playwright runner, local copy of this recipe, a non-counting test account (Google; signed up by an earlier rehearsal, already signed in). keystand get made the key and read it; keystand revoke <id> --yes found our row through its own 'Delete API key <name>' button and deleted it (proof: the reloaded list). The same fix also removed a key an earlier rehearsal left on the site (method auto stopped there with 'the key list did not load'). Check host api.flagsmith.com is not in 1.0.51: check not run. Not counted: no sign-up on this run."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.flagsmith.com: a 'Google' button. Sign-up and sign-in are the same button.",
+        "first visit: /getting-started offers 'Skip onboarding, I'm a pro'; lands on the organisation's projects."
+      ],
+      "terms": {
+        "seen": "2026-12-19",
+        "google": [],
+        "agreements": [
+          {
+            "text": "By signing up you agree to our Terms of Service and Privacy Policy",
+            "links": [
+              "https://flagsmith.com/terms-of-service/",
+              "https://flagsmith.com/privacy-policy/"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Skip onboarding, I\u2019m a pro",
+        "note": "/getting-started: skips the guided tour (it costs nothing). Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "goto",
+        "url": "https://app.flagsmith.com/organisation-settings?tab=keys",
+        "note": "Flagsmith's own redirect to the current organisation's settings, API Access tab (/organisation/<id>/settings?tab=keys)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key",
+        "note": "opens the create dialog on the API Access tab"
+      },
+      {
+        "action": "fill",
+        "selector": "[role=\"dialog\"] input[placeholder^=\"e.g. Management\"], input[placeholder^=\"e.g. Management\"]",
+        "value": "{label}",
+        "note": "the key name field in the dialog"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button",
+        "text": "Create",
+        "mints": true,
+        "note": "the dialog's own Create"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the new key is shown once in the dialog after Create"
+      },
+      {
+        "action": "click",
+        "selector": "button[aria-label=\"Close\"]",
+        "text": "Close",
+        "note": "closes the created-key dialog after the key is read"
+      },
+      {
+        "action": "click",
+        "selector": "#confirm-btn-yes",
+        "text": "Confirm",
+        "note": "Flagsmith asks to confirm closing the dialog that shows the key once"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "rowButtonSelector": "button[aria-label^=\"Delete API key\"]",
+      "confirmButton": "Confirm",
+      "note": "The keys list is plain divs (div.list-item rows: name, masked key, created date, an Is Admin switch, a delete button), no table. Each row's own button is labelled 'Delete API key <name>'; it opens a confirm whose button is Confirm (#confirm-btn-yes). The row is found through that button (rowButtonSelector): method auto's reader also saw an empty box beside the row and stopped with 'the key list did not load' (1.0.50, 2026-12-20). The /organisation-settings?tab=keys redirect lands on the API Access tab."
+    }
+  }
+}

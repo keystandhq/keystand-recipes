@@ -1,0 +1,131 @@
+{
+  "site": "jupiter",
+  "domains": [
+    "jup.ag",
+    "developers.jup.ag"
+  ],
+  "envVar": "JUPITER_API_KEY",
+  "startUrl": "https://developers.jup.ag/portal",
+  "keysPage": "https://developers.jup.ag/portal",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Rehearsal on the installed keystand 1.0.51 (engine 16), Playwright runner, local copy of this recipe, a non-counting test account (Google; organization and team made on earlier rehearsals, already signed in). keystand get made a Server key and read it; keystand revoke <id> --yes deleted it (proof: the reloaded list). Earlier 1.0.48 rehearsals pressed an unpinned 'Create' and made no key; the mint is now pinned to the dialog's own submit. Check host api.jup.ag is not in 1.0.51: check not run. Not counted: no sign-up on this run."
+  },
+  "check": {
+    "url": "https://api.jup.ag/tokens/v2/search?query=SOL",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "Jupiter API: GET /tokens/v2/search answers 200 without a key and 401 with a made-up x-api-key (curl, 2026-12-20), so a 200 with our key means the key is accepted."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create organization",
+      "note": "a new account's first screen: create an organization. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "#org-name",
+      "value": "Independent",
+      "note": "organization name question: generic answer Independent. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "note": "the create-organization dialog's own submit (exactly 'Create', dialog buttons first; a page 'Create team' or 'Create API Key' is not an exact match). Skipped when this screen is not there.",
+      "textRe": "^Create$",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "a[href$='/~/api-keys']",
+      "note": "the sidebar Settings > API Keys link of the organization (developers.jup.ag/portal/<org>/~/api-keys): 'Choose a team to continue'. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "note": "a new organization has no team and an API key needs one. Skipped when this screen is not there (a team exists).",
+      "textRe": "Create team",
+      "optional": true
+    },
+    {
+      "action": "fill",
+      "selector": "#team-name",
+      "value": "Independent",
+      "note": "team name question: generic answer Independent. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "note": "submits the new team dialog (dialog buttons first). Skipped when this screen is not there.",
+      "textRe": "Create team",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": "main a[href$='/api-keys']:not([href*='/~/'])",
+      "note": "'Choose a team to continue': the account's one team card, which leads to <org>/<team>/api-keys (found by where it leads; the org-wide /~/api-keys link is excluded). Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key",
+      "note": "opens the Create API Key dialog on the team's API Keys page"
+    },
+    {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": "[role='dialog'] button[role='radio'][value='server']",
+      "text": null,
+      "note": "the key kind: the Server key radio (value=server; the organization's rate limits; the key an app's server sends as x-api-key). Create stays disabled until a kind is chosen; pressing the words 'Server key' left the radio unticked in a 1.0.48 rehearsal, so the radio itself is pressed."
+    },
+    {
+      "action": "click",
+      "selector": "[role='dialog'] button[type='submit']",
+      "mints": true,
+      "note": "the Create API Key dialog's own submit, exactly 'Create' (the page behind it has 'Create API Key'); enabled once a name of 5-32 characters is typed and a key type is chosen (checked by hand 2026-12-20)",
+      "textRe": "^Create$"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "developers.jup.ag/sign-in offers Continue with Google; it signs up and signs in."
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButtonSelector": "td:last-child button:has(svg)",
+    "menuItem": "Delete",
+    "confirmButton": "Delete",
+    "note": "from the recording: button \"\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

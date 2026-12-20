@@ -1,0 +1,124 @@
+{
+  "site": "prefect",
+  "domains": [
+    "app.prefect.cloud",
+    "prefect.cloud",
+    "api.prefect.cloud"
+  ],
+  "envVar": "PREFECT_API_KEY",
+  "startUrl": "https://app.prefect.cloud/auth/sign-in",
+  "keysPage": "https://app.prefect.cloud/settings/api-keys",
+  "loginPatterns": [
+    "/auth/sign-in",
+    "/auth",
+    "/login",
+    "/signin",
+    "/sign-up",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.prefect.cloud/api/me/",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Prefect Cloud API: GET /api/me/ reads the key's own user and spends nothing; Bearer key; a made-up key answers 401 (curl, 2026-12-20)."
+  },
+  "docs": [
+    "https://docs.prefect.io/v3/manage/cloud/manage-users/api-keys"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Rehearsal on the installed keystand 1.0.51 (engine 16), Playwright runner, local copy of this recipe, a non-counting test account (Google; the account existed but had not finished /welcome). keystand get signed in with Google from /auth/sign-in, made the key in the user settings' API Keys dialog and read it; keystand revoke <id> --yes deleted it by method auto (proof: the delete request). Not counted: no sign-up on this run. Before that run the /welcome name and handle were entered by hand during exploration, after a run whose optional fills typed them but whose goto to the keys page left before the account was made; the optional Home click that now waits for it has not run yet. Check host api.prefect.cloud is not in 1.0.51: check not run. A signed-out browser that used Prefect before is sent from app pages to /auth/resume ('Choose an account to continue'), which the sign-in engine does not read; startUrl /auth/sign-in avoids it."
+  },
+  "phases": {
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "Start at app.prefect.cloud/auth/sign-in: its 'Google' button (with a 'Last used' badge). A signed-out browser that used Prefect before is sent from app pages to /auth/resume ('Choose an account to continue', a link naming the account), which the engine does not read as a route. Sign-up and sign-in are the same button."
+    },
+    "signUp": {
+      "screens": [
+        "app.prefect.cloud/auth/sign-in: 'Sign in with Google'. Sign-up and sign-in are the same button.",
+        "first visit: /welcome asks for the account's name and handle on one page (Next); a new account then lands in its default workspace."
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "fill",
+        "selector": "input[placeholder=\"Acme, Inc\"]",
+        "value": "Independent",
+        "note": "/welcome: organization name, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "input[placeholder=\"acme-inc\"]",
+        "value": "{label}",
+        "note": "/welcome: the organization's handle, on the same page as its name; it must be unique across Prefect Cloud, so the key's own unique name is used. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "button[type=\"submit\"]",
+        "text": "Next",
+        "note": "/welcome: finishes the organization. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "a[href$=\"/home\"]",
+        "text": "Home",
+        "note": "the new workspace's Home link in the sidebar: waits for /welcome's Next to finish making the account (about 5 s) before the keys page is opened, and opens the workspace home. Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "goto",
+        "url": "https://app.prefect.cloud/settings/api-keys",
+        "note": "the user settings' API Keys panel (opens as a dialog over the workspace home); /my/api-keys is 'Page not found' (2026-12-20)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key",
+        "note": "opens the create dialog"
+      },
+      {
+        "action": "fill",
+        "selector": "[role=\"dialog\"] input[data-slot=\"input\"], [role=\"dialog\"] input",
+        "value": "{label}",
+        "note": "the key's Name field in the Create API Key dialog (an input with no type); the expiration keeps its default (30 days), 'Never Expire' stays off"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button",
+        "text": null,
+        "mints": true,
+        "note": "the Create API Key dialog's own Create (exactly 'Create': the settings panel behind it has 'Create API Key')",
+        "textRe": "^Create$"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the new key (pnu_...) is shown once in the dialog after Create",
+        "prefix": "pnu_"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "method": "auto",
+      "rowText": "{label}",
+      "recorded": {
+        "rowButtonSelector": "button[id^=\"reka-dropdown-menu-trigger\"]",
+        "menuItem": "Delete",
+        "confirmButton": "Delete"
+      },
+      "note": "The row (name, masked key, created, expires) has a menu button; the Muse run left that menu and deleted through the row's checkbox and the '1 selected' Delete, a bulk control Keystand never presses. method auto (engine 15, Playwright) uses only our row's own controls; the recorded controls are documentation only."
+    }
+  },
+  "expiry": {
+    "days": 30
+  }
+}
