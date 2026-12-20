@@ -1,7 +1,7 @@
 {
- "commit": "add9d5e2378b65624aca81a8929df2a6a4789024",
+ "commit": "c68f5cfb148c43e9f75ff8a9606cb73675781ee2",
  "format": 1,
- "generatedAt": "2026-12-20T08:53:00Z",
+ "generatedAt": "2026-12-20T09:02:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5685,7 +5685,7 @@
    "verified": "lifecycle"
   },
   "llmgateway": {
-   "hash": "sha256:e865dbcc385a87a36bc122cd54e7a13fcd0c8f5680dd84a1f078411f68977d48",
+   "hash": "sha256:33496008557bee5ce99694b8251a3b838b17b76c8343ca21e108d16a0fdfc4b2",
    "minEngine": 16,
    "recipe": {
     "check": {
@@ -5719,7 +5719,7 @@
      ]
     },
     "site": "llmgateway",
-    "startUrl": "https://llmgateway.io/dashboard",
+    "startUrl": "https://llmgateway.io/signup",
     "steps": [
      {
       "action": "click",
@@ -5753,10 +5753,10 @@
     ],
     "verified": {
      "at": "2026-12-20",
-     "level": "minted"
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "llmkiwi": {
    "hash": "sha256:be2ef96c7ab3e9d2d32581931f27c6ce4155017802901bd6b80db7696ffef65d",
@@ -14033,5 +14033,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200853
+ "version": 202612200902
 }
