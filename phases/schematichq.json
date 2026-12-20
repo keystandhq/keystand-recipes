@@ -1,0 +1,141 @@
+{
+  "site": "schematichq",
+  "domains": [
+    "app.schematichq.com",
+    "api.schematichq.com",
+    "schematichq.com"
+  ],
+  "envVar": "SCHEMATIC_API_KEY",
+  "startUrl": "https://app.schematichq.com/",
+  "keysPage": "https://app.schematichq.com/",
+  "loginPatterns": [
+    "/sign-in",
+    "/sign-up",
+    "/login",
+    "clerk",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, installed Keystand 1.0.57 (Playwright runner, worker: get --new, check, revoke --yes), this recipe as a local copy, one non-counting Google account that had signed up to Schematic earlier (Clerk; stopped at the /onboard form). Run 1: the onboarding steps filled /onboard (Company Name, Company URL, role, roadmap updates unticked) and submitted it; the draft's create wording missed. Run 2: key made and stored; its delete stopped (the key list lives at a per-environment address the home page does not show); with revoke.openVia the delete of that same key was retried alone and removed it from the site (result partial, the list then empty). Run 3 (this recipe): key made, revoke ok (proof: the delete request). Check not run on a real key: api.schematichq.com is not a check host in 1.0.57 (a made-up key answers 401). Sign-up by Keystand not seen. Not a counting pass."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.schematichq.com/onboard ('Let's get started'): Full Name (from Google), Company Email (fixed), Company Name, Company URL, Country (preset), 'What is your role?' (menu), 'Where did you hear about us?' (optional).",
+        "Same page: 'Get roadmap updates from the team' (ticked by default), Create account. 'By creating an account, you agree to our Terms of Service and Privacy Policy.'"
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "Clerk sign-in with Continue with Google; a new account lands on /onboard."
+    },
+    "onboarding": [
+      {
+        "action": "fill",
+        "selector": "#companyName",
+        "value": "Personal",
+        "note": "/onboard: Company Name, a generic answer"
+      },
+      {
+        "action": "fill",
+        "selector": "#companyUrl",
+        "value": "example.com",
+        "note": "/onboard: Company URL, a generic answer"
+      },
+      {
+        "action": "click",
+        "selector": ":has(> input[name=\"role\"]) .tw-select__control",
+        "note": "/onboard: opens the 'What is your role?' menu"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"option\"], .tw-select__option",
+        "text": "Engineering",
+        "note": "/onboard: role, a generic answer"
+      },
+      {
+        "action": "click",
+        "selector": "#checkbox-subscribeToNewsletter:checked",
+        "note": "/onboard: untick 'Get roadmap updates from the team' (marketing stays off); matches only while ticked"
+      },
+      {
+        "action": "click",
+        "selector": "button[type=\"submit\"]",
+        "text": "Create account",
+        "note": "/onboard: submit"
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Settings",
+        "note": "the app's Settings (left navigation)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": [
+          "API Keys",
+          "API keys"
+        ],
+        "note": "Settings > API Keys (/<environment>/settings/api-keys)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "note": "API Keys: Create opens the 'Create API key' form (Name, Description, Environment preset to Development, Read-only unticked)"
+      },
+      {
+        "action": "fill",
+        "selector": "#name",
+        "value": "{label}",
+        "note": "Name"
+      },
+      {
+        "action": "click",
+        "selector": "button[type=\"submit\"]",
+        "text": [
+          "Create API Key",
+          "Create API key"
+        ],
+        "mints": true,
+        "note": "the form's own submit (disabled until Name is filled)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "prefix": null,
+        "note": "the secret is shown once after create"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "method": "auto",
+      "openVia": [
+        "Settings",
+        "API Keys"
+      ],
+      "note": "the key list lives at a per-environment address (/<environment>/settings/api-keys), so it is reached from the home page by Settings, then API Keys. Table: Name, Environment, Last Used, Created, API Key ID, and an actions column."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  },
+  "check": {
+    "url": "https://api.schematichq.com/api-keys?require_environment=false",
+    "header": "X-Schematic-Api-Key",
+    "value": "{key}",
+    "note": "lists the account's API keys; a made-up key answers 401 (curl, 2026-12-20)"
+  },
+  "docs": [
+    "https://docs.schematichq.com"
+  ]
+}

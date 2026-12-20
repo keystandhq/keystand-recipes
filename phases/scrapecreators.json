@@ -1,0 +1,95 @@
+{
+  "site": "scrapecreators",
+  "domains": [
+    "app.scrapecreators.com",
+    "api.scrapecreators.com",
+    "scrapecreators.com"
+  ],
+  "envVar": "SCRAPECREATORS_API_KEY",
+  "startUrl": "https://app.scrapecreators.com/keys",
+  "keysPage": "https://app.scrapecreators.com/keys",
+  "loginPatterns": [
+    "/signup",
+    "/login",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, installed Keystand 1.0.57 (Playwright runner, worker: get --new, check, revoke --yes), this recipe as a local copy, one non-counting Google account new to ScrapeCreators. Run 1: Keystand signed up with Google (no onboarding screens; a new account gets a team, 100 credits and one key), opened Create New API Key, named the key and made it, but the draft read no key (the page shows keys only masked); that key could not be revoked by Keystand (pending row) and stays on the rehearsal account. Run 2 (Copy API Key in our row, read through the clipboard hook): key made and stored, revoke deleted it (proof: the reloaded list). Check not run on a real key: api.scrapecreators.com is not a check host in 1.0.57 (a made-up key answers 401). Not a counting pass."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.scrapecreators.com/signup: 'Create your account', Continue with Google or Microsoft; 'By continuing, you agree to our Terms and Privacy Policy.'",
+        "After Google: the team's API Keys page (/t/<team>/keys) with one key already made for the new account, 100 free credits; no onboarding screens (2026-12-20)."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "app.scrapecreators.com/signup and /login offer Continue with Google (and Microsoft)."
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": [
+          "Create New API Key",
+          "Create API Key",
+          "New API Key"
+        ],
+        "note": "API Keys page: 'Create New API Key' opens a dialog asking for the key's name"
+      },
+      {
+        "action": "fill",
+        "selector": "[role=\"dialog\"] input[type=\"text\"], [role=\"dialog\"] input:not([type])",
+        "value": "{label}",
+        "note": "the dialog's name field"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button",
+        "text": [
+          "Create",
+          "Create key",
+          "Create API key"
+        ],
+        "mints": true,
+        "note": "the dialog's own Create"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "prefix": null,
+        "reveal": {
+          "text": "Copy API Key",
+          "scope": "row"
+        },
+        "note": "the new key shows only masked in its row (first and last 4); the row's 'Copy API Key' button copies it, read from the run's clipboard hook in our row only"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "method": "auto",
+      "note": "each key is a list item (name, masked key, created, credit limit) with Copy API Key, Set limit and Revoke. The account's last key cannot be revoked, so our key is never the only one (a new account starts with one)."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  },
+  "check": {
+    "url": "https://api.scrapecreators.com/v1/account/credit-balance",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "credit balance; a made-up key answers 401 (curl, 2026-12-20)"
+  },
+  "docs": [
+    "https://docs.scrapecreators.com"
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "scrapecreators",
+  "domains": [
+    "app.scrapecreators.com",
+    "api.scrapecreators.com",
+    "scrapecreators.com"
+  ],
+  "envVar": "SCRAPECREATORS_API_KEY",
+  "startUrl": "https://app.scrapecreators.com/keys",
+  "keysPage": "https://app.scrapecreators.com/keys",
+  "loginPatterns": [
+    "/signup",
+    "/login",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, installed Keystand 1.0.57 (Playwright runner, worker: get --new, check, revoke --yes), this recipe as a local copy, one non-counting Google account new to ScrapeCreators. Run 1: Keystand signed up with Google (no onboarding screens; a new account gets a team, 100 credits and one key), opened Create New API Key, named the key and made it, but the draft read no key (the page shows keys only masked); that key could not be revoked by Keystand (pending row) and stays on the rehearsal account. Run 2 (Copy API Key in our row, read through the clipboard hook): key made and stored, revoke deleted it (proof: the reloaded list). Check not run on a real key: api.scrapecreators.com is not a check host in 1.0.57 (a made-up key answers 401). Not a counting pass."
+  },
+  "check": {
+    "url": "https://api.scrapecreators.com/v1/account/credit-balance",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "credit balance; a made-up key answers 401 (curl, 2026-12-20)"
+  },
+  "docs": ["https://docs.scrapecreators.com"],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create New API Key"],
+        ["aria/Create API Key"],
+        ["aria/New API Key"],
+        ["text/Create New API Key"],
+        ["text/Create API Key"],
+        ["text/New API Key"]
+      ],
+      "keystand": {
+        "note": "API Keys page: 'Create New API Key' opens a dialog asking for the key's name"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role=\"dialog\"] input[type=\"text\"], [role=\"dialog\"] input:not([type])"]
+        ],
+        "value": "{label}",
+        "note": "the dialog's name field"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["aria/Create key"],
+          ["aria/Create API key"],
+          ["text/Create"],
+          ["text/Create key"],
+          ["text/Create API key"],
+          ["[role=\"dialog\"] button"]
+        ],
+        "note": "the dialog's own Create"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": null,
+        "reveal": {
+          "text": "Copy API Key",
+          "scope": "row"
+        },
+        "note": "the new key shows only masked in its row (first and last 4); the row's 'Copy API Key' button copies it, read from the run's clipboard hook in our row only"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"],
+    "note": "app.scrapecreators.com/signup and /login offer Continue with Google (and Microsoft)."
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "method": "auto",
+    "note": "each key is a list item (name, masked key, created, credit limit) with Copy API Key, Set limit and Revoke. The account's last key cannot be revoked, so our key is never the only one (a new account starts with one)."
+  }
+}
