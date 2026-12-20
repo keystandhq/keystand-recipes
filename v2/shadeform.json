@@ -1,0 +1,241 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "shadeform",
+  "domains": [
+    "shadeform.ai",
+    "platform.shadeform.ai",
+    "auth.shadeform.ai",
+    "api.shadeform.ai"
+  ],
+  "envVar": "SHADEFORM_API_KEY",
+  "startUrl": "https://platform.shadeform.ai/settings/api",
+  "keysPage": "https://platform.shadeform.ai/settings/api",
+  "loginPatterns": [
+    "auth.shadeform.ai",
+    "/u/login",
+    "/u/signup",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.shadeform.ai/v1/instances",
+    "header": "X-API-KEY",
+    "value": "{key}",
+    "note": "Shadeform API: the account's instances (empty on a new account); a made-up key answers 401. Spends nothing."
+  },
+  "docs": ["https://docs.shadeform.ai/getting-started/quickstart"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, installed 1.0.60, local copy of this recipe, one non-counting Google account new to Shadeform. Keystand signed up with Google (Auth0 Universal Login, the Google chooser and consent), then the recipe's onboarding answered the two-step 'Welcome to Shadeform' wizard (first and last name already filled from the Google profile, Organization 'Independent', phone and referral left empty; role Developer, interest Other, team Just me, heard via Search; Finish). Get made a key through the Create New API Key dialog (Name filled) and stored it. The first revoke (method auto) pressed the row's Delete API Key but did not type the name the dialog asks for (confirm-not-found, key kept); with rowButton and confirmType {label} the revoke alone deleted it (proof=request). A second full run on the same account then made a key and revoked it (proof=request). keystand check said unknown: api.shadeform.ai is not a check host in 1.0.60 (added on dev for the next release). Not a counting pass: non-counting account, check did not run."
+  },
+  "steps": [
+    {
+      "type": "change",
+      "selectors": [
+        ["input#first-name:placeholder-shown"]
+      ],
+      "value": "Test",
+      "keystand": {
+        "optional": true,
+        "note": "/settings 'Welcome to Shadeform' (1 of 2): First Name, only when the Google account gave none (an empty box); a generic name. Skipped when filled or the screen is not there."
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        ["input#last-name:placeholder-shown"]
+      ],
+      "value": "Test",
+      "keystand": {
+        "optional": true,
+        "note": "1 of 2: Last Name, only when empty; a generic surname. Skipped when filled or the screen is not there."
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        ["input#organization:placeholder-shown"]
+      ],
+      "value": "Independent",
+      "keystand": {
+        "optional": true,
+        "note": "1 of 2: Organization (names the workspace), a generic answer. Phone Number and Referral Code are optional and stay empty. Skipped when the screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"],
+        ["button[type=\"submit\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "1 of 2: Continue (its line: by continuing you agree to the Terms of Service and occasional marketing content). The wizard keeps nothing until Finish. Skipped when the screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select role"],
+        ["text/Select role"],
+        ["button[role=\"combobox\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "2 of 2 'Help us tailor Shadeform to you': I am a(n), a drawn menu. Skipped when the screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Developer"],
+        ["text/Developer"],
+        ["[role=\"option\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "2 of 2: role, a generic answer. Skipped when the menu is not open."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select team size"],
+        ["text/Select team size"],
+        ["button[role=\"combobox\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "2 of 2: With a team of. Skipped when the screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Just me"],
+        ["text/Just me"],
+        ["[role=\"option\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "2 of 2: team size, a generic answer. Skipped when the menu is not open."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select an option"],
+        ["text/Select an option"],
+        ["button[role=\"combobox\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "2 of 2: How did you hear about us? (the one required question). Skipped when the screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Search"],
+        ["text/Search"],
+        ["[role=\"option\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "2 of 2: a generic answer. Skipped when the menu is not open."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select interest"],
+        ["text/Select interest"],
+        ["button[role=\"combobox\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "2 of 2: Interested in. Skipped when the screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Other"],
+        ["text/Other"],
+        ["[role=\"option\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "2 of 2: interest, a generic answer. Skipped when the menu is not open."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Finish"],
+        ["text/Finish"],
+        ["button[type=\"submit\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "2 of 2: Finish. Skipped when the screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["aria/Generate"],
+        ["text/Create API Key"],
+        ["text/Generate"]
+      ],
+      "keystand": {
+        "note": "API Key Management: 'Generate' on a workspace with no key, 'Create API Key' once one exists (greyed at 10 keys per workspace); both open the Create New API Key dialog"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role=\"dialog\"] input[placeholder^=\"Enter API key name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the dialog's Name (up to 50 characters)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"],
+          ["[role=\"dialog\"] button"]
+        ],
+        "note": "the dialog's own Create (Cancel beside it); the page's opener is 'Create API Key'"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "a dialog shows the key once with a copy button and 'I've Saved It'"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"],
+    "note": "Auth0 at auth.shadeform.ai; Google is the route Keystand used."
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete API Key",
+    "confirmType": "{label}",
+    "confirmButton": "Delete",
+    "note": "Each row: Name, Created At, the key masked to dots, and two icons (aria-label 'Refresh API Key', 'Delete API Key'); found by the name Keystand chose. The Delete API Key dialog says 'This action is irreversible. Please type <name> to confirm.' and keeps Delete greyed until the name is typed (method auto did not type it: confirm-not-found). Refresh replaces a key and is never pressed."
+  }
+}
