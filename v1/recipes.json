@@ -1,7 +1,7 @@
 {
- "commit": "97eaf2696592f16c864ae5046000a819635a17db",
+ "commit": "43ced68f66886f4b0eea7a4e8c650c61fa210173",
  "format": 1,
- "generatedAt": "2026-12-20T10:37:00Z",
+ "generatedAt": "2026-12-20T11:00:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -271,6 +271,117 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "aiand": {
+   "hash": "sha256:d27478af2d9a585b4c3a5e507ffb70679438213b5b68357b96da3a96646be682",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.aiand.com/v1/balance",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "aiand.com",
+     "console.aiand.com",
+     "api.aiand.com"
+    ],
+    "envVar": "AIAND_API_KEY",
+    "keysPage": "https://console.aiand.com/api-keys",
+    "learnedAt": "2026-12-20T10:45:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "aiand",
+    "startUrl": "https://console.aiand.com/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button",
+      "text": "Skip Remaining Setup"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button",
+      "text": "Continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "a",
+      "text": "Create organization"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input#organization-name",
+      "value": "Independent"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button",
+      "text": "Create organization"
+     },
+     {
+      "action": "goto",
+      "url": "https://console.aiand.com/api-keys"
+     },
+     {
+      "action": "click",
+      "selector": "button",
+      "text": [
+       "Create API Key",
+       "Create New API Key"
+      ]
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"dialog\"] button[role=\"checkbox\"]"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": "I agree, continue."
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[placeholder^=\"e.g. Production\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+      "text": "Create key"
+     },
+     {
+      "action": "readKey",
+      "prefix": "sk-",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "airtable": {
    "hash": "sha256:a45c9dd11afc54081b00092b39c9e3a09a771f04a6fbeebe6c48bd1c682d5f6f",
@@ -14459,5 +14570,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612201037
+ "version": 202612201100
 }
