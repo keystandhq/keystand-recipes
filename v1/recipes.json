@@ -1,7 +1,7 @@
 {
- "commit": "62f5990d7c707e4e8fac4099670e53171381e7b3",
+ "commit": "2095ac4d149464b3268245ee32bbd2da7ee28c50",
  "format": 1,
- "generatedAt": "2026-12-20T07:18:00Z",
+ "generatedAt": "2026-12-20T07:43:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1130,6 +1130,76 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "bitrise": {
+   "hash": "sha256:32c108e097609d10e8a4db74a9667f8deca767bd59487b706fd78cc1b134f770",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.bitrise.io/v0.1/me",
+     "value": "{key}"
+    },
+    "domains": [
+     "bitrise.io",
+     "app.bitrise.io",
+     "api.bitrise.io"
+    ],
+    "envVar": "BITRISE_TOKEN",
+    "expiry": {
+     "days": 90
+    },
+    "keysPage": "https://app.bitrise.io/me/account/security",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/users/sign_in",
+     "/users/sign_up",
+     "/users/sign-up",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "bitrise",
+    "startUrl": "https://app.bitrise.io/me/account/security",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": [
+       "New token",
+       "Create new token"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "input[name=\"description\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create token"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "blaxel": {
    "hash": "sha256:eca90f019927493a41f399ad2deb5f616d175cc6817fcc9bc21f5f1c723d23e5",
@@ -13740,5 +13810,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200718
+ "version": 202612200743
 }
