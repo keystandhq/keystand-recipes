@@ -21,7 +21,7 @@
   "verified": {
     "level": "minted",
     "at": "2026-12-20",
-    "notes": "1.0.53, Playwright, local copy, account neelkasm2 (signed up 2026-12-19, not counting): signed in, made a key and read it (cqt_ prefix) via the Quick start tab. Not proven: the check answered 403 'API key paused for inactivity' for the new key (a made-up key answers 401), and revoke refused after the row press because the site capitalises the key's name (runner fix pending). Not on main."
+    "notes": "1.0.53, Playwright, local copy, non-counting account: signed in and made a key, but the run read the wrong key (an older key's value, shown by a Quick start reveal in the panel that was still on the older key). Not proven; nothing to ship. The check answers 403 'API key paused for inactivity' for this account's keys (a made-up key answers 401). Panel revoke refused after the row press because the site capitalises the name (runner fix on keystand branch pw-label-case)."
   },
   "check": {
     "url": "https://api.covalenthq.com/v1/chains/",
@@ -53,10 +53,7 @@
       "action": "readKey",
       "prefix": "cqt_",
       "selector": "[role='tabpanel'] code",
-      "reveal": {
-        "text": "Quick start"
-      },
-      "note": "after Create the new key's panel opens on its 'Security (review)' tab and shows no key; the key is the code block in its 'Quick start' tab, so that tab is pressed first (navigation only)"
+      "note": "UNSAFE TO ADD A REVEAL HERE: after Create the panel beside the list still shows the key that was selected before (not the new one), on its Security (review) tab. Pressing 'Quick start' there shows THAT older key, which the engine takes as new (it was never drawn before the mint): a 2026-12-20 run stored another key's value under the new label. Needs an engine step that first presses our new row (by {label}, case-insensitive) and then the Quick start tab, reading only from the panel whose heading is our label."
     }
   ],
   "signIn": {
