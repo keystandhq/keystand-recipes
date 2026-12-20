@@ -1,0 +1,104 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "atlascloud",
+  "domains": ["atlascloud.ai"],
+  "envVar": "ATLASCLOUD_API_KEY",
+  "startUrl": "https://www.atlascloud.ai/console/api-keys",
+  "keysPage": "https://www.atlascloud.ai/console/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.atlascloud.ai/v1/models",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Atlas Cloud OpenAI-compatible API: GET /v1/models lists models and spends nothing; Bearer key; a made-up key answers 401 invalid_api_key (curl, 2026-12-20)."
+  },
+  "docs": ["https://www.atlascloud.ai/docs"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "start-to-revoke",
+    "at": "2026-12-20",
+    "notes": "Keystand 1.0.54 (installed binary, Playwright runner), a local copy of this recipe, on an account new to Atlas Cloud. One run: Keystand ticked the agreement box (labelled by aria-labelledby), signed up with Google (account chooser, consent), reached /console/api-keys with no onboarding screen, made the key and read it, then revoked it by method auto (proof: the reloaded list). Check not run: atlascloud is not in the registry baked into 1.0.54, so the stored key read as validity unknown; api.atlascloud.ai/v1/models answers 401 to a made-up key (curl). Sign-up happened once."
+  },
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"]
+      ],
+      "keystand": {
+        "note": "opens the create dialog on /console/api-keys"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role=\"dialog\"] input[placeholder=\"Enter key name\"], input[placeholder=\"Enter key name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field in the dialog (placeholder 'Enter key name')"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"],
+          ["[role=\"dialog\"] button"]
+        ],
+        "note": "the dialog's own Create button, not the page's Create API Key behind it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "the new key is shown once in the created-key dialog"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/I've saved this key somewhere safe"],
+        ["text/I've saved this key somewhere safe"],
+        ["[role=\"dialog\"] input[type=\"checkbox\"]"]
+      ],
+      "keystand": {
+        "note": "the created-key dialog's 'I've saved this key somewhere safe' box, ticked after the key is read (Done waits for it)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "recorded": {
+      "rowButtonSelector": "[id^=\"base-ui-\"]",
+      "menuItem": "Delete",
+      "confirmButton": "Delete"
+    },
+    "note": "From the recording: the row's one unnamed control (a base-ui menu trigger, no label or tooltip) opens a menu whose Delete opens a confirm dialog with Delete; the list then shows 'No API keys yet'. method auto (engine 15, Playwright) presses the row's one unnamed control and goes on only if a delete opens. The recorded controls are documentation only."
+  }
+}
