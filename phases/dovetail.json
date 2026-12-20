@@ -1,0 +1,182 @@
+{
+  "site": "dovetail",
+  "domains": [
+    "dovetail.com"
+  ],
+  "envVar": "DOVETAIL_API_KEY",
+  "startUrl": "https://dovetail.com/settings/user/account",
+  "keysPage": "https://dovetail.com/settings/user/account",
+  "loginPatterns": [
+    "/u/login",
+    "auth.dovetail.com",
+    "/auth/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://dovetail.com/api/v1/token/info",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "Dovetail public API: GET /api/v1/token/info describes the token and spends nothing (public docs); Bearer key; a made-up token answers 401 'Invalid authorization token provided' (curl, 2026-12-20)."
+  },
+  "expiry": {
+    "days": 30
+  },
+  "docs": [
+    "https://developers.dovetail.com/docs/authorization"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T11:10:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, installed 1.0.65 (engine 16), a local copy of this recipe, one non-counting Google account (a rehearsal) that already had a Dovetail workspace from an earlier attempt, so sign-up and onboarding were not exercised here: a sign-in only. The first keystand get opened /auth/workspaces, pressed the workspace's link and made a personal API key (label typed, Full access and the 30-day lifetime kept); its revoke stopped (list-not-loaded: keysPage shows the workspace chooser). With revoke.openVia added, a second revoke of that key deleted it. A last run of this exact recipe (selectors shortened, expiry added) made a key and revoked it in one go: the row matched by our name, proof the delete request. keystand check said unknown both times: dovetail is not in the registry on 1.0.65 (added on dev). Not a counting pass: non-counting account, no sign-up, the check did not run."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "auth.dovetail.com/u/login (Auth0): 'Continue with Google'. Sign-up and sign-in are the same button. A signed-in account opening dovetail.com/settings/user/account lands on /auth/workspaces ('Your workspaces'), one link per workspace.",
+        "first visit: /auth/create-workspace asks a workspace name, then your name, role, a team select and a referral select (Continue); the new workspace lives on its own subdomain (<workspace>-<id>.dovetail.com) and opens /onboarding/solutions (a choice), then a role question (Save and continue)."
+      ],
+      "terms": {
+        "seen": "2026-12-19",
+        "google": [],
+        "agreements": [
+          {
+            "text": "By clicking Continue, you accept our Master Subscription Agreement and Privacy Policy",
+            "links": [
+              "https://dovetail.com/help/master-subscription-agreement/",
+              "https://dovetail.com/help/privacy-policy/"
+            ]
+          }
+        ],
+        "boxes": []
+      }
+    },
+    "onboarding": [
+      {
+        "action": "fill",
+        "selector": "input[placeholder=\"Acme Inc.\"]",
+        "value": "Independent",
+        "note": "/auth/create-workspace: workspace name, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "button[type=\"submit\"]",
+        "text": "Next",
+        "note": "/auth/create-workspace: next. Skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "input[placeholder=\"Jane Doe\"]",
+        "value": "Developer",
+        "note": "/auth/create-workspace: your name, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "input[placeholder^=\"e.g. Product\"]",
+        "value": "Developer",
+        "note": "/auth/create-workspace: role, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Select\u2026",
+        "note": "/auth/create-workspace: opens the team select. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"option\"]",
+        "text": "Other",
+        "note": "/auth/create-workspace: team, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Select\u2026",
+        "note": "/auth/create-workspace: opens the referral select. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"option\"]",
+        "text": "Search engine (e.g. Google, Bing)",
+        "note": "/auth/create-workspace: referral, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "button[type=\"submit\"]",
+        "text": "Continue",
+        "note": "/auth/create-workspace: makes the workspace (accepts the agreement above). Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "User Research",
+        "note": "/onboarding/solutions: a generic choice. Skipped when this screen is not there."
+      },
+      {
+        "action": "fill",
+        "selector": "input[placeholder^=\"e.g. Product\"]",
+        "value": "Developer",
+        "note": "workspace home: role question, a generic answer. Skipped when this screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Save and continue",
+        "note": "workspace home: closes the role question. Skipped when this screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "goto",
+        "url": "https://dovetail.com/settings/user/account",
+        "note": "a signed-in account lands on /auth/workspaces ('Your workspaces'), which links each workspace's own subdomain"
+      },
+      {
+        "action": "click",
+        "selector": "a[href$=\"/user/account\"]",
+        "optional": true,
+        "note": "/auth/workspaces: the workspace's link (opens <workspace>.dovetail.com/settings/user/account). Skipped when the account page is already open."
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Create key",
+        "note": "Account settings > Personal API keys: opens the create form"
+      },
+      {
+        "action": "fill",
+        "selector": "input[placeholder^=\"Label e.g.\"]",
+        "value": "{label}",
+        "note": "the key label; lifetime and access left at their defaults"
+      },
+      {
+        "action": "click",
+        "selector": "button[type=\"submit\"]",
+        "text": "Create",
+        "mints": true,
+        "note": "the create form's submit"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "the new key is shown once after Create"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "method": "auto",
+      "rowText": "{label}",
+      "openVia": "Independent",
+      "note": "keysPage opens /auth/workspaces ('Your workspaces'); openVia presses the workspace Keystand's onboarding named 'Independent', which opens <workspace>.dovetail.com/settings/user/account. Personal API keys: each row's Revoke opens a popover whose Revoke deletes the key and the row goes."
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "Google is the route Keystand uses (auth.dovetail.com, Auth0: 'Continue with Google')."
+    }
+  }
+}
