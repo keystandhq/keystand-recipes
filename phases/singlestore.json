@@ -1,0 +1,170 @@
+{
+  "site": "singlestore",
+  "domains": [
+    "portal.singlestore.com",
+    "singlestore.com"
+  ],
+  "envVar": "SINGLESTORE_API_KEY",
+  "startUrl": "https://portal.singlestore.com/",
+  "keysPage": "https://portal.singlestore.com/",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "authsvc.singlestore.com",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.singlestore.com/v1/organizations/current",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "SingleStore Management API: GET /v1/organizations/current reads the key's organization and spends nothing; Bearer key; a made-up key answers 401 (curl, 2026-12-20)."
+  },
+  "expiry": {
+    "days": 90,
+    "note": "The create panel's expiry defaults to a date 3 months out ('Specific Date Recommended'); Never Expires is the other choice"
+  },
+  "docs": [
+    "https://docs.singlestore.com/cloud/reference/management-api/"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Keystand 1.0.55 (installed binary, Playwright runner), a local copy of this recipe, on a non-counting rehearsal account. That account's Google step and SingleStore's terms page and onboarding questions (company, use, challenges, goals) were done before the run (an earlier attempt and a by-hand walk), so Keystand did not sign up here; the onboarding steps are written from that walk and not yet replayed. Two runs: the first made and read the key, its revoke had no list address (fixed: keysPage is the portal root and revoke.openVia presses Configuration, API Keys, because the list's address carries the organization id), then deleted it by method auto (proof: the reloaded list). The second run made the key and revoked it in one go (proof: the reloaded list). Check not run: singlestore is not in the registry baked into 1.0.55, so the stored key read as validity unknown; api.singlestore.com/v1/organizations/current answers 401 to a made-up key (curl). A new account's workload-type screen (Create Shared Cluster) is left alone: the portal root opens the organization's home page."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "authsvc.singlestore.com: after Google, 'Terms of Service + Privacy Notice' with one 'I agree to the Privacy Notice and the terms...' box and Continue (seen 2026-12-20 on an account whose Google step an earlier attempt had done).",
+        "portal.singlestore.com/onboarding 'Complete your profile': Company Name (required), Continue.",
+        "/onboarding 'What will you use SingleStore for?': Education, Work or Personal (radio).",
+        "/onboarding 'Choose the top two data challenges': six boxes and an Other field, Next.",
+        "/onboarding 'current goals': three radios and an Other field, 'View my Cluster'.",
+        "/onboarding 'select your workload type': Create Shared Cluster (free) or Create Standard Cluster (trial, no card). Neither is needed: the portal root opens the organization's home page."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "fill",
+        "selector": "input[placeholder*=\"company\"]",
+        "value": "Independent",
+        "note": "/onboarding 'Complete your profile': company name, a generic answer. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Continue",
+        "note": "/onboarding: next after the company name. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Personal",
+        "note": "/onboarding 'What will you use SingleStore for?': Personal, a generic answer. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Slow Queries",
+        "note": "/onboarding 'Choose the top two data challenges': a generic first answer. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Slow Ingestion",
+        "note": "/onboarding: a generic second challenge. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Next",
+        "note": "/onboarding: next after the challenges. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Exploring, no immediate project",
+        "note": "/onboarding 'current goals': a generic answer. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "View my Cluster",
+        "note": "/onboarding: leaves the questions for 'Select your workload type' (a cluster), which no key needs. Skipped when the screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "goto",
+        "url": "https://portal.singlestore.com/",
+        "note": "the portal root opens the organization's home page; the workload-type screen does not hold it"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Configuration",
+        "note": "sidebar: opens the Configuration menu"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": [
+          "API Keys",
+          "API keys"
+        ],
+        "note": "Configuration menu: API Keys (/organizations/<id>/api-keys)"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": [
+          "Create API Key",
+          "Create API key"
+        ],
+        "pick": "first",
+        "note": "opens the create panel (the header's Create API Key; the empty list has a second one)"
+      },
+      {
+        "action": "fill",
+        "selector": "input#name[name=\"name\"]",
+        "value": "{label}",
+        "note": "'API key name'; expiry stays at the default date (3 months), access at All access"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create API Key",
+        "pick": "last",
+        "mints": true,
+        "note": "the create panel's own Create API Key, the last one on the page (after the header and empty-list buttons)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "step 2 'Get API key' shows the key once"
+      }
+    ],
+    "revoke": {
+      "method": "auto",
+      "openVia": [
+        "Configuration",
+        "API Keys"
+      ],
+      "rowText": "{label}",
+      "note": "The key list's address carries the organization id, so revoke loads the portal root and presses Configuration, then API Keys (engine 16). Active Keys: the row's delete icon under Actions opens a confirm with Revoke; method auto picks the row's delete control and the confirm."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

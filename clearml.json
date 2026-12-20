@@ -1,0 +1,106 @@
+{
+  "site": "clearml",
+  "domains": [
+    "app.clear.ml",
+    "clear.ml"
+  ],
+  "envVar": "CLEARML_API_SECRET_KEY",
+  "keyParts": [
+    {
+      "name": "id",
+      "envVar": "CLEARML_API_ACCESS_KEY",
+      "near": "Access key",
+      "match": "[A-Z0-9]+"
+    },
+    {
+      "name": "secret",
+      "envVar": "CLEARML_API_SECRET_KEY"
+    }
+  ],
+  "startUrl": "https://app.clear.ml/settings/workspace-configuration",
+  "keysPage": "https://app.clear.ml/settings/workspace-configuration",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.clear.ml/auth.login",
+    "header": "Authorization",
+    "value": "Basic {b64({part:id}:{key})}",
+    "note": "ClearML API: auth.login with the access key and secret key as Basic credentials returns a session token and spends nothing; a made-up pair answers 401 (curl, 2026-12-20)."
+  },
+  "expiry": {
+    "days": 90,
+    "note": "the create dialog's Expiration is required; this recipe fills 90 days"
+  },
+  "docs": [
+    "https://clear.ml/docs/latest/docs/webapp/settings/webapp_settings_profile#clearml-credentials"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Keystand 1.0.55 (installed binary, Playwright runner), a local copy of this recipe, on a non-counting rehearsal account that an earlier Muse attempt had signed up (2026-12-19), so Keystand only signed in here. One run: it opened Settings > Workspace, made credentials (label, 90-day expiry), read both parts (the access key by its 'Access key' label, the secret key), stored both, then revoked them by method auto (proof: the reloaded list) and deleted both stored copies. Check not run: clearml is not in the registry baked into 1.0.55, so the stored key read as validity unknown; api.clear.ml/auth.login answers 401 to a made-up pair (curl). Not yet shown from a new account: ClearML's sign-up form after Google (/login/signup: company, job type, ML interest, project stage, SIGN UP) sits inside the sign-in pages, and the sign-in routine stops on a form with empty required fields (Bitrise's username form stopped the same way on 1.0.55)."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": [
+        "GET STARTED",
+        "Get started"
+      ],
+      "note": "/settings/workspace-configuration: a new account's welcome dialog (Muse recording 2026-12-19). Skipped when it is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": [
+        "CREATE NEW CREDENTIALS",
+        "Create new credentials"
+      ],
+      "note": "Settings > Workspace: API Credentials opens the create dialog"
+    },
+    {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input:not([type=\"number\"]):not([type=\"checkbox\"])",
+      "value": "{label}",
+      "note": "the dialog's Label"
+    },
+    {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[type=\"number\"]",
+      "value": "90",
+      "note": "Expiration (required): 90, with the unit left at Days"
+    },
+    {
+      "action": "click",
+      "selector": "[role=\"dialog\"] button",
+      "text": "CREATE",
+      "mints": true,
+      "note": "the dialog's own CREATE"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the dialog shows 'Access key' and 'Secret key' rows (and the same in a clearml.conf block): the id part is read by its 'Access key' label, the secret is the other new value"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ]
+  },
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "note": "API Credentials table (Label, Key, Last used): the row's Revoke icon (tooltip 'Revoke') opens 'Are you sure?' with Revoke and Cancel. method auto picks the row's control and the confirm."
+  }
+}
