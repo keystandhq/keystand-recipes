@@ -14,18 +14,18 @@
     "accounts.google.com"
   ],
   "check": {
-    "url": "https://api.aiand.com/v1/balance",
+    "url": "https://api.aiand.com/billing/balance",
     "header": "Authorization",
     "value": "Bearer {key}",
-    "note": "the organization's prepaid balance; without a key or with a made-up key it answers 401 (curl, 2026-12-20). Spends nothing."
+    "note": "the organization's prepaid balance (docs: Balance API, the one /billing/ endpoint that takes an API key; an Owner's or Admin's key). /v1/balance, the first guess, gave a real key no clear answer (2026-12-20); /billing/balance said valid. A made-up key answers 401. Spends nothing."
   },
   "docs": ["https://docs.aiand.com/organizations/api-keys/"],
   "learnedBy": "agent",
   "learnedAt": "2026-12-20T10:45:00Z",
   "verified": {
-    "level": "minted",
+    "level": "key",
     "at": "2026-12-20",
-    "notes": "Real runs, Playwright, installed 1.0.64 (engine 16), a local copy of this recipe, one non-counting Google account new to ai& (a rehearsal). The first keystand get signed up with Google and then stopped before any create control: the console sent it back to the 'Welcome to ai&' setup (no key made). The recipe gained the 'What ai& stores' Continue, and the second keystand get, on the same account, pressed Skip Remaining Setup and Continue, accepted the Inference API Terms for the account's organization (one box, I agree, continue.), made a key from Create API Key (name typed, Full access kept, no spend cap; no card asked for) and stored it. keystand check said unknown: aiand is not in the registry on 1.0.64 (api.aiand.com is added on dev). The revoke matched the row by our name and deleted it (proof: the delete request). Not a counting pass: non-counting account, the check did not run."
+    "notes": "Real runs, Playwright, installed 1.0.65 (engine 16). A fresh Google account: the counting run's keystand get (published recipe) signed up with Google, made the organization ('Create your organization' came first on this account), then stopped at step 6 (Create API Key not found): the console had sent it to 'Welcome to ai&' after the organization. Fix: Skip Remaining Setup and Continue again after the first trip to the keys page, then the keys page again. A local copy of this fix, keystand get on the same account (already signed up): Skip Remaining Setup, no storage screen, the Inference API Terms box and I agree, continue., Create key; stored. keystand check said valid only after the check moved to /billing/balance (on /v1/balance a real key got no clear answer). keystand revoke --yes (no --sure) matched the row by our name and deleted it (proof: the delete request); no active key left. The earlier rehearsal (1.0.64, another account) met Welcome first, then the storage screen. Not a counting pass: the key was made with a local copy, and sign-up was in the earlier, failed run."
   },
   "steps": [
     {
@@ -92,6 +92,37 @@
       "url": "https://console.aiand.com/api-keys",
       "keystand": {
         "note": "the API Keys page of the selected organization"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip Remaining Setup"],
+        ["text/Skip Remaining Setup"],
+        ["button"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "'Welcome to ai&' shown after the organization was made (a fresh Google account met 'Create your organization' first, then this screen at /onboarding on the way to the keys page): skips the questions. Skipped when the screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue"],
+        ["text/Continue"],
+        ["button"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "'What ai& stores' after that Welcome, when shown: Continue as offered. Skipped when the screen is not there."
+      }
+    },
+    {
+      "type": "navigate",
+      "url": "https://console.aiand.com/api-keys",
+      "keystand": {
+        "note": "back to the API Keys page after the setup screens (either order)"
       }
     },
     {
