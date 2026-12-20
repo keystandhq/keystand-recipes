@@ -1,7 +1,7 @@
 {
- "commit": "4baaa51f00fe5fff67d0d38e8bd3bff758375845",
+ "commit": "cd39ae080c0d7ebee9fec1c710d4cfbe05e85803",
  "format": 1,
- "generatedAt": "2026-12-20T02:17:00Z",
+ "generatedAt": "2026-12-20T02:32:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4386,7 +4386,7 @@
    "verified": "minted"
   },
   "jupiter": {
-   "hash": "sha256:6e54598213813d25f6a8982f28e831e71489c2d194538d5e9da227cf2bb589c2",
+   "hash": "sha256:9f08c7156e28b93f1c4ad21bcf28795619f616d62f4d3d4aa477e6d17c54b1ef",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -4463,8 +4463,7 @@
      {
       "action": "click",
       "optional": true,
-      "selector": null,
-      "textRe": "Create team"
+      "selector": "[role='dialog'] button[type='submit']"
      },
      {
       "action": "click",
@@ -4499,10 +4498,10 @@
     ],
     "verified": {
      "at": "2026-12-20",
-     "level": "minted"
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "kimi": {
    "hash": "sha256:81c9fc321d07e9d9911cfcb791f1ad49b32631068ab68b404335401754b4d7d4",
@@ -12891,5 +12890,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200217
+ "version": 202612200232
 }
