@@ -1,7 +1,7 @@
 {
- "commit": "f7c694ffc1d4b464aa37c45a36e6e619f4ae445d",
+ "commit": "f3a05bdf4ddbb772e37f78985eb3b03871c9df9f",
  "format": 1,
- "generatedAt": "2026-12-20T11:16:00Z",
+ "generatedAt": "2026-12-20T11:18:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -273,12 +273,12 @@
    "verified": "lifecycle"
   },
   "aiand": {
-   "hash": "sha256:d27478af2d9a585b4c3a5e507ffb70679438213b5b68357b96da3a96646be682",
+   "hash": "sha256:3b164559e519913a748881f292cd581f01a9a065d49ab45b1d5b572b123c8fe5",
    "minEngine": 15,
    "recipe": {
     "check": {
      "header": "Authorization",
-     "url": "https://api.aiand.com/v1/balance",
+     "url": "https://api.aiand.com/billing/balance",
      "value": "Bearer {key}"
     },
     "domains": [
@@ -342,6 +342,22 @@
      },
      {
       "action": "click",
+      "optional": true,
+      "selector": "button",
+      "text": "Skip Remaining Setup"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button",
+      "text": "Continue"
+     },
+     {
+      "action": "goto",
+      "url": "https://console.aiand.com/api-keys"
+     },
+     {
+      "action": "click",
       "selector": "button",
       "text": [
        "Create API Key",
@@ -378,10 +394,10 @@
     ],
     "verified": {
      "at": "2026-12-20",
-     "level": "minted"
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "airtable": {
    "hash": "sha256:a45c9dd11afc54081b00092b39c9e3a09a771f04a6fbeebe6c48bd1c682d5f6f",
@@ -14678,5 +14694,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612201116
+ "version": 202612201118
 }
