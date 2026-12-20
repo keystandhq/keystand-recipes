@@ -1,0 +1,76 @@
+{
+  "site": "imagerouter",
+  "domains": [
+    "imagerouter.io",
+    "api.imagerouter.io",
+    "backend.imagerouter.io"
+  ],
+  "envVar": "IMAGEROUTER_API_KEY",
+  "startUrl": "https://imagerouter.io/api-keys",
+  "keysPage": "https://imagerouter.io/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.imagerouter.io/v1/credits",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "ImageRouter API: GET /v1/credits reads the balance and spends nothing; Bearer key; a made-up key answers 401 (curl, 2026-12-20)."
+  },
+  "docs": [
+    "https://docs.imagerouter.io/"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Rehearsal on 1.0.50, Playwright runner, local copy of this recipe, a non-counting test account. Keystand signed in through the page's logo-only Google link (1.0.49 stopped at password-empty before that link was read as Google's; whether this account was new to ImageRouter is not recorded), keystand get made the key (Create API Key, name, Generate Key) and read it, and keystand revoke <id> --yes deleted it (method auto, the native 'delete this API key?' confirm answered OK; proof: the delete request). The check could not run: api.imagerouter.io is not a helper check host in 1.0.50. Compiled from a Muse run's log (Muse runs do not count). After the run the name field's selector was shortened from the placeholder's exact words to their prefix (the v2 lint caps attribute values); same field."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key",
+      "note": "opens the create dialog on /api-keys"
+    },
+    {
+      "action": "fill",
+      "selector": "input[placeholder^=\"Enter a descriptive\"]",
+      "value": "{label}",
+      "note": "the key name; spend limit and expiration are left empty (no limit, never)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Generate Key",
+      "mints": true,
+      "note": "the dialog's own submit (disabled until a name is typed)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the new key is shown on the page after Generate Key"
+    }
+  ],
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "Google (the sign-in link goes through backend.imagerouter.io/auth/google/login). Sign-up and sign-in are the same link."
+  },
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "recorded": {
+      "rowButton": "Delete",
+      "nativeConfirm": "Are you sure you want to delete this API key?"
+    },
+    "note": "The row's own Delete opens the browser's native confirm 'Are you sure you want to delete this API key?' (the Muse run answered it Cancel and left the key; it was cleaned by hand). method auto (engine 15, Playwright) answers OK to a native prompt our press opened that says delete; the recorded controls are documentation only."
+  }
+}
