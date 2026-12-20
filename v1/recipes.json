@@ -1,7 +1,7 @@
 {
- "commit": "23a71bcf88da075fabfd7413da77c75eb949baf3",
+ "commit": "add9d5e2378b65624aca81a8929df2a6a4789024",
  "format": 1,
- "generatedAt": "2026-12-20T08:31:00Z",
+ "generatedAt": "2026-12-20T08:53:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -9442,6 +9442,154 @@
    },
    "verified": "lifecycle"
   },
+  "shadeform": {
+   "hash": "sha256:d8984a2e402bf7de4c0f8dc12841f124cfc85e19200b2c03e60968ea4041ea2f",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "X-API-KEY",
+     "url": "https://api.shadeform.ai/v1/instances",
+     "value": "{key}"
+    },
+    "domains": [
+     "shadeform.ai",
+     "platform.shadeform.ai",
+     "auth.shadeform.ai",
+     "api.shadeform.ai"
+    ],
+    "envVar": "SHADEFORM_API_KEY",
+    "keysPage": "https://platform.shadeform.ai/settings/api",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "auth.shadeform.ai",
+     "/u/login",
+     "/u/signup",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "confirmType": "{label}",
+     "rowButton": "Delete API Key",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "shadeform",
+    "startUrl": "https://platform.shadeform.ai/settings/api",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input#first-name:placeholder-shown",
+      "value": "Test"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input#last-name:placeholder-shown",
+      "value": "Test"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input#organization:placeholder-shown",
+      "value": "Independent"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Continue"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[role=\"combobox\"]",
+      "text": "Select role"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"option\"]",
+      "text": "Developer"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[role=\"combobox\"]",
+      "text": "Select team size"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"option\"]",
+      "text": "Just me"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[role=\"combobox\"]",
+      "text": "Select an option"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"option\"]",
+      "text": "Search"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[role=\"combobox\"]",
+      "text": "Select interest"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"option\"]",
+      "text": "Other"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Finish"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": [
+       "Create API Key",
+       "Generate"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[placeholder^=\"Enter API key name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "singlestore": {
    "hash": "sha256:550a2610bcd3bc57f24f6d75eec412c563f5e2bc22af638ebf76426590cf1523",
    "minEngine": 16,
@@ -13885,5 +14033,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200831
+ "version": 202612200853
 }
