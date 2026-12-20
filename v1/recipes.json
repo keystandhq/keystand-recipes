@@ -1,7 +1,7 @@
 {
- "commit": "43ced68f66886f4b0eea7a4e8c650c61fa210173",
+ "commit": "f7c694ffc1d4b464aa37c45a36e6e619f4ae445d",
  "format": 1,
- "generatedAt": "2026-12-20T11:00:00Z",
+ "generatedAt": "2026-12-20T11:16:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -11580,6 +11580,100 @@
    },
    "verified": "lifecycle"
   },
+  "theirstack": {
+   "hash": "sha256:9dfb2e1af05a9ac0aa8d52168882752dda9aac7a6f6ca66ed0fb22499bce2a34",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.theirstack.com/v0/billing/credit-balance",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "app.theirstack.com",
+     "account.theirstack.com",
+     "theirstack.com",
+     "api.theirstack.com"
+    ],
+    "envVar": "THEIRSTACK_API_KEY",
+    "keysPage": "https://app.theirstack.com/settings/api-key",
+    "learnedAt": "2026-12-20T11:15:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "account.theirstack.com",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "theirstack",
+    "startUrl": "https://app.theirstack.com/settings/api-key",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button",
+      "text": "Skip"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button",
+      "text": "Skip"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button",
+      "text": "Continue"
+     },
+     {
+      "action": "goto",
+      "url": "https://app.theirstack.com/settings/api-key"
+     },
+     {
+      "action": "click",
+      "selector": "button",
+      "text": [
+       "Create API key",
+       "Create API Key"
+      ]
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": "Never"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+      "text": "Create API key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "tokenharbor": {
    "hash": "sha256:f438f8152613daac86f1fb15b262eeafbe8316bbf90c19648bd0817723b9e7df",
    "minEngine": 13,
@@ -14376,6 +14470,20 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "theirstack": {
+   "agreements": [
+    {
+     "links": [
+      "https://theirstack.com/en/docs/legal/terms-and-conditions",
+      "https://theirstack.com/en/docs/legal/privacy-policy"
+     ],
+     "text": "By continuing, you agree to our policies Terms of use · Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-19"
+  },
   "together": {
    "agreements": [
     {
@@ -14570,5 +14678,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612201100
+ "version": 202612201116
 }
