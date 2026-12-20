@@ -1,7 +1,7 @@
 {
- "commit": "3dbc7c241c2ed85963739cb7ee11eda54a5379c9",
+ "commit": "4baaa51f00fe5fff67d0d38e8bd3bff758375845",
  "format": 1,
- "generatedAt": "2026-12-20T01:58:00Z",
+ "generatedAt": "2026-12-20T02:03:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3400,6 +3400,87 @@
    },
    "verified": "lifecycle"
   },
+  "flagsmith": {
+   "hash": "sha256:c06d7a20248b5a6aca16702e579884d4638dd146894a3952d9aac79fe7a717ff",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.flagsmith.com/api/v1/organisations/",
+     "value": "Api-Key {key}"
+    },
+    "domains": [
+     "app.flagsmith.com",
+     "flagsmith.com",
+     "api.flagsmith.com"
+    ],
+    "envVar": "FLAGSMITH_API_KEY",
+    "keysPage": "https://app.flagsmith.com/organisation-settings?tab=keys",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signup",
+     "/sign-up",
+     "/oauth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Confirm",
+     "rowButtonSelector": "button[aria-label^=\"Delete API key\"]",
+     "rowText": "{label}"
+    },
+    "site": "flagsmith",
+    "startUrl": "https://app.flagsmith.com/organisation-settings?tab=keys",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip onboarding, I’m a pro"
+     },
+     {
+      "action": "goto",
+      "url": "https://app.flagsmith.com/organisation-settings?tab=keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[placeholder^=\"e.g. Management\"], input[placeholder^=\"e.g. Management\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": "button[aria-label=\"Close\"]",
+      "text": "Close"
+     },
+     {
+      "action": "click",
+      "selector": "#confirm-btn-yes",
+      "text": "Confirm"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "fortytwo": {
    "hash": "sha256:44e51da6a234d6000f77aeed8230f3105a422e32f7c2f0847915b34afdaf9c6e",
    "minEngine": 9,
@@ -4291,6 +4372,125 @@
       "mints": true,
       "selector": null,
       "text": "Generate Key"
+     },
+     {
+      "action": "readKey",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
+  "jupiter": {
+   "hash": "sha256:6e54598213813d25f6a8982f28e831e71489c2d194538d5e9da227cf2bb589c2",
+   "minEngine": 13,
+   "recipe": {
+    "check": {
+     "header": "x-api-key",
+     "url": "https://api.jup.ag/tokens/v2/search?query=SOL",
+     "value": "{key}"
+    },
+    "domains": [
+     "jup.ag",
+     "developers.jup.ag"
+    ],
+    "envVar": "JUPITER_API_KEY",
+    "keysPage": "https://developers.jup.ag/portal",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Delete",
+     "menuItem": "Delete",
+     "rowButtonSelector": "td:last-child button:has(svg)",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "jupiter",
+    "startUrl": "https://developers.jup.ag/portal",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Create organization"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "#org-name",
+      "value": "Independent"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "textRe": "^Create$"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "a[href$='/~/api-keys']"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "textRe": "Create team"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "#team-name",
+      "value": "Independent"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "textRe": "Create team"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "main a[href$='/api-keys']:not([href*='/~/'])"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "#name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": "[role='dialog'] button[role='radio'][value='server']",
+      "text": null
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role='dialog'] button[type='submit']",
+      "textRe": "^Create$"
      },
      {
       "action": "readKey",
@@ -6929,6 +7129,110 @@
     }
    },
    "verified": "lifecycle"
+  },
+  "prefect": {
+   "hash": "sha256:12f79698a2daf33eac8a6046adf140daff497bcda688a510112434cbb066d3f8",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "url": "https://api.prefect.cloud/api/me/",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "app.prefect.cloud",
+     "prefect.cloud",
+     "api.prefect.cloud"
+    ],
+    "envVar": "PREFECT_API_KEY",
+    "expiry": {
+     "days": 30
+    },
+    "keysPage": "https://app.prefect.cloud/settings/api-keys",
+    "learnedAt": "2026-12-20T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/auth/sign-in",
+     "/auth",
+     "/login",
+     "/signin",
+     "/sign-up",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "Delete",
+      "menuItem": "Delete",
+      "rowButtonSelector": "button[id^=\"reka-dropdown-menu-trigger\"]"
+     },
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "prefect",
+    "startUrl": "https://app.prefect.cloud/auth/sign-in",
+    "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[placeholder=\"Acme, Inc\"]",
+      "value": "Independent"
+     },
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[placeholder=\"acme-inc\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "button[type=\"submit\"]",
+      "text": "Next"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "a[href$=\"/home\"]",
+      "text": "Home"
+     },
+     {
+      "action": "goto",
+      "url": "https://app.prefect.cloud/settings/api-keys"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=\"dialog\"] input[data-slot=\"input\"], [role=\"dialog\"] input",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=\"dialog\"] button",
+      "text": null,
+      "textRe": "^Create$"
+     },
+     {
+      "action": "readKey",
+      "prefix": "pnu_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-20",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
   },
   "prisma": {
    "hash": "sha256:4f09579b4306f40c8eca30e92a01c38b936fd2f5aeae14a959437c617fc1e5d2",
@@ -11803,6 +12107,20 @@
    "google": [],
    "seen": "2026-12-16"
   },
+  "flagsmith": {
+   "agreements": [
+    {
+     "links": [
+      "https://flagsmith.com/terms-of-service/",
+      "https://flagsmith.com/privacy-policy/"
+     ],
+     "text": "By signing up you agree to our Terms of Service and Privacy Policy"
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-19"
+  },
   "friendli": {
    "agreements": [
     {
@@ -11894,6 +12212,20 @@
    "from": "page",
    "google": [],
    "seen": "2026-12-16"
+  },
+  "jupiter": {
+   "agreements": [
+    {
+     "links": [
+      "https://developers.jup.ag/forgot-password",
+      "https://developers.jup.ag/sign-up"
+     ],
+     "text": "JUPITER Developer Portal Sign in to Jupiter Continue with Google, GitHub, or your email and password. Continue with Google Continue with GitHub or Email Password Forgot password? Sign in New to Jupiter? Create an account By continuing, you agree to our Terms of Service and Privacy Policy."
+    }
+   ],
+   "boxes": [],
+   "google": [],
+   "seen": "2026-12-19"
   },
   "knock": {
    "agreements": [
@@ -12559,5 +12891,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200158
+ "version": 202612200203
 }
