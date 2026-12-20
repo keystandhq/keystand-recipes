@@ -1,7 +1,7 @@
 {
- "commit": "9494946684da605fc7a1b1ccf7024e716eaa53b7",
+ "commit": "e4ef880a8f0b3ad6bbaa2ecfdfc9fa624dc8b971",
  "format": 1,
- "generatedAt": "2026-12-20T02:46:00Z",
+ "generatedAt": "2026-12-20T05:01:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -2962,8 +2962,8 @@
    "verified": "lifecycle"
   },
   "emailoctopus": {
-   "hash": "sha256:081b41766a3c464fd345358bc5211a5a5edf39ca6a8f58ac57d8543cf53e5064",
-   "minEngine": 12,
+   "hash": "sha256:985ad9170fa401a4518f1e3074e5bec31828b1f8071766f1410523914af54116",
+   "minEngine": 15,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -2988,10 +2988,12 @@
      "accounts.google.com"
     ],
     "revoke": {
-     "confirmButton": "I'm sure, delete",
-     "mode": "page",
-     "rowButton": "Delete",
-     "rowText": "{label} (ending {last4})"
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "I'm sure, delete",
+      "rowButton": "Delete"
+     },
+     "rowText": "{label}"
     },
     "signIn": {
      "sso": [
@@ -3001,6 +3003,18 @@
     "site": "emailoctopus",
     "startUrl": "https://dashboard.emailoctopus.com/developer/api-keys",
     "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "#manage-preferences",
+      "text": "Manage"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": "#save-preferences",
+      "text": "Save"
+     },
      {
       "action": "click",
       "selector": null,
@@ -3028,11 +3042,11 @@
      }
     ],
     "verified": {
-     "at": "2026-12-18",
-     "level": "minted"
+     "at": "2026-12-20",
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "exa": {
    "hash": "sha256:9a8459bb4006832f24a44b6d9aa7f65da1e87ebc65728267da71d33a02aeac55",
@@ -13014,5 +13028,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200246
+ "version": 202612200501
 }
