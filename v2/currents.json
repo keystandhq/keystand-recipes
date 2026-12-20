@@ -1,0 +1,246 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "currents",
+  "domains": [
+    "app.currents.dev",
+    "api.currents.dev",
+    "currents.dev"
+  ],
+  "envVar": "CURRENTS_API_KEY",
+  "startUrl": "https://app.currents.dev/",
+  "keysPage": "https://app.currents.dev/",
+  "loginPatterns": [
+    "/login",
+    "/signup",
+    "/sign-in",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-20",
+    "notes": "draft"
+  },
+  "check": {
+    "url": "https://api.currents.dev/v1/projects",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "lists the organization's projects (a read-only key may read); a made-up key answers 401 (curl, 2026-12-20)"
+  },
+  "docs": ["https://docs.currents.dev/api/api-endpoints"],
+  "steps": [
+    {
+      "type": "change",
+      "selectors": [
+        ["main input[name=\"name\"]"]
+      ],
+      "value": "Personal",
+      "keystand": {
+        "optional": true,
+        "note": "Create Organization (app.currents.dev/ for a new account): Organization Name, a generic answer"
+      }
+    },
+    {
+      "type": "change",
+      "selectors": [
+        ["#userName"]
+      ],
+      "value": "Test User",
+      "keystand": {
+        "optional": true,
+        "note": "Create Organization: Your Name, a generic name (no real data)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select..."],
+        ["text/Select..."],
+        ["button"]
+      ],
+      "keystand": {
+        "pick": "first",
+        "optional": true,
+        "note": "Create Organization: opens the first menu still showing Select... (test suite volume)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/less than 100 tests"],
+        ["text/less than 100 tests"],
+        ["[role=\"menuitem\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Create Organization: expected test suite volume, a generic answer"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select..."],
+        ["text/Select..."],
+        ["button"]
+      ],
+      "keystand": {
+        "pick": "first",
+        "optional": true,
+        "note": "Create Organization: opens the first menu still showing Select... (people who need access)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/1 to 5 people"],
+        ["text/1 to 5 people"],
+        ["[role=\"menuitem\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Create Organization: people who need access, a generic answer"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Select..."],
+        ["text/Select..."],
+        ["button"]
+      ],
+      "keystand": {
+        "pick": "first",
+        "optional": true,
+        "note": "Create Organization: opens the first menu still showing Select... (where you heard about Currents)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Other"],
+        ["text/Other"],
+        ["[role=\"menuitem\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Create Organization: where you heard about Currents, a generic answer"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create Organization"],
+        ["text/Create Organization"],
+        ["button"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "Create Organization: submit (enabled once every field is answered)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["[data-slot=\"body\"] > button[aria-haspopup=\"menu\"]"]
+      ],
+      "keystand": {
+        "pick": "first",
+        "note": "the organization menu (sidebar, top: the organization's name); works on the 'Create your first project' page, so no project is made"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API & Record Keys"],
+        ["aria/API and Record Keys"],
+        ["text/API & Record Keys"],
+        ["text/API and Record Keys"],
+        ["a[role=\"menuitem\"][href$=\"/keys\"]"]
+      ],
+      "keystand": {
+        "note": "organization menu > API & Record Keys (/organizations/<id>/keys)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API keys"],
+        ["aria/API Keys"],
+        ["text/API keys"],
+        ["text/API Keys"],
+        ["[role=\"tab\"]"]
+      ],
+      "keystand": {
+        "note": "the API keys tab (?section=api); Record keys is the default tab"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["iframe[name^=\"intercom-launcher\"][title^=\"Close Intercom\"]"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "a new account's Intercom 'Onboarding Checklist' opens over the right of the page (it covers Create API key and the rows' controls); its launcher, titled Close Intercom Messenger only while open, closes it, and it stays closed on later visits"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API key"],
+        ["aria/Create API Key"],
+        ["text/Create API key"],
+        ["text/Create API Key"],
+        ["button"]
+      ],
+      "keystand": {
+        "note": "opens the 'Create API key' dialog: Key Name, Scope (preset to Read Only, kept)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role=\"dialog\"] input[name=\"keyName\"]"]
+        ],
+        "value": "{label}",
+        "note": "Key Name"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["text/Create"],
+          ["[role=\"dialog\"] button[type=\"submit\"]"]
+        ],
+        "note": "the dialog's own submit"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": null,
+        "selectors": [
+          ["[role=\"dialog\"] input[readonly]"]
+        ],
+        "note": "'API key created': the key is the value of the dialog's read-only API key field (shown once; Currents keeps only a hash), not page text"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"]
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "method": "auto",
+    "openVia": "API keys",
+    "note": "the list is the API keys tab of /organizations/<id>/keys (Name, Key, Scope, Created, Last used); Record keys is the default tab, so the API keys tab is pressed first"
+  }
+}

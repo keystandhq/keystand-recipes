@@ -1,0 +1,177 @@
+{
+  "site": "currents",
+  "domains": [
+    "app.currents.dev",
+    "api.currents.dev",
+    "currents.dev"
+  ],
+  "envVar": "CURRENTS_API_KEY",
+  "startUrl": "https://app.currents.dev/",
+  "keysPage": "https://app.currents.dev/",
+  "loginPatterns": [
+    "/login",
+    "/signup",
+    "/sign-in",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-20",
+    "notes": "draft"
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "app.currents.dev: 'Sign In' with email, Continue with Google, Continue with GitHub, Create Account.",
+        "After Google, app.currents.dev/ shows 'Create Organization': Organization Name, Your Name, test suite volume, people needing access, where you heard about Currents (menus), Create Organization.",
+        "Same page: 'AI features and product improvement using de-identified data are on for new organizations. Admins can change both in organization settings.' (AI terms link)",
+        "After Create Organization: 'Create your first project' (Project name, 'Create project and show me the setup'); not needed for a key, the organization menu reaches the keys."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ]
+    },
+    "onboarding": [
+      {
+        "action": "fill",
+        "selector": "main input[name=\"name\"]",
+        "value": "Personal",
+        "note": "Create Organization (app.currents.dev/ for a new account): Organization Name, a generic answer"
+      },
+      {
+        "action": "fill",
+        "selector": "#userName",
+        "value": "Test User",
+        "note": "Create Organization: Your Name, a generic name (no real data)"
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Select...",
+        "pick": "first",
+        "note": "Create Organization: opens the first menu still showing Select... (test suite volume)"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"menuitem\"]",
+        "text": "less than 100 tests",
+        "note": "Create Organization: expected test suite volume, a generic answer"
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Select...",
+        "pick": "first",
+        "note": "Create Organization: opens the first menu still showing Select... (people who need access)"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"menuitem\"]",
+        "text": "1 to 5 people",
+        "note": "Create Organization: people who need access, a generic answer"
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Select...",
+        "pick": "first",
+        "note": "Create Organization: opens the first menu still showing Select... (where you heard about Currents)"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"menuitem\"]",
+        "text": "Other",
+        "note": "Create Organization: where you heard about Currents, a generic answer"
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Create Organization",
+        "note": "Create Organization: submit (enabled once every field is answered)"
+      }
+    ],
+    "create": [
+      {
+        "action": "click",
+        "selector": "[data-slot=\"body\"] > button[aria-haspopup=\"menu\"]",
+        "pick": "first",
+        "note": "the organization menu (sidebar, top: the organization's name); works on the 'Create your first project' page, so no project is made"
+      },
+      {
+        "action": "click",
+        "selector": "a[role=\"menuitem\"][href$=\"/keys\"]",
+        "text": [
+          "API & Record Keys",
+          "API and Record Keys"
+        ],
+        "note": "organization menu > API & Record Keys (/organizations/<id>/keys)"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"tab\"]",
+        "text": [
+          "API keys",
+          "API Keys"
+        ],
+        "note": "the API keys tab (?section=api); Record keys is the default tab"
+      },
+      {
+        "action": "click",
+        "selector": "iframe[name^=\"intercom-launcher\"][title^=\"Close Intercom\"]",
+        "optional": true,
+        "note": "a new account's Intercom 'Onboarding Checklist' opens over the right of the page (it covers Create API key and the rows' controls); its launcher, titled Close Intercom Messenger only while open, closes it, and it stays closed on later visits"
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": [
+          "Create API key",
+          "Create API Key"
+        ],
+        "note": "opens the 'Create API key' dialog: Key Name, Scope (preset to Read Only, kept)"
+      },
+      {
+        "action": "fill",
+        "selector": "[role=\"dialog\"] input[name=\"keyName\"]",
+        "value": "{label}",
+        "note": "Key Name"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+        "text": "Create",
+        "mints": true,
+        "note": "the dialog's own submit"
+      },
+      {
+        "action": "readKey",
+        "selector": "[role=\"dialog\"] input[readonly]",
+        "prefix": null,
+        "note": "'API key created': the key is the value of the dialog's read-only API key field (shown once; Currents keeps only a hash), not page text"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "method": "auto",
+      "openVia": "API keys",
+      "note": "the list is the API keys tab of /organizations/<id>/keys (Name, Key, Scope, Created, Last used); Record keys is the default tab, so the API keys tab is pressed first"
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  },
+  "check": {
+    "url": "https://api.currents.dev/v1/projects",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "lists the organization's projects (a read-only key may read); a made-up key answers 401 (curl, 2026-12-20)"
+  },
+  "docs": [
+    "https://docs.currents.dev/api/api-endpoints"
+  ]
+}
