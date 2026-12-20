@@ -19,9 +19,9 @@
   "learnedBy": "agent",
   "learnedAt": "2026-12-19T00:00:00Z",
   "verified": {
-    "level": "minted",
+    "level": "key",
     "at": "2026-12-20",
-    "notes": "Rehearsal on the installed keystand 1.0.51 (engine 16), Playwright runner, local copy of this recipe, a non-counting test account (Google; organization and team made on earlier rehearsals, already signed in). keystand get made a Server key and read it; keystand revoke <id> --yes deleted it (proof: the reloaded list). Earlier 1.0.48 rehearsals pressed an unpinned 'Create' and made no key; the mint is now pinned to the dialog's own submit. Check host api.jup.ag is not in 1.0.51: check not run. Not counted: no sign-up on this run."
+    "notes": "Run on the installed keystand 1.0.52 (engine 16), Playwright runner, local copy of this recipe, on a test account new to Jupiter: Keystand signed it up (Google) in a 1.0.52 feed run that then stopped at step 8 because the new team dialog stayed open (a text match on 'Create team'); the team submit is now the dialog's own submit button. This run created the team (generic name Independent), made a Server key, keystand check said valid, keystand revoke <id> --yes deleted it (proof: the check answered 401). Not counted: the key was made by a local recipe, not the published one."
   },
   "check": {
     "url": "https://api.jup.ag/tokens/v2/search?query=SOL",
@@ -73,9 +73,8 @@
     },
     {
       "action": "click",
-      "selector": null,
-      "note": "submits the new team dialog (dialog buttons first). Skipped when this screen is not there.",
-      "textRe": "Create team",
+      "selector": "[role='dialog'] button[type='submit']",
+      "note": "submits the new team dialog: the dialog's own submit button (type=submit, enabled once a name is typed). A text match on 'Create team' left the dialog open on a fresh account (1.0.52 feed run: step 8 found no Create API Key). Skipped when this screen is not there.",
       "optional": true
     },
     {
