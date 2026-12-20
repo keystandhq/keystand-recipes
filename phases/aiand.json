@@ -1,0 +1,136 @@
+{
+  "site": "aiand",
+  "domains": [
+    "aiand.com",
+    "console.aiand.com",
+    "api.aiand.com"
+  ],
+  "envVar": "AIAND_API_KEY",
+  "startUrl": "https://console.aiand.com/api-keys",
+  "keysPage": "https://console.aiand.com/api-keys",
+  "loginPatterns": [
+    "/login",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.aiand.com/v1/balance",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "the organization's prepaid balance; without a key or with a made-up key it answers 401 (curl, 2026-12-20). Spends nothing."
+  },
+  "docs": [
+    "https://docs.aiand.com/organizations/api-keys/"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T10:45:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, installed 1.0.64 (engine 16), a local copy of this recipe, one non-counting Google account new to ai& (a rehearsal). The first keystand get signed up with Google and then stopped before any create control: the console sent it back to the 'Welcome to ai&' setup (no key made). The recipe gained the 'What ai& stores' Continue, and the second keystand get, on the same account, pressed Skip Remaining Setup and Continue, accepted the Inference API Terms for the account's organization (one box, I agree, continue.), made a key from Create API Key (name typed, Full access kept, no spend cap; no card asked for) and stored it. keystand check said unknown: aiand is not in the registry on 1.0.64 (api.aiand.com is added on dev). The revoke matched the row by our name and deleted it (proof: the delete request). Not a counting pass: non-counting account, the check did not run."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "console.aiand.com/login 'Sign In / Create Account': Continue with Google, Continue with GitHub, or an email (magic link). 'By continuing, I accept the Terms of Service and Privacy Policy'.",
+        "'Welcome to ai&': First Name and Billing Currency, then three optional questions (what describes you, what you will use it for, what matters most); Continue, or Skip Remaining Setup.",
+        "After Skip Remaining Setup: 'What ai& stores' (files, video, logs switches; 'Change any time in Settings') and Continue.",
+        "'Create your organization': Organization name (required), billing currency, storage switches; 'No card needed now'; Create organization.",
+        "The first Create API Key in an organization opens 'Inference API Terms': one box (the Terms of Service, Usage Policy, Supported Regions Policy and Data Processing Addendum, on behalf of the organization) and 'I agree, continue.'"
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "Google is the route Keystand uses."
+    },
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Skip Remaining Setup",
+        "note": "'Welcome to ai&' (first name, empty or from Google: an empty one becomes the email's first part; billing currency detected): skips the three survey questions. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Continue",
+        "note": "'What ai& stores' (shown after Skip Remaining Setup when the account's organization has not chosen its storage): files, video and logs switches left as offered; Continue finishes the setup. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "a",
+        "text": "Create organization",
+        "note": "'Create your organization: your API keys, team and billing live in an organization' card: opens the form. Skipped when the form is already shown or the account has an organization."
+      },
+      {
+        "action": "fill",
+        "selector": "input#organization-name",
+        "value": "Independent",
+        "note": "'Create your organization': Organization name (required), a generic answer; billing currency and storage left as offered. Skipped when the screen is not there."
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Create organization",
+        "note": "'Create your organization': Create organization ('No card needed now'). Skipped when the screen is not there."
+      }
+    ],
+    "create": [
+      {
+        "action": "goto",
+        "url": "https://console.aiand.com/api-keys",
+        "note": "the API Keys page of the selected organization"
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": [
+          "Create API Key",
+          "Create New API Key"
+        ],
+        "note": "opens 'Create New API Key' (the first time in an organization, the Inference API Terms first)"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button[role=\"checkbox\"]",
+        "optional": true,
+        "note": "'Inference API Terms' (first key in the organization): the one box agreeing to the Terms of Service, Usage Policy, Supported Regions Policy and Data Processing Addendum on the organization's behalf. Skipped when the terms were accepted before."
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button",
+        "text": "I agree, continue.",
+        "optional": true,
+        "note": "'Inference API Terms': I agree, continue. (then the create dialog opens). Skipped when not shown."
+      },
+      {
+        "action": "fill",
+        "selector": "[role=\"dialog\"] input[placeholder^=\"e.g. Production\"]",
+        "value": "{label}",
+        "note": "Name; Access stays Full access, no monthly spend cap"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button[type=\"submit\"]",
+        "text": "Create key",
+        "mints": true,
+        "note": "the dialog's own Create key (Cancel beside it)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "prefix": "sk-",
+        "note": "shown once after create"
+      }
+    ],
+    "deleteAccount": {
+      "status": "not-mapped"
+    },
+    "revoke": {
+      "rowText": "{label}",
+      "method": "auto",
+      "note": "API Keys table: Name, masked key, created by, access, this month's spend, last used; Edit and Revoke on each row; Revoke opens a dialog whose Revoke key deletes it ('API Key Revoked')."
+    }
+  }
+}
