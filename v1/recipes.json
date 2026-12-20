@@ -1,7 +1,7 @@
 {
- "commit": "c09f2be7ad71f335f58ee60f797a7a59234ccf15",
+ "commit": "c5266ffa3431d7173274eb94acad2e2719d025bd",
  "format": 1,
- "generatedAt": "2026-12-20T06:03:00Z",
+ "generatedAt": "2026-12-20T06:23:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -9096,7 +9096,7 @@
    "verified": "lifecycle"
   },
   "singlestore": {
-   "hash": "sha256:2adbf5e40fe894972ff1286493af3dcf10798cc43d10343cb7180d927603f5a6",
+   "hash": "sha256:550a2610bcd3bc57f24f6d75eec412c563f5e2bc22af638ebf76426590cf1523",
    "minEngine": 16,
    "recipe": {
     "check": {
@@ -9141,6 +9141,12 @@
     "site": "singlestore",
     "startUrl": "https://portal.singlestore.com/",
     "steps": [
+     {
+      "action": "fill",
+      "optional": true,
+      "selector": "input[placeholder*=\"last name\" i]:placeholder-shown",
+      "value": "Test"
+     },
      {
       "action": "fill",
       "optional": true,
@@ -13532,5 +13538,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200603
+ "version": 202612200623
 }
