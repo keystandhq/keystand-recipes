@@ -1,7 +1,7 @@
 {
- "commit": "48e455a9a8ad94721f27825595014e09fb95e5d7",
+ "commit": "c8812024529f6692cdd15419a034c567663e3472",
  "format": 1,
- "generatedAt": "2026-12-20T11:55:00Z",
+ "generatedAt": "2026-12-20T12:20:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -3411,8 +3411,8 @@
    "verified": "minted"
   },
   "dovetail": {
-   "hash": "sha256:5e34421e0ed6b099fb87d1b4b494382da2f1e88d9118f2eacac8cbd79bd58b7c",
-   "minEngine": 15,
+   "hash": "sha256:8eef995f5734a900bbedcce01d253276bc3290173c4892a110b226151067f522",
+   "minEngine": 16,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -3437,7 +3437,10 @@
     ],
     "revoke": {
      "method": "auto",
-     "openVia": "Independent",
+     "openVia": [
+      "Independent",
+      "Team workspace"
+     ],
      "rowText": "{label}"
     },
     "signIn": {
@@ -14939,5 +14942,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612201155
+ "version": 202612201220
 }
