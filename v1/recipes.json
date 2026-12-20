@@ -1,7 +1,7 @@
 {
- "commit": "c5266ffa3431d7173274eb94acad2e2719d025bd",
+ "commit": "bfc9b852285dfeb0615d163e48a382df167fba3d",
  "format": 1,
- "generatedAt": "2026-12-20T06:23:00Z",
+ "generatedAt": "2026-12-20T06:37:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1705,7 +1705,7 @@
    "verified": "lifecycle"
   },
   "clearml": {
-   "hash": "sha256:229b2e217b389394dfc24a794597315aa4d6657d9fdf84881979d4da53832614",
+   "hash": "sha256:b8acf04f1398af8f5f9c743059b01a6503c583473e6f931da060e5de232e4e4a",
    "minEngine": 15,
    "recipe": {
     "check": {
@@ -1768,6 +1768,11 @@
      },
      {
       "action": "click",
+      "optional": true,
+      "selector": "sm-tip-of-the-day-modal button[data-id=\"Cross\"]"
+     },
+     {
+      "action": "click",
       "selector": null,
       "text": [
        "CREATE NEW CREDENTIALS",
@@ -1797,10 +1802,10 @@
     ],
     "verified": {
      "at": "2026-12-20",
-     "level": "minted"
+     "level": "lifecycle"
     }
    },
-   "verified": "minted"
+   "verified": "lifecycle"
   },
   "clerk": {
    "hash": "sha256:2a418e738fde33dab2ece288dafd1526e02936ca38aa32e66f64b52d18fc5490",
@@ -13538,5 +13543,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612200623
+ "version": 202612200637
 }
