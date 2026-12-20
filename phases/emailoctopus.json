@@ -29,15 +29,16 @@
   ],
   "note": "Rebuilt from three Muse recordings (2026-12-18); the earlier file was lost.",
   "verified": {
-    "level": "minted",
-    "at": "2026-12-18",
-    "notes": "Dev-runner get minted and check valid (new sign-up, dev runner); revoke never pinned in a Keystand run (mask-fits-none, then needs-human), deleted by Muse each time."
+    "level": "start-to-revoke",
+    "at": "2026-12-20",
+    "notes": "Keystand 1.0.53 (installed binary, Playwright runner), a local copy of this recipe, on an account new to EmailOctopus. Run 1: Keystand signed up with Google, then stopped at step 0: the cookie banner (Manage / Accept only) covered 'Add a key' (banner-accept-only). Fix: two optional steps open Manage and press Save with the optional boxes as they start (unticked), i.e. essential cookies only. Run 2 (same account): key made, check valid, revoke stopped with nothing pressed (the named finder never saw the plain-div row). Fix: revoke method auto. Revoke alone on that key: deleted (proof: check 401; row gone). Run 3 (same account, final recipe): key made, check valid, revoked (proof: check). Sign-up happened once, in run 1."
   },
   "phases": {
     "signUp": {
       "screens": [
         "emailoctopus.com: link 'SIGN UP' goes to dashboard.emailoctopus.com/account/sign-up, then link 'Continue with Google' (data-testid google-sign-up-button).",
-        "dashboard.emailoctopus.com/setup/details: asks last name and website, then a survey with no Skip. Not answered by the recipe: go straight to startUrl (the API keys page), which bypasses both on a new account (seen 2026-12-18)."
+        "dashboard.emailoctopus.com/setup/details: asks last name and website, then a survey with no Skip. Not answered by the recipe: go straight to startUrl (the API keys page), which bypasses both on a new account (seen 2026-12-18).",
+        "dashboard.emailoctopus.com (1.0.53, 2026-12-20): a cookie banner 'We use cookies' with only Manage and Accept covers the dashboard; Manage opens 'Manage your cookie preferences' with Essential (fixed) and three optional boxes, unticked, and Save / Accept all."
       ],
       "terms": {
         "seen": "2026-12-18",
@@ -53,7 +54,20 @@
         "boxes": []
       }
     },
-    "onboarding": [],
+    "onboarding": [
+      {
+        "action": "click",
+        "selector": "#manage-preferences",
+        "text": "Manage",
+        "note": "the cookie banner offers only Manage and Accept (never pressed): Manage opens the preferences, whose optional boxes start unticked. Skipped when no banner is shown."
+      },
+      {
+        "action": "click",
+        "selector": "#save-preferences",
+        "text": "Save",
+        "note": "saves the preferences as they are: essential cookies only, the same as declining. Never Accept all. Skipped when no banner is shown."
+      }
+    ],
     "create": [
       {
         "action": "click",
@@ -90,11 +104,13 @@
       "status": "not-mapped"
     },
     "revoke": {
-      "mode": "page",
-      "rowText": "{label} (ending {last4})",
-      "rowButton": "Delete",
-      "confirmButton": "I'm sure, delete",
-      "note": "The list is not a table (div rows), each row with a 'Delete' link (id api-key-revoke-<position>: never used). The link opens /developer/api-keys/revoke/<id> with one submit button 'I'm sure, delete'. mode page takes the link from the matched row's own href, so the row pin is the whole safety: rowText shows label and the last four. Check the apostrophe on the first replay: it may be a typographic one."
+      "method": "auto",
+      "rowText": "{label}",
+      "recorded": {
+        "rowButton": "Delete",
+        "confirmButton": "I'm sure, delete"
+      },
+      "note": "The list is plain divs, not a table; each row reads '<name> (ending <last four>) Created ...' with a 'Delete' link to /developer/api-keys/revoke/<id>, whose page has one submit button 'I'm sure, delete'. The named finder never saw the row (the name shares its text with '(ending', and the row control is a link, not a button), so method auto (engine 15, Playwright) finds the row by our name and presses its Delete. The recorded controls are documentation only."
     },
     "signIn": {
       "sso": [
