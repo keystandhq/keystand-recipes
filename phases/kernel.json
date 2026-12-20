@@ -1,0 +1,104 @@
+{
+  "site": "kernel",
+  "domains": [
+    "dashboard.onkernel.com",
+    "onkernel.com",
+    "clerk.onkernel.com",
+    "accounts.onkernel.com",
+    "api.onkernel.com"
+  ],
+  "envVar": "KERNEL_API_KEY",
+  "startUrl": "https://dashboard.onkernel.com/api-keys",
+  "keysPage": "https://dashboard.onkernel.com/api-keys",
+  "loginPatterns": [
+    "/sign-in",
+    "/sign-up",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.onkernel.com/browsers",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "lists the organization's browser sessions; spends nothing. A made-up key answers 401 (curl, 2026-12-20)."
+  },
+  "docs": [
+    "https://www.kernel.sh/docs"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T20:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, installed 1.0.65 (engine 16), a local copy of this recipe, one non-counting Google account (a rehearsal). The first keystand get (an exploration copy that stopped before any create control, no key made) signed up with Google on Kernel's Clerk sign-in page and landed on the API Keys page of a new organization: no survey, no card asked for. The second keystand get, on the same account, opened Create API Key, pressed Continue with an API key on the identity federation panel, typed the name, kept the 30-day expiration and made a key; keystand revoke --yes found the row and deleted it (status ok). keystand check said unknown: api.onkernel.com is not a check host on 1.0.65 (added on dev). Not a counting pass: non-counting account, local copy."
+  },
+  "phases": {
+    "signUp": {
+      "screens": [
+        "dashboard.onkernel.com/sign-in (Clerk): GitHub, Google, or an email. Sign-up and sign-in are the same Google button.",
+        "A new Google account (2026-12-20) landed on the API Keys page of a new organization named from the Google profile (path /<org-slug>/api-keys), with no survey and no card asked for."
+      ]
+    },
+    "signIn": {
+      "sso": [
+        "google"
+      ],
+      "note": "Google (Clerk). Sign-up and sign-in are the same button."
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "goto",
+        "url": "https://dashboard.onkernel.com/api-keys",
+        "note": "API Keys (the app adds the organization's slug to the path)"
+      },
+      {
+        "action": "click",
+        "selector": "button",
+        "text": "Create API Key",
+        "note": "opens the create dialog (first a panel suggesting identity federation)"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button",
+        "text": [
+          "Continue with an API key",
+          "continue with an api key"
+        ],
+        "optional": true,
+        "note": "the identity federation panel: Continue with an API key. Skipped when the form opens directly."
+      },
+      {
+        "action": "fill",
+        "selector": "[role=\"dialog\"] input#key-name",
+        "value": "{label}",
+        "note": "Name; linked account (you), project (org-wide), expiration (30 days) and permissions (full access) left as offered"
+      },
+      {
+        "action": "click",
+        "selector": "[role=\"dialog\"] button",
+        "text": [
+          "Create",
+          "create"
+        ],
+        "mints": true,
+        "note": "the dialog's own Create (Cancel beside it)"
+      },
+      {
+        "action": "readKey",
+        "selector": null,
+        "note": "shown once after create"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label}",
+      "method": "auto",
+      "note": "API Keys table (Active filter): name, masked key, creator, project; the row's own delete control and its confirm."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  },
+  "expiry": {
+    "days": 30
+  }
+}

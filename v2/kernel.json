@@ -1,0 +1,111 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "kernel",
+  "domains": [
+    "dashboard.onkernel.com",
+    "onkernel.com",
+    "clerk.onkernel.com",
+    "accounts.onkernel.com",
+    "api.onkernel.com"
+  ],
+  "envVar": "KERNEL_API_KEY",
+  "startUrl": "https://dashboard.onkernel.com/api-keys",
+  "keysPage": "https://dashboard.onkernel.com/api-keys",
+  "loginPatterns": [
+    "/sign-in",
+    "/sign-up",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.onkernel.com/browsers",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "lists the organization's browser sessions; spends nothing. A made-up key answers 401 (curl, 2026-12-20)."
+  },
+  "docs": ["https://www.kernel.sh/docs"],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-20T20:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-20",
+    "notes": "Real runs, Playwright, installed 1.0.65 (engine 16), a local copy of this recipe, one non-counting Google account (a rehearsal). The first keystand get (an exploration copy that stopped before any create control, no key made) signed up with Google on Kernel's Clerk sign-in page and landed on the API Keys page of a new organization: no survey, no card asked for. The second keystand get, on the same account, opened Create API Key, pressed Continue with an API key on the identity federation panel, typed the name, kept the 30-day expiration and made a key; keystand revoke --yes found the row and deleted it (status ok). keystand check said unknown: api.onkernel.com is not a check host on 1.0.65 (added on dev). Not a counting pass: non-counting account, local copy."
+  },
+  "expiry": {
+    "days": 30
+  },
+  "steps": [
+    {
+      "type": "navigate",
+      "url": "https://dashboard.onkernel.com/api-keys",
+      "keystand": {
+        "note": "API Keys (the app adds the organization's slug to the path)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create API Key"],
+        ["text/Create API Key"],
+        ["button"]
+      ],
+      "keystand": {
+        "note": "opens the create dialog (first a panel suggesting identity federation)"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Continue with an API key"],
+        ["aria/continue with an api key"],
+        ["text/Continue with an API key"],
+        ["text/continue with an api key"],
+        ["[role=\"dialog\"] button"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "the identity federation panel: Continue with an API key. Skipped when the form opens directly."
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role=\"dialog\"] input#key-name"]
+        ],
+        "value": "{label}",
+        "note": "Name; linked account (you), project (org-wide), expiration (30 days) and permissions (full access) left as offered"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create"],
+          ["aria/create"],
+          ["text/Create"],
+          ["text/create"],
+          ["[role=\"dialog\"] button"]
+        ],
+        "note": "the dialog's own Create (Cancel beside it)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "note": "shown once after create"
+      }
+    }
+  ],
+  "signIn": {
+    "sso": ["google"],
+    "note": "Google (Clerk). Sign-up and sign-in are the same button."
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "method": "auto",
+    "note": "API Keys table (Active filter): name, masked key, creator, project; the row's own delete control and its confirm."
+  }
+}
