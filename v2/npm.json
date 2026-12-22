@@ -76,7 +76,27 @@
         ["#packagesAll"]
       ],
       "keystand": {
-        "note": "Applies to current and future packages. The summary then reads 'read and write access to all packages', 'Publish new versions directly' and an expiry date 7 days out (the form's default; 90 is the most npm allows for a write token)."
+        "note": "Applies to current and future packages. The summary then reads 'read and write access to all packages', 'Publish new versions directly' and the expiry date set below."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/7 days"],
+        ["text/7 days"]
+      ],
+      "keystand": {
+        "note": "Opens the Expiration dropdown, which shows the form's default (7 days). It is a custom dropdown, not a <select>."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/90 days"],
+        ["text/90 days"]
+      ],
+      "keystand": {
+        "note": "Expiration: 90 days, the most npm allows for a token that can publish. Proven 2026-12-22: npm listed the new token as expiring 90 days out."
       }
     },
     {
@@ -105,8 +125,8 @@
     "note": "Read-only: answers 200 with the account name for a live token, 401 for a bad or revoked one."
   },
   "expiry": {
-    "days": 7,
-    "note": "The form's default for a token that can publish."
+    "days": 90,
+    "note": "Set on the form (the Expiration dropdown): 90 days, the most npm allows for a token that can publish."
   },
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-15",
