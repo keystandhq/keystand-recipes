@@ -1,0 +1,165 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "tavus",
+  "domains": [
+    "maker.tavus.io",
+    "platform.tavus.io",
+    "tavus.io",
+    "tavusapi.com"
+  ],
+  "envVar": "TAVUS_API_KEY",
+  "startUrl": "https://maker.tavus.io/dev/api-keys",
+  "keysPage": "https://maker.tavus.io/dev/api-keys",
+  "signIn": {
+    "sso": ["google"],
+    "note": "Google signs up and signs in (rehearsal 2026-12-22: the taught recipe named no route, so Keystand stopped on the sign-in page)."
+  },
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-22",
+    "notes": "Rehearsed on a local copy, old-mac neelkasm2, 2026-12-22: installed keystand 1.1.2 (engine 21), Playwright runner, one non-counting Google account. keystand get signed up a new Tavus account with Google (ledger: signed up (new account)), cleared the first-visit screens and made a key; keystand revoke --yes deleted it by method auto (row found by our name, proof: row gone from the reloaded list). keystand check said unknown: tavusapi.com is not a check host on 1.1.2. The taught recipe named no sign-in route; Google SSO was added after the first look. Not a counting pass: non-counting account, local copy."
+  },
+  "check": {
+    "url": "https://tavusapi.com/v2/replicas",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "Tavus API: GET /v2/replicas lists replicas and spends nothing (public docs); header x-api-key; a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "docs": ["https://docs.tavus.io"],
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/SKIP"],
+        ["text/SKIP"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on maker.tavus.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Skip"],
+        ["text/Skip"]
+      ],
+      "keystand": {
+        "optional": true,
+        "note": "recorded on maker.tavus.io. First visit only: skipped when this screen is not there."
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Close"],
+        ["text/Close"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (maker.tavus.io); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/API KEYS"],
+        ["text/API KEYS"]
+      ],
+      "keystand": {
+        "note": "navigation as recorded (maker.tavus.io); the start URL may already be the keys page"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/New API Key"],
+        ["text/New API Key"]
+      ],
+      "keystand": {
+        "note": "opens the create form (maker.tavus.io)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[name=\"name\"]"]
+        ],
+        "value": "{label}",
+        "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Create API Key"],
+          ["text/Create API Key"]
+        ],
+        "note": "the create click (maker.tavus.io)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "selectors": [
+          ["[role=dialog] input, [role=dialog] code"]
+        ],
+        "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Done"],
+        ["text/Done"]
+      ],
+      "keystand": {
+        "note": "closes the created-key dialog after the key is read"
+      }
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "goto",
+        "path": "/dev/api-keys"
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-text",
+        "text": "No API keys yet"
+      }
+    ],
+    "recorded": {
+      "rowButton": "Delete API key",
+      "confirmButton": "Delete API Key"
+    },
+    "note": "Method auto: the row's 'Delete API key', then 'Delete API Key' in the dialog. verify is Muse's own list from the recording; the recorded controls are documentation only. Rehearsed 2026-12-22."
+  }
+}
