@@ -1,0 +1,77 @@
+{
+  "site": "youcom",
+  "domains": [
+    "you.com",
+    "ydc-index.io"
+  ],
+  "envVar": "YDC_API_KEY",
+  "startUrl": "https://you.com/platform/api-keys",
+  "keysPage": "https://you.com/platform/api-keys",
+  "signIn": {
+    "sso": [
+      "google"
+    ],
+    "note": "Google signs up and signs in (rehearsal 2026-12-22: the taught recipe named no route, so Keystand stopped on the sign-in page)."
+  },
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "minted",
+    "at": "2026-12-23",
+    "notes": "Rehearsal on dev d35755c7, neelkasm2, 2026-12-23; not a counted run. Keystand built from dev d35755c7 (CLI, helper and Playwright runner; youcom registry row and the drawn-empty-list proof in that build), a local copy, one non-counting Google account that already had a you.com account (signed up in the 2026-12-22 rehearsal, so no sign-up in this run). keystand get made a key (Create key, Key name, Create; read with the ydc-sk- prefix); keystand revoke --yes deleted it (row found by our name, score 1; proof: the reloaded list drawn and empty). No check: the recipe has no check endpoint. Needs a release with the youcom registry row before installed copies can use it."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create key",
+      "note": "the API Keys page's 'Create key' (opens the 'New API key' dialog); you.com/platform/api-keys, Management > API Keys (look 2026-12-22)"
+    },
+    {
+      "action": "fill",
+      "selector": "[role='dialog'] input[name='name']",
+      "value": "{label}",
+      "note": "the dialog's 'Key name' field"
+    },
+    {
+      "action": "click",
+      "selector": "[role='dialog'] button[type='submit']",
+      "text": "Create",
+      "mints": true,
+      "note": "the dialog's own submit 'Create' (pinned to the dialog: the page's 'Create key' is behind it)"
+    },
+    {
+      "action": "readKey",
+      "prefix": "ydc-sk-",
+      "selector": null,
+      "note": "you.com keys start ydc-sk- (the page's own search hint shows the shape)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": [
+        "I've saved this key",
+        "I\u2019ve saved this key",
+        "Done",
+        "Close"
+      ],
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "action menu",
+    "menuItem": "Delete API Key",
+    "confirmButton": "Yes, delete",
+    "note": "from the recording: the row's 'action menu' button, 'Delete API Key', then 'Yes, delete'."
+  }
+}
