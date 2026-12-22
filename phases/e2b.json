@@ -1,0 +1,78 @@
+{
+  "site": "e2b",
+  "domains": [
+    "e2b.dev",
+    "console.e2b.dev",
+    "api.e2b.dev"
+  ],
+  "envVar": "E2B_API_KEY",
+  "startUrl": "https://console.e2b.dev/",
+  "keysPage": "https://console.e2b.dev/",
+  "loginPatterns": [
+    "/sign-in",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.e2b.dev/sandboxes",
+    "header": "X-API-KEY",
+    "value": "{key}",
+    "note": "GET /sandboxes with X-API-KEY returns 200 on valid, 401 on malformed/invalid"
+  },
+  "learnedBy": "maintainer",
+  "learnedAt": "2026-12-08T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-09",
+    "notes": "The keys page is per account, so this address is only the site's front page and needs relearning before use. Earlier, with an account address: Full lifecycle live: Google SSO sign-in, mint (e2b_ prefix, shown once), check valid (api.e2b.dev/sandboxes), revoked via row Delete button with confirm dialog, row confirmed gone."
+  },
+  "docs": [
+    "https://docs.e2b.dev/api-key"
+  ],
+  "phases": {
+    "signUp": {
+      "screens": [
+        "console.e2b.dev: link \"API keys\". Sign-up and sign-in are the same button when it leads to Google."
+      ]
+    },
+    "onboarding": [],
+    "create": [
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create a key",
+        "note": "Opens the Create new key dialog"
+      },
+      {
+        "action": "fill",
+        "selector": "[role='dialog'] input[placeholder*='name'], [role='dialog'] input",
+        "value": "{label}",
+        "note": "Key name input in the creation dialog"
+      },
+      {
+        "action": "click",
+        "selector": null,
+        "text": "Create",
+        "mints": true,
+        "note": "Submits dialog and reveals the newly created e2b_ key once"
+      },
+      {
+        "action": "readKey",
+        "prefix": "e2b_",
+        "selector": null,
+        "note": "Extracts the key from the created modal"
+      }
+    ],
+    "revoke": {
+      "rowText": "{label} e2b_****{last4}",
+      "rowButton": "Delete {label}",
+      "rowButtonSelector": "button[title*='Delete']",
+      "menuItem": null,
+      "nativeConfirm": null,
+      "confirmButton": "Delete",
+      "note": "2026-12-09 live: each key row has a 'Delete <label>' button; confirm dialog 'Delete key?' with 'Delete' button. Proven: key revoked, row confirmed gone ('No keys added yet')."
+    },
+    "deleteAccount": {
+      "status": "not-mapped"
+    }
+  }
+}

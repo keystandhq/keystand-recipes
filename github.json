@@ -1,0 +1,71 @@
+{
+  "site": "github",
+  "domains": [
+    "github.com",
+    "api.github.com"
+  ],
+  "envVar": "GITHUB_API_KEY",
+  "startUrl": "https://github.com/settings/personal-access-tokens",
+  "keysPage": "https://github.com/settings/personal-access-tokens",
+  "loginPatterns": [
+    "/login",
+    "/signup",
+    "/sessions",
+    "accounts.google.com"
+  ],
+  "check": {
+    "url": "https://api.github.com/user",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "note": "GET /user: 200 with a working token, 401 with a made-up one"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-17T00:00:00Z",
+  "docs": [
+    "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens"
+  ],
+  "note": "GitHub fine-grained personal access token. Starter only: the create, read and revoke steps come from a Muse recording. Sign-up has a visual puzzle and may ask for a password: both stay with the human.",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-17",
+    "notes": "Starter; the steps come from a Muse recording and are proven by Keystand's own run."
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Generate new token",
+      "note": "opens the create form (github.com)"
+    },
+    {
+      "action": "fill",
+      "selector": "#user_programmatic_access_name",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Generate token",
+      "note": "opens the confirm dialog; the mint is the press inside it (github.com)"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Generate token",
+      "mints": true,
+      "note": "the create click (github.com)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "Delete",
+    "confirmButton": "I understand, delete this token",
+    "note": "from the recording: button \"Delete\", then button \"I understand, delete this token\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}

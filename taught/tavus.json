@@ -1,0 +1,124 @@
+{
+  "site": "tavus",
+  "domains": [
+    "maker.tavus.io",
+    "platform.tavus.io",
+    "tavus.io",
+    "tavusapi.com"
+  ],
+  "envVar": "TAVUS_API_KEY",
+  "startUrl": "https://maker.tavus.io/dev/api-keys",
+  "keysPage": "https://maker.tavus.io/dev/api-keys",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "From a Muse recording (key made and deleted on maker.tavus.io, where platform.tavus.io lands). The stub start URL was platform.tavus.io and the dev get failed 'no result'; the start URL is now the keys page the recording used. Revoke is method auto with Muse's verify list. Not replayed after the fix."
+  },
+  "check": {
+    "url": "https://tavusapi.com/v2/replicas",
+    "header": "x-api-key",
+    "value": "{key}",
+    "note": "Tavus API: GET /v2/replicas lists replicas and spends nothing (public docs); header x-api-key; a made-up key answers 401 (curl, 2026-12-19)."
+  },
+  "docs": [
+    "https://docs.tavus.io"
+  ],
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "SKIP",
+      "note": "recorded on maker.tavus.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Skip",
+      "note": "recorded on maker.tavus.io. First visit only: skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Close",
+      "note": "navigation as recorded (maker.tavus.io); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "API KEYS",
+      "note": "navigation as recorded (maker.tavus.io); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "New API Key",
+      "note": "opens the create form (maker.tavus.io)"
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key",
+      "mints": true,
+      "note": "the create click (maker.tavus.io)"
+    },
+    {
+      "action": "readKey",
+      "selector": "[role=dialog] input, [role=dialog] code",
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Done",
+      "note": "closes the created-key dialog after the key is read"
+    }
+  ],
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}",
+    "verify": [
+      {
+        "action": "goto",
+        "path": "/dev/api-keys"
+      },
+      {
+        "action": "reload"
+      },
+      {
+        "action": "wait-list-drawn"
+      },
+      {
+        "action": "expect-absent",
+        "text": "{label}"
+      },
+      {
+        "action": "expect-text",
+        "text": "No API keys yet"
+      }
+    ],
+    "recorded": {
+      "rowButton": "Delete API key",
+      "confirmButton": "Delete API Key"
+    },
+    "note": "revoke.method auto needs engine 15: until it is released the feed skips this recipe and it runs only from ~/.keystand/recipes/ on the Playwright runner. verify is Muse's own list from the recording; the recorded controls are documentation only."
+  }
+}

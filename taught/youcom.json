@@ -1,0 +1,83 @@
+{
+  "site": "youcom",
+  "domains": [
+    "you.com",
+    "ydc-index.io"
+  ],
+  "envVar": "YDC_API_KEY",
+  "startUrl": "https://you.com/platform",
+  "keysPage": "https://you.com/platform",
+  "loginPatterns": [
+    "/login",
+    "/signin",
+    "/sign-in",
+    "/sign-up",
+    "/signup",
+    "/auth",
+    "accounts.google.com"
+  ],
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-19T00:00:00Z",
+  "verified": {
+    "level": "docs-only",
+    "at": "2026-12-19",
+    "notes": "starter stub, not proven"
+  },
+  "steps": [
+    {
+      "action": "click",
+      "selector": "a[href=\"/home\"]",
+      "note": "recorded on you.com. Skipped when this screen is not there.",
+      "optional": true
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Get API key Y",
+      "note": "navigation as recorded (you.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create API Key Start integrating with our API",
+      "note": "navigation as recorded (you.com); the start URL may already be the keys page"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create key",
+      "note": "opens the create form (you.com)"
+    },
+    {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}",
+      "note": "the key name field, from the page's own attributes (input) as Playwright pressed it"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create",
+      "mints": true,
+      "note": "the create click (you.com)"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "note": "the key is read from the page after the create click; add the prefix and a reveal step if the recording shows a Show or Copy button"
+    },
+    {
+      "action": "click",
+      "selector": null,
+      "text": "I've saved this key",
+      "note": "pressed after the key was made, as recorded (you.com)"
+    }
+  ],
+  "revoke": {
+    "rowText": "{label}",
+    "rowButton": "action menu",
+    "menuItem": "Delete API Key",
+    "confirmButton": "Yes, delete",
+    "note": "from the recording: button \"action menu\", then button \"Yes, delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+  }
+}
