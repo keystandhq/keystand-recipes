@@ -1,7 +1,7 @@
 {
- "commit": "dece13028935fe7e29777db45bf95a94b728d1eb",
+ "commit": "83fdf6dc7967a7f513fc7478cf5ab00ee8c6933f",
  "format": 1,
- "generatedAt": "2026-12-21T03:41:00Z",
+ "generatedAt": "2026-12-23T10:50:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1635,7 +1635,7 @@
    "verified": "lifecycle"
   },
   "browser-use": {
-   "hash": "sha256:4b51d0bed1f0c1402f5f9f6e062dfa94f29825266660b5954b73ba6a5b15c473",
+   "hash": "sha256:d16c9becd8781991d07a58e2bc45b1a0160e75f4b3b3a2a72dfb5152f47ef5c8",
    "minEngine": 13,
    "recipe": {
     "check": {
@@ -1649,7 +1649,7 @@
      "api.browser-use.com"
     ],
     "envVar": "BROWSER_USE_API_KEY",
-    "keysPage": "https://cloud.browser-use.com/settings",
+    "keysPage": "https://cloud.browser-use.com/settings?tab=api-keys",
     "learnedAt": "2026-12-18T00:00:00Z",
     "learnedBy": "agent",
     "loginPatterns": [
@@ -1674,7 +1674,7 @@
      ]
     },
     "site": "browser-use",
-    "startUrl": "https://cloud.browser-use.com/settings",
+    "startUrl": "https://cloud.browser-use.com/settings?tab=api-keys",
     "steps": [
      {
       "action": "click",
@@ -7437,7 +7437,7 @@
    "verified": "lifecycle"
   },
   "npm": {
-   "hash": "sha256:bf255eff0b0ef0dc9e1ef1f62367909c4ee88887d6418e1333dc3f8b0f15c1d7",
+   "hash": "sha256:bfe232ea6576a718f2607191a2ff52e3d42a5430d6724d7f66e1cc6bed4f1eb5",
    "minEngine": 2,
    "recipe": {
     "check": {
@@ -7451,7 +7451,7 @@
     ],
     "envVar": "NPM_ACCESS_TOKEN",
     "expiry": {
-     "days": 7
+     "days": 90
     },
     "keysPage": "https://www.npmjs.com/",
     "learnedAt": "2026-12-15",
@@ -7493,6 +7493,16 @@
       "action": "click",
       "selector": "#packagesAll",
       "text": "All packages"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "7 days"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "90 days"
      },
      {
       "action": "click",
@@ -11824,6 +11834,125 @@
    },
    "verified": "lifecycle"
   },
+  "tavus": {
+   "hash": "sha256:6fd5c1fe54ec3bc801dc890c9b3f54a852b208d9c413275e807de52ecab8707a",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "x-api-key",
+     "url": "https://tavusapi.com/v2/replicas",
+     "value": "{key}"
+    },
+    "domains": [
+     "maker.tavus.io",
+     "platform.tavus.io",
+     "tavus.io",
+     "tavusapi.com"
+    ],
+    "envVar": "TAVUS_API_KEY",
+    "keysPage": "https://maker.tavus.io/dev/api-keys",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "method": "auto",
+     "recorded": {
+      "confirmButton": "Delete API Key",
+      "rowButton": "Delete API key"
+     },
+     "rowText": "{label}",
+     "verify": [
+      {
+       "action": "goto",
+       "path": "/dev/api-keys"
+      },
+      {
+       "action": "reload"
+      },
+      {
+       "action": "wait-list-drawn"
+      },
+      {
+       "action": "expect-absent",
+       "text": "{label}"
+      },
+      {
+       "action": "expect-text",
+       "text": "No API keys yet"
+      }
+     ]
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "tavus",
+    "startUrl": "https://maker.tavus.io/dev/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "SKIP"
+     },
+     {
+      "action": "click",
+      "optional": true,
+      "selector": null,
+      "text": "Skip"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Close"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "API KEYS"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "New API Key"
+     },
+     {
+      "action": "fill",
+      "selector": "[name=\"name\"]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Create API Key"
+     },
+     {
+      "action": "readKey",
+      "selector": "[role=dialog] input, [role=dialog] code"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Done"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-22",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "theirstack": {
    "hash": "sha256:9dfb2e1af05a9ac0aa8d52168882752dda9aac7a6f6ca66ed0fb22499bce2a34",
    "minEngine": 15,
@@ -12145,8 +12274,8 @@
    "verified": "lifecycle"
   },
   "turso": {
-   "hash": "sha256:e1172254fdff720206692c903d4ae364f2e83caecfa3049497c81e0c537fa3de",
-   "minEngine": 13,
+   "hash": "sha256:f778313d5c11d962cb523679420fa4beee3ad64fdc03fee902830181d99cff64",
+   "minEngine": 16,
    "recipe": {
     "check": {
      "header": "Authorization",
@@ -12168,6 +12297,10 @@
     ],
     "revoke": {
      "confirmButton": "Delete",
+     "openVia": [
+      "Settings",
+      "API Tokens"
+     ],
      "rowButton": "Delete",
      "rowText": "{label}"
     },
@@ -13575,6 +13708,80 @@
    },
    "verified": "lifecycle"
   },
+  "youcom": {
+   "hash": "sha256:df158b93231fb0d57af066b1284351a764261392191a048f3286d8d9d727cbfd",
+   "minEngine": 4,
+   "recipe": {
+    "domains": [
+     "you.com",
+     "ydc-index.io"
+    ],
+    "envVar": "YDC_API_KEY",
+    "keysPage": "https://you.com/platform/api-keys",
+    "learnedAt": "2026-12-19T00:00:00Z",
+    "learnedBy": "agent",
+    "loginPatterns": [
+     "/login",
+     "/signin",
+     "/sign-in",
+     "/sign-up",
+     "/signup",
+     "/auth",
+     "accounts.google.com"
+    ],
+    "revoke": {
+     "confirmButton": "Yes, delete",
+     "menuItem": "Delete API Key",
+     "rowButton": "action menu",
+     "rowText": "{label}"
+    },
+    "signIn": {
+     "sso": [
+      "google"
+     ]
+    },
+    "site": "youcom",
+    "startUrl": "https://you.com/platform/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role='dialog'] input[name='name']",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role='dialog'] button[type='submit']",
+      "text": "Create"
+     },
+     {
+      "action": "readKey",
+      "prefix": "ydc-sk-",
+      "selector": null
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": [
+       "I've saved this key",
+       "I’ve saved this key",
+       "Done",
+       "Close"
+      ]
+     }
+    ],
+    "verified": {
+     "at": "2026-12-23",
+     "level": "minted"
+    }
+   },
+   "verified": "minted"
+  },
   "zai": {
    "hash": "sha256:b4a3c757bbcce2756a1c541987f3850bd668c65f4158588b29fee733efbaa45f",
    "minEngine": 4,
@@ -14936,5 +15143,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612210341
+ "version": 202612231050
 }
