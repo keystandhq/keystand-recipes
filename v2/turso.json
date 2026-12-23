@@ -94,7 +94,11 @@
     "rowButton": "Delete",
     "confirmButton": "Delete",
     "rowText": "{label}",
-    "note": "from the recording: button \"Delete\", then button \"Delete\". Found by the key's name alone; check it on a replay (a list that is not a table is not read by the runners yet)."
+    "openVia": [
+      "Settings",
+      "API Tokens"
+    ],
+    "note": "keysPage is the dashboard; the token list is under Settings, then API Tokens (the same two clicks the create steps make). Found by the key's name."
   },
   "signIn": {
     "sso": ["google"]
