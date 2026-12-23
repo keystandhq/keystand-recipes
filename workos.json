@@ -28,14 +28,28 @@
   "steps": [
     {
       "action": "click",
-      "mints": true,
       "selector": null,
-      "text": "Create key"
+      "text": "Create key",
+      "note": "opens the Create API key dialog (name field, expiry, Cancel, Create key)"
+    },
+    {
+      "action": "fill",
+      "selector": "input[name='name']",
+      "value": "{label}",
+      "note": "the dialog's name field (placeholder 'Name your API key'); expiry stays at its default"
+    },
+    {
+      "action": "click",
+      "selector": "[role='dialog'] button[type='submit']",
+      "text": "Create key",
+      "mints": true,
+      "note": "the dialog's submit; the page's own 'Create key' button only opens the dialog"
     },
     {
       "action": "readKey",
       "prefix": "sk_test_",
-      "selector": "[role='dialog'] input"
+      "selector": null,
+      "note": "the new key is shown once after the create"
     }
   ],
   "verified": {

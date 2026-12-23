@@ -28,13 +28,36 @@
   "startUrl": "https://dashboard.workos.com/api-keys",
   "steps": [
     {
+      "type": "click",
+      "selectors": [
+        ["aria/Create key"],
+        ["text/Create key"]
+      ],
+      "keystand": {
+        "note": "opens the Create API key dialog (name field, expiry, Cancel, Create key)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["input[name='name']"]
+        ],
+        "value": "{label}",
+        "note": "the dialog's name field (placeholder 'Name your API key'); expiry stays at its default"
+      }
+    },
+    {
       "type": "customStep",
       "name": "keystand.mint",
       "parameters": {
         "selectors": [
           ["aria/Create key"],
-          ["text/Create key"]
-        ]
+          ["text/Create key"],
+          ["[role='dialog'] button[type='submit']"]
+        ],
+        "note": "the dialog's submit; the page's own 'Create key' button only opens the dialog"
       }
     },
     {
@@ -42,9 +65,7 @@
       "name": "keystand.readKey",
       "parameters": {
         "prefix": "sk_test_",
-        "selectors": [
-          ["[role='dialog'] input"]
-        ]
+        "note": "the new key is shown once after the create"
       }
     }
   ],
