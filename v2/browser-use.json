@@ -7,8 +7,8 @@
     "api.browser-use.com"
   ],
   "envVar": "BROWSER_USE_API_KEY",
-  "startUrl": "https://cloud.browser-use.com/settings",
-  "keysPage": "https://cloud.browser-use.com/settings",
+  "startUrl": "https://cloud.browser-use.com/settings?tab=api-keys",
+  "keysPage": "https://cloud.browser-use.com/settings?tab=api-keys",
   "learnedBy": "agent",
   "learnedAt": "2026-12-18T00:00:00Z",
   "verified": {
