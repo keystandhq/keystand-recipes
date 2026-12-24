@@ -16,6 +16,13 @@
   ],
   "steps": [
     {
+      "type": "navigate",
+      "url": "https://www.braintrust.dev/app",
+      "keystand": {
+        "note": "a new account is asked for an organization here; the settings page has no form and no keys list until it has one"
+      }
+    },
+    {
       "type": "customStep",
       "name": "keystand.fill",
       "parameters": {
@@ -30,13 +37,11 @@
     {
       "type": "click",
       "selectors": [
-        ["aria/Create"],
-        ["text/Create"]
+        ["form:has(#org_name) button"]
       ],
       "keystand": {
-        "textRe": "Create",
         "optional": true,
-        "note": "new account: submits the organization form"
+        "note": "new account: the organization form's one button, Create"
       }
     },
     {
@@ -51,49 +56,30 @@
       }
     },
     {
-      "type": "click",
-      "selectors": [
-        ["aria/Settings"],
-        ["text/Settings"],
-        ["a[aria-label=\"Settings\"]"]
-      ],
-      "keystand": {
-        "optional": true,
-        "note": "recorded 2026-12-18: /app lands on the new account's setup (organization form) or the organization's project; the sidebar's Settings opens the project configuration"
-      }
-    },
-    {
-      "type": "click",
-      "selectors": [
-        ["aria/Account"],
-        ["text/Account"]
-      ],
-      "keystand": {
-        "optional": true,
-        "note": "recorded: the configuration sidebar's Account page"
-      }
-    },
-    {
       "type": "change",
       "selectors": [
-        ["input[name=\"SettingsSearch\"]"]
+        ["#project_name"]
       ],
-      "value": "API keys",
+      "value": "keystand",
       "keystand": {
         "optional": true,
-        "note": "recorded: the settings search narrows the sidebar to API keys"
+        "note": "new account, when asked for a first project (not the key label: the project name stays on every page, and a revoke looks for the label)"
       }
     },
     {
       "type": "click",
       "selectors": [
-        ["aria/API keys"],
-        ["text/API keys"],
-        ["a[href$=\"/keys\"]"]
+        ["form:has(#project_name) button"]
       ],
       "keystand": {
-        "optional": true,
-        "note": "the settings page with ?subroute=api-keys opens the keys list itself; the sidebar link is only needed if it doesn't"
+        "optional": true
+      }
+    },
+    {
+      "type": "navigate",
+      "url": "https://www.braintrust.dev/app/settings?subroute=api-keys",
+      "keystand": {
+        "note": "the keys list, now that the account has an organization"
       }
     },
     {
@@ -163,13 +149,13 @@
     "confirmButton": "Delete",
     "note": "2026-12-18 Muse: the row's button is labelled 'Delete <key name>', confirm 'Delete'. The keys list is opened at /app/settings?subroute=api-keys (the old /app/settings/api-keys address no longer loads the list on an account with several organizations)."
   },
-  "note": "Google SSO sign-up lands on a legal-consent checkbox page, then 'Create your organization' (name, region; the Create button needs a second click after the fill) and the org's key page lives under /app/<org>/settings/api-keys, so the generic settings URL may show 'Select an organization'. Keys carry an expiration (1 year default). 2026-12-18: an account with no organization gets a 404 at /app/settings/api-keys, so the start page is /app, which shows the organization form to a new account.",
+  "note": "Google SSO sign-up lands on a legal-consent checkbox page, then 'Create your organization' at /app. The steps open /app first, because an account with no organization has no keys page, and then the keys list. Keys carry an expiration (1 year default).",
   "learnedBy": "maintainer",
   "learnedAt": "2026-12-07T00:00:00Z",
   "verified": {
     "level": "key",
-    "at": "2026-12-18",
-    "notes": "Keystand's Playwright runner alone (dev runner, keystand origin/main) on an EXISTING test account with several organizations, not a new one: key made, check valid, revoked by the row's 'Delete <name>' button, key invalid afterwards. Keys list opened at /app/settings?subroute=api-keys; the navigation steps are optional. Organization onboarding steps kept from the earlier new-account recording."
+    "at": "2026-12-25",
+    "notes": "2026-12-25, installed Keystand (Playwright runner), these steps as a local copy, rehearsal account that was already signed in (not a new account): key made, check valid, revoked by name, key answers 401 afterwards. Not shown by that run: whether the optional organization and project steps were used, and a sign-up from scratch. The older steps started on the settings page and failed at the API key button in the rehearsal of 2026-12-24; opening /app first is from the recipe that passed on 2026-12-16."
   },
   "docs": ["https://www.braintrust.dev/docs/guides/access-control"],
   "signIn": {
