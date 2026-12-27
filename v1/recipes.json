@@ -1,7 +1,7 @@
 {
- "commit": "83fdf6dc7967a7f513fc7478cf5ab00ee8c6933f",
+ "commit": "1f7267b17a149d346ef7b6fc3f345f7d03d88ae0",
  "format": 1,
- "generatedAt": "2026-12-27T05:59:00Z",
+ "generatedAt": "2026-12-27T06:14:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1880,6 +1880,62 @@
     }
    },
    "verified": "minted"
+  },
+  "cap": {
+   "hash": "sha256:2ef6b0fa5b84cd8065f2cda7652ac81b8d3f35f2ce260f37c0678c52246752d9",
+   "minEngine": 9,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "method": "GET",
+     "url": "https://cap.so/api/v1/auth/status",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "cap.so"
+    ],
+    "envVar": "CAP_API_KEY",
+    "keysPage": "https://cap.so/dashboard/settings/account",
+    "learnedAt": "2026-12-27T00:00:00Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Revoke key",
+     "rowButton": "Revoke",
+     "rowText": "{label}"
+    },
+    "site": "cap",
+    "startUrl": "https://cap.so/dashboard/settings/account",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create api key"
+     },
+     {
+      "action": "fill",
+      "selector": "xpath/.//input[not(@type) or @type='text'][not(@readonly)][ancestor::*[@role='dialog' or @role='alertdialog' or @aria-modal='true' or self::dialog or self::form]]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "xpath/.//*[self::button or @role='button'][contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'create') or contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'generate')][ancestor::*[@role='dialog' or @role='alertdialog' or @aria-modal='true' or self::dialog or self::form] or translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')!='create api key']",
+      "textRe": "^\\W*(create|generate)(\\s(a|an|new|preset|api|secret|access|personal))*(\\s(key|token))?\\W*$"
+     },
+     {
+      "action": "readKey",
+      "reveal": {
+       "selector": "[role=dialog] code.font-mono + button"
+      },
+      "selector": "[role=dialog] code.font-mono"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-27",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
   },
   "cartesia": {
    "hash": "sha256:9196b9e03e534f633956e8dcbf8df5a163b3489c79b889dcec7dbaffdee39520",
@@ -15143,5 +15199,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612270559
+ "version": 202612270614
 }
