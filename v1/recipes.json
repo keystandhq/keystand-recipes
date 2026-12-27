@@ -1,7 +1,7 @@
 {
- "commit": "1f7267b17a149d346ef7b6fc3f345f7d03d88ae0",
+ "commit": "c23a3edaf13659427dd0970a48149996d9e85f7d",
  "format": 1,
- "generatedAt": "2026-12-27T06:14:00Z",
+ "generatedAt": "2026-12-27T08:50:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -1882,7 +1882,7 @@
    "verified": "minted"
   },
   "cap": {
-   "hash": "sha256:2ef6b0fa5b84cd8065f2cda7652ac81b8d3f35f2ce260f37c0678c52246752d9",
+   "hash": "sha256:05aed09e6d60e186387b97a7035e90d4c282373b9c0ff923f3799474c0a7b314",
    "minEngine": 9,
    "recipe": {
     "check": {
@@ -1913,13 +1913,13 @@
      },
      {
       "action": "fill",
-      "selector": "xpath/.//input[not(@type) or @type='text'][not(@readonly)][ancestor::*[@role='dialog' or @role='alertdialog' or @aria-modal='true' or self::dialog or self::form]]",
+      "selector": "[role=dialog] input[type=text]",
       "value": "{label}"
      },
      {
       "action": "click",
       "mints": true,
-      "selector": "xpath/.//*[self::button or @role='button'][contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'create') or contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'generate')][ancestor::*[@role='dialog' or @role='alertdialog' or @aria-modal='true' or self::dialog or self::form] or translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')!='create api key']",
+      "selector": "[role=dialog] button[type=submit]",
       "textRe": "^\\W*(create|generate)(\\s(a|an|new|preset|api|secret|access|personal))*(\\s(key|token))?\\W*$"
      },
      {
@@ -13898,7 +13898,7 @@
   }
  },
  "release": {
-  "cli": "1.1.4",
+  "cli": "1.1.5",
   "extension": "1.0.1"
  },
  "terms": {
@@ -15199,5 +15199,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612270614
+ "version": 202612270850
 }
