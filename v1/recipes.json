@@ -1,7 +1,7 @@
 {
- "commit": "c23a3edaf13659427dd0970a48149996d9e85f7d",
+ "commit": "e862c9123d257fe2b9d9e12bae25d2759010c17b",
  "format": 1,
- "generatedAt": "2026-12-27T08:50:00Z",
+ "generatedAt": "2026-12-27T08:58:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -7851,6 +7851,58 @@
    },
    "verified": "lifecycle"
   },
+  "openstatus": {
+   "hash": "sha256:61eaf1a75eeb07d9e8a5340bed8dbfb6275b5e1b847354328019038ea216e4db",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "x-openstatus-key",
+     "method": "GET",
+     "url": "https://api.openstatus.dev/v1/monitor",
+     "value": "{key}"
+    },
+    "domains": [
+     "openstatus.dev"
+    ],
+    "envVar": "OPENSTATUS_API_KEY",
+    "keysPage": "https://app.openstatus.dev/developers/api-keys",
+    "learnedAt": "2026-12-27T00:00:00Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "site": "openstatus",
+    "startUrl": "https://app.openstatus.dev/developers/api-keys",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create api key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=dialog] input[name=name]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=dialog] button[type=submit]",
+      "textRe": "^\\W*(create|generate)(\\s(a|an|new|preset|api|secret|access|personal))*(\\s(key|token))?\\W*$"
+     },
+     {
+      "action": "readKey",
+      "selector": "[role=alertdialog] code[data-slot=inline-code]"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-27",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "orcarouter": {
    "hash": "sha256:b962bfa120c675faf8eb02c9f2da90b2dee36588532509350fc245a11739cdee",
    "minEngine": 4,
@@ -15199,5 +15251,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612270850
+ "version": 202612270858
 }
