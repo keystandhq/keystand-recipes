@@ -1,0 +1,65 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "openstatus",
+  "domains": ["openstatus.dev"],
+  "envVar": "OPENSTATUS_API_KEY",
+  "startUrl": "https://app.openstatus.dev/developers/api-keys",
+  "keysPage": "https://app.openstatus.dev/developers/api-keys",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create api key"],
+        ["text/Create api key"]
+      ]
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role=dialog] input[name=name]"]
+        ],
+        "value": "{label}",
+        "note": "the Create API key dialog's Name box (OpenStatus source: forms/api-key/form.tsx, react-hook-form field name); shortened from the generic xpath (v2 needs CSS here)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["[role=dialog] button[type=submit]"]
+        ],
+        "textRe": "^\\W*(create|generate)(\\s(a|an|new|preset|api|secret|access|personal))*(\\s(key|token))?\\W*$",
+        "note": "the Create API key dialog's one submit, \"Create\" (OpenStatus source: forms/api-key/form.tsx DialogFooter); textRe still says create/generate. Shortened from the generic 300+ character xpath (lint v2: selectors are 1-200 characters)"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "selectors": [
+          ["[role=alertdialog] code[data-slot=inline-code]"]
+        ]
+      }
+    }
+  ],
+  "check": {
+    "url": "https://api.openstatus.dev/v1/monitor",
+    "header": "x-openstatus-key",
+    "value": "{key}",
+    "method": "GET"
+  },
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-27T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-27",
+    "notes": "robot navigator chain on an account new to the site (dev path); rehearsals on another account new to OpenStatus: 2026-12-27 keystand 1.1.4 signed up, minted once, check valid, revoke stopped at the type-to-confirm dialog (engine); keystand 1.1.5 deleted that key (proof check), then a full re-run with these selectors (sign-in, minted once, check valid, revoked proof check). Not counted; level stays key until the fresh run of the published recipe."
+  }
+}
