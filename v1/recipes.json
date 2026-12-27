@@ -1,7 +1,7 @@
 {
  "commit": "ad4694fc25626e539cd1be4b9e4991c9331c8649",
  "format": 1,
- "generatedAt": "2026-12-27T09:14:00Z",
+ "generatedAt": "2026-12-27T11:27:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -14001,7 +14001,7 @@
   }
  },
  "release": {
-  "cli": "1.1.5",
+  "cli": "1.1.6",
   "extension": "1.0.1"
  },
  "terms": {
@@ -15302,5 +15302,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612270914
+ "version": 202612271127
 }
