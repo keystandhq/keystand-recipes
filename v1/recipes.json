@@ -1,7 +1,7 @@
 {
- "commit": "ad4694fc25626e539cd1be4b9e4991c9331c8649",
+ "commit": "a075471a344a9660413a22778537df37daacbb05",
  "format": 1,
- "generatedAt": "2026-12-27T11:27:00Z",
+ "generatedAt": "2026-12-27T11:43:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5005,6 +5005,60 @@
     ],
     "verified": {
      "at": "2026-12-05",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "healthchecks": {
+   "hash": "sha256:85c7bb2dd5346dc3637e705fd99ee6121c41eee3efbcdb818023d94414bbc037",
+   "minEngine": 2,
+   "recipe": {
+    "check": {
+     "header": "X-Api-Key",
+     "method": "GET",
+     "url": "https://healthchecks.io/api/v3/checks/",
+     "value": "{key}"
+    },
+    "domains": [
+     "healthchecks.io"
+    ],
+    "envVar": "HEALTHCHECKS_API_KEY",
+    "keysPage": "https://healthchecks.io/accounts/login/",
+    "learnedAt": "2026-12-27T00:00:00Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Revoke API key",
+     "openVia": "Settings",
+     "rowButton": "Revoke",
+     "slot": "API key"
+    },
+    "signIn": {
+     "emailCode": {
+      "from": "healthchecks.io"
+     }
+    },
+    "site": "healthchecks",
+    "startUrl": "https://healthchecks.io/accounts/login/",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Settings"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "a[data-create-key='api_key']"
+     },
+     {
+      "action": "readKey",
+      "prefix": "hcw_",
+      "selector": "#key-created-modal input[readonly]"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-27",
      "level": "lifecycle"
     }
    },
@@ -12719,6 +12773,65 @@
    },
    "verified": "minted"
   },
+  "typebot": {
+   "hash": "sha256:8620e790ccda24674968750912ad2b85c17b99f4a5283bd6faf17c461a9c3488",
+   "minEngine": 4,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "method": "GET",
+     "url": "https://app.typebot.com/api/v1/workspaces",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "typebot.com",
+     "typebot.io"
+    ],
+    "envVar": "TYPEBOT_API_KEY",
+    "keysPage": "https://app.typebot.com/typebots",
+    "learnedAt": "2026-12-27T00:00:00Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "confirmButton": "Delete",
+     "openVia": "Settings & Members",
+     "rowButton": "Delete",
+     "rowText": "{label}"
+    },
+    "site": "typebot",
+    "startUrl": "https://app.typebot.com/typebots",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Settings & Members"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "textRe": "^\\W*create\\W*$"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=dialog] input[placeholder^='I.e.']",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=dialog] button[type=submit]"
+     },
+     {
+      "action": "readKey",
+      "selector": "[role=dialog] input.pr-14"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-27",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "ultravox": {
    "hash": "sha256:36a6eb005ad73803ed42cfc8fd06e6099f747bbdb3e9b6d08b1cefc2fdb75fdd",
    "minEngine": 14,
@@ -15302,5 +15415,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612271127
+ "version": 202612271143
 }
