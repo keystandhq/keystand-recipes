@@ -14,16 +14,16 @@
     },
     {
       "action": "fill",
-      "selector": "xpath/.//input[not(@type) or @type='text'][not(@readonly)][ancestor::*[@role='dialog' or @role='alertdialog' or @aria-modal='true' or self::dialog or self::form]]",
+      "selector": "[role=dialog] form input[type=text]",
       "value": "{label}",
-      "note": "generic: the first text field of the opened dialog (or of a dialog or form on the page); the run fails here, before any mint, when there is none"
+      "note": "the Create a CLI API key dialog's Name box, the form's one text input (Cap source: CliApiKeys.tsx); shortened from the generic xpath (v2 needs CSS here)"
     },
     {
       "action": "click",
-      "selector": "xpath/.//*[self::button or @role='button'][contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'create') or contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'generate')][ancestor::*[@role='dialog' or @role='alertdialog' or @aria-modal='true' or self::dialog or self::form] or translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')!='create api key']",
+      "selector": "[role=dialog] button[type=submit]",
       "textRe": "^\\W*(create|generate)(\\s(a|an|new|preset|api|secret|access|personal))*(\\s(key|token))?\\W*$",
       "mints": true,
-      "note": "generic: a button or role=button saying the create words, in the opened dialog first, then a dialog or form, then the page (never the opener's own words outside a dialog or form); the navigator never pressed the opener, so it never saw this control"
+      "note": "the Create a CLI API key dialog's one submit, \"Create key\" (Cap source: CliApiKeys.tsx DialogFooter); textRe still says create/generate. Shortened from the generic 300+ character xpath (lint v2: selectors are 1-200 characters)"
     },
     {
       "action": "readKey",
