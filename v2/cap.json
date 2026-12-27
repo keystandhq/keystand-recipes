@@ -18,10 +18,10 @@
       "name": "keystand.fill",
       "parameters": {
         "selectors": [
-          ["[role=dialog] form input[type=text]"]
+          ["[role=dialog] input[type=text]"]
         ],
         "value": "{label}",
-        "note": "the Create a CLI API key dialog's Name box, the form's one text input (Cap source: CliApiKeys.tsx); shortened from the generic xpath (v2 needs CSS here)"
+        "note": "the Create a CLI API key dialog's Name box, its one text input (Cap source: CliApiKeys.tsx; the Radix selects beside it hold no text input); shortened from the generic xpath (v2 needs CSS here)"
       }
     },
     {
