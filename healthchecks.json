@@ -1,0 +1,45 @@
+{
+  "site": "healthchecks",
+  "domains": [
+    "healthchecks.io"
+  ],
+  "envVar": "HEALTHCHECKS_API_KEY",
+  "startUrl": "https://healthchecks.io/accounts/login/",
+  "keysPage": "https://healthchecks.io/accounts/login/",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Settings"
+    },
+    {
+      "action": "click",
+      "selector": "a[data-create-key='api_key']",
+      "mints": true
+    },
+    {
+      "action": "readKey",
+      "selector": "#key-created-modal input[readonly]",
+      "prefix": "hcw_"
+    }
+  ],
+  "check": {
+    "url": "https://healthchecks.io/api/v3/checks/",
+    "header": "X-Api-Key",
+    "value": "{key}",
+    "method": "GET"
+  },
+  "revoke": {
+    "rowButton": "Revoke",
+    "confirmButton": "Revoke API key",
+    "openVia": "Settings",
+    "slot": "API key"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-27T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-27",
+    "notes": "robot navigator chain on an account new to the site (dev path, runs s4C1rv s4C1k s5a s5b); level kept at key until the fresh run of the published recipe; not counted"
+  }
+}

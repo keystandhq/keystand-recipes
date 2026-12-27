@@ -1,0 +1,54 @@
+{
+  "site": "cap",
+  "domains": [
+    "cap.so"
+  ],
+  "envVar": "CAP_API_KEY",
+  "startUrl": "https://cap.so/dashboard/settings/account",
+  "keysPage": "https://cap.so/dashboard/settings/account",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Create api key"
+    },
+    {
+      "action": "fill",
+      "selector": "xpath/.//input[not(@type) or @type='text'][not(@readonly)][ancestor::*[@role='dialog' or @role='alertdialog' or @aria-modal='true' or self::dialog or self::form]]",
+      "value": "{label}",
+      "note": "generic: the first text field of the opened dialog (or of a dialog or form on the page); the run fails here, before any mint, when there is none"
+    },
+    {
+      "action": "click",
+      "selector": "xpath/.//*[self::button or @role='button'][contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'create') or contains(translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'),'generate')][ancestor::*[@role='dialog' or @role='alertdialog' or @aria-modal='true' or self::dialog or self::form] or translate(normalize-space(string(.)),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz')!='create api key']",
+      "textRe": "^\\W*(create|generate)(\\s(a|an|new|preset|api|secret|access|personal))*(\\s(key|token))?\\W*$",
+      "mints": true,
+      "note": "generic: a button or role=button saying the create words, in the opened dialog first, then a dialog or form, then the page (never the opener's own words outside a dialog or form); the navigator never pressed the opener, so it never saw this control"
+    },
+    {
+      "action": "readKey",
+      "selector": "[role=dialog] code.font-mono",
+      "reveal": {
+        "selector": "[role=dialog] code.font-mono + button"
+      }
+    }
+  ],
+  "check": {
+    "url": "https://cap.so/api/v1/auth/status",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "method": "GET"
+  },
+  "revoke": {
+    "rowButton": "Revoke",
+    "confirmButton": "Revoke key",
+    "rowText": "{label}"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-27T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-27",
+    "notes": "robot navigator chain on an account new to the site (dev path, runs s5L3f s5L3j s5L3k s5L3l); level kept at key until the fresh run of the published recipe; not counted"
+  }
+}
