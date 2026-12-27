@@ -1,7 +1,7 @@
 {
- "commit": "e862c9123d257fe2b9d9e12bae25d2759010c17b",
+ "commit": "ad4694fc25626e539cd1be4b9e4991c9331c8649",
  "format": 1,
- "generatedAt": "2026-12-27T08:58:00Z",
+ "generatedAt": "2026-12-27T09:14:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -5717,6 +5717,57 @@
     ],
     "verified": {
      "at": "2026-12-20",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "kan": {
+   "hash": "sha256:3f944877d136c2bf41dc2018077c9ad28f0a654e22225de987d5f8fbb7ef71cb",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "method": "GET",
+     "url": "https://kan.bn/api/v1/users/me",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "kan.bn"
+    ],
+    "envVar": "KAN_API_KEY",
+    "keysPage": "https://kan.bn/settings/api",
+    "learnedAt": "2026-12-27T00:00:00Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "site": "kan",
+    "startUrl": "https://kan.bn/settings/api",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create new key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=dialog] input[placeholder='API key name']",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=dialog] button[type=submit]"
+     },
+     {
+      "action": "readKey",
+      "selector": "[role=dialog] input[readonly]"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-27",
      "level": "lifecycle"
     }
    },
@@ -15251,5 +15302,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612270858
+ "version": 202612270914
 }
