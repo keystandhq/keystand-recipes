@@ -1,7 +1,7 @@
 {
- "commit": "620c6942e03fc3417e7b682843856e8130125558",
+ "commit": "62d399a053f5c05bed386a891069803fa11db7b9",
  "format": 1,
- "generatedAt": "2026-12-28T08:58:00Z",
+ "generatedAt": "2026-12-28T09:09:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -6131,6 +6131,60 @@
     }
    },
    "verified": "minted"
+  },
+  "kong-konnect": {
+   "hash": "sha256:6636c197ccc47abcaf2dbffa585196ce53e23f8921546a3d8def30ce4ce064d2",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "method": "GET",
+     "url": "https://global.api.konghq.com/v3/users/me",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "konghq.com"
+    ],
+    "envVar": "KONG_KONNECT_API_KEY",
+    "keysPage": "https://cloud.konghq.com/global/account/tokens",
+    "learnedAt": "2026-12-28T00:00:00Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "checkLag": 480,
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "site": "kong-konnect",
+    "startUrl": "https://cloud.konghq.com/global/account/tokens",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Generate token"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=dialog] input:not([type]), [role=dialog] input[type=text], [aria-modal=true] input[type=text], form input:not([type]), form input[type=text]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "textRe": "^\\W*generate\\W*$"
+     },
+     {
+      "action": "readKey",
+      "prefix": "kpat_",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-28",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
   },
   "laminar": {
    "hash": "sha256:1dc71c6a7f1ed765d8973cf449155838558e8f545473bf15daa2c0bfe36a83b6",
@@ -15530,5 +15584,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612280858
+ "version": 202612280909
 }
