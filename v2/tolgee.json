@@ -1,0 +1,62 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "tolgee",
+  "domains": ["tolgee.io"],
+  "envVar": "TOLGEE_API_KEY",
+  "startUrl": "https://app.tolgee.io/account/personal-access-tokens",
+  "keysPage": "https://app.tolgee.io/account/personal-access-tokens",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["[data-cy=global-plus-button]"]
+      ]
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["[role=dialog] input[data-cy$=description-input]"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["[role=dialog] [data-cy$=form-save-button]"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "tgpat_",
+        "selectors": [
+          ["[data-cy$=new-token-input] input"]
+        ]
+      }
+    }
+  ],
+  "check": {
+    "url": "https://app.tolgee.io/v2/user",
+    "header": "X-API-Key",
+    "value": "{key}",
+    "method": "GET"
+  },
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-28T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-28",
+    "notes": "robot navigator chain on an account new to the site (dev path, S5 loop 9 runs s5L9ad/ae/af); needs keystand 1.1.8 (one row with two id links, cells read as text). No Keystand rehearsal on the usual rehearsal account: it already signed in to Tolgee on 2026-12-20, so a rehearsal there would not be a sign-up. Level stays key until the fresh run of the published recipe; not counted."
+  }
+}
