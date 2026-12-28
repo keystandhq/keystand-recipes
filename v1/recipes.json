@@ -1,7 +1,7 @@
 {
- "commit": "c75b1b39dbdea56af0cedfdd227965f246e061e2",
+ "commit": "620c6942e03fc3417e7b682843856e8130125558",
  "format": 1,
- "generatedAt": "2026-12-28T08:47:00Z",
+ "generatedAt": "2026-12-28T08:58:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -12219,6 +12219,68 @@
    },
    "verified": "minted"
   },
+  "teable": {
+   "hash": "sha256:6e10f8dd2a461afc2363aa2ebd569a7f5664502cf6d1e6a9b3b4b4d3e4f68b45",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "method": "GET",
+     "url": "https://app.teable.ai/api/auth/user",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "teable.ai"
+    ],
+    "envVar": "TEABLE_API_KEY",
+    "keysPage": "https://app.teable.ai/setting/personal-access-token",
+    "learnedAt": "2026-12-28T00:00:00Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "site": "teable",
+    "startUrl": "https://app.teable.ai/setting/personal-access-token",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create new token"
+     },
+     {
+      "action": "fill",
+      "selector": "#access-token-name",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "selector": "[role=combobox]"
+     },
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Never"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "text": "Submit"
+     },
+     {
+      "action": "readKey",
+      "prefix": "teable_",
+      "selector": "input[readonly]"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-28",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "theirstack": {
    "hash": "sha256:9dfb2e1af05a9ac0aa8d52168882752dda9aac7a6f6ca66ed0fb22499bce2a34",
    "minEngine": 15,
@@ -15468,5 +15530,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612280847
+ "version": 202612280858
 }
