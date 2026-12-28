@@ -1,7 +1,7 @@
 {
- "commit": "62d399a053f5c05bed386a891069803fa11db7b9",
+ "commit": "612e2fdc76a519012d7d168c96039dbfd8174ef0",
  "format": 1,
- "generatedAt": "2026-12-28T09:09:00Z",
+ "generatedAt": "2026-12-28T09:26:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -12507,6 +12507,57 @@
    },
    "verified": "lifecycle"
   },
+  "tolgee": {
+   "hash": "sha256:d05145317f8b4b2c5a25900954504807f91534e6fde6626cca6347599ceb7360",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "X-API-Key",
+     "method": "GET",
+     "url": "https://app.tolgee.io/v2/user",
+     "value": "{key}"
+    },
+    "domains": [
+     "tolgee.io"
+    ],
+    "envVar": "TOLGEE_API_KEY",
+    "keysPage": "https://app.tolgee.io/account/personal-access-tokens",
+    "learnedAt": "2026-12-28T00:00:00Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "site": "tolgee",
+    "startUrl": "https://app.tolgee.io/account/personal-access-tokens",
+    "steps": [
+     {
+      "action": "click",
+      "selector": "[data-cy=global-plus-button]"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=dialog] input[data-cy$=description-input]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": "[role=dialog] [data-cy$=form-save-button]"
+     },
+     {
+      "action": "readKey",
+      "prefix": "tgpat_",
+      "selector": "[data-cy$=new-token-input] input"
+     }
+    ],
+    "verified": {
+     "at": "2026-12-28",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
   "tomorrowio": {
    "hash": "sha256:767e2c6aa1a3b7de1519439a8d0f6e634d35b522fa7ac31adee49681ac9b4962",
    "minEngine": 10,
@@ -15584,5 +15635,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612280909
+ "version": 202612280926
 }
