@@ -1,7 +1,7 @@
 {
- "commit": "a075471a344a9660413a22778537df37daacbb05",
+ "commit": "c75b1b39dbdea56af0cedfdd227965f246e061e2",
  "format": 1,
- "generatedAt": "2026-12-28T05:13:00Z",
+ "generatedAt": "2026-12-28T08:38:00Z",
  "minEngine": 2,
  "recipes": {
   "agentmail": {
@@ -4324,6 +4324,59 @@
     ],
     "verified": {
      "at": "2026-12-06",
+     "level": "lifecycle"
+    }
+   },
+   "verified": "lifecycle"
+  },
+  "fish-audio": {
+   "hash": "sha256:aa966a7f60c6a28115732e7280a387267d5be4b0d65d5338554c604556602324",
+   "minEngine": 15,
+   "recipe": {
+    "check": {
+     "header": "Authorization",
+     "method": "GET",
+     "url": "https://api.fish.audio/apikey/self",
+     "value": "Bearer {key}"
+    },
+    "domains": [
+     "fish.audio"
+    ],
+    "envVar": "FISH_AUDIO_API_KEY",
+    "keysPage": "https://fish.audio/app/api-keys/",
+    "learnedAt": "2026-12-28T00:00:00Z",
+    "learnedBy": "agent",
+    "revoke": {
+     "method": "auto",
+     "rowText": "{label}"
+    },
+    "site": "fish-audio",
+    "startUrl": "https://fish.audio/app/api-keys/",
+    "steps": [
+     {
+      "action": "click",
+      "selector": null,
+      "text": "Create api key"
+     },
+     {
+      "action": "fill",
+      "selector": "[role=dialog] input:not([type]), [role=dialog] input[type=text], [aria-modal=true] input[type=text], form input:not([type]), form input[type=text]",
+      "value": "{label}"
+     },
+     {
+      "action": "click",
+      "mints": true,
+      "selector": null,
+      "textRe": "^\\W*create\\W*$"
+     },
+     {
+      "action": "readKey",
+      "prefix": "sk-fish-",
+      "selector": null
+     }
+    ],
+    "verified": {
+     "at": "2026-12-28",
      "level": "lifecycle"
     }
    },
@@ -15415,5 +15468,5 @@
    "seen": "2026-12-16"
   }
  },
- "version": 202612280513
+ "version": 202612280838
 }
