@@ -1,0 +1,77 @@
+{
+  "format": "keystand.recipe/2",
+  "site": "teable",
+  "domains": ["teable.ai"],
+  "envVar": "TEABLE_API_KEY",
+  "startUrl": "https://app.teable.ai/setting/personal-access-token",
+  "keysPage": "https://app.teable.ai/setting/personal-access-token",
+  "steps": [
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Create new token"],
+        ["text/Create new token"]
+      ]
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.fill",
+      "parameters": {
+        "selectors": [
+          ["#access-token-name"]
+        ],
+        "value": "{label}"
+      }
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["[role=combobox]"]
+      ]
+    },
+    {
+      "type": "click",
+      "selectors": [
+        ["aria/Never"],
+        ["text/Never"]
+      ]
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.mint",
+      "parameters": {
+        "selectors": [
+          ["aria/Submit"],
+          ["text/Submit"]
+        ]
+      }
+    },
+    {
+      "type": "customStep",
+      "name": "keystand.readKey",
+      "parameters": {
+        "prefix": "teable_",
+        "selectors": [
+          ["input[readonly]"]
+        ]
+      }
+    }
+  ],
+  "check": {
+    "url": "https://app.teable.ai/api/auth/user",
+    "header": "Authorization",
+    "value": "Bearer {key}",
+    "method": "GET"
+  },
+  "revoke": {
+    "method": "auto",
+    "rowText": "{label}"
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-28T00:00:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-28",
+    "notes": "robot navigator chain on an account new to the site (dev path); 2026-12-28 rehearsal with keystand 1.1.8 (Playwright) on another account new to Teable: signed up via Google, minted once, check valid (the token's base64 tail read whole), revoked by the whole name (proof check). Not counted; level stays key until the fresh run of the published recipe."
+  }
+}
