@@ -1,0 +1,67 @@
+{
+  "site": "databuddy",
+  "domains": [
+    "databuddy.cc"
+  ],
+  "envVar": "DATABUDDY_API_KEY",
+  "startUrl": "https://app.databuddy.cc/organizations/settings",
+  "keysPage": "https://app.databuddy.cc/organizations/settings",
+  "steps": [
+    {
+      "action": "click",
+      "selector": null,
+      "text": "Add API key",
+      "note": "the API keys card's opener: opens the 'Add API key' dialog (seen look-only 2026-12-29)"
+    },
+    {
+      "action": "fill",
+      "selector": "[role=dialog] input[name=name]",
+      "value": "{label}",
+      "note": "the dialog's Name field (input name=name)"
+    },
+    {
+      "action": "click",
+      "selector": "[role=dialog] button[type=submit]",
+      "mints": true,
+      "note": "the dialog's one submit, 'Add API key'"
+    },
+    {
+      "action": "readKey",
+      "selector": null,
+      "prefix": "dbdy_",
+      "note": "docs: keys start with dbdy_ followed by 48 characters (https://www.databuddy.cc/docs/api-keys)"
+    }
+  ],
+  "check": {
+    "url": "https://api.databuddy.cc/v1/query/websites",
+    "header": "x-api-key",
+    "value": "{key}",
+    "method": "GET",
+    "note": "navmodel: from the site's API docs (verified)"
+  },
+  "revoke": {
+    "rowText": "{label}",
+    "rowOpen": {
+      "selector": "div.divide-y > button"
+    },
+    "after": [
+      {
+        "click": "Destructive actions"
+      },
+      {
+        "click": "Delete"
+      },
+      {
+        "click": "Delete API key"
+      }
+    ],
+    "note": "each key's row is one whole-row button in the API keys card; it opens a dialog headed by the key's name; 'Destructive actions' unfolds Rotate / Revoke / Delete; Delete opens 'Delete API key' (Cancel / 'Delete API key'). Seen 2026-12-29 on the robot account."
+  },
+  "learnedBy": "agent",
+  "learnedAt": "2026-12-29T06:20:00Z",
+  "verified": {
+    "level": "key",
+    "at": "2026-12-29",
+    "notes": "dev path keystand 1.1.10 on the robot account (new to the site; magic-link sign-up by the robot, S5 loop 6): minted once, check valid (x-api-key), revoked by id through rowOpen + after (proof check). Level stays key until the fresh run of the published recipe; not counted. 2026-12-29 rehearsal with installed keystand 1.1.10 (Playwright) on another account new to Databuddy: signed up (magic link), minted once, check valid, revoked by the whole name (proof request)."
+  }
+}
